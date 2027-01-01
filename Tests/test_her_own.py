@@ -36,6 +36,25 @@ class Real(unittest.TestCase):
         import brains
         with patch.object(brains, 'active', ('', 'qwen3:14b')): self.assertEqual(brains.daily(), 'qwen3:14b')
 
+class Practice(unittest.IsolatedAsyncioTestCase):
+    """The practice of 17:05 that day: nobody wrote, she rated her own snack, and told of a doughnut that she still has."""
+    def test_nothing_that_needs_somebody(self):
+        plan = show_plan.Plan(segments=show_plan.SEGMENTS_3, rng=random.Random(2)); seen = set()
+        for _ in range(60):
+            plan.now_ = None; item = plan.next([], 100.); seen.add(item.segment); plan.done.append(item.segment)
+        self.assertLessEqual(seen, {'bit', 'story', 'ranking', 'chatting', 'unpopular', 'mystery'}); self.assertIn('bit', seen)
+    def test_what_she_never_had(self):
+        for line in ("I once got a doughnut with a sticky note. I still have it.", 'I keep the note in a jar with my favorite things.', 'I saw a pigeon pick up a crumb, then drop it to see if it would roll.'): self.assertTrue(maya_dialogue.lived(line), line)
+        for line in ('Imagine I once got a doughnut with a note.', 'Pigeons remember faces. They are running a list.', 'I think the best seat is at the window.'): self.assertFalse(maya_dialogue.lived(line), line)
+    async def test_maya_hosts_brings_the_viewers(self):
+        import desk, hosting, practice
+        practice.begin(viewers=False); self.addCleanup(practice.end); self.addCleanup(hosting.clear)
+        self.assertFalse(director.audience_show()); self.assertFalse(practice.now.keep)
+        async def tool(name, **a): hosting.begin('away', 0); return 'Good. The show is mine.'
+        import types
+        with patch.object(desk, '_tool', tool), patch.object(desk, '_session', lambda: types.SimpleNamespace(voice=None)): said = await desk.act('auto', True)
+        self.assertTrue(practice.now.viewers); self.assertIn('practice viewers', said); self.assertTrue(director.audience_show())
+
 class Bit(unittest.TestCase):
     def test_one_situation_to_its_end_without_anybody(self):
         plan = show_plan.Plan(segments={'bit': show_plan.BIT, 'chatting': (0, False, ('x',))}, rng=random.Random(1)); plan.segments = {'bit': show_plan.BIT}

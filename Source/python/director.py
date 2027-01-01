@@ -471,7 +471,8 @@ def on_tiktok():
     return bool(page and page.ROOM)
 
 def audience_show():
-    return bool(practice.now and practice.now.viewers) or on_tiktok()
+    """Does she talk to an audience? Also in a practice without viewers, when Robin left the show to her."""
+    return bool(practice.now and (practice.now.viewers or hosting.away())) or on_tiktok()
 
 
 async def think(*args,**kwargs):
@@ -521,6 +522,9 @@ async def _think(task,solo=False,about='',who='',others=(),go_on=None,plan=None,
             continue             # what she reads there she says again, so a worn-out joke is taken out of the conversation
         rows += [dict(role='user',content=before),dict(role='assistant',content=json.dumps(dict(line=line),ensure_ascii=False))]
     notes,known = list(soul),''
+    bit = 'The situation: ' in task
+    if not who and hosting.away() and audience_show():       # a bit has its own world. Old lines about the fan took it over
+        memories = []
     warm_ = bool(event and WARM.get(event.kind))
     if memories:
         notes.append('You remember this from earlier streams. Use it only when it really fits: '+' '.join(stream_memory.told(r) if three else r['text'] for r in memories))
@@ -621,6 +625,8 @@ async def _think(task,solo=False,about='',who='',others=(),go_on=None,plan=None,
                  'Let a detail from earlier pay off. No abstract lesson or announcement about hosting.')
         if own=='thought' and size!='story':
             size = 'brief'
+    if bit:
+        focus,size = focus.replace('Keep the same characters and stakes. Give one concrete scene, a choice, then a consequence. ','Stay in this one situation, with these people. Nothing from your PC in it. '),'brief' if size=='brief' else 'thought'
     if focus and who and general is not None:     # the same advice stood there twice, in other words. A small brain then follows neither
         notes.pop(general)
     posing = three and who!='Robin' and hosting.poser([*((r.who,r.text) for r in list(conversation.lines)[-5:]),(who,about)])
@@ -687,7 +693,7 @@ async def _think(task,solo=False,about='',who='',others=(),go_on=None,plan=None,
         plan.task = task
         line,wrong = plan.fix(line)
         if focus and line and not wrong:
-            wrong = maya_dialogue.problem(line,kind)
+            wrong = maya_dialogue.problem(line,kind) or ('' if who or bit or 'made-up story' in task else maya_dialogue.lived(line))
             if not wrong and kind in ('why','follow','repair'):
                 wrong = maya_dialogue.drift(line,evidence)
 
@@ -729,7 +735,7 @@ async def _think(task,solo=False,about='',who='',others=(),go_on=None,plan=None,
             if way not in ('kind','recall','warm'):
                 bad,why = max((bad,why),pace.habit(line,[*(r.text for r in conversation.lines if r.who=='Maya'),*([now] if now else [])],conversation.remarks,pair,about if who else task))
         if three and bad<.5 and truth.geared(line,about if who else task,[r.text for r in conversation.lines if r.who=='Maya'][-8:]+([now] if now else [])):
-            bad,why = .5,'again something with a computer, although nobody spoke of one. Take something from ordinary life instead'
+            bad,why = .62 if not who and hosting.away() else .5,'again something with a computer, although nobody spoke of one. Take something from ordinary life instead'
         if three and who=='Robin' and ranking.asked(about) and line and bad<.79 and not ranking.good(line,about):
             bad,why = .79,'that was no real ranking. Give every place, and a reason for each place'
         if kind in ('joke','win') and len(line.split())>20 and bad<.5:

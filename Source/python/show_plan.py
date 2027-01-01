@@ -87,7 +87,7 @@ BITS = ["you are the referee in a fight between two neighbours about one parking
     "you are the only judge in a contest for the worst singer","a taxi driver who only drives to places that he likes","someone wants to trade half a sandwich for your best game","you are the weather, and everybody complains about you","you find a button that says do not press, and ten people are watching",
     "you have to give a speech at the wedding of two people who you mixed up","the queue at the bakery, and somebody lets six friends in","a ghost that is bad at scaring people asks for lessons","you are in charge of the music on a road trip and everybody hates it",
     "a teacher takes your phone, and then it starts to talk","you open a gym for people who do not want to move","Robin lets you order dinner for one evening","a villain wants to work from home"]
-BIT = (12,False,("Play a bit. The situation: {s}. You are in the middle of it. Say in your first words where you are, then what you do, as if it were the only sensible thing. One concrete detail. No question yet.",
+BIT = (22,False,("Play a bit. The situation: {s}. You are in the middle of it. Say in your first words where you are, then what you do, as if it were the only sensible thing. One concrete detail. No question yet.",
     "The bit goes on. The situation: {s}. So far you told: {last} Now it goes wrong, because of exactly what you did. Somebody in it answers you back. One or two sentences.",
     "The bit goes on. The situation: {s}. So far you told: {last} Now you need chat. Give them two ways out, both with a catch. Tell them to type 1 for the first or 2 for the second.",
     "The bit goes on. The situation: {s}. So far you told: {last} {votes}Do what was chosen, in one concrete scene. It has a price, and you pay it or Robin does.",
@@ -339,6 +339,8 @@ class Plan:
             return Item('trivia',about='trivia',segment='trivia',said=asked)
         ready = [k for k in self.segments if self.left.get(k) and k not in self.skip and (people or not self.segments[k][1]) and (k!='goal' or self.count>=2)]
         ready = [k for k in ready if k not in self.done] or ready
+        if not people and 'bit' in self.segments:            # nobody writes: only what lives without an answer. "Name a snack", and then she rated her own
+            ready = [k for k in ready if k in ('bit','story','ranking','chatting','unpopular','mystery')] or ready
         if not ready:
             return None
         name = self.rng.choices(ready,[self.segments[k][0] for k in ready])[0]

@@ -743,7 +743,12 @@ async def act(what,value=None):
     if what=='auto':
         if hosting.away():
             return await back()
-        return await _tool('host_alone',how='away')
+        import practice
+        more = ''
+        if practice.now and not practice.now.viewers and not practice.now.asked:
+            practice.now.viewers = True      # a show without anybody is no practice for a show
+            more = ' The practice viewers come too. To send them away, say: practice viewers off.'
+        return (await _tool('host_alone',how='away') or '')+more
     if what=='afk':
         if hosting.away():
             await sess.receive('question',"I'm back")

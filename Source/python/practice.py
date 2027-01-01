@@ -20,6 +20,7 @@ class Practice:
         self.until = self.began+minutes*60 if minutes else 0.
         self.minutes,self.asked = minutes,asked          # asked: "entertain me", so nobody hears the word practice
         self.pace,self.events = 'normal',True            # of the pretend chat, see pretend.py
+        self.keep = False            # Robin said: keep this from practice. See chronicle.py
         self.told = False            # she only came to tell a story, and it is told
         self.points,self.wrote,self.why = {},0,''        # trivia of this session only
         self.paper = None            # the file for what is said, only when Robin asks for it

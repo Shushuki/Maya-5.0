@@ -567,8 +567,13 @@ def _mouth():
     return _mouths.setdefault(loop,events.Mouth())
 
 def problem(where,exc):
+    """Only the kind of error and the line of the program, never what it was about."""
     import activity
-    activity.event('stage',f'{where} / {type(exc).__name__}')
+    import os
+    import traceback
+    rows = traceback.extract_tb(exc.__traceback__) if exc.__traceback__ else ()
+    place = f' at {os.path.basename(rows[-1].filename)}:{rows[-1].lineno}' if rows else ''
+    activity.event('stage',f'{where} / {type(exc).__name__}{place}')
 
 def _subtitled():
     """The picture of 5.0 in OBS shows the subtitles already."""
