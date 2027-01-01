@@ -657,6 +657,7 @@ async def reply(text,history=(),notes=(),plan=None):
         import lookup
         if looked := await lookup.home(text,[r['content'] for r in list(history)[-6:]]):
             notes = [*notes,looked]
+    import hearing
     rows = [dict(role='system',content=TALK if talk else WHO.replace(ALONE,LIVE) if plan else WHO)]
     for said,means,idea,line in () if talk else SOUND:
         rows += [dict(role='user',content=said),dict(role='assistant',content=json.dumps(dict(about=means,idea=idea,line=line)))]
@@ -697,7 +698,7 @@ async def reply(text,history=(),notes=(),plan=None):
             how = plan.how
         if talk:
             notes = [n for n in notes if _useful(str(n),text)]
-        ask = [*(n for n in notes if not (attempt and plan and n.startswith('Said on the stream'))),*(['Your first idea was no good'+(f': {why}. S' if why else ', so s')+'ay something completely different.'] if attempt else []),how]       # what she reads there she says again
+        ask = [*(n for n in notes if not (attempt and plan and n.startswith('Said on the stream'))),*(['Your first idea was no good'+(f': {why}. S' if why else ', so s')+'ay something completely different.'] if attempt else []),*([hearing.note()] if hearing.note() else []),how]       # what she reads there she says again
         raw = await stage.ask([*(rows if attempt<2 else rows[:head]),dict(role='user',content=text[:600]+character.aside_note(*ask))],TALK_FORM if talk else FORM,(.6 if what=="sad" else .8)+.1*attempt,360 if talk else 240,go_on=stage.ASKED)
         cut = False
         try:
@@ -741,6 +742,8 @@ async def reply(text,history=(),notes=(),plan=None):
             bad = max(bad,.9)
         if CLAIM.search(line):
             bad = max(bad,.7)
+        if plan and not plan.recall and not plan.how and (stuck := character.clings(line,text+' '+plan.topic)):       # the sock, in every second answer
+            bad,why = max(bad,.75),f'you talked about "{stuck}" far too often tonight. Leave it out completely, and take something else'
         if truth.invented(line,' '.join(map(str,notes)),text):
             bad,why = max(bad,.97),'you claim that you did or saw something, and you did not. Say what you think, or what you would like to do'
         if truth.geared(line,text,old):

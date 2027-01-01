@@ -316,12 +316,14 @@ def worn(about='',old=None):
     near,far = Counter(w for r in rows[-10:] for w in r),Counter(w for r in rows for w in r)
     return [w for w,n in far.most_common() if (near[w]>1 or n>2) and len(w)>3 and w not in subjects(about)][:30]
 
-ROUND = {'vote','court','trivia','story','guess'}
+ROUND = {'vote','court','trivia','story','guess','start','keep','watch','live','stream','tiktok','twitch','chat','gift','name'}
 def clings(line,about='',old=None):
-    """The thing that she can not let go of: in this line, and in 4 of her last 10 lines or 7 of her last 30. '' when there is none, or when somebody asks about it."""
+    """The thing that she can not let go of: in this line, and in 4 of her last 10 lines or 6 of her last 30,
+    or in 3 of them and long over, so that she comes back to it (one sock, a whole evening). '' when there is none, or when somebody asks about it."""
     rows = [subjects(r) for r in (lately(30) if old is None else old[-30:])]
     near,far = Counter(w for r in rows[-10:] for w in r),Counter(w for r in rows for w in r)
-    return next((w for w in sorted(subjects(line)-subjects(about)-ROUND) if len(w)>2 and (near[w]>=4 or far[w]>=7)),'')
+    fresh = set().union(*rows[-2:])
+    return next((w for w in sorted(subjects(line)-subjects(about)-ROUND) if len(w)>2 and (near[w]>=4 or far[w]>=6 or len(w)>3 and far[w]>=3 and w not in fresh)),'')
 
 def echo(line,about='',known='',old=None,sounds=None,topic='',warm=False,again=False):
     """What this line repeats: (how bad from 0 to 1, in words for the brain). (0, '') when it is new.

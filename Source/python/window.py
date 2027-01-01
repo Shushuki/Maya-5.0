@@ -90,7 +90,7 @@ def mode():
     record = bool((getattr(studio,'status',None) or {}).get('recording') or getattr(studio,'_seen_recording',False) is True) if studio else False
     playing = bool(team.gaming)
     small = _find('small_talk')
-    name = show if show in ('practice','cohost') else 'host' if show else 'gaming' if playing else 'quiet' if small and not small.on() else 'companion'
+    name = show if show in ('practice','cohost') else 'cohost' if show=='tiktok' else 'host' if show else 'gaming' if playing else 'quiet' if small and not small.on() else 'companion'
     return dict(name=name,streaming=air,recording=record,cover=covered,hide=bool(covered or air or record or show and show!='practice'),gaming=playing)
 MODES = ['companion','practice','quiet']       # those that a click can start. The others show when they run
 def sentences(want,is_now):
@@ -210,7 +210,7 @@ class Wire:
             if kind=='log' and str(data).startswith('Practice') and not (now.mode or {}).get('hide'):       # the pretend chat, to read beside her answers. Never kept
                 await self.send('practice',str(data)[:400])
             return await self.send(kind,data if not (now.mode or {}).get('hide') else '')
-        if kind in ('mic','output','guard'):
+        if kind in ('mic','output','guard','tiktok'):
             return await self.send(kind,data)
         if kind=='stats' and isinstance(data,dict) and 'vram' in data:
             return await self.send('stats',{k:data[k] for k in ('vram','vram_total') if k in data})
@@ -383,7 +383,7 @@ async def show_overlay(**what):
 
 def subtitles():
     """Does the picture in OBS show them? Then the old text source isn't needed as well."""
-    return bool(watchers) and overlay['subs']
+    return any(not getattr(ws,'phone',False) for ws in watchers) and overlay['subs']       # the page for the phones is no picture in OBS
 
 def _sentence(on,text,secret,public,whole):
     """From speech_gate, in the thread of her voice."""
@@ -445,7 +445,7 @@ async def stream(request):
     from config import ORIGIN
     if request.headers.get('Origin')!=ORIGIN or request.host!=ORIGIN[7:]:
         raise web.HTTPForbidden()
-    if len(watchers)>=6:                       # two pictures in OBS, each in the scene and in its preview, and one to look at
+    if sum(not getattr(ws,'phone',False) for ws in watchers)>=6:                       # two pictures in OBS, each in the scene and in its preview, and one to look at
         raise web.HTTPConflict()
     ws = web.WebSocketResponse(heartbeat=20,max_msg_size=1024)
     await ws.prepare(request)

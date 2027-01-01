@@ -18,3 +18,77 @@ select:disabled, .sw:disabled { opacity: .45; cursor: default; }
 @media (min-width: 1920px) {
   .pg { max-width: 1200px; }
 }
+.tikbtns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+
+/* Maya Studio */
+.pg.deskpage { max-width: 1680px; }
+.deskpage.gone .dkgrid, .deskpage.gone .dkbar { opacity: .4; pointer-events: none; }
+.dktop { position: sticky; top: 0; z-index: 6; padding: 12px 0; display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; background: linear-gradient(#0a0c1d 82%, transparent); }
+.dkbar { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fill, minmax(206px, 1fr)); gap: 8px; }
+.dkslot { grid-column: span 1; display: flex; } .dkslot .dkbtn { flex: 1; }
+.dkbtn span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .dkbtn kbd { margin-left: auto; white-space: nowrap; }
+.dkbtn { display: inline-flex; align-items: center; gap: 9px; min-height: 46px; padding: 0 15px; border-radius: 14px; border: 1px solid rgba(191,201,232,.13); background: rgba(150,140,220,.08); color: #e9e9f7; font: inherit; font-size: 15px; cursor: pointer; transition: background .16s, border-color .16s; }
+.dkbtn:hover:not(:disabled) { background: rgba(160,145,240,.18); }
+.dkbtn.on { background: #6d54c8; border-color: #b6a2ff; color: #fff; }
+.dkbtn.stop { background: #a52846; border-color: #ef7f97; color: #fff; }
+.dkbtn.stop:hover { background: #c03353; }
+.dkbtn:disabled { opacity: .42; cursor: default; }
+.dkbtn kbd { font: inherit; font-size: 12.5px; color: #c9c4ee; border: 1px solid rgba(200,190,255,.28); border-radius: 6px; padding: 1px 6px; }
+.dkstart { display: flex; flex: 1; align-items: stretch; gap: 5px; } .dkstart small { display: none; }
+.dkstart .btn { flex: 1; min-height: 46px; padding: 0 6px; }
+.dknote { margin: 0; min-height: 22px; font-size: 15px; color: #d9ceff; opacity: 0; transition: opacity .25s; }
+.dknote.on { opacity: 1; }
+.dkgrid { display: flex; align-items: flex-start; gap: 16px; }
+.dkcol { flex: 1 1 0; min-width: 0; }
+.dk.card { margin: 0 0 16px; padding: 0; width: 100%; box-sizing: border-box; display: block; }
+.dk[hidden] { display: none; }
+.dkh { display: flex; width: 100%; align-items: center; gap: 10px; padding: 15px 18px 11px; background: none; border: 0; color: inherit; font: inherit; cursor: pointer; text-align: left; }
+.dkh h2 { margin: 0; flex: 1; font-size: 17px; }
+.dkh .dkx { color: #c3b2f5; font-size: 14px; font-variant-numeric: tabular-nums; }
+.dkh .ic { transition: transform .18s; opacity: .7; }
+.dk.shut .dkb { display: none; }
+.dk.shut .dkh { padding-bottom: 15px; }
+.dk.shut .dkh .ic { transform: rotate(-90deg); }
+.dkb { padding: 0 18px 16px; }
+/* What changes all the time has a fixed height, so nothing below it ever moves */
+.dk-now .dkb { height: 330px; overflow-y: auto; } .dk-line .dkb { height: 300px; overflow-y: auto; } .dk-chat .dkb { height: 420px; overflow-y: auto; } .dk-talk .dkb { height: 260px; overflow-y: auto; } .dk-draft .dkb { height: 190px; overflow-y: auto; }
+.dk-speed .dkb { min-height: 300px; } .dk-obs .dkb { min-height: 380px; }
+.dkbar .dkbtn.stop { grid-column: span 2; }
+.dkscroll { overflow-y: auto; } .dkheard { height: 270px; } .dktaught { height: 130px; } .dktop2 { margin-top: 12px; }
+.dkb .row { padding-left: 0; padding-right: 0; }
+.dk .seg { flex-wrap: wrap; }
+.dkl { display: flex; align-items: flex-start; gap: 10px; padding: 9px 0; border-top: 1px solid rgba(191,201,232,.06); }
+.dkl em { font-style: normal; font-size: 13px; color: #b3a4ec; width: 36px; flex: none; padding-top: 2px; }
+.dkl .tag { flex: none; }
+.dkt { flex: 1; min-width: 0; }
+.dkt p { margin: 0; font-size: 15px; line-height: 1.4; overflow-wrap: anywhere; }
+.dkt small, .dkago { font-size: 13.5px; color: #a4abcb; overflow-wrap: anywhere; }
+.dkago { flex: none; padding-top: 2px; font-variant-numeric: tabular-nums; }
+.dks.answered { color: #8fe3bf; } .dks.queued { color: #cdbcff; } .dks.filtered { color: #f1bd7f; }
+.dkstate { display: flex; align-items: center; gap: 11px; font-size: 21px; padding-bottom: 10px; }
+.dkstate span { font-size: 14px; color: #a4abcb; margin-left: auto; }
+.dkstate i { width: 12px; height: 12px; border-radius: 50%; background: #6d7396; }
+.dkstate.speaking i { background: #b79bff; } .dkstate.listening i { background: #7fd8ff; } .dkstate.thinking i, .dkstate.researching i { background: #f3cb7d; } .dkstate.error i, .dkstate.interrupted i { background: #ef7f97; }
+.dklights { display: flex; flex-wrap: wrap; gap: 6px 14px; padding-bottom: 8px; font-size: 14px; color: #8087a8; }
+.dklights i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #444a68; margin-right: 6px; vertical-align: 2px; }
+.dklights .on { color: #e6e3fb; } .dklights .on i { background: #8fe3bf; } .dklights .bad { color: #ffc6d2; } .dklights .bad i { background: #ef5f80; }
+.dkask { display: flex; gap: 8px; padding-bottom: 10px; } .dkask .find { flex: 1; min-width: 0; width: auto; }
+.dkdraft textarea { width: 100%; box-sizing: border-box; margin: 6px 0 8px; padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(191,201,232,.16); background: rgba(8,9,24,.6); color: inherit; font: inherit; font-size: 16px; resize: vertical; }
+.dkdraft small { color: #c3b2f5; font-size: 14px; }
+.dkp { margin: 0 0 8px; font-size: 15px; line-height: 1.45; } .dkp.her { color: #dccfff; }
+.dkmics { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 8px; }
+.dkmics button, .dkscenes button, .dkkey { text-align: left; padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(191,201,232,.11); background: rgba(150,140,220,.06); color: inherit; font: inherit; font-size: 15px; cursor: pointer; }
+.dkmics small { display: block; margin-top: 3px; font-size: 13px; line-height: 1.35; color: #a4abcb; }
+.dkmics button[aria-checked=true], .dkscenes button[aria-pressed=true] { background: rgba(122,95,220,.42); border-color: #a78fff; } .dkmics button[aria-checked=true] small { color: #ded6ff; }
+.dkscenes { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 8px; }
+.dkkey { min-width: 104px; text-align: center; padding: 7px 12px; font-size: 14px; } .dkkey.wait { border-color: #f3cb7d; color: #f3cb7d; }
+.dkfaces { display: flex; flex-wrap: wrap; gap: 8px; } .dkfaces span { display: inline-flex; align-items: center; }
+.dkear { background: none; border: 0; color: #b3a4ec; padding: 8px; cursor: pointer; }
+.dknums { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 14px 12px; }
+.dkn small { display: block; font-size: 13px; color: #a4abcb; } .dkn b { display: block; font-size: 22px; font-weight: 600; margin: 1px 0; font-variant-numeric: tabular-nums; }
+.deskpage.tiny .dk.more, .deskpage.tiny .pgh { display: none; }
+.deskpage.tiny .dkbtn { min-height: 40px; padding: 0 11px; font-size: 14px; } .deskpage.tiny .dkbtn kbd { display: none; }
+@media (prefers-reduced-motion: reduce) { .dkh .ic, .dkbtn, .dknote { transition: none; } }
+@media (max-width: 620px) { .dkb .row { flex-wrap: wrap; } .dkb .row .rt { flex-basis: 100%; } }
+@media (max-width: 760px) { .dkbar { grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); } .dkbar .dkbtn.stop { grid-column: 1 / -1; } .dkbar .dkbtn kbd { display: none; } }
+.dkplay { display: flex; flex-wrap: wrap; gap: 8px; } .dkplay .btn:disabled, .dkask .btn:disabled { opacity: .4; cursor: default; }

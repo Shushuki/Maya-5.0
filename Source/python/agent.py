@@ -23,6 +23,7 @@ import godseye
 import weather_truth
 import webcam_vision
 import facts
+import hearing
 import gcal
 import journal
 import language
@@ -1002,7 +1003,7 @@ async def _answer(question, history, emit, speak, approve, local_speaker=None, m
                 pending = pending[match.end():]
         await emit('state','Thinking')
         event('ollama','quick answer')
-        full,_ = await collect(turn,lead,[dict(role='system',content=quick.prompt()+MANNER),*history[-4:],dict(role='user',content=task+(character.aside_note(*plan.notes) if plan else ''))],[],talk)
+        full,_ = await collect(turn,lead,[dict(role='system',content=quick.prompt()+MANNER),*history[-4:],dict(role='user',content=task+(character.aside_note(*plan.notes) if plan else '')+(' ('+hearing.note()+')' if hearing.note() else ''))],[],talk)
         if live:
             voice(pending)
             fine = turn.honest(full)
@@ -1018,7 +1019,7 @@ async def _answer(question, history, emit, speak, approve, local_speaker=None, m
         past = history if lead.id=='jarvis' else turn.memory.setdefault(lead.id,[])
         before = longterm.talks(question) if lead.id=='jarvis' and not stage.live() else ''
         turn.private = turn.private or bool(before)
-        messages = [dict(role='system',content=team.system(lead)+(longterm.prompt(question)+before+('' if stage.live() else mind.situation()) if lead.id=='jarvis' else '')+MANNER),*past[-8:],dict(role='user',content=task+(character.aside_note(*plan.notes) if plan else ''))]
+        messages = [dict(role='system',content=team.system(lead)+(longterm.prompt(question)+before+('' if stage.live() else mind.situation()) if lead.id=='jarvis' else '')+MANNER),*past[-8:],dict(role='user',content=task+(character.aside_note(*plan.notes) if plan else '')+(' ('+hearing.note()+')' if hearing.note() else ''))]
         turn.known = ' '.join(str(m['content']) for m in messages if m['role']!='assistant')
     label = '' if lead.id=='jarvis' else lead.name
     if label:

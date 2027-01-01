@@ -3,6 +3,7 @@ import queue
 import asyncio
 import conversation
 import cutin
+import desk
 import engine
 import fish_tts
 import ms_tts
@@ -23,11 +24,15 @@ from config import VOICE,env
 
 def talk_key():
     """The key to talk, as pynput calls it. HOTKEY is the older name of the setting; F8 was its default."""
+    if desk.get('talk'):           # chosen in Maya Studio
+        return '' if desk.get('talk')=='none' else desk.get('talk')
     old = env('HOTKEY','').strip().lower()
     return env('TALK_KEY','').strip().lower() or (old if old not in ('','f8') else 'caps_lock')
 
 def spoken_key():
     name = talk_key()
+    if name.startswith('key:'):
+        return name.split(':',3)[3]
     return name.upper() if re.fullmatch(r'f\d+',name) else name.replace('_',' ').title()
 
 CAPS = 0x14         # the Caps Lock key talks, beside Mouse 4. 0x00 switches it off, as it was in the old Jarvis
@@ -64,6 +69,7 @@ class Voice:
         self.cut = None          # when somebody last broke in
         self.expected = None     # listen without the wake word after a question
         self.talked = -99        # when somebody last spoke for a moment, also without the wake word
+        self.taking = -1e9       # until when words that went into her line may still be on their way, see desk.holding
         self.began = -99         # and when that began. A film in the room goes on and on, Robin does not
         self.open_talk = lambda:False                # main.py: is she in a show with Robin, where he may simply talk with her?
         self.cutin = cutin.CutIn()
@@ -113,23 +119,32 @@ class Voice:
         self.answering = False
         return mode=='on' or mode=='auto' and now-self.turned<(max(45,seconds) if self.open_talk() else seconds)
 
-    def overheard(self,stt,raw,version):
+    def overheard(self,stt,raw,version,over=False):
         """Write down what was said without her name. In a thread of its own, so the microphone goes on listening for "Hey Maya"."""
         try:
             import numpy as np
+            begun = time.perf_counter()
             words = hearing.command(hearing.transcribe(stt,np.frombuffer(raw,np.int16).astype('float32')/32768) or '')
+            self.post('heardin',time.perf_counter()-begun)
+            if over:                 # into her line, and she goes on for now
+                if words and self.enabled:
+                    self.post('over',(version,words))
+                return
             if words and self.enabled and version==self.input_version and (hearing.urgent(words) or not self.protected.is_set()):
                 self.unasked = version,words
                 self.post('speech',(version,words))
         except Exception as exc:
             self.post('heard','without her name / '+type(exc).__name__)
+        finally:
+            if over:
+                self.taking = time.monotonic()+.3        # the loop needs a moment to take the words
 
     def talks_over(self,loud,speech):
         """In a show with Robin: does Robin talk into her line now? TALK_OVER=0 in .env turns it off."""
         if speech_gate.now is None or env('TALK_OVER','1')!='1' or self.protected.is_set():
             return False
         cut = self.cutin(loud,speech)            # it learns from every line of hers how much comes back, so it knows that before he talks into one
-        return cut and self.open_talk()
+        return cut and (self.open_talk() or conversation.mode()[0]=='on')
 
     def expect(self):
         """JARVIS asked something. When he has finished talking, listen once for the answer."""
@@ -358,11 +373,45 @@ class Voice:
                     swallow()
         return check
 
+    def hook(self,vk,mods,swallow,held=None):
+        """Any key as the talk key. Nobody else gets it while she runs, so it types nothing and does nothing else. Windows waits for this at every key, so it must be quick."""
+        alone = vk in (0xA1,0xA3)                # the right Shift or Ctrl: that one keeps working as usual
+        if held is None:
+            import ctypes
+            state = ctypes.windll.user32.GetAsyncKeyState
+            held = lambda:sum(n for n,k in ((1,0x12),(2,0x11),(4,0x10)) if state(k)&0x8000)
+        down = mine = False
+        def check(msg,data):
+            nonlocal down,mine
+            if data.vkCode!=vk or data.flags&0x10:
+                return
+            if msg in (0x100,0x104):
+                if not down:
+                    down,mine = True,alone or held()==mods
+                    if mine:
+                        threading.Thread(target=self.push,daemon=True).start()
+                if mine and not alone:
+                    swallow()
+            else:
+                was,down,mine = mine,False,False
+                if was and not alone:
+                    swallow()
+        return check
+
+    def rebind(self):
+        """Another talk key was chosen. Only when the keys were on before."""
+        if self.listeners:
+            old,self.listeners = self.listeners,[]
+            for listener in old:
+                listener.stop()
+            self.hotkeys()
+
     def hotkeys(self):
         try:
             from pynput import keyboard,mouse
             name = talk_key()
-            key = getattr(keyboard.Key,name)
+            free = name.startswith('key:')
+            key = getattr(keyboard.Key,name) if name and not free else None
             held = set()
             def press(k):
                 if k == key and k not in held:
@@ -370,18 +419,22 @@ class Voice:
                     self.push()
             def release(k):
                 held.discard(k)
-            if name=='caps_lock' and os.name=='nt':
+            if free:
+                _,mods,vk,_ = name.split(':',3)
+                self.listeners = [keyboard.Listener(win32_event_filter=self.hook(int(vk),int(mods),lambda:self.listeners[0].suppress_event()))]
+            elif name=='caps_lock' and os.name=='nt':
                 self.listeners = [keyboard.Listener(win32_event_filter=self.caps(lambda:self.listeners[0].suppress_event()))]
             else:
-                self.listeners = [keyboard.Listener(on_press=press,on_release=release)]
-            if env('MOUSE4','1')=='1':
+                self.listeners = [keyboard.Listener(on_press=press,on_release=release)] if name else []
+            button_ = desk.get('talkmouse')
+            if button_=='Mouse5' or button_=='Mouse4' and env('MOUSE4','1')=='1':
                 def clicked(x,y,button,down):
-                    if button==mouse.Button.x1 and down:
+                    if button==(mouse.Button.x2 if button_=='Mouse5' else mouse.Button.x1) and down:
                         self.push()
                 self.listeners.append(mouse.Listener(on_click=clicked))
             for listener in self.listeners:
                 listener.start()
-            keys = [*([spoken_key()] if name!='caps_lock' or CAPS else []),*(['Mouse 4'] if len(self.listeners)>1 else [])]
+            keys = [*([spoken_key()] if name and (name!='caps_lock' or CAPS) else []),*([button_.replace('e','e ')] if len(self.listeners)>bool(name) else [])]
             self.post('log','Hotkeys ready · '+' / '.join(keys) if keys else 'No talk key is switched on.')
         except Exception as exc:
             self.post('log','Hotkeys unavailable: '+str(exc))
@@ -467,6 +520,7 @@ class Voice:
                 self.found('microphone')
                 self.post('log','Mic ready · '+(env('REALTIME_WAKE_WORD','').strip() or 'Maya').capitalize()+' / PTT · RealtimeSTT')
                 open_,spoke,version,streak,tick,begun = False,False,0,0,0,0
+                care = False
                 def begin(called):
                     nonlocal open_,spoke,version,begun
                     version,open_,spoke,begun = self.input_version,True,False,time.monotonic()
@@ -499,10 +553,12 @@ class Voice:
                     if not open_:
                         streak = streak+1 if self.playing and self.over_him(loud) and vad.is_speech(raw,16000) else 0
                         if self.trigger.is_set() or streak>=6:
+                            care = False
                             begin(False)
                     for said in ears.events():
                         if said.get('wake') and not open_:
                             begin(True)
+                            care = desk.key_only()       # only the talk key counts, but the health log hears the name always
                         elif not open_:
                             continue
                         elif said.get('voice') or said.get('start'):
@@ -516,7 +572,7 @@ class Voice:
                             end()
                             sfx.play('ack')
                             self.post('heard',f"RealtimeSTT / {time.monotonic()-begun:.1f}s from the start to the words")
-                            if words and self.enabled and version==self.input_version:
+                            if words and self.enabled and version==self.input_version and (not care or hearing.urgent(words)):
                                 self.post('speech',(version,words))
                     if open_ and not spoke and time.monotonic()-begun>6:
                         self.post('heard','nothing in 5 seconds')
@@ -592,6 +648,7 @@ class Voice:
                     woke = old = still = False
                     free = loose = False        # he may talk without her name, and he does
                     over_her = False            # he talked into her line
+                    beside = False              # the same, and she goes on while it is written down
                     ends = 40                   # the pause that ends a sentence without her name
                     said = job = None
                     while self.enabled and not self.closed.is_set() and not self.renew.is_set() and (active or tick%50 or not self.better()):
@@ -600,7 +657,7 @@ class Voice:
                             if active:
                                 self.post('record',False)
                             active=streak=0
-                            loose = False
+                            loose = beside = False
                             ring.clear()
                             back.clear()
                             self.trigger.clear()
@@ -619,6 +676,14 @@ class Voice:
                                 self.began = time.monotonic()
                             self.talked = time.monotonic()
                         cut = (not active or loose) and self.talks_over(float(np.abs(np.frombuffer(raw,np.int16).astype(float)).mean()),speech)
+                        if cut and desk.finishes():
+                            cut = False
+                            if not loose and (job is None or job.done()):
+                                frames,active,voiced,quiet,loose,beside = list(back)[-42:-1],1,cutin.NEED,0,True,True
+                                version,ends,now = self.input_version,40,None
+                                self.taking = time.monotonic()+12
+                        if beside and speech_gate.now:       # of what is heard now, only what is louder than she is, is he
+                            speech = speech and self.cutin.echo.user(float(np.abs(np.frombuffer(raw,np.int16).astype(float)).mean()),time.monotonic())
                         if hear := self.hear:
                             hear(float(np.abs(np.frombuffer(raw,np.int16).astype(float)).mean()),speech)
                         if tick%5==0:
@@ -648,11 +713,12 @@ class Voice:
                                             if words is None:
                                                 now = None           # it does not answer, so the fixed pause counts
                                             ends = 40 if not (words or '').strip() else live.pause(hearing.command(words),True)
-                                    if quiet>=ends or active>=500:
+                                    # A short word into her line may be "stop", so that one is not waited for
+                                    if quiet>=(18 if beside and voiced<45 else ends*desk.patience()) or active>=500:
                                         now = None
                                         if voiced>=12:
-                                            job = third.submit(self.overheard,stt,b''.join(frames),version)
-                                        active,loose,said = 0,False,0
+                                            job = third.submit(self.overheard,stt,b''.join(frames),version,beside)
+                                        active,loose,said,beside = 0,False,0,False
                                 elif said>=10 and (job is None or job.done()):
                                     frames,active,voiced,quiet,loose = list(back)[-40:],1,said,0,True
                                     version,ends = self.input_version,40
@@ -664,9 +730,9 @@ class Voice:
                                     else:
                                         now = None
                                 continue
-                            before,loose = loose,False
+                            before,loose,beside = loose,False,False
                             self.trigger.clear()
-                            old = name=='hey_jarvis' if detected else still
+                            old = name=='hey_jarvis' or desk.key_only() if detected else still        # only the talk key counts, but the health log hears the name always
                             still = False
                             version=self.input_version
                             talked = self.playing
@@ -721,7 +787,7 @@ class Voice:
                         found = again.result() if again and (again.done() or quiet>=limit) and not again.exception() else ''
                         if active>=250 and voiced<5:
                             self.post('heard','nothing in 5 seconds')
-                        if found or active>=1250 or (voiced>=5 and quiet>=limit) or (active>=250 and voiced<5):
+                        if found or active>=1250 or (voiced>=5 and quiet>=limit*(desk.patience() if limit<250 else 1)) or (active>=250 and voiced<5):
                             self.post('record',False)
                             active = streak = 0
                             self.trigger.clear()
@@ -739,12 +805,16 @@ class Voice:
                                 stream.stop()
                                 if not quickly:
                                     words = hearing.transcribe(stt,samples) or words or ''
+                                    if not words.strip() and voiced>=25:       # half a second of sound and not one word: it may have been quiet or unclear speech
+                                        words = hearing.meant(hearing.missed(stt,samples,voiced*.02) or '')
+                                        self.post('heard','unclear, second try / '+('words' if words else 'no words'))
                                 length = f'{len(samples)/16000:.1f}s of speech in {time.perf_counter()-begun+quiet*.02 if quickly else time.perf_counter()-begun:.1f}s'
                                 self.post('heard',('second try / '+length+' with the pause') if found else ('live / '+length+' with the pause') if quickly else (('live, then ' if now else '')+ears+' / '+length))
                                 self.post('partial','')
+                                self.post('heardin',time.perf_counter()-begun)
                                 text = strip(words)
                                 if old and text and not hearing.urgent(text):
-                                    self.post('log','I only answer to Maya now.')
+                                    self.post('log','Only the talk key counts right now.' if desk.key_only() else 'I only answer to Maya now.')
                                     text,woke = '',False
                                 if text and self.enabled and version==self.input_version and not self.protected.is_set():
                                     if over_her:

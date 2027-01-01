@@ -36,13 +36,14 @@ import truth
 import viewers
 import weather_truth
 from twitch_chat import Event
+from tiktok_people import warm
 from Brain import continuity,events,interests,humour
 from Brain import director as own
 import Brain
 from Brain import studio,natural,show_report
 from Brain import notes as brain
 
-EVENTS = dict(raid=4000,gift=3000,sub=2000,superchat=1500,bits=1000,redeem=60)
+EVENTS = dict(raid=4000,present=3500,gift=3000,sub=2000,superchat=1500,bits=1000,redeem=60)
 FRESH = 60                       # seconds before a chat message is too old to answer
 KEEP = 900                       # the same for a gift. She thanks for it, also after a long story of the user
 LOW = {'hi','hey','hello','lol','lmao','kekw','lul','gg','w','f','nice','yes','no','yo'}
@@ -140,6 +141,11 @@ class Lineup:
         self.held = None
     def add(self,event):
         """Put it in the line. False when it is not for her."""
+        import desk
+        taken = self._add(event)
+        brain._safe(lambda:desk.got(event,taken))
+        return taken
+    def _add(self,event):
         now = time.monotonic()
         if not welcome(event):
             if event.kind not in EVENTS:
@@ -222,7 +228,7 @@ class Lineup:
         if row.kind in EVENTS and row.kind!='redeem':
             return EVENTS[row.kind]-(row.at-time.monotonic())/KEEP       # the oldest first
         low = row.text.lower()
-        points = EVENTS.get(row.kind,0)-(time.monotonic()-row.at)/4
+        points = EVENTS.get(row.kind,0)+getattr(row,'urgent',0)-(time.monotonic()-row.at)/4        # urgent: a round on TikTok, chat waits for it
         points += 50 if re.search(r'\bmaya\b',low) else 0
         points += 45 if low.startswith(('!askmaya','!roastme','!rate')) else 0
         points += 40 if row.first or row.owner else 0
@@ -246,6 +252,10 @@ class Lineup:
     def next(self):
         """The one that matters most, or None."""
         now = time.monotonic()
+        import desk
+        for r in self.rows:
+            if now-r.at>=(KEEP if r.kind in EVENTS and r.kind!='redeem' else FRESH):
+                desk.ended(r,'expired','it waited too long')
         self.rows = [r for r in self.rows if now-r.at<(KEEP if r.kind in EVENTS and r.kind!='redeem' else FRESH)]
         if not self.rows:
             return None
@@ -332,6 +342,8 @@ def told(event):
         return f'{who} just raided the stream and brought {event.amount} viewers. Welcome them in your own way.'
     if event.kind=='gift':
         return f'{who} just gifted {event.amount} sub{"s" if event.amount!=1 else ""}'+(f' to {stage.name(event.note)}' if event.note else ' to chat')+'. Thank them in your own way, by name.'
+    if event.kind=='present':    # a gift on TikTok. tiktok_people.py wrote down what is known about it
+        return event.note
     if event.kind=='sub':
         return f'{who} just subscribed'+(f', {event.amount} months in total' if event.amount>1 else '')+f'. Thank them in your own way, by name.{words}'
     if event.kind=='bits':
@@ -347,12 +359,12 @@ def told(event):
         note = ' (they came in later. Welcome them in a few words, then answer what they wrote)'
     if not note and event.kind=='chat' and not character.hard(text) and not stage.bad(text):
         note = brain._safe(lambda:studio.visitor(event),'')
-    extra_after = ''
+    extra_after = ' '+event.known if getattr(event,'known','') else ''       # what she knows about this viewer on TikTok
     try:
         import show_memory
         extra = show_memory.recall(event.user) if event.kind=='chat' else ''
         if extra:
-            extra_after = ' '+extra
+            extra_after += ' '+extra
     except Exception:
         pass
     if engine.three():
@@ -403,7 +415,7 @@ def thought(out):
 
 # Who brings people or gives something gets a plain welcome. A random joke came out as "they are moving quickly toward the exit"
 WARM = dict(raid='Welcome them all in your own voice: plain, warm and happy, and say that they can stay. No insult, no trick, no joke about leaving.',
-    **dict.fromkeys(('sub','gift'),'Thank them in your own voice: plain, warm and short. No insult, no trick.'))
+    **dict.fromkeys(('sub','gift','present'),'Thank them in your own voice: plain, warm and short. No insult, no trick.'))
 LOOSE = ('away','worry','machine','plan','story','chat')         # these leave what is being talked about
 CREEPY = ('machine','threat','offended')                         # not for somebody who writes here for the first time
 GENTLE = "Answer exactly this message, plainly and in a friendly way, in one or two short sentences. No tease, no boasting, no comfort."
@@ -418,6 +430,10 @@ PAIR = ('Only Robin is here with you, nobody else hears this. Talk to Robin dire
 BRIEF = 'Robin answers in a few words because they are busy with something. That is fine. Do not remark on it, do not ask for more, and keep yours short too.'
 ENOUGH = 6                       # seconds for an idea of her own while she hosts alone
 TRIES = 3                        # a second or less each on the graphics card
+def on_tiktok():
+    page = stage.find('maya_tiktok_host')
+    return bool(page and page.ROOM)
+
 async def think(task,solo=False,about='',who='',others=(),go_on=None,plan=None,by='',event=None,now='',size='',own=''):
     """dict(mood, gesture, line, move) for something that happened, or line '' when nothing came of it.
     The character never changes and stands first, so the brain keeps it ready. What is different each time stands in the last message.
@@ -426,8 +442,10 @@ async def think(task,solo=False,about='',who='',others=(),go_on=None,plan=None,b
     size: how long it may be, one of persona.SIZES, for Maya 3.
     own: 'thought' or 'ranking' for a subject that she begins by herself. Then she decides what she wants to say before she says it, see points.py."""
     soul,memories,remark = await asyncio.gather(asyncio.to_thread(_soul,bool(who)),stream_memory.recall_rows(who,about),asyncio.to_thread(_remark))
-    where = ' and runs her own Twitch show, all by herself' if solo else ' and hosts the Twitch stream together with Robin'
+    where = ' and runs her own Twitch show, all by herself' if solo else f' and hosts the {"TikTok live" if on_tiktok() else "Twitch stream"} together with Robin'
     three = engine.three()
+    import hearing
+    unclear = [hearing.note()] if by=='Robin' and hearing.note() else []
     rows = [dict(role='system',content=(persona if three else character).WHO.format(where=where)),*(persona if three else character).examples()]
     now_ = mood.now or mood.Mood()
     size = size or (persona.size('reply' if who else 'change',now_,about) if three else '')
@@ -568,7 +586,7 @@ async def think(task,solo=False,about='',who='',others=(),go_on=None,plan=None,b
                 ask.append(f'Your line is the answer to these words of {stage.name(who)}, and one can hear that: {flow.quote(about[:200])}')
             if who=='Robin' and ranking.asked(about):
                 ask.append(ranking.note(about))
-        line,face,gesture,*rest = await _once([*rows,dict(role='user',content=task+character.aside_note(*ask))],about,go_on,**(dict(tokens=240) if size in ('thought','story') else {}),**(dict(own=own) if own and three else {}))
+        line,face,gesture,*rest = await _once([*rows,dict(role='user',content=task+character.aside_note(*unclear,*ask))],about,go_on,**(dict(tokens=240) if size in ('thought','story') else {}),**(dict(own=own) if own and three else {}))
         after = rest[0] if rest else {}
         if not line:
             continue
@@ -740,6 +758,8 @@ def keep(event,line,mood,way='',forget=False):
 def named(event,line):
     """Who gives something hears their name, also when the brain forgot it."""
     who = stage.name(event.user.split(',')[0])
+    if event.kind=='present' and (gift := getattr(event,'gift','')) and gift.lower() not in line.lower():
+        return f'Thank you for the {gift}, {who}! '+line
     if who.lower() in line.lower():
         return line
     return (f'{who} brings {event.amount} people. ' if event.kind=='raid' and event.amount>1 else f'{who} raids us. ' if event.kind=='raid' else f'Thank you, {who}. ')+line
@@ -751,18 +771,28 @@ async def perform(event,solo=False,lineup=None,client=None,titles=True,keeps=(),
         mood.now.event(event.kind)
     try:
         if event.kind=='task' and event.note:        # words of the program
-            ready = dict(line=event.note,mood='happy',gesture='nod',move='')
+            ready = dict(line=event.note,mood=getattr(event,'mood','') or 'happy',gesture='nod',move='')
+        shout = None
+        if getattr(event,'shout',''):                # a huge gift: it comes out of her at once, and meanwhile she thinks
+            shout = asyncio.ensure_future(stage.say(event.shout,'shocked','gasp',titles=titles,client=client,keep=keeps,must=True,own=True,answer=False,label=label,to=event.user.split(',')[0]))
+            event.shout = ''
+        if (known := getattr(event,'known_gift',None)) and (shout or random.random()<.6):        # ready at once, and better than most of what a small brain says to a gift
+            ready = dict(line=event.plain,mood='happy',gesture='bounce',move='')
         out = ready or await think(told(event),solo,event.text,event.user if event.kind!='task' else '',lineup.others() if lineup and not must else (),by='Robin' if event.owner else '',event=event)
         if not out['line'] and event.kind=='chat':
             out = await think(told(event)+' (Your first idea was empty. Answer what they wrote, in one short sentence.)',solo,event.text,event.user,event=event)
         if not out['line'] and must:
-            out = dict(mood='happy',gesture='bounce',line=f'Thank you, {stage.name(event.user.split(",")[0])}. '+character.deal('thanks',character.THANKS))
+            out = dict(mood='happy',gesture='bounce',line=getattr(event,'plain','') or f'Thank you, {stage.name(event.user.split(",")[0])}. '+character.deal('thanks',character.THANKS))
+        if (known := getattr(event,'known_gift',None)) and not warm(out['line'],known):
+            out = dict(out,line=event.plain,mood='happy' if known['coins']<1000 else 'shocked',gesture='bounce')        # said what it was and did not thank
         out['line'] = named(event,out['line']) if must else out['line']
+        if shout:
+            await shout
         if event.found and not research.kept(out['line'],event.found[1]):
             out = dict(out,line=research.plain(*event.found))
         header = '' if event.kind=='task' else f'@{stage.name(event.user)}: {event.text}' if event.kind=='chat' else f'{event.kind.upper()} // {stage.name(event.user.split(",")[0])}'
         more = dict(began=lambda seconds:began(out['line'])) if began else {}
-        say = lambda answer:stage.say(out['line'],out['mood'],out['gesture'],header,titles=titles,client=client,keep=keeps,must=must,answer=answer,label=label,to=event.user.split(',')[0] if event.kind!='task' else 'chat',about=event.text if event.kind!='task' else '',**more)
+        say = lambda answer:stage.say(out['line'],out['mood'],out['gesture'],header,titles=titles,client=client,keep=keeps,must=must,answer=answer,own=bool(out['line']) and (getattr(event,'own',False) or out['line']==getattr(event,'plain','')),label=label,to=event.user.split(',')[0] if event.kind!='task' else 'chat',about=event.text if event.kind!='task' else '',**more)
         end = await say(False)
         if end=='filtered':      # one more chance: "Filtered." is a poor answer to somebody who had a bad day
             again = dict(out,line=research.plain(*event.found)) if event.found else await think(told(event)+' (Your first idea was not fit for a stream. Say something harmless, in your own voice.)',solo,event.text,event=event)
@@ -770,7 +800,7 @@ async def perform(event,solo=False,lineup=None,client=None,titles=True,keeps=(),
                 out = dict(again,line=named(event,again['line']) if must else again['line'])
             end = await say(not must)
             if end=='filtered' and must:         # a gift gets its thanks in any case, in fixed words
-                out = dict(mood='happy',gesture='bounce',line=f'Thank you, {stage.name(event.user.split(",")[0])}. '+character.deal('thanks',character.THANKS))
+                out = dict(mood='happy',gesture='bounce',line=getattr(event,'plain','') or f'Thank you, {stage.name(event.user.split(",")[0])}. '+character.deal('thanks',character.THANKS))
                 end = await stage.say(out['line'],out['mood'],out['gesture'],titles=titles,client=client,keep=keeps,must=True,own=True,label=label,to=event.user.split(',')[0])
     except stage.Interrupted:
         end,out = 'stopped',dict(line='',mood='')
@@ -786,6 +816,8 @@ async def perform(event,solo=False,lineup=None,client=None,titles=True,keeps=(),
         else:
             humour.reset()
         await asyncio.to_thread(keep,event,out['line'],out['mood'],out.get('move',''),lineup is not None and event.user.lower() in lineup.forgot)
+    import desk
+    brain._safe(lambda:desk.done(event,end))
     return end,out['line'] if end!='filtered' else stage.FILTERED
 
 def task(text,user=''):

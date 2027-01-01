@@ -348,6 +348,10 @@ def left(text):
     """Is this about a subject that was given up in the last half hour?"""
     mine = words_of(text)
     return any(time.monotonic()-at<1800 and len(mine&words)>=n for at,words,n in over)
+def given_up(line,text=''):
+    """The word in this line that somebody told her to stop with, by name. '' when the message itself is about it."""
+    mine = words_of(line)-(words_of(text) if not LEAVE.search(text) else set())
+    return next((w for at,words,n in over if n==1 and time.monotonic()-at<1800 for w in sorted(words&mine)),'')
 def _left(who,text):
     """What this sentence closes, and what it opens again."""
     if CHANGE.search(text) or (m := LEAVE.search(text)) and '?' not in text:
@@ -495,6 +499,31 @@ def about_hard():
     """Is she still talking with the person who had a hard time just now?"""
     return bool(hard and topic and topic.who==hard[0] and topic.at>=hard[1])
 
+# "Maria is asking if I am messy": I is Robin there, and not Maya
+_PASSES = re.compile(r"^(?:(?:maya|hey|ok(?:ay)?|so|well|and|oh)[, ]+)*(?P<who>[\w.-]+(?: [\w.-]+)??|(?:some|a|one|this|the) (?:viewers?|guy|girl|person|people)(?: in (?:the )?chat)?) (?:(?:is|was|are|were|just|also|keeps?) ){0,2}(?:ask(?:s|ed|ing)?|want(?:s|ed)? to know|wonder(?:s|ed|ing)?|sa(?:ys?|id|ying)|th(?:inks?|ought|inking)|call(?:s|ed|ing)?|t(?:ells?|old|elling)|wrote|writes?)\b(?P<what>.*)",re.I)
+_MINE = re.compile(r"\b(?:i|i'm|i've|i'll|i'd|me|my|mine|myself)\b",re.I)
+_KEEP = re.compile(r"\b(?:live|from|address|home|sad|depress\w*|lonely|single|girlfriend|boyfriend|ex|break ?up|broke up|dating|married|sick|ill|disease|medic\w*|therap\w*|money|salary|earn|debt|real name|last name|phone|password|sei[sz]\w*|epilep\w*|family|mother|father)\b",re.I)
+def about_robin(text):
+    """(who asks, what) when Robin passes on what somebody wants to know or says about Robin, else None."""
+    m = _PASSES.match(_flat(text).replace('\u2019',"'"))
+    if not m or m['who'].split()[0].lower() in ('i','you','we','it','that','this','what','who','robin','do','does','did') or not _MINE.search(m['what']):
+        return None
+    return m['who'],m['what'].strip(' .?!')
+def _about_robin_note(who,what):
+    who = 'they' if who.lower() in ('he','she','they') else who
+    if _KEEP.search(what):
+        return f'In what Robin said, I and my mean Robin and not you. {who} wants to know something private about Robin. Say in one light sentence that only Robin answers that. Nothing else about it.'
+    return (f'In what Robin said, I, me and my mean Robin and not you: {who} asks or says something about Robin. Answer {who} about Robin, and call them Robin or they. Never answer for yourself. '
+        'You do not really know it, so give your own cheeky opinion of Robin and no made-up fact.')
+def mixed_up(line,text):
+    """Does she answer for herself when it was about Robin? Then why it is wrong, or ''."""
+    got = about_robin(text)
+    if not got:
+        return ''
+    words = {w for w in re.findall(r"[a-z]{3,}",got[1].lower()) if w not in STOP and w not in ('the','are','you','and','that','about','asking')}
+    flat = line.replace('\u2019',"'").lower()
+    return 'that was about Robin and not about you. Talk about Robin, not about yourself' if any(re.search(rf"\b(?:i'm|i am|i was|i have|i've|i do|i don't|my)\b(?: [\w']+){{0,4}}? {re.escape(w)}",flat) for w in words) else ''
+
 class Plan:
     """What she must know for one answer. notes: for the brain. known: words she may use again. fix(): the rules, checked by the program."""
     def __init__(self,who,text,skip=(),free=False):
@@ -515,7 +544,10 @@ class Plan:
                 self.notes.append(f'{r.who} wrote this a moment ago: {_quote(r)} That is what this message is about. Say they or {r.who}, never he or she.' if r.who!='Robin' else f'Robin said this a moment ago: {_quote(r)} That is what this message is about. Say they or Robin, never he or she.')
             if who:
                 import truth
-                if own := truth.herself(text):
+                passed = about_robin(text) if who=='Robin' else None
+                if passed:
+                    self.notes.append(_about_robin_note(*passed))
+                elif own := truth.herself(text):
                     self.notes.append(own)
             if self.answers:
                 self.notes.append(f'You asked: {json.dumps(self.answers,ensure_ascii=False)} This message is the answer. React to exactly that answer.')
@@ -576,6 +608,10 @@ class Plan:
     RIDDLE = re.compile(r"(?:why (?:did|do|does|is|are|was|were|can'?t|don'?t)|what (?:do you (?:get|call)|did (?:the|one)|is the difference)|what'?s the difference|how (?:do|does|did|many))\b[^.!?]*\?\s+(?:to|because|so|it|they|a|an|the|by|with|in|one|two|none|nothing)\b[^?]*",re.I)
     def fix(self,line):
         """(the line, what is wrong with it). A question too much is cut off when something is left."""
+        if engine.three() and (gone := given_up(line,self.text)):
+            return line,f'somebody asked you to stop talking about "{gone}". Leave it out completely, and take something else'
+        if engine.three() and self.who=='Robin' and (problem := mixed_up(line,self.text)):
+            return line,problem
         if engine.three() and self.text and (problem := reopens(line,self.text,getattr(self,'before',()))):
             return line,problem
         if not self.free and asks(line) and not self.RIDDLE.fullmatch(line.replace('\u2019',"'")):

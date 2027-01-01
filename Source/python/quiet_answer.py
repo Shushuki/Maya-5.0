@@ -25,6 +25,8 @@ def watched():
     if obs and (obs.on_air() or obs.recording()):
         return True
     show = stage.showing()
+    if show=='tiktok':                # LIVE Studio streams without OBS, so what OBS says proves nothing
+        return True
     return bool(show and show!='practice' and not (obs and obs.status.get('on')))      # a show runs, and nobody knows what OBS does
 
 def seen(data):

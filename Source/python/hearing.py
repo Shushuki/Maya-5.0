@@ -7,6 +7,7 @@ from config import MODELS,VOICE,env,DATA
 
 DEFAULT = 'base.en'
 BETTER = 'small.en'
+MORE = ('medium.en','large-v3-turbo')        # only when Robin's own voice test chose one of them, see my_voice.py
 LIMIT = 2.0        # seconds a short command may take
 CHOICE = DATA/'hearing.json'
 # Names in here are recognised far better. No commands: silence must never turn into one.
@@ -60,7 +61,7 @@ def chosen():
     if setting!=DEFAULT:
         return setting
     name = settings().get('model')
-    return name if name in (DEFAULT,BETTER) else DEFAULT
+    return name if name in (DEFAULT,BETTER,*MORE) else DEFAULT
 
 def mmss(seconds):
     """65 -> '01:05', and 1:01:05 from an hour on."""
@@ -141,10 +142,34 @@ def ready(model):
     list(segments)
     return model
 
-def transcribe(model,samples):
-    segments,_ = model.transcribe(samples,language='en',beam_size=3,vad_filter=True,initial_prompt=PROMPT,
-                                  condition_on_previous_text=False)
+def taught():
+    """{heard: meant} that Robin corrected. plugins/speech_adapter.py keeps it."""
+    try:
+        data = json.loads((places.STATE/'my_speech_map.json').read_text('utf-8'))
+        return {str(k):str(v) for k,v in data.items()} if isinstance(data,dict) else {}
+    except (OSError,ValueError):
+        return {}
+def hints():
+    """Names that are recognised better when they stand here, and the newest words that Robin had to correct."""
+    mine = ', '.join(dict.fromkeys(reversed([v for v in taught().values() if len(v)<40])))[:220]
+    return PROMPT+(' Robin says: '+mine+'.' if mine else '')
+NOTE = ("Robin said this with the microphone, and the speech recognition gets words wrong: a word can stand for another one that sounds like it. Take the meaning that fits this talk, and answer that. "
+    "Only when no meaning fits, ask one short friendly question about the part that is unclear. Never say anything about how Robin speaks, never joke about it, and never mention this note.")
+def note():
+    """For the brain: this sentence was heard and not typed."""
+    import journal
+    row = journal.current.get()
+    return NOTE if row and getattr(row,'source','')=='voice' else ''
+
+def transcribe(model,samples,plain=False):
+    """plain: only what the model heard, for a comparison."""
+    segments,_ = model.transcribe(samples,language='en',beam_size=3,vad_filter=True,initial_prompt=PROMPT if plain else hints(),
+                                  condition_on_previous_text=False,temperature=(0.,.4),max_new_tokens=200)        # without an end it tried unclear speech again and again, up to 20 seconds
     text = ' '.join(s.text for s in segments).strip()
+    return text if plain else meant(text)
+
+def meant(text):
+    """With the words that Robin corrected."""
     try:
         import sys
         p_dir = str(places.BASE/'plugins')
@@ -159,7 +184,7 @@ SHORT = re.compile(r"(?:yes|yeah|yep|yup|no|nope|sure|okay|ok|go|go ahead|start|
 def missed(model,samples,spoken):
     """A second try when the live model heard nothing at all. spoken: seconds of real sound.
     On noise this model likes to make up polite phrases, or to repeat its own hints. Those do not count."""
-    segments,_ = model.transcribe(samples,language='en',beam_size=3,vad_filter=False,condition_on_previous_text=False,initial_prompt='Maya, coding brain, creative brain, fast brain, Devstral, Dolphin, Postiz, ComfyUI, DaVinci Resolve, GitHub, YouTube Shorts, seizure, Brumunddal. Yes. No. Yes, start. Go ahead. Hey Maya.')
+    segments,_ = model.transcribe(samples,language='en',beam_size=3,vad_filter=False,condition_on_previous_text=False,temperature=0.,max_new_tokens=60,initial_prompt='Maya, coding brain, creative brain, fast brain, Devstral, Dolphin, Postiz, ComfyUI, DaVinci Resolve, GitHub, YouTube Shorts, seizure, Brumunddal. Yes. No. Yes, start. Go ahead. Hey Maya.')
     text = command(' '.join(s.text for s in segments).strip())
     plain = re.sub(r"[^\w' ]",'',text.lower()).strip()
     if not plain or SHORT.fullmatch(text.strip()):

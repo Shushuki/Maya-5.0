@@ -60,6 +60,7 @@ from registry import discover,tools
 from agent import answer
 from voice import Voice,spoken_key
 import window
+import desk
 from Brain import events,resources
 
 class Gate:
@@ -192,6 +193,15 @@ def _speak_maya_anime_async(text: str, fallback_fn, private=False, own=False, on
     except (KeyError, AttributeError):
         pass              # her voice is not loaded yet: the worker makes the sentence itself
 
+def drop_waiting():
+    """The sentences that wait behind the one that is heard now. That one is not touched."""
+    while True:
+        try:
+            _MAYA_SPEAK_Q.get_nowait()
+        except _q_mod.Empty:
+            return
+        _MAYA_SPEAK_Q.task_done()
+
 def her_voice_runs():
     """Is the anime voice speaking, or is something waiting to be said?"""
     return bool(speech_gate.now or _MAYA_SPEAK_Q.unfinished_tasks or getattr(stage.find('maya_vtuber'),'_IS_SPEAKING',False))
@@ -225,12 +235,13 @@ class Session:
         self.heard = None          # Robin is speaking, as an event
         self.voice = Voice(post)
         self.voice.speaking = her_voice_runs
-        self.voice.open_talk = lambda:engine.three() and stage.showing() in ('cohost','practice')
+        self.voice.open_talk = lambda:engine.three() and stage.showing() in ('cohost','practice','tiktok')
         self.part = None           # (what Robin said last with the voice, when), see goes_on
 
     async def emit(self,kind,data):
         row=journal.current.get()
         if row and kind=='token':
+            desk.clock.token()
             row.reply=(row.reply+data)[:8000]
         if kind=='playing':
             self.last_voice_time=asyncio.get_running_loop().time()
@@ -371,6 +382,7 @@ class Session:
         self.hinted = -1e9         # "It's on your screen" once for each question
         try:
             await self.emit('user',text)
+            desk.clock.turn()
             await answer(text,self.history,self.emit,self.speak,self.gate.ask,self.speak_local,self.memory)
             if gcal.asked_now() or tasks.asked_now() or eyes.asked_now() or reminders.asked_now():
                 self.asked = time.monotonic(),row.reply
@@ -383,6 +395,7 @@ class Session:
             raise
         except Exception as exc:
             outcome = 'failed / '+type(exc).__name__
+            desk.faults[type(exc).__name__] += 1
             sfx.play('error')
             window.failed()
             if isinstance(exc,brains.Offline):
@@ -409,6 +422,8 @@ class Session:
                 except (OSError,sqlite3.Error,ValueError):
                     await self.emit('log','Could not save this encrypted transcript.')
             activity.event('turn',row.status,elapsed)
+            if outcome=='finished':
+                desk.clock.over()
             if outcome=='finished' and any(' completed' in t for t in row.trace):
                 window.done()
             await self.emit('state','Standing by')
@@ -681,6 +696,30 @@ class Session:
             await self.emit('start','')
             await self.emit('token','Privacy mode was removed. Use Quiet or Emergency stop. OBS stays unchanged.')
             return
+        if kind=='over':                       # Robin talked into her line, and she did not stop for it
+            return await desk.over(self,*data)
+        if kind=='heardin':
+            return desk.clock.add('hear',data)
+        if kind in ('speech','question') and (desk.private or desk.deaf and kind=='speech'):
+            words = data[1] if kind=='speech' else data
+            if isinstance(words,str) and words.strip() and not hearing.urgent(words) and desk.weight(words)!=desk.CRITICAL:
+                if kind=='speech' and data[0]!=self.voice.input_version:
+                    return
+                if desk.private:               # not a word of it goes through the show, the log or the memory
+                    self.voice.unasked = None
+                    return await desk.whisper(words)
+                if desk.AGAIN.fullmatch(words.strip(' .!')):
+                    self.voice.unasked = None
+                    await desk.undeafen()
+                    return await self.emit('log','I hear you again.')
+                self.voice.unasked = None
+                activity.event('hearing','not answered / talk to viewers is on')
+                return desk.note_robin(words,'you talk to the viewers')
+        if kind=='speech' and data[0]==self.voice.input_version:
+            desk.heard(data[1])
+        if kind=='speech' and desk.weight(data[1])==desk.CRITICAL and data[0]==self.voice.input_version and (self.voice.playing or self.voice.speaking()) and not teach_mode.recorder:
+            self.voice.unasked = None
+            return await desk.hush(self)
         if kind=='speech' and self.voice.unasked and data==self.voice.unasked:
             self.voice.unasked = None
             if whole := self.goes_on(data[1]):
@@ -758,6 +797,10 @@ class Session:
                 activity.event('memory page',type(exc).__name__)
                 result = dict(closed='My memory could not be read.')
             await self.ws.send('memoryPage',result)
+        elif kind=='deskSet' and isinstance(self.ws,window.Wire):
+            work = asyncio.create_task(desk.receive(data))          # OBS may take its time. Stop and the health log do not wait for it
+            _page_jobs.add(work)
+            work.add_done_callback(_page_jobs.discard)
         elif kind=='streamSet' and isinstance(data,dict) and len(data)==1 and isinstance(self.ws,window.Wire):
             await stream_page(self,data)
         elif kind=='modeSet' and data in window.MODES:
@@ -954,6 +997,7 @@ class Session:
                     stats.mine.clear()
                 info.update(await asyncio.to_thread(stats.gpu.reading))
                 resources.feel(info,team.game)
+                desk.stats = info
                 await self.emit('stats',info)
                 for kind,text in watch.check(info):
                     activity.event('graphics card','too warm' if kind=='temp' else 'memory nearly full')
@@ -1141,13 +1185,20 @@ async def connect(request):
             activity.event('guard','did not start / '+type(exc).__name__)
             await session.emit('log','My safety keys did not start. The buttons in the window still work. Restart me before you stream.')
         await session.emit('guard',guard.state())
+        with contextlib.suppress(Exception):       # the link for LIVE Studio stands on the page Stream from the start
+            await sys.modules['jarvis_plugin_maya_tiktok_host'].page()
+            sys.modules['jarvis_plugin_maya_tiktok_host'].watch()
         studio = asyncio.create_task(obs.watch())
+        try:
+            desk.start('--no-hotkeys' not in sys.argv)
+        except Exception as exc:               # without this page she is as before
+            activity.event('desk','did not start / '+type(exc).__name__)
         if '--no-hotkeys' not in sys.argv:
             await asyncio.to_thread(session.voice.hotkeys)
         async for msg in ws:
             if msg.type==aiohttp.WSMsgType.TEXT:
                 packet = json.loads(msg.data)
-                if packet.get('kind') in ('careSeen','studio','question','push','modeSet','coverSet','micSet','guardSet','streamSet','memoryPage','outputSet','interrupt','decision','events','catalogSet','armoryGet','armorySet','armoryConnect','teamSet','mediaStop','autoSet','autoGaming','memoryGet','memoryDelete','memoryClear','memorySet','learnedDelete','reminderGet','reminderDelete','webcamClose','signsGet','signsSet','signsReset','visualizerClose','visualizerSave','streamFailed','taskStop','phoneGet','phonePair','phoneRemove','phoneSet','testVoice','resultReply','fishSet','journalGet','journalSet','journalClear'):
+                if packet.get('kind') in ('careSeen','deskSet','studio','question','push','modeSet','coverSet','micSet','guardSet','streamSet','memoryPage','outputSet','interrupt','decision','events','catalogSet','armoryGet','armorySet','armoryConnect','teamSet','mediaStop','autoSet','autoGaming','memoryGet','memoryDelete','memoryClear','memorySet','learnedDelete','reminderGet','reminderDelete','webcamClose','signsGet','signsSet','signsReset','visualizerClose','visualizerSave','streamFailed','taskStop','phoneGet','phonePair','phoneRemove','phoneSet','testVoice','resultReply','fishSet','journalGet','journalSet','journalClear'):
                     await session.receive(packet['kind'],packet.get('data'))
     finally:
         await teach_mode.cancel()         # never watch without the page that shows it

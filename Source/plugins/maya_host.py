@@ -19,7 +19,7 @@ from registry import choice,jarvis_tool,schema
 
 NUMBER = dict(type='integer',minimum=0,maximum=180)
 def _shows():
-    return stage.showing() in ('cohost','practice','twitch','youtube') and engine.three()
+    return stage.showing() in ('cohost','practice','twitch','youtube','tiktok') and engine.three()
 
 @jarvis_tool('host_alone','Maya keeps a running show going alone, keeps Robin company, or leaves Robin in peace.',schema(how=choice('away','play','focus'),minutes=NUMBER),'low')
 async def host_alone(how='away',minutes=0):
@@ -53,6 +53,9 @@ async def host_back(only='no'):
         story.now.paused = True              # they ask for it when they want the end
     hosting.keep(a)
     end_ = hosting.last[1] if hosting.last else time.monotonic()
+    import desk
+    if only=='no' and not desk.get('recap'):           # Robin takes over at once. The story of it only when they ask
+        return stage.ours(random.choice(('Welcome back! The show is yours.','There you are. Your chair is still warm.','Oh good, you are back. Ask me what you missed, when you like.')))
     rows = [r for r in hosting.kept(a) if r.who!='Robin'] or [r for r in list(conversation.turns) if a.since<=r.at<=end_ and r.who!='Robin']
     if a.told and only=='yes':
         # Use the original interval only. Never quote a viewer or a later remark.

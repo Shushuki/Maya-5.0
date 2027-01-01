@@ -38,7 +38,7 @@ def on_air():
     """Can strangers hear her at this moment? What is not known counts as yes."""
     import stage
     show = stage.showing()
-    if show in ('twitch','youtube'):
+    if show in ('twitch','youtube','tiktok'):        # TikTok LIVE Studio streams without OBS, so OBS can't tell
         return True
     studio = stage.find('obs_tools')
     return bool(studio and studio.on_air())

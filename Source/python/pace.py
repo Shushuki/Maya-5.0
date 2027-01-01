@@ -74,7 +74,8 @@ class Together(flow.Flow):
         """After a finished thought. An engaged Robin gets a lively partner, somebody who works gets peace."""
         e,r = self.talk.engaged,self.rng
         low,high,mostly = (6,18,9) if e>=.68 else (11,28,16) if e>=.38 else (20,38,28)
-        return min(MOST,r.triangular(low,high,mostly)*(1+.15*min(4,self.talk.alone)))
+        import desk
+        return min(MOST*max(1.,desk.calm()),r.triangular(low,high,mostly)*desk.calm()*(1+.15*min(4,self.talk.alone)))
     def after(self,kind,line,look,kind_=False):
         if not look.pair:
             self.out = {}

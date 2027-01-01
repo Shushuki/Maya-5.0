@@ -761,6 +761,206 @@ function start(element, data, actions) {
 const MayaPerformance = {start}
 
 return{MayaPerformance}})();
+M['desk.js']=(()=>{
+// Maya Studio. Everything here comes from desk.py, twice a second while this page is open. Nothing is counted or guessed here.
+const {h, clear, page, btn, icon, store}=M['kit.js'];
+const MICS = [['usual', 'Usual', 'Say my name, then go on without it for a moment'], ['open', 'Open', 'I listen all the time, no name needed'], ['name', 'Only my name', 'I answer after “Hey Maya”'], ['key', 'Only the key', 'I answer when you press the talk key'], ['off', 'Off', 'My ears are off'], ['viewers', 'To viewers', 'You talk to your viewers. I stay out of it until you switch back'], ['private', 'Private', 'Your microphone in OBS goes off, and I answer here in writing']]
+const STATE = {idle: 'Waiting', listening: 'Listening', thinking: 'Thinking', speaking: 'Speaking', researching: 'Looking it up', executing: 'Working', error: 'Something went wrong', interrupted: 'Interrupted', sleeping: 'Asleep'}
+const KIND = {queued: 'waits', answered: 'answered', ignored: 'ignored', expired: 'too old', skipped: 'skipped', filtered: 'held back'}
+const KEYN = {private: 'Private talk', deafen: 'Talk to viewers', robin: 'Your microphone for viewers', mute: 'Mute Maya', skip: 'Skip this line', auto: 'Maya hosts', afk: 'AFK and back', emergency: 'Emergency stop'}
+const FACE = {happy: 'Happy', laughing: 'Laughing', smug: 'Smug', shocked: 'Shocked', angry: 'Annoyed', blush: 'Shy', thinking: 'Curious', sad: 'Sad'}
+const str = (x, n = 300) => typeof x === 'string' ? x.slice(0, n) : typeof x === 'number' ? String(x) : ''
+const ago = s => s < 60 ? s + ' s' : Math.round(s / 60) + ' min'
+
+function desk(link) {
+  let d = null, said = '', saidT = 0, where = 'all', catching = '', fixing = 0, talkSaid = '', waitSaid = false, tk = {}
+  const words = {}, order = t => { if (!t) return; if (d?.private) return told('End the private talk first.'); link.send('question', t) ? told('Sent: ' + t) : told('Maya is not connected.') }
+  const act = (what, value = true) => link.send('deskSet', {[what]: value})
+  const sections = {}
+  // A part is drawn anew only when it changed, and never under a finger or a cursor.
+  let down = false
+  addEventListener('pointerdown', () => { down = true }, true)
+  for (const k of ['pointerup', 'pointercancel']) addEventListener(k, () => { down = false }, true)
+  function part(name, title, draw, o = {}) {
+    const body = h('div.dkb'), key = 'dk_' + name, head = h('button.dkh', {type: 'button', 'aria-expanded': 'true', onclick: () => { s.shut = !s.shut; keep(); paint() }}, h('h2', title), h('span.dkx'), icon('down', 16))
+    const el = h('section.card.dk.dk-' + name, {class: o.small ? '' : 'more'}, head, body), s = sections[name] = {el, body, draw, sig: null, shut: shut().includes(name)}
+    if (name === 'line') body.addEventListener('click', () => { s.free = Date.now() + 1500 })
+    const paint = () => { el.classList.toggle('shut', s.shut); head.setAttribute('aria-expanded', String(!s.shut)) }
+    const keep = () => store.set('deskshut', Object.keys(sections).filter(k => sections[k].shut).join(' '))
+    s.note = head.querySelector('.dkx'); paint(); return el
+  }
+  // Robin picks a message. One that still waits goes first; any other is brought up by Robin, and her line is checked like every other
+  const answer = r => {
+    const waits = (d?.line || []).find(x => x.who === r.who && x.text === r.text)
+    if (waits ? act('first', waits.id) : act('topic', ('Answer ' + str(r.who, 40) + ', who wrote this in the chat: ' + str(r.text)).slice(0, 200))) told('She answers ' + r.who + ' next.')
+  }
+  const shut = () => str(store.get('deskshut')).split(' ')
+  const show = (name, data, note = '') => {
+    const s = sections[name], sig = JSON.stringify([data, note])
+    if (s.sig === sig) return
+    if (s.body.contains(document.activeElement) && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) || down && s.body.matches(':hover')) return
+    if (['chat', 'line'].includes(name) && s.sig && s.body.matches(':hover') && s.tab === where && !(s.free > Date.now())) { s.note.textContent = 'holds still while you point'; return }
+    s.tab = where
+    const at = s.body.contains(document.activeElement) ? document.activeElement.getAttribute('aria-label') || document.activeElement.textContent : null, lists = () => [s.body, ...s.body.querySelectorAll('.dkscroll')], tops = lists().map(e => [e.scrollTop, e.scrollHeight - e.scrollTop - e.clientHeight < 30])
+    s.sig = sig; s.note.textContent = note; clear(s.body).append(...s.draw(data).flat(9).filter(x => x != null && x !== false))
+    lists().forEach((e, n) => { const [top, low] = tops[n] || [0, true]; e.scrollTop = e.classList.contains('dkend') && low ? 1e6 : top })
+    if (at) [...s.body.querySelectorAll('button')].find(b => (b.getAttribute('aria-label') || b.textContent) === at)?.focus({preventScroll: true})
+  }
+  const line = (left, main, sub, ...right) => h('div.dkl', left, h('div.dkt', h('p', main), sub && h('small', sub)), ...right)
+  const small = (t, go, cls = '') => btn(t, {class: 'small ' + cls, on: go})
+  const sw = (name, on, go) => h('button.sw', {type: 'button', role: 'switch', 'aria-label': name, 'aria-checked': String(!!on), onclick: go}, h('i'))
+  const choose = (k, v) => act('choose', {[k]: v})
+  const pair = (name, sub, ctl) => h('div.row', h('div.rt', h('b', name), sub && h('small', sub)), ctl)
+  const slide = (k, name, min, max, step, say) => { const out = h('output', say(d.set[k])), r = h('input', {type: 'range', min, max, step, 'aria-label': name, oninput: () => { out.textContent = say(+r.value); r.style.setProperty('--p', (r.value - min) / (max - min) * 100 + '%') }, onchange: () => { choose(k, +r.value); r.blur() }}); r.value = d.set[k]; r.style.setProperty('--p', (d.set[k] - min) / (max - min) * 100 + '%'); return h('div.slide', r, out) }
+
+  /* ---- always in reach ---- */
+  const bar = h('div.dkbar'), note = h('p.dknote', {role: 'status'})
+  const big = (name, ic, label, on, go, o = {}) => h('button.dkbtn', {type: 'button', class: (on ? 'on ' : '') + (o.cls || ''), 'aria-pressed': o.plain ? null : String(!!on), disabled: !!o.off, title: o.tip || null, onclick: go}, icon(ic, 20), h('span', label), d.keys.on && d.set.keys[name] && !d.keys.taken.includes(name) ? h('kbd', d.set.keys[name]) : null)
+  let barSig = ''
+  const drawBar = () => {
+    const sig = JSON.stringify([d.show, d.away, d.paused, d.mute, d.deaf, d.private, d.robin, d.keys, d.set.keys, d.obs.on]); if (sig === barSig || down && bar.matches(':hover')) return; barSig = sig
+    clear(bar).append(
+      h('div.dkslot', d.show ? big('end', 'stop', 'End show', false, () => act('end'), {plain: true}) : h('div.dkstart', h('small', 'Start'), small('Twitch', () => act('start', 'twitch')), small('TikTok', () => act('start', 'tiktok')), small('Practice', () => act('start', 'practice')))),
+        big('pause', d.paused ? 'play' : 'pause', d.paused ? 'Go on' : 'Pause', d.paused, () => act(d.paused ? 'resume' : 'pause'), {off: !d.show}),
+        big('auto', 'star', 'Maya hosts', d.away, () => act('auto'), {off: !d.show, tip: 'She carries the show alone, without a word about it'}),
+        big('afk', 'clock', d.away ? 'I’m back' : 'AFK', false, () => act('afk'), {off: !d.show, plain: true, tip: 'You leave, and she takes over'}),
+      big('mute', d.mute ? 'mute' : 'sound', d.mute ? 'Maya is muted' : 'Mute Maya', d.mute, () => act('mute')),
+        big('deafen', d.deaf ? 'micoff' : 'mic', d.deaf ? 'She stays out' : 'Talk to viewers', d.deaf, () => act('deafen'), {tip: 'She does not answer you until you switch back. “Stop” still works'}),
+        big('robin', d.robin.muted ? 'micoff' : 'mic', !d.robin.known ? 'Your mic: OBS is off' : d.robin.muted ? 'You are muted' : 'Mute yourself', d.robin.muted, () => act('robin'), {off: !d.robin.known, tip: 'Your microphone in OBS. She still hears you'}),
+        big('private', 'lock', 'Private', d.private, () => act('private'), {tip: 'Viewers do not hear you, and she answers here in writing'}),
+      big('skip', 'right', 'Skip line', false, () => act('skip'), {plain: true}), big('clear', 'close', 'Empty the line', false, () => act('clear'), {plain: true, tip: 'Everything that waits is dropped. Gifts keep their thanks'}), big('emergency', 'warn', 'Emergency stop', false, () => act('emergency'), {plain: true, cls: 'stop'}))
+  }
+
+  /* ---- the parts ---- */
+  const field = h('input.find', {type: 'text', maxlength: 200, placeholder: 'A subject for her next line', 'aria-label': 'A subject for her next line'})
+  const topic = () => { if (field.value.trim() && act('topic', field.value.trim())) field.value = '' }
+  field.addEventListener('keydown', e => { if (e.key === 'Enter') topic() })
+  const lights = s => h('div.dklights', s.map(([t, on, bad]) => h('span', {class: on ? bad ? 'bad' : 'on' : ''}, h('i'), t)))
+  for (const _ of [
+    part('now', 'Right now', x => [
+      h('div.dkstate', {class: x.state}, h('i'), h('b', x.hushed ? 'Silent after a stop' : x.mute && x.state === 'speaking' ? 'Muted' : STATE[x.state] || x.state), h('span', x.showname || 'No show is running')),
+      lights([['Hosts alone', x.away], ['Paused', x.paused], ['Muted', x.mute], ['Stays out', x.deaf], ['Private', x.private], ['Twitch', x.twitch], ['TikTok ' + (x.tik === 'live' ? '' : x.tik === 'waiting' || x.tik === 'connecting' ? '(looking)' : ''), ['live', 'waiting', 'connecting'].includes(x.tik)], ['OBS', x.obs], ['On air', x.live, true], ['Recording', x.rec, true]]),
+      x.says ? line(h('em', 'Says'), x.says) : null, x.next ? line(h('em', 'Next'), x.next, 'Ready. It is said when there is a pause, unless something else comes first') : null,
+      ...x.heard.map(r => line(h('em', 'You'), r.text, r.why))], {small: true}),
+    part('draft', 'Look at it first', x => x.length ? x.map(r => { const t = h('textarea', {rows: 2, maxLength: 400, 'aria-label': 'Her line, you can change it'}); t.value = r.text; return h('div.dkdraft', h('small', 'To ' + (r.to || 'chat')), t, h('div.acts', small('Say it', () => { t.blur(); act('draft', {id: r.id, do: 'ok', text: t.value}) }, 'main'), small('Another one', () => { t.blur(); act('draft', {id: r.id, do: 'again'}) }), small('Skip', () => { t.blur(); act('draft', {id: r.id, do: 'skip'}) }))) }) : [h('p.sub', 'Her next line to the chat appears here before anybody hears it. You have 20 seconds. Without an answer it is dropped, only thanks for gifts are said.')], {small: true}),
+    part('talk', 'Private talk', x => [h('p.sub', 'Viewers do not hear you through OBS, and nobody hears her. Nothing of this is kept: it is gone when you end it.'), ...x.map(r => h('p.dkp', {class: r.who === 'Maya' ? 'her' : ''}, h('b', r.who + ' '), r.text))], {small: true}),
+    part('line', 'Who waits', x => [h('div.dkask', field, small('Bring it up', topic)), ...(x.length ? x.map(r => line(h('span.tag', r.rank), h('b', r.who), r.text, h('small.dkago', ago(r.waits)), small('First', () => act('first', r.id)), small('Skip', () => act('drop', r.id)))) : [h('p.sub', 'Nobody waits.')])], {small: true}),
+    part('chat', 'Chat and gifts', x => [h('div.seg', [['all', 'All'], ['twitch', 'Twitch'], ['tiktok', 'TikTok'], ['gifts', 'Gifts']].map(([k, t]) => h('button', {type: 'button', 'aria-checked': String(where === k), role: 'radio', onclick: () => { where = k; draw() }}, t))),
+      ...(x.length ? x.map(r => line(h('span.tag.dks', {class: r.state}, KIND[r.state] || r.state), h('b', r.who), [r.kind === 'chat' ? '' : r.kind, r.text].filter(Boolean).join(': ') + (r.why ? ' (' + r.why + ')' : ''), h('small.dkago', ago(r.ago)), r.text && ['chat', 'redeem'].includes(r.kind) ? small(r.state === 'answered' ? 'Again' : 'Answer', () => answer(r)) : null)) : [h('p.sub', 'Nothing yet. People who only join are not listed, and nobody is greeted for it.')])]),
+    part('mic', 'How she hears you', x => [
+      h('div.dkmics', {role: 'radiogroup', 'aria-label': 'How she hears you'}, MICS.map(([k, t, tip]) => h('button', {type: 'button', role: 'radio', 'aria-checked': String(x.mic === k), onclick: () => act('mic', k)}, h('b', t), h('small', tip)))),
+      pair('When you talk into her line', x.finish ? 'She ends it and remembers what you said. A question comes after the sentence, her name or “no, wrong” at the next breath, “stop” at once' : 'She falls silent at once', h('div.seg', [['finish', 'She goes on'], ['stop', 'She stops']].map(([k, t]) => h('button', {type: 'button', role: 'radio', 'aria-checked': String(x.set.talkover === k), onclick: () => choose('talkover', k)}, t)))),
+      x.can ? null : h('p.sub', 'The fast ears (RealtimeSTT) are on. They can not hear you while she speaks, so this only works with the usual ears.'),
+      pair('How long she waits after your last word', 'Longer when your sentence sounds unfinished', slide('wait', 'How long she waits after your last word', 500, 2000, 50, v => (v / 1000).toFixed(2) + ' s')),
+      pair('Quiet moments', 'How long it stays quiet before she starts something herself', slide('calm', 'Quiet moments', 40, 250, 10, v => v === 100 ? 'usual' : v < 100 ? 'shorter, ' + v + ' %' : 'longer, ' + v + ' %')),
+      pair('I want to read her lines first', 'Only what she says to the chat, and only while this page is open', sw('I want to read her lines first', x.set.manual, () => choose('manual', !x.set.manual))),
+      pair('Recap when I come back', 'Off: she says one short sentence, and you ask “what did I miss?”', sw('Recap when I come back', x.set.recap, () => choose('recap', !x.set.recap)))]),
+    part('teach', 'Help her understand you', x => [
+      h('p.sub', 'This is what she heard, the newest at the bottom. When something is wrong, press Fix and write what you really said. She remembers it from then on.'),
+      h('div.dkscroll.dkend.dkheard', x.spoken.length ? x.spoken.map(r => {
+        if (fixing !== r.id) return line(null, r.text, r.fixed ? 'Corrected' : '', small('Fix', () => { fixing = r.id; draw(); sections.teach.body.querySelector('input')?.focus() }))
+        const f = h('input.find', {type: 'text', maxlength: 300, 'aria-label': 'What you really said'}); f.value = r.text
+        const ok = () => { fixing = 0; f.blur(); act('teach', {id: r.id, text: f.value}); draw() }
+        f.addEventListener('keydown', e => { if (e.key === 'Enter') ok(); if (e.key === 'Escape') { e.stopPropagation(); fixing = 0; f.blur(); draw() } })
+        return h('div.dkask', f, small('Save', ok, 'main'), small('Cancel', () => { fixing = 0; f.blur(); draw() }))
+      }) : h('p.sub', 'Nothing heard yet. Say something to her.')),
+      h('p.dkp.dktop2', h('b', 'What you taught her')),
+      h('div.dkscroll.dktaught', x.taught.length ? x.taught.map(r => line(null, '“' + r.was + '” means “' + r.right + '”', '', small('Forget', () => act('unteach', r.was)))) : h('p.sub', 'Nothing yet.')),
+      h('p.sub', 'Her hearing right now: ' + x.ears + '. To find the one that fits your voice best, close her and open Understand My Voice.bat in the Maya-5.0 folder.')]),
+    part('play', 'Games and songs', x => {
+      const ask = (t, say, cls = '', off = false) => { const e = small(t, () => say && order(say()), cls); e.disabled = off; return e }
+      const box = (k, label, tip) => { const f = h('input.find', {type: 'text', maxlength: 60, placeholder: tip, 'aria-label': label, 'data-k': k, oninput: () => { words[k] = f.value }}); f.value = words[k] || ''; f.addEventListener('keydown', e => { if (e.key === 'Enter') f.nextElementSibling?.click() }); return f }
+      const get = k => str(words[k], 60).replace(/[.!?"<>]+/g, ' ').trim(), take = (k, f) => () => { const t = get(k); words[k] = ''; setTimeout(() => { for (const i of sections.play.body.querySelectorAll('input')) i.value = words[i.dataset.k] || '' }, 0); return t && f(t) }, off = !x.on, no = !x.on
+      return [
+        h('p.dkp', h('b', 'Games'), ' ', h('small.dkago', x.on ? x.game ? 'One is running' : 'Viewers play by commenting' : 'On TikTok and in the simulator')),
+        h('div.dkplay', ask('Quiz', () => 'start quiz', '', off), ask('Guess the word', () => 'start word game', '', off), ask('Boss fight', () => 'start boss fight', '', off), ask('Battle', () => 'battle', '', off), ask('Surprise me', () => 'start a game', '', off), ask('Stop the game', () => 'stop the game', 'danger', no)),
+        h('div.dkask.dktop2', box('battle', 'Your own battle', 'Your own battle: cats or dogs'), ask('Start', take('battle', t => { const m = /^(.+?)\s+(?:or|vs\.?|against|eller)\s+(.+)$/i.exec(t); if (!m) { told('Write two things with “or” between them, like: cats or dogs.'); words.battle = t; return '' } return 'battle ' + m[1] + ' or ' + m[2] }), '', off)),
+        h('p.dkp.dktop2', h('b', 'On the screen')),
+        h('div.dkplay', ask('Top gifters', () => 'show top gifters', '', no), ask('Goal: followers', () => { const n = parseInt(get('goal')); return 'set a goal of ' + (n > 0 ? n : 25) + ' followers' }, '', no), ask('Goal: likes', () => { const n = parseInt(get('goal')); return 'set a goal of ' + (n > 0 ? n : 5000) + ' likes' }, '', no), ask('No goal', () => 'remove the goal', '', no)),
+        h('div.dkask.dktop2', box('goal', 'How many for the goal', 'How many for the goal, for example 50')),
+        h('p.dkp.dktop2', h('b', 'Songs')),
+        h('div.dkplay', ask('Sing a song', () => 'sing a song', 'main'), ask('Her newest song', () => 'sing your new song'), ask('Which songs?', () => 'which songs do you know'), h('button.btn.small.danger', {type: 'button', onclick: () => act('skip')}, 'Stop singing')),
+        h('div.dkask.dktop2', box('song', 'A song by name', 'A song by name: Pixel Purr'), ask('Sing it', take('song', t => 'sing ' + t))),
+        h('div.dkask', box('write', 'A new song about', 'A new song about: pizza'), ask('Write it', take('write', t => 'write a song about ' + t)))]
+    }),
+    part('obs', 'OBS', x => x.on ? [
+      x.scenes.length ? h('div.dkscenes', x.scenes.map(s => h('button', {type: 'button', 'aria-pressed': String(s === x.scene), onclick: () => act('scene', s)}, s))) : null,
+      ...x.sounds.map(r => pair(r.name, r.muted ? 'Viewers do not hear it' : 'Viewers hear it', sw(r.name, !r.muted, () => act('sound', {name: r.name, muted: !r.muted})))),
+      x.frames.fps !== undefined ? h('p.sub', x.frames.fps + ' pictures a second · ' + x.frames.late + ' late · ' + x.frames.dropped + ' of ' + x.frames.total + ' dropped on the way to the stream') : null,
+      pair('Scene for AFK', 'It comes when you leave and goes when you are back', (() => { const s = h('select', {'aria-label': 'Scene for AFK', onchange: () => { choose('afkscene', s.value); s.blur() }}, h('option', {value: ''}, 'Change nothing'), x.scenes.map(n => h('option', {value: n}, n))); s.value = x.scenes.includes(x.afk) ? x.afk : ''; return h('div.pick', s, icon('down', 14)) })())] : [h('p.sub', 'OBS is not connected. Open it, and I find it within some seconds. Sound and scenes in TikTok LIVE Studio can only be changed there.')]),
+    part('face', 'Her face', x => [h('p.sub', 'The face shows in VTube Studio. With “Hear it” she says one line with it, but not while viewers could hear it.'), h('div.dkfaces', x.map(f => h('span', small(FACE[f] || f, () => act('face', f)), h('button.dkear', {type: 'button', 'aria-label': 'Hear ' + (FACE[f] || f), title: 'Hear it', onclick: () => act('hear', f)}, icon('sound', 15)))))]),
+    part('speed', 'How fast she is', x => {
+      const t = (k, name, sub) => h('div.dkn', h('small', name), h('b', x.clock[k] ? x.clock[k].last + ' s' : '–'), h('small', x.clock[k] ? 'usually ' + x.clock[k].middle + ' s' : sub))
+      const n = (name, v, sub = '') => h('div.dkn', h('small', name), h('b', v), h('small', sub))
+      return [h('div.dknums', t('hear', 'Writing down your words', 'not measured yet'), t('token', 'Her first word is thought', 'not measured yet'), t('sound', 'You hear her', 'not measured yet'), t('whole', 'The whole answer', 'not measured yet'),
+        n('Messages', String(x.counts.received || 0), (x.counts.answered || 0) + ' answered, ' + (x.counts.skipped || 0) + ' not'), n('Waiting', String(x.waits)), n('Longest silence', x.silence ? x.silence + ' s' : '–', 'in this show'),
+        x.pc.cpu !== undefined ? n('Processor', Math.round(x.pc.cpu) + ' %') : null, x.pc.ram !== undefined ? n('Memory', Math.round(x.pc.ram) + ' %') : null, x.pc.vram !== undefined ? n('Graphics memory', x.pc.vram.toFixed(1) + ' GB', x.pc.vram_total ? 'of ' + x.pc.vram_total.toFixed(0) : '') : null)]
+    }),
+    part('keys', 'Keys', x => [
+      pair('Talk key', catching === 'talk' ? 'Press the key you want, or a side button of your mouse. Esc changes nothing' : x.told || 'Press it once and talk. It always works', h('span.mb', h('button.dkkey', {type: 'button', 'aria-label': 'Talk key', class: catching === 'talk' ? 'wait' : '', onclick: () => { catching = catching === 'talk' ? '' : 'talk'; draw() }}, catching === 'talk' ? 'Press a key…' : x.talk[0] && !/^Mouse/.test(x.talk[0]) ? x.talk[0] : 'None'),
+        x.talk[0] === 'Caps Lock' ? null : small('Back to Caps Lock', () => { catching = ''; choose('talk', 'caps_lock') }))),
+      pair('Talk button on the mouse', 'The two buttons at the side', h('div.seg', [['Mouse4', 'Mouse 4'], ['Mouse5', 'Mouse 5'], ['none', 'None']].map(([k, t]) => h('button', {type: 'button', role: 'radio', 'aria-checked': String(x.mouse === k), onclick: () => choose('talkmouse', k)}, t)))),
+      pair('When they work', x.on ? 'They work right now' : 'They are asleep, so other programs can use them', h('div.seg', [['show', 'During a show'], ['always', 'Always'], ['off', 'Never']].map(([k, t]) => h('button', {type: 'button', role: 'radio', 'aria-checked': String(x.when === k), onclick: () => choose('when', k)}, t)))),
+      ...Object.entries(KEYN).map(([k, t]) => pair(t, x.clash[k] ? 'OBS uses this key for “' + x.clash[k] + '”, so I leave it alone. Choose another one' : x.taken.includes(k) ? 'Another program holds this key. Choose another one' : '', h('span.mb', h('button.dkkey', {type: 'button', 'aria-label': 'Key for ' + t, class: catching === k ? 'wait' : '', onclick: () => { catching = catching === k ? '' : k; draw() }}, catching === k ? 'Press a key…' : x.keys[k] || 'None'), x.keys[k] ? small('Remove', () => { catching = ''; choose('keys', {[k]: ''}) }) : null))),
+      h('p.sub', 'Your safety keys (Ctrl+Alt+F9, F10 and F12) stay as they are and always work.')])
+  ]);
+  addEventListener('keydown', e => {
+    if (!catching || store.get('page') !== 'desk') return
+    e.preventDefault(); e.stopPropagation()
+    if (e.key === 'Escape') { catching = ''; return draw() }
+    if (catching === 'talk') {
+      if (['ControlLeft', 'AltLeft', 'AltRight', 'ShiftLeft', 'MetaLeft', 'MetaRight'].includes(e.code)) return        // hold one of them and press another key
+      const c = e.code, side = {ControlRight: [163, 'Right Ctrl'], ShiftRight: [161, 'Right Shift']}[c]
+      const plain = c.replace(/^(Key|Digit|Arrow)/, '').replace(/^Numpad/, 'Num ').replace(/([a-z])([A-Z])/g, '$1 $2'), sign = /^(Backquote|Backslash|Bracket|Semicolon|Quote|Comma|Period|Slash|Minus|Equal|Intl)/.test(c) && /^[^:<>]$/.test(e.key) ? e.key.toUpperCase() : plain || 'Key ' + e.keyCode
+      const mods = side ? 0 : (e.altKey ? 1 : 0) + (e.ctrlKey ? 2 : 0) + (e.shiftKey ? 4 : 0), name = side ? side[1] : [mods & 2 && 'Ctrl', mods & 1 && 'Alt', mods & 4 && 'Shift', sign].filter(Boolean).join('+')
+      catching = ''; talkSaid = ''; waitSaid = true; choose('talk', c === 'CapsLock' ? 'caps_lock' : 'key:' + mods + ':' + (side ? side[0] : e.keyCode) + ':' + name.slice(0, 24)); return draw()
+    }
+    if (['Control', 'Alt', 'Shift', 'Meta', 'AltGraph'].includes(e.key)) return
+    const c = e.code, k = /^F\d+$/.test(c) ? c : /^Key[A-Z]$/.test(c) ? c[3] : /^Digit\d$/.test(c) ? c[5] : /^Numpad\d$/.test(c) ? 'Num' + c[6] : ''
+    const name = catching; catching = ''
+    if (k) choose('keys', {[name]: [e.ctrlKey && 'Ctrl', e.altKey && 'Alt', e.shiftKey && 'Shift', k].filter(Boolean).join('+')}); else told('That key does not work here.')
+    draw()
+  }, true)
+
+  addEventListener('mousedown', e => { if (catching !== 'talk' || e.button < 3) return; e.preventDefault(); catching = ''; talkSaid = ''; waitSaid = true; choose('talkmouse', e.button === 3 ? 'Mouse4' : 'Mouse5'); draw() }, true)
+  for (const k of ['mouseup', 'auxclick']) addEventListener(k, e => { if (e.button > 2 && store.get('page') === 'desk') e.preventDefault() }, true)        // a side button must not leave the page
+  const told = t => { if (waitSaid) { waitSaid = false; talkSaid = str(t, 200); if (d) setTimeout(draw, 0) } said = str(t, 400); clearTimeout(saidT); note.textContent = said; note.classList.add('on'); saidT = setTimeout(() => note.classList.remove('on'), 6000) }
+  function draw() {
+    if (!d) return
+    drawBar()
+    const tik = d.tiktok
+    show('now', {state: d.state, showname: d.showname, hushed: d.hushed, mute: d.mute, away: d.away, paused: d.paused, deaf: d.deaf, private: d.private, twitch: d.twitch, tik, obs: d.obs.on, live: d.obs.live, rec: d.obs.recording, says: d.says, next: d.next, heard: d.robinsaid.slice(0, 3).map(r => ({text: r.text, why: r.why}))})
+    sections.draft.el.hidden = !d.set.manual; sections.talk.el.hidden = !d.private
+    const ids = d.drafts.map(r => [r.id, r.text]); if (JSON.stringify(ids) !== sections.draft.ids) { sections.draft.ids = JSON.stringify(ids); sections.draft.sig = null; if (!ids.length) document.activeElement?.closest?.('.dk-draft') && document.activeElement.blur(); show('draft', d.drafts, ids.length ? 'now' : '') }
+    show('talk', d.talk)
+    show('line', d.line, d.line.length ? String(d.line.length) : '')
+    show('chat', d.trail.filter(r => where === 'all' || where === 'gifts' ? where === 'all' || !['chat', 'redeem'].includes(r.kind) : where === 'tiktok' ? r.where === 'tiktok' : ['cohost', 'twitch'].includes(r.where)).slice(0, 25).map(r => ({...r, ago: r.ago < 60 ? Math.floor(r.ago / 5) * 5 : r.ago})))
+    sections.chat.was !== where && (sections.chat.was = where, sections.chat.sig = null)
+    show('mic', {mic: d.mic, set: d.set, finish: d.set.talkover === 'finish', can: d.can.finish})
+    show('teach', {spoken: (d.spoken || []), taught: d.taught || [], ears: d.ears || '', fixing})
+    show('play', {on: !!(tk.on || tk.testing) || d.show === 'tiktok', game: !!tk.game})
+    show('obs', {...d.obs, afk: d.set.afkscene})
+    show('face', d.faces)
+    show('speed', {clock: d.clock, counts: d.counts, silence: d.silence, pc: Object.fromEntries(Object.entries(d.pc).map(([k, v]) => [k, Math.round(v * 10) / 10])), waits: d.line.length})
+    show('keys', {keys: d.set.keys, when: d.set.when, on: d.keys.on, taken: d.keys.taken, clash: d.keys.clash || {}, talk: d.keys.talk || [], mouse: d.set.talkmouse, catching, told: talkSaid})
+  }
+  // Each box has one place. Only the width of the window changes the number of columns, never what stands in a box
+  const ROOMS = {3: [['now', 'draft', 'talk', 'line', 'chat'], ['mic', 'teach'], ['play', 'obs', 'face', 'speed', 'keys']], 2: [['now', 'draft', 'talk', 'line', 'chat', 'obs'], ['play', 'mic', 'teach', 'face', 'speed', 'keys']], 1: [['now', 'draft', 'talk', 'line', 'play', 'mic', 'teach', 'chat', 'obs', 'face', 'speed', 'keys']]}
+  const grid = h('div.dkgrid')
+  let many = 0
+  const arrange = () => { const w = grid.clientWidth, n = store.get('desksmall') || w && w < 800 ? 1 : w && w < 1180 ? 2 : 3; if (n === many) return; many = n; clear(grid).append(...ROOMS[n].map(c => h('div.dkcol', c.map(k => sections[k].el)))) }
+  new ResizeObserver(arrange).observe(grid); arrange()
+  const tiny = btn('', {class: 'small', on: () => store.flip('desksmall')})
+  const el = page('Maya Studio', 'Only you see this page. Nothing on it goes to the stream.', h('div.dktop', bar, note, tiny), grid)
+  el.classList.add('deskpage')
+  store.on('desksmall', v => { arrange(); el.classList.toggle('tiny', v); tiny.lastChild ? tiny.lastChild.textContent = v ? 'Show everything' : 'Small view' : tiny.append(h('span', v ? 'Show everything' : 'Small view')) })
+  link.on('tiktok', x => { if (x && typeof x === 'object') { tk = {...tk, ...x}; if (d && el.isConnected) draw() } })
+  link.on('desk', x => { if (x && typeof x === 'object' && x.set) { d = x; if (el.isConnected) draw() } }).on('deskSaid', t => told(t))
+    .on('online', on => { el.classList.toggle('gone', !on); if (on && el.isConnected) act('watch', true) }).on('hello', () => { if (el.isConnected) act('watch', true) })
+  return {el, open: () => { act('watch', true); setTimeout(draw, 0) }, left: () => { catching = ''; act('watch', false) }}
+}
+
+return{desk}})();
 M['live-link.js']=(()=>{
 // The line between the window and Maya's program. One WebSocket, every message is {kind,data}, both ways. The list of kinds is in CONNECT.md.
 // It also understands the words of Maya 3.1 (state as free text, playing, record), so the program can move to the new kinds one by one.
@@ -858,11 +1058,12 @@ const {Care}=M['care.js'];
 const {MayaVoice}=M['voice.js'];
 const {MayaHighlights}=M['highlights.js'];
 const {MayaPerformance}=M['performance.js'];
+const {desk}=M['desk.js'];
 const {emptyState,takePage,voiceData,highlightsData,performanceData,voiceActions,highlightsActions}=M['host.js'];
 const SAY={idle:'',listening:'Listening',thinking:'Thinking',speaking:'Speaking',researching:'Looking it up',executing:'Working on it',error:'Something went wrong',interrupted:'Go ahead',sleeping:'Asleep'}
 const MODES={companion:['Personal Companion','Talks with you, helps on the PC, speaks up now and then.','heart'],gaming:['Gaming Companion','Short remarks while you play.','game'],cohost:['Stream Co-host','Talks with you and your chat while you lead the show.','users'],host:['Autonomous Host','Runs the show alone until you take it back.','studio'],practice:['Practice Mode','A private rehearsal. Nothing goes online.','flask'],quiet:['Quiet Mode','Only answers when you ask.','moon']}
-const NAV=[['home','Home','home'],['studio','Stream','studio'],['voice','Voice','sound'],['highlights','Highlights','star'],['performance','Performance','sliders'],['memory','Memory','memory'],['care','Health log','clock'],['settings','Settings','settings']]
-const DEF={page:'home',side:true,talk:false,talkFull:false,font:100,calm:matchMedia('(prefers-reduced-motion:reduce)').matches,stamps:true,subs:true,bright:false,preset:'high',fps:'0',density:100,savegame:true}
+const NAV=[['home','Home','home'],['desk','Maya Studio','monitor'],['studio','Stream','studio'],['voice','Voice','sound'],['highlights','Highlights','star'],['performance','Performance','sliders'],['memory','Memory','memory'],['care','Health log','clock'],['settings','Settings','settings']]
+const DEF={page:'home',side:true,talk:false,talkFull:false,font:100,calm:matchMedia('(prefers-reduced-motion:reduce)').matches,stamps:true,subs:true,bright:false,preset:'high',fps:'0',density:100,savegame:true,fold:true,barx:-1,bary:-1,deskshut:'',desksmall:false}
 const str=(x,n=8000)=>typeof x==='string'?x.slice(0,n):typeof x==='number'?String(x):''
 function boot(){
  const q=new URLSearchParams(location.search),obs=q.get('view')==='obs',at=location.origin.replace(/^http/,'ws');store.init(DEF);document.documentElement.classList.toggle('obs',obs)
@@ -888,7 +1089,7 @@ function boot(){
  const wide=()=>store.get('side')&&innerWidth>=760,fold=()=>root.classList.toggle('narrowside',!wide());store.on('side',v=>{fold();side.querySelector('.fold').setAttribute('aria-label',v?'Make the sidebar smaller':'Show the names in the sidebar')})
  /* ---- top bar ---- */
  const name=h('b','Maya'),modeB=h('button.modeb',{type:'button',hidden:true,'aria-haspopup':'menu',onclick:e=>menu(e.currentTarget)}),con=h('span.st',h('i.dot'),h('span','Connecting')),micI=h('button.st',{type:'button',hidden:true,onclick:()=>link.send('micSet',!micOn)})
- const coverB=ibtn('shield','Hide private things, when others can see this screen',()=>link.send('coverSet',!cover));top.append(h('div.ttl',name),modeB,h('div.sp'),con,micI,h('span.vsep'),coverB,ibtn('mini','Small window on top of others',()=>popOut()),ibtn('chat','Conversation (Ctrl+J)',()=>{if(store.get('page')!=='home'){store.set('talk',true);go('home')}else store.flip('talk')},'talkb'))
+ top.append(h('div.ttl',name),modeB,h('div.sp'),con,micI,h('span.vsep'),ibtn('mini','Small window on top of others',()=>popOut()),ibtn('chat','Conversation (Ctrl+J)',()=>{if(store.get('page')!=='home'){store.set('talk',true);go('home')}else store.flip('talk')},'talkb'))
  let openP=null;const shutP=()=>{openP?.e.remove();openP?.b.setAttribute('aria-expanded',false);openP=null}
  addEventListener('pointerdown',e=>{if(openP&&!openP.e.contains(e.target)&&!openP.b.contains(e.target))shutP()},true)
  const menu=b=>{if(openP)return shutP();const r=b.getBoundingClientRect(),z=+getComputedStyle(root).zoom||1,L=(hi.modes||[]).filter(m=>MODES[m]),e=h('div.pop.glass',{role:'menu'},h('small.cap2','What Maya is for right now'),L.map(m=>h('button.mi',{type:'button',role:'menuitemradio','aria-checked':hi.mode===m,onclick:()=>{shutP();link.send('modeSet',m)}},icon(MODES[m][2],19),h('div',h('b',MODES[m][0]),h('small',MODES[m][1])),hi.mode===m&&icon('check',16))));e.style.top=(r.bottom/z+10)+'px';e.style.left=r.left/z+'px';root.append(e);openP={b,e};b.setAttribute('aria-expanded',true);e.querySelector('button')?.focus()}
@@ -896,12 +1097,22 @@ function boot(){
   name.textContent='Maya'+(hi.version?' '+str(hi.version,12):'');const m=MODES[hi.mode];modeB.hidden=!m;if(m)clear(modeB).append(icon(m[2],16),h('span',m[0]),(hi.modes||[]).length>1?icon('down',14):'');if(m)modeB.title=m[0];modeB.disabled=(hi.modes||[]).length<2
   micI.hidden=micOn===null;if(micOn!==null){clear(micI).append(icon(micOn?'mic':'micoff',16),h('span',micOn?'Microphone on':'Microphone off'));micI.title=micOn?'Microphone on':'Microphone off';micI.classList.toggle('off',!micOn);micI.setAttribute('aria-pressed',micOn)}
   vb.hidden=voiceOn===null;vb.replaceChildren(icon(voiceOn===false?'mute':'sound'));vb.classList.toggle('off',voiceOn===false)
-  if(streaming!==wasLive){wasLive=streaming;for(const m of chat){if(streaming)m.open=false;m.draw?.()}if(streaming){clearTimeout(subT);subs.classList.remove('on');clear(subs);line.textContent='';line.classList.remove('on')}if(find.value)drawLog()}care.cover?.();const cb=side.querySelector('[data-k=care]');cb.hidden=!hi.pages?.includes('care');cb.lastChild.textContent=streaming?'':'Health log';cb.dataset.tip=streaming?'Clock':'Health log';coverB.setAttribute('aria-pressed',cover);coverB.classList.toggle('on',cover);drawGuard();quality()}
+  if(streaming!==wasLive){wasLive=streaming;for(const m of chat){if(streaming)m.open=false;m.draw?.()}if(find.value)drawLog()}care.cover?.();const cb=side.querySelector('[data-k=care]');cb.hidden=!hi.pages?.includes('care');cb.lastChild.textContent=streaming?'':'Health log';cb.dataset.tip=streaming?'Clock':'Health log';drawGuard();quality()}
+ let tik={state:'disconnected',on:false,titles:true};
  /* ---- always in reach while others can see or hear this PC. The keys work without this window too ---- */
  let guard={privacy:false,keys:{}};
+ /* The bar stands where Robin puts it: drag it, or use the arrow keys on the grip. A double click brings it back to its place. Kept as a part of the window, so it is never out of sight */
+ const zoom=()=>+getComputedStyle(root).zoom||1,put=()=>{const x=store.get('barx'),y=store.get('bary'),own=x>=0&&y>=0;banner.classList.toggle('own',own);if(!own){banner.style.removeProperty('left');banner.style.removeProperty('top');return}
+  const z=zoom(),w=innerWidth/z,t=innerHeight/z,r=banner.getBoundingClientRect();banner.style.left=Math.max(6,Math.min(w-r.width/z-6,x*w))+'px';banner.style.top=Math.max(6,Math.min(t-r.height/z-6,y*t))+'px'};
+ const moved=(left,y)=>{store.set('barx',Math.min(.98,Math.max(0,left/innerWidth)));store.set('bary',Math.min(.98,Math.max(0,y/innerHeight)));put()};
+ const grip=h('button.grip',{type:'button','aria-label':'Move this bar with the arrow keys','data-tip':'Drag to move. Double click: back to its place',onkeydown:e=>{const d={ArrowLeft:[-24,0],ArrowRight:[24,0],ArrowUp:[0,-24],ArrowDown:[0,24]}[e.key];if(!d)return;e.preventDefault();const r=banner.getBoundingClientRect();moved(r.left+d[0],r.top+d[1])}},'⠿');
+ banner.addEventListener('dblclick',e=>{if(e.target.closest('button:not(.grip)'))return;store.set('barx',-1);store.set('bary',-1);put()});
+ let drag=null;banner.addEventListener('pointerdown',e=>{if(e.button||e.target.closest('button:not(.grip)'))return;const r=banner.getBoundingClientRect();drag={x:e.clientX-r.left,y:e.clientY-r.top,a:e.clientX,b:e.clientY,on:false};banner.setPointerCapture(e.pointerId)});
+ banner.addEventListener('pointermove',e=>{if(!drag)return;if(!drag.on&&Math.hypot(e.clientX-drag.a,e.clientY-drag.b)<4)return;drag.on=true;banner.classList.add('drag');moved(e.clientX-drag.x,e.clientY-drag.y)});
+ for(const k of['pointerup','pointercancel'])banner.addEventListener(k,()=>{drag=null;banner.classList.remove('drag')});addEventListener('resize',()=>put());
  const drawGuard=()=>{clear(banner);const k=n=>guard.keys?.[n]?' ('+guard.keys[n]+')':'',b=(n,t,tip,c='')=>h('button'+c,{type:'button','data-tip':tip+k(n==='privacyOff'?'privacy':n),onclick:()=>link.send(n==='mic'?'micSet':'guardSet',n==='mic'?!micOn:n)},t);
-  if(streaming)banner.append(h('span.red.guard',{role:'group','aria-label':'Safety'},h('i.dot'),air,b('quiet','Quiet','Silent at once, the show goes on'),b('mic',micOn===false?'Mic on':'Mic off','My ears. Viewers hear the microphone in OBS'),b('emergency','Emergency stop','Silence, and my show and my texts end. The stream itself goes on','.warn')));
-  if(guard.privacy&&guard.told)banner.append(h('span',{role:'status'},guard.told))};
+  if(streaming)banner.append(h('span.red.guard',{role:'group','aria-label':'Safety'},grip,h('span.air',h('i.dot'),tik.on?'You are on TikTok':air),b('quiet','Quiet','Silent at once, the show goes on'),b('mic',micOn===false?'Mic on':'Mic off','My ears. Viewers hear the microphone in OBS'),b('emergency','Emergency stop','Silence, and my show and my texts end. The stream itself goes on','.warn')));
+  if(guard.privacy&&guard.told)banner.append(h('span',{role:'status'},guard.told));put()};
  link.on('guard',d=>{if(d&&typeof d==='object'){guard=d;drawGuard()}})
  /* ---- command bar ---- */
  const inp=h('input',{type:'text',placeholder:'Talk to Maya, or type here','aria-label':'Message to Maya',autocomplete:'off',maxLength:4000}),micB=ibtn('mic','Talk',()=>link.send('push'),'big'),vb=ibtn('sound','Voice on or off',()=>link.send('outputSet',voiceOn===false)),stopB=ibtn('stop','Stop her (Esc)',()=>link.send('interrupt'),'stopb'),sendB=h('button.ib.sendb',{type:'submit','aria-label':'Send','data-tip':'Send'},icon('send'))
@@ -910,12 +1121,13 @@ function boot(){
  /* ---- conversation ---- */
  const chat=[],log=h('div.log',{role:'log','aria-label':'Messages'}),find=h('input',{type:'search',placeholder:'Search','aria-label':'Search the conversation',oninput:()=>drawLog()}),fullB=ibtn('expand','Larger',()=>store.flip('talkFull'))
  talk.append(h('header',h('h2','Conversation'),h('div.sp'),fullB,ibtn('close','Close',()=>store.set('talk',false))),h('div.find',icon('search',16),find),log)
+ const veil=m=>streaming&&store.get('fold')&&!!m.private&&!m.public&&!m.open,folded=m=>h('button.priv',{type:'button',onclick:()=>{m.open=true;m.draw()}},icon('lock',14),'Personal. Click to read');
  const bub=m=>{
-  if(m.who==='tool'){const b=h('b'),p=h('p');m.draw=()=>{const hid=streaming||m.private&&!m.open;b.textContent=hid?'A result':m.name;p.textContent='';if(streaming)p.append(h('span.priv',icon('lock',14),'Hidden while others can see this'));else if(hid)p.append(h('button.priv',{type:'button',onclick:()=>{m.open=true;m.draw()}},icon('lock',14),'Private. Click to read'));else p.textContent=m.x};m.draw();return m.e=h('div.msg.tool',icon(m.ic||'check',18),h('div',b,p))}
-  const p=h('p');m.draw=()=>{const hid=streaming?!m.public:m.private&&!m.open;p.textContent='';m.e?.classList.toggle('masked',hid);if(hid)p.append(streaming?h('span.priv',icon('lock',14),'Hidden while others can see this'):h('button.priv',{type:'button',onclick:()=>{m.open=true;m.draw()}},icon('lock',14),'Private. Click to read'));else p.textContent=m.x}
+  if(m.who==='tool'){const b=h('b'),p=h('p');m.draw=()=>{const hid=veil(m);b.textContent=hid?'A result':m.name;p.textContent='';if(hid)p.append(folded(m));else p.textContent=m.x};m.draw();return m.e=h('div.msg.tool',icon(m.ic||'check',18),h('div',b,p))}
+  const p=h('p');m.draw=()=>{const hid=veil(m);p.textContent='';m.e?.classList.toggle('masked',hid);if(hid)p.append(folded(m));else p.textContent=m.x}
   m.e=h('div.msg',{class:m.who},h('div.b',h('small',m.who==='you'?str(hi.user,40)||'You':'Maya',h('time',m.t)),p),h('button.cp',{type:'button','aria-label':'Copy','data-tip':'Copy',onclick:async()=>{try{await navigator.clipboard.writeText(m.x);toast('Copied',{icon:'copy'})}catch{toast('Copying is not allowed here.',{icon:'warn'})}}},icon('copy',15)));m.draw();return m.e}
  const low=()=>log.scrollHeight-log.scrollTop-log.clientHeight<90,end=()=>{log.scrollTop=1e7}
- const drawLog=()=>{const w=find.value.trim().toLowerCase(),L=chat.filter(m=>!w||(streaming?m.public:!m.private||m.open)&&(m.x+(m.name||'')).toLowerCase().includes(w));clear(log).append(...(L.length?L.map(bub):[h('div.empty',icon(w?'search':'chat',24),h('b',w?'Nothing found':'Nothing said yet'))]));end()};drawLog()
+ const drawLog=()=>{const w=find.value.trim().toLowerCase(),L=chat.filter(m=>!w||!veil(m)&&(m.x+(m.name||'')).toLowerCase().includes(w));clear(log).append(...(L.length?L.map(bub):[h('div.empty',icon(w?'search':'chat',24),h('b',w?'Nothing found':'Nothing said yet'))]));end()};drawLog()
  const add=m=>{const n=low();m.t=time();chat.push(m);if(chat.length>400)chat.shift()?.e?.remove();if(find.value)return drawLog();if(chat.length===1)clear(log);log.append(bub(m));if(n||m.who==='you')end();return m}
  let her=null,last=null;const open=(d,x='')=>her=add({who:'maya',x,private:!!d?.private,public:!!d?.public})
  const text=d=>typeof d==='object'&&d?str(d.text):str(d)
@@ -924,12 +1136,12 @@ function boot(){
   .on('start',d=>{her={wait:d}}).on('token',d=>{const x=text(d);if(!x)return;if(!her||her.wait!==undefined){if(!x.trim())return;return open(d?.private?d:her?.wait,x)}const n=low();if(d?.private)her.private=true;her.x+=x;her.draw?.();if(n)end()})
   .on('reminder',d=>{if(text(d)){open(d,text(d));her=null}}).on('tool',d=>{if(d?.name)add({who:'tool',name:str(d.name,80),x:str(d.text),ic:str(d.icon,20),private:!!d.private})})
   .on('clear',()=>{chat.length=0;her=null;drawLog()})
- let lineT=0;link.on('log',d=>{const x=str(d,1600);if(!x)return;if(x.startsWith('TikTok: ')){tikRead(x.slice(8));return}line.textContent=x.slice(0,160);line.classList.add('on');clearTimeout(lineT);lineT=setTimeout(()=>line.classList.remove('on'),4500)}).on('partial',d=>{const x=str(d,160);clearTimeout(lineT);line.textContent=x;line.classList.toggle('on',!!x)})
+ let lineT=0;link.on('log',d=>{const x=str(d,1600);if(!x)return;line.textContent=x.slice(0,160);line.classList.add('on');clearTimeout(lineT);lineT=setTimeout(()=>line.classList.remove('on'),4500)}).on('partial',d=>{const x=str(d,160);clearTimeout(lineT);line.textContent=x;line.classList.toggle('on',!!x)})
  store.on('stamps',v=>root.classList.toggle('nostamps',!v));store.on('talkFull',v=>{root.classList.toggle('talkfull',v);fullB.replaceChildren(icon(v?'shrink':'expand'));fullB.dataset.tip=v?'Smaller':'Larger';place()},false);root.classList.toggle('talkfull',store.get('talkFull'))
  /* ---- she asks before she does something ---- */
  let shut=null;link.on('approval',d=>{shut?.();shut=null;if(!d||d.id===undefined)return;const args=d.private&&streaming?'Private. Hidden while others can see this.':typeof d.args==='string'?d.args:d.args&&Object.keys(d.args).length?Object.entries(d.args).map(([k,v])=>k+': '+(typeof v==='object'?JSON.stringify(v):v)).join('\n'):'';let said=false;const say=a=>{if(said)return;said=true;link.send('decision',{id:d.id,allow:a})},shutIt=dialog('May I do this?',h('div.ask',h('b',str(d.title||d.name,120).replaceAll('_',' ')),args&&h('pre',args.slice(0,3000))),[['No','quiet',()=>say(false)],['Yes, do it','main',()=>say(true)]],{closed:()=>say(false)});shut=()=>{said=true;shutIt()}})
  /* ---- subtitles, state, greeting ---- */
- let subT=0;link.on('sentence',d=>{clearTimeout(subT);if(d?.on&&d.text&&(streaming?d.public:!d.private)&&store.get('subs')){clear(subs).append(h('p',h('span.said',str(d.text,400))));subs.classList.add('on')}else subT=setTimeout(()=>subs.classList.remove('on'),d?.cut?120:900)})
+ let subT=0;link.on('sentence',d=>{clearTimeout(subT);if(d?.on&&d.text&&(d.public||!d.private||!streaming)&&store.get('subs')){clear(subs).append(h('p',h('span.said',str(d.text,400))));subs.classList.add('on')}else subT=setTimeout(()=>subs.classList.remove('on'),d?.cut?120:900)})
  const label=()=>{const s=link.state;state.className='state '+s+(SAY[s]&&link.online?'':' hide');state.lastChild.textContent=SAY[s];if(s!=='speaking'){clearTimeout(subT);subT=setTimeout(()=>subs.classList.remove('on'),s==='interrupted'?120:900)}
   const t=new Date().getHours(),who=str(hi.user,40);hello.textContent=link.online?(t<5?'Good night':t<12?'Good morning':t<18?'Good afternoon':'Good evening')+(who?', '+who:''):'Maya’s program is not running. I keep looking for it.';hello.classList.toggle('on',s==='idle');bar.classList.toggle('talking',s==='speaking'||s==='thinking'||s==='executing'||s==='researching');micB.classList.toggle('on',s==='listening');root.classList.toggle('asleep',s==='sleeping')}
  link.on('state',label).on('online',on=>{root.classList.toggle('offline',!on);con.firstChild.classList.toggle('live',on);con.lastChild.textContent=on?'Connected':'Not connected';for(const b of[micB,sendB])b.disabled=!on;if(!on){shut?.();shut=null;streaming=false;micOn=voiceOn=null;hi={version:hi.version,user:hi.user};her=null;drawTop()}label()})
@@ -1005,25 +1217,32 @@ function boot(){
    h('div.memk',Object.entries(MK).map(([n,[t]])=>h('button',{type:'button','aria-pressed':String(n===k),onclick:()=>{mq='';edit=sure=null;memSend({kind:n})}},h('b',t),h('small',String(mem.counts?.[n]??0))))),
    k?card(MK[k][0],{sub:MK[k][1],right:find},mem.said?h('p.said',{role:'status'},str(mem.said,200)):null,...(mem.rows||[]).map(line),mem.rows?.length?null:h('p.sub',k==='talk'&&!mq?'Nothing is shown until you search.':'Nothing here.'),mem.more?h('p.sub',mem.more+' more. Search to find them.'):null):h('p.sub','Choose one to open it. Until then nothing is shown.'))};
  link.on('memoryPage',d=>{if(!d||store.get('page')!=='memory')return;mem=d;drawMem()});
- const tikBox=h('div',{style:{display:'contents'}});let tik={state:'disconnected',last:'none yet',gifts:0,follows:0,shares:0,subs:0,viewers:0,queue:0,review:[]};
+ const tikBox=h('div',{style:{display:'contents'}});
  const tikAsk=t=>{if(!link.send('question',t))toast('Maya is not connected.')};
- const drawTik=()=>clear(tikBox).append(card('TikTok',{sub:'Connect reads the local TikFinity feed. This never starts a stream and never posts chat.',right:h('span.tag',tik.state)},
-  row('TikFinity',tik.connected?'Connected':'No active connection',null),
-  row('Maya',(tik.chat?'Chat on':'Chat off')+' · '+(tik.spoken||0)+' spoken · '+(tik.result||'Waiting'),null),
-  row('Last event',tik.last,null),
-  row('Counts','Gifts '+tik.gifts+' · follows '+tik.follows+' · shares '+tik.shares+' · subs '+tik.subs+' · viewers '+(tik.viewers||'unknown')+' · comments '+(tik.comments||0),null),
-  h('div.tikbtns',btn('Connect TikTok',{class:'main',on:()=>tikAsk('Connect TikTok')}),btn('Status',{class:'small',on:()=>tikAsk('TikTok status')}),btn(tik.chat?'Chat off':'Chat on',{class:'small',on:()=>tikAsk(tik.chat?'TikTok chat off':'TikTok chat on')}),btn('Test TikTok',{class:'small',on:()=>tikAsk('Test TikTok')}),btn('Pause',{class:'small',on:()=>tikAsk('Pause TikTok')}),btn('Resume',{class:'small',on:()=>tikAsk('Resume TikTok')}),btn('Disconnect',{class:'small',on:()=>tikAsk('Disconnect TikTok')}),btn('Captions',{class:'small',on:()=>tikAsk('TikTok captions')}),btn('Stop',{class:'small danger',on:()=>link.send('interrupt')})),
-  ...(tik.review||[]).map(q=>row(str(q.name,32),str(q.text,180),null))));
- const tikRead=raw=>{try{tik={...tik,...JSON.parse(raw)};drawTik()}catch{}};
- drawTik();
- const P={home:()=>'',voice:()=>{if(link.online)studioSend();MayaVoice.start(voiceBox,voiceData(pages),voiceActions(link));return voiceBox},highlights:()=>{if(link.online)studioSend();MayaHighlights.start(highBox,highlightsData(pages),{...highlightsActions(link),copyTime:async t=>{try{await navigator.clipboard.writeText(t)}catch{}}});return highBox},performance:()=>{MayaPerformance.start(perfBox,performanceData(pages),{});return perfBox},memory:()=>{memShut();if(link.online)memSend({});return page('Memory','It stays on this PC. The health log is separate and is not shown here.',memBox)},studio:()=>page('Stream','You start and end the stream yourself. TikTok hosting does not need OBS.',checkBox,tikBox,sceneBox,(drawPrac(),pracBox)),care:()=>care.page(),settings:()=>page('Settings','Your preferences stay on this PC.',studioBox,
+ const copy=async(t,say)=>{try{await navigator.clipboard.writeText(t);toast(say,{icon:'copy'})}catch{toast(t)}};
+ const TIK={disconnected:'Not on TikTok',ended:'The live is over',connecting:'Looking for your live',waiting:'Waiting for your live',live:'On your live'};
+ const sw=(name,on,go)=>h('button.sw',{type:'button',role:'switch','aria-label':name,'aria-checked':String(on),onclick:go},h('i'));
+ const drawTik=()=>{const on=!!tik.on,b=(t,say,c='small')=>btn(t,{class:c,on:()=>tikAsk(say)});
+  clear(tikBox).append(card('TikTok',{sub:'The same Maya as on Twitch: she answers the chat, thanks for gifts and remembers who was here. You start and end the live yourself.',right:h('span.tag',tik.testing?'Testing':TIK[tik.state]||str(tik.state,30))},
+   h('div.tikbtns',on?b('Leave TikTok','Disconnect TikTok','main'):b('Connect TikTok','Connect TikTok','main'),on?b(tik.chat===false?'Talk again':'Pause','TikTok chat '+(tik.chat===false?'on':'off')):null,on?b('Connect again','Reconnect TikTok'):null,b('Open the simulator','TikTok simulator')),
+   tik.note?h('p.sub',str(tik.note,200)):null,
+   on?row('In this live',(tik.comments||0)+' comments · '+(tik.gifts||0)+' gifts · '+(tik.follows||0)+' new followers · '+(tik.viewers||0)+' watching',h('span.tag',tik.connected?(tik.source==='TikFinity'?'TikFinity':'Direct'):'Not yet')):null,
+   row('Screen for the phones','Put this link into TikTok LIVE Studio once: Add source, Link. Size 1080 × 1920',h('span.mb',btn('Copy link',{class:'small',on:()=>tik.portrait?copy(tik.portrait,'Link copied'):tikAsk('TikTok screen')}),b('Look at it','TikTok screen'))),
+   on||tik.testing?h('div.tikbtns',...[['Battle','battle'],['Quiz','start quiz'],['Guess the word','start word game'],['Boss fight','start boss fight'],['Top gifters','show top gifters']].map(([t,c])=>b(t,c)),tik.game?b('Stop the game','stop the game','small danger'):null):null,
+   row('Come by herself','When LIVE Studio or TikFinity is open and your live begins',sw('Come by herself',tik.auto!==false,()=>tikAsk('TikTok auto '+(tik.auto===false?'on':'off')))),
+   row('Games by herself','Every 7 to 11 minutes, when at least three people are writing',sw('Games by herself',tik.games!==false,()=>tikAsk('TikTok games '+(tik.games===false?'on':'off')))),
+   row('Titles for active viewers','Maya gives them by herself. Or say: give Anna the title Queen of Roses',sw('Titles for active viewers',tik.titles!==false,()=>tikAsk('TikTok titles '+(tik.titles===false?'on':'off')))),
+   row('Recap of the last live',tik.recap?'':'Written after each live, in Data, TikTok recaps',tik.recap?null:b('Show it','TikTok recap')),tik.recap?h('pre.recap',str(tik.recap,6000)):null))};
+ link.on('tiktok',d=>{if(d&&typeof d==='object'){tik={...tik,...d};drawTik();drawGuard()}});drawTik();
+ const deskP=desk(link);link.on('performance',d=>saw('performance',d));
+ const P={home:()=>'',desk:()=>{deskP.open();return deskP.el},voice:()=>{if(link.online)studioSend();MayaVoice.start(voiceBox,voiceData(pages),voiceActions(link));return voiceBox},highlights:()=>{if(link.online)studioSend();MayaHighlights.start(highBox,highlightsData(pages),{...highlightsActions(link),copyTime:async t=>{try{await navigator.clipboard.writeText(t)}catch{}}});return highBox},performance:()=>{MayaPerformance.start(perfBox,performanceData(pages),{});return perfBox},memory:()=>{memShut();if(link.online)memSend({});return page('Memory','It stays on this PC. The health log is separate and is not shown here.',memBox)},studio:()=>page('Stream','You start and end the stream yourself. TikTok hosting does not need OBS.',checkBox,tikBox,sceneBox,(drawPrac(),pracBox)),care:()=>care.page(),settings:()=>page('Settings','Your preferences stay on this PC.',studioBox,
   card('Picture',{},row('Quality','High looks best. Low is for a busy PC.',choice('preset',[['low','Low'],['balanced','Balanced'],['high','High']],{label:'Quality'})),row('Lines of light','Fewer lines look calmer',slider('density',{label:'Lines of light',unit:' %'})),row('Save power while gaming','Uses almost nothing of the graphics card while you play',toggle('savegame','Save power while gaming')),row('Less movement','Slower and smaller waves',toggle('calm','Less movement'))),
-  card('Text',{},row('Text size','',slider('font',{min:85,max:140,unit:' %',label:'Text size'})),row('Stronger contrast','Brighter text and lines',toggle('bright','Stronger contrast')),row('Subtitles','Shows what she says',toggle('subs','Subtitles')),row('Times in the conversation','',toggle('stamps','Times in the conversation'))),
+  card('Text',{},row('Text size','',slider('font',{min:85,max:140,unit:' %',label:'Text size'})),row('Stronger contrast','Brighter text and lines',toggle('bright','Stronger contrast')),row('Subtitles','Shows what she says',toggle('subs','Subtitles')),row('Fold personal lines while I am live','Your talk is never hidden. Only a line that sounds personal waits for a click, in case you share this screen',toggle('fold','Fold personal lines while I am live')),row('Times in the conversation','',toggle('stamps','Times in the conversation'))),
   card('Classic window',{sub:'The window of Maya 3.1, with the visualizer, the tools, the armory and all other panels. They move over here one by one.'},row('Open it here','Only one of the two can be open at a time. The way back is at the bottom right.',btn('Open',{class:'small',on:()=>location.assign('/classic/')}))))}
  function box(){const W=innerWidth,H=innerHeight,z=+getComputedStyle(root).zoom||1,sd=(wide()?212:76)*z,home=store.get('page')==='home',tk=home&&store.get('talk')&&W>=760?(store.get('talkFull')?Math.min(860*z,W-sd-330*z):372*z):0,w=W-tk-sd;root.classList.toggle('tight',home?w<250*z:W-sd<860*z);return{mid:[(sd+w/2)/W,.56],size:[Math.min(w*.52,720*z),Math.min(H*.21,w*.24)],l:sd,w}}
  let pip=null;const stage=$('#stage')
  function place(now){if(pip)return;const p=box();spirit.place(p.mid,p.size,now||store.get('calm'));root.style.setProperty('--cx',(p.l+p.w/2)+'px');root.style.setProperty('--cw',Math.max(280,p.w-40)+'px');const off=store.get('page')!=='home';spirit.hidden=off;canvas.style.opacity=off?0:'';if(!off)spirit.kick()}
- let shown='home';store.on('page',p=>{if(!P[p])p='home';if(p==='settings'&&link.online)studioSend();if(p==='studio'&&link.online)link.send('streamSet',{look:true});if(shown==='care'&&p!=='care')care.left();if(shown==='memory'&&p!=='memory')memShut();shown=p;for(const b of side.querySelectorAll('.nav[data-k]')){const on=b.dataset.k===p;b.classList.toggle('on',on);on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')}root.dataset.page=p;scope(()=>clear(main).append(P[p]()));if(p!=='studio')talk.append(pracBox);main.scrollTop=0;place()})
+ let shown='home';store.on('page',p=>{if(!P[p])p='home';if(p==='settings'&&link.online)studioSend();if(p==='studio'&&link.online)link.send('streamSet',{look:true});if(shown==='care'&&p!=='care')care.left();if(shown==='desk'&&p!=='desk')deskP.left();if(shown==='memory'&&p!=='memory')memShut();shown=p;for(const b of side.querySelectorAll('.nav[data-k]')){const on=b.dataset.k===p;b.classList.toggle('on',on);on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')}root.dataset.page=p;scope(()=>clear(main).append(P[p]()));if(p!=='studio')talk.append(pracBox);main.scrollTop=0;place()})
  store.on('talk',v=>{root.classList.toggle('notalk',!v);$('.talkb',top).setAttribute('aria-pressed',v);place();if(v)end()});store.on('side',()=>place(),false);addEventListener('resize',()=>{fold();place(true)})
  function quality(){const p=gaming&&store.get('savegame')?'gaming':store.get('preset');if(p!==spirit.presetName)spirit.preset(p);root.classList.toggle('light',p==='low'||p==='gaming');spirit.density(store.get('density')/100)}for(const k of['preset','density','savegame'])store.on(k,quality)
  store.on('font',v=>{root.style.setProperty('--fs',v/100);root.style.zoom=v/100;place()});store.on('calm',v=>{root.classList.toggle('calm',v);spirit.calm(v)});store.on('bright',v=>root.classList.toggle('bright',v))

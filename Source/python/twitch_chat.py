@@ -17,7 +17,7 @@ HOST,PORT = 'irc.chat.twitch.tv',6697
 SILENT = 420                     # seconds without a single line, also no PING
 LONGEST = 60                     # seconds between two tries
 
-FROM_CHAT = ('chat','bits','redeem','sub','gift','raid','gone','superchat')
+FROM_CHAT = ('chat','bits','redeem','sub','gift','raid','gone','superchat','present')
 _LOOKS = str.maketrans('01345@$!|7','oieasasiit')
 # Letters of other alphabets that look like ours: Cyrillic, Greek, and a few that Unicode does not take apart
 _ALIKE = str.maketrans(dict(zip('\u0430\u0435\u043e\u0440\u0441\u0443\u0445\u0456\u0457\u0458\u0455\u043c\u0442\u043d\u043a\u0432\u0475\u051b\u0501\u04bb\u04cf\u0433\u044f\u0438\u043f\u03b1\u03b5\u03bf\u03c1\u03b9\u03bd\u03c5\u03c4\u03ba\u03b2\u03bc\u03b7\u03b3\u03c7\u03c3\u0131\u0269\u0280\u0274\u1d0f\u1d00\u1d07\u026a\u1d0d\u028f\u0299\u0251\u00f8\u0142\u0111','aeopcyxiijsmthkbvqdhlrrnnaeopivytkbmnyxoiirnoaeimybaold')))

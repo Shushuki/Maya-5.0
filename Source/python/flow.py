@@ -62,7 +62,8 @@ class Flow:
         gap = low+(high-low)*self.rng.betavariate(1.6,2.2)
         from Brain import mood
         cap = 40 if self.robin else LONGEST
-        return min(cap,gap*mood.pace()*(1+.7*self.dry)*(1.6 if self.rng.random()<.1 else 1))
+        import desk
+        return min(cap*max(1.,desk.calm()),gap*desk.calm()*mood.pace()*(1+.7*self.dry)*(1.6 if self.rng.random()<.1 else 1))
     # ---- after a line ----
     def after(self,kind,line,look,kind_=False):
         """She is saying this line. Decides now whether she goes on with the thought, so that the next piece can be prepared. True when she does.

@@ -349,7 +349,7 @@ async def _cohost(ch: str, read=None):
                     host.listen_in()             # what comes after her answer to Robin is prepared while she says it
                 if _CHAT_MUTED or stage.busy() not in ("", "talk"):
                     continue
-                host = host or director.Host(_CHAT_BUFFER, robin=True, titles=False if practice.now else None, room=lambda: _get_crowd_profile()["cooldown"]).begin(DATA / "show_subjects.json")
+                host = host or director.Host(_CHAT_BUFFER, robin=True, titles=False if practice.now or stage.showing() == "tiktok" else None, room=lambda: _get_crowd_profile()["cooldown"]).begin(DATA / "show_subjects.json")
                 try:
                     if out := await director.step(host):
                         _log(f"MAYA [{out[0]}]: {out[1]}")
@@ -770,7 +770,7 @@ def _show_command(want: str, said: str = ""):
         return "start_maya_vtuber", {"channel": "shadowghostytv"}
     elif SHOW_OFF.fullmatch(want) or BODY_OFF.fullmatch(want):
         running = stage.showing()
-        found = ("maya_twitch_live", "stop_twitch_live", {}) if running == "twitch" else ("maya_social_live", "stop_youtube_live", {}) if running == "youtube" else None
+        found = ("maya_twitch_live", "stop_twitch_live", {}) if running == "twitch" else ("maya_tiktok_host", "disconnect_tiktok", {}) if running == "tiktok" else ("maya_social_live", "stop_youtube_live", {}) if running == "youtube" else None
         if not found:
             return "stop_maya_vtuber", {}
     else:

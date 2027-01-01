@@ -59,6 +59,8 @@ def forget(user,sure=True):
             count += 1
         elif key in rows:
             left += 1
+    if uid(user).startswith('tt:') and (tiktok := stage.find('maya_tiktok_host')):
+        count += tiktok.forget(user,uid(user))
     if sure:
         suite,games,trainer = map(stage.find,('stream_suite','maya_games_and_highlights','maya_trainer'))
         for path,theirs in ((getattr(suite,'CHAT_MEMORIES_FILE',None),lambda r:str(r.get('user','')).lower()==name),(getattr(suite,'HIGHLIGHTS_FILE',None),lambda r:name+':' in str(r.get('note','')).lower()[:len(name)+30]),

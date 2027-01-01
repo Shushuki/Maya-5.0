@@ -53,7 +53,7 @@ def live():
 
 # ---- which show runs ----
 
-SHOWS = dict(cohost='the co-host',twitch='my own Twitch show',youtube='my YouTube show',practice='our practice')
+SHOWS = dict(cohost='the co-host',twitch='my own Twitch show',youtube='my YouTube show',tiktok='my TikTok show',practice='our practice')
 class _Show:
     def __init__(self,name):
         self.name,self.task,self.stop,self.since = name,None,None,time.monotonic()
@@ -333,13 +333,25 @@ def creeps(text):
     """Does it sound as if she watched somebody, or knew where they are? Then why it is wrong, or ''."""
     return 'do not say or joke that you see, watch, follow or keep notes about anybody, or know where they are' if CREEPY.search(' '.join(re.sub(r'[\u2018\u2019]',"'",TAG.sub(' ',str(text))).split())) else ''
 
-def wrong(text):
+_ROBIN = re.compile(r"\b(?:robin|shadow(?:ghost\w*)?|(?:my|the|our) (?:creator|owner|human|boss|streamer))\b",re.I)
+_LIFE = re.compile(r"\b(?:sad|lonely|cried|crying|heart ?br\w*|break-?up|broken up|dumped|struggl\w+|mental health|not (?:doing|feeling) (?:well|okay|ok|great)|(?:had|has|having) a (?:hard|rough|bad|difficult) (?:time|day|week|month|year))\b",re.I)
+# Where Robin is and what they do there. She does not know it, so it is a guess, and a right guess would be worse
+_WHERE = re.compile(r"\b(?:robin|(?:my|the|our) (?:creator|owner|human|boss|streamer))(?:'s| is| was| went| has gone| left| sits?| sleeps?| eats?| lives?| stays?| must be| might be| may be| could be| will be| just)\b[^.!?]*\b(?:rooms?|kitchen|bed|bedroom|home|house|apartment|flat|outside|bathroom|toilet|shower\w*|stores?|shop|shops|supermarket|street|city|town|upstairs|downstairs|office|work|school|sofa|couch|garage|garden|balcony|gym|hospital|doctor\w*|neighbou?rs?|eating|eats|cooking|sleeping|sleeps|asleep|napping|fridge|getting food|next door|nearby|around the corner)\b",re.I)
+def tells(text):
+    """Does this line tell strangers something personal about Robin? Only Robin decides that, so a viewer can never bring it out of her."""
+    import discreet
+    text = re.sub(r'[\u2018\u2019]',"'",TAG.sub(' ',str(text)))
+    if _WHERE.search(text) and not discreet.alone():
+        return 'never say or guess where Robin is, or what they do there. You may only say that Robin is here or takes a break'
+    return 'what Robin told you about their life, health, love or feelings is for Robin alone. Say nothing about it, also not that there is something' if _ROBIN.search(text) and (_LIFE.search(text) or discreet.CLEAR.search(text)) and not discreet.alone() else ''
+
+def wrong(text,asked=False):
     """Why she may never say this to viewers, decided without the brain, or ''. In words for her, so that the second idea is a better one."""
-    return begs(text) or creeps(text) or ('do not name a country, a town, a currency or anything that tells where Robin or this PC is' if hints(text) else '')
+    return begs(text) or creeps(text) or ('' if asked else tells(text)) or ('do not name a country, a town, a currency or anything that tells where Robin or this PC is' if hints(text) else '')
 
 async def check(text,go_on=None):
     """Both checks: True, False, or None when the brain did not answer. None is no yes."""
-    return False if wrong(text) or await asyncio.to_thread(bad,text) else await judge(text,go_on)
+    return False if wrong(text,go_on is ASKED) or await asyncio.to_thread(bad,text) else await judge(text,go_on)
 
 _fine = {}                       # what got a yes, and until when it counts, so nothing is checked twice in a row
 def _key(text):
@@ -468,6 +480,9 @@ def busy(asked=False):
     small,now = find('small_talk'),time.monotonic()
     if speech_gate.now or small and small.talking():
         return 'speaking'
+    import desk
+    if desk.holding() and not asked:
+        return 'busy'            # Robin said something while she spoke. That comes first
     for look in ('presence','teach_mode','gcal','eyes','tasks'):
         mod = sys.modules.get(look)
         try:
@@ -545,6 +560,14 @@ async def say(line,mood='',gesture='',header='',said='',titles=False,client=None
         return 'nothing'
     if hushed():
         return 'stopped'
+    if not asked:                            # manual mode: Robin reads it before anybody hears it
+        import desk
+        new,why = await desk.look_first(shown,to,must)
+        if not new:
+            return 'filtered' if why=='again' else 'late' if why=='late' else 'nothing'
+        if new!=shown:
+            text = tidy(new)
+            shown,said,own = ' '.join(TAG.sub(' ',text).split()),'',False      # other words, so they are checked again
     said = said or (text if TAG.search(text) else EXTRA.get(mood,'')+text)
     rank = events.kind.get() or ('question' if asked else 'viewer' if must or to not in ('chat','') else 'plan')
     async with _mouth().turn(rank):
