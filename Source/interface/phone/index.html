@@ -1,0 +1,138 @@
+﻿<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#040b12"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Maya">
+<title>Maya</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/phone.css"></head>
+<body>
+<header><b class="mark">M</b><strong>Maya</strong><span id="link">Connecting</span><button id="sound" class="on" aria-pressed="true">Voice on</button></header>
+<main id="pair" hidden><h1>Pair this phone</h1><p>On the PC, click <b>Phone</b> at the top of the Maya page, then <b>Pair a phone</b>. Scan the square, or type the code here.</p>
+<form id="pairForm"><input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="9" placeholder="ABCD EFGH" aria-label="Code from the PC"><button>Pair</button></form><p id="pairError" role="alert"></p></main>
+<main id="talk" hidden>
+<div class="core"><canvas role="img" aria-label="Maya"></canvas><div id="state" role="status">Standing by</div></div>
+<div id="chat" role="log"></div>
+<div id="ask" hidden><button data-say="Yes">Yes</button><button data-say="No">No</button></div>
+<form id="bar"><label class="icon" title="Take a picture"><input type="file" id="photo" accept="image/*" capture="environment"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><i class="sr">Take a picture</i></label>
+<input id="text" autocomplete="off" enterkeyhint="send" maxlength="2000" placeholder="Ask Maya" aria-label="Message">
+<button type="button" id="mic" class="icon" aria-label="Talk"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></button><button id="send" class="icon" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M5 12h13M12 5l7 7-7 7"/></svg></button></form>
+<button id="stop" hidden>Stop</button>
+</main>
+<dialog><h2 id="what"></h2><pre></pre><p>Only allow what you asked for.</p><button id="deny">Decline</button><button id="allow">Allow once</button></dialog>
+<audio id="player"></audio>
+<script src="/phone.js"></script>
+<style id="jarvis-scifi-css">
+.jarvis-holo-win {
+  background: linear-gradient(155deg, rgba(6, 15, 30, 0.90) 0%, rgba(4, 9, 20, 0.96) 100%) !important;
+  border: 2px solid #00d2ff !important;
+  box-shadow:
+    0 22px 60px rgba(0, 0, 0, 0.88),
+    0 0 36px rgba(0, 210, 255, 0.55),
+    inset 0 0 28px rgba(0, 210, 255, 0.18) !important;
+  border-radius: 16px !important;
+  animation: jarvisHoloUnfold 0.36s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
+}
+.jarvis-holo-win::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 8%; right: 8%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #00d2ff, #ffc300, #00d2ff, transparent);
+  box-shadow: 0 0 16px #00d2ff;
+  pointer-events: none;
+  z-index: 9999;
+}
+.jarvis-holo-win::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 3px,
+    rgba(0, 210, 255, 0.05) 4px
+  );
+  border-radius: 16px;
+  pointer-events: none;
+  z-index: 9998;
+}
+@keyframes jarvisHoloUnfold {
+  0% { opacity: 0; transform: scale(0.90); filter: brightness(1.9) drop-shadow(0 0 30px #00d2ff); }
+  100% { opacity: 1; transform: scale(1); filter: brightness(1); }
+}
+</style>
+<script id="jarvis-scifi-fx">
+(() => {
+  let ctx = null;
+  function audioCtx() {
+    if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+    if (ctx.state === "suspended") ctx.resume();
+    return ctx;
+  }
+
+  function playHoloMaterialize() {
+    try {
+      const ac = audioCtx();
+      const now = ac.currentTime;
+      const sub = ac.createOscillator();
+      const subGain = ac.createGain();
+      sub.type = "sine";
+      sub.frequency.setValueAtTime(145, now);
+      sub.frequency.exponentialRampToValueAtTime(52, now + 0.24);
+      subGain.gain.setValueAtTime(0.24, now);
+      subGain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+      sub.connect(subGain);
+      subGain.connect(ac.destination);
+      sub.start(now);
+      sub.stop(now + 0.27);
+
+      const o1 = ac.createOscillator();
+      const o2 = ac.createOscillator();
+      const g = ac.createGain();
+      o1.type = "sine";
+      o2.type = "triangle";
+      o1.frequency.setValueAtTime(440, now + 0.03);
+      o1.frequency.exponentialRampToValueAtTime(1120, now + 0.25);
+      o2.frequency.setValueAtTime(660, now + 0.03);
+      o2.frequency.exponentialRampToValueAtTime(1680, now + 0.27);
+      g.gain.setValueAtTime(0.001, now + 0.03);
+      g.gain.linearRampToValueAtTime(0.20, now + 0.07);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+      o1.connect(g);
+      o2.connect(g);
+      g.connect(ac.destination);
+      o1.start(now + 0.03);
+      o2.start(now + 0.03);
+      o1.stop(now + 0.37);
+      o2.stop(now + 0.37);
+    } catch (e) {}
+  }
+
+  const seen = new WeakSet();
+  function scanWindows(allowSound) {
+    let play = false;
+    document.querySelectorAll("div").forEach(el => {
+      if (el.id === "jarvis-holo-ring" || el.offsetParent === null) return;
+      const st = window.getComputedStyle(el);
+      const r = el.getBoundingClientRect();
+      if ((st.position === "fixed" || st.position === "absolute") && r.width >= 240 && r.width <= 1100 && r.height >= 160 && r.height <= 950) {
+        if (!seen.has(el)) {
+          seen.add(el);
+          el.classList.add("jarvis-holo-win");
+          play = true;
+        }
+      }
+    });
+    if (play && allowSound) playHoloMaterialize();
+  }
+
+  function start() {
+    ["click", "keydown"].forEach(ev => window.addEventListener(ev, () => audioCtx(), { once: true }));
+    scanWindows(false);
+    setInterval(() => scanWindows(true), 250);
+  }
+
+  if (document.body) start();
+  else window.addEventListener("DOMContentLoaded", start);
+})();
+</script>
+</body></html>
+
+

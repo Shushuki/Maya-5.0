@@ -1,0 +1,1807 @@
+{
+  "kind": "trivia",
+  "title": "Maya better chat trivia",
+  "note": "Each question has four answers, one right answer, one explanation sentence, a difficulty, a subject, and the web address of a source that was opened while this list was made.",
+  "questions": [
+    {
+      "id": "u001",
+      "question": "What unusual shape do wombat droppings have?",
+      "answers": [
+        "Cube-shaped",
+        "Star-shaped",
+        "Perfectly round",
+        "Pyramid-shaped"
+      ],
+      "correct": "Cube-shaped",
+      "explanation": "Wombats leave cube-shaped droppings that are less likely to roll away.",
+      "difficulty": "easy",
+      "subject": "nature",
+      "source": "https://en.wikipedia.org/wiki/Wombat"
+    },
+    {
+      "id": "u002",
+      "question": "What do resting sea otters wrap around themselves so they do not drift away?",
+      "answers": [
+        "Kelp",
+        "Seaweed nets they weave",
+        "Floating logs they bite",
+        "Their own tails"
+      ],
+      "correct": "Kelp",
+      "explanation": "Sea otters may wrap themselves in kelp so they do not drift while resting.",
+      "difficulty": "easy",
+      "subject": "nature",
+      "source": "https://en.wikipedia.org/wiki/Sea_otter"
+    },
+    {
+      "id": "u003",
+      "question": "Where does a flamingo's pink colour come from?",
+      "answers": [
+        "Carotenoids in its food",
+        "Pink mud on the feathers",
+        "A dye made in the beak",
+        "Sunburn on pale skin"
+      ],
+      "correct": "Carotenoids in its food",
+      "explanation": "The pink colour of flamingos comes from carotenoids in the plankton they eat.",
+      "difficulty": "medium",
+      "subject": "nature",
+      "source": "https://en.wikipedia.org/wiki/Flamingo"
+    },
+    {
+      "id": "u004",
+      "question": "Besides the punch itself, what extra force can a mantis shrimp make in the water?",
+      "answers": [
+        "Collapsing cavitation bubbles",
+        "A jet of ink",
+        "A burst of venom",
+        "A magnetic pulse"
+      ],
+      "correct": "Collapsing cavitation bubbles",
+      "explanation": "A mantis shrimp punch can make cavitation bubbles whose collapse hits the prey as well.",
+      "difficulty": "hard",
+      "subject": "nature",
+      "source": "https://en.wikipedia.org/wiki/Mantis_shrimp"
+    },
+    {
+      "id": "u005",
+      "question": "What can the immortal jellyfish do after it has already grown up?",
+      "answers": [
+        "Turn back into a polyp",
+        "Split into two adults",
+        "Live only on land",
+        "Grow a shell"
+      ],
+      "correct": "Turn back into a polyp",
+      "explanation": "Turritopsis dohrnii can revert from a mature jellyfish back to a polyp.",
+      "difficulty": "medium",
+      "subject": "nature",
+      "source": "https://en.wikipedia.org/wiki/Turritopsis_dohrnii"
+    },
+    {
+      "id": "u006",
+      "question": "What harsh place have tardigrades survived exposure to?",
+      "answers": [
+        "Outer space",
+        "The inside of a volcano vent only",
+        "Boiling oil for a week",
+        "The core of a glacier forever"
+      ],
+      "correct": "Outer space",
+      "explanation": "Tardigrades have survived exposure to outer space.",
+      "difficulty": "medium",
+      "subject": "nature",
+      "source": "https://en.wikipedia.org/wiki/Tardigrade"
+    },
+    {
+      "id": "u007",
+      "question": "What can an axolotl grow back after losing it?",
+      "answers": [
+        "A limb",
+        "Only a lost tooth",
+        "A second head",
+        "Its whole skeleton at once"
+      ],
+      "correct": "A limb",
+      "explanation": "Axolotls can regenerate body parts, including limbs.",
+      "difficulty": "easy",
+      "subject": "nature",
+      "source": "https://en.wikipedia.org/wiki/Axolotl"
+    },
+    {
+      "id": "u008",
+      "question": "What does a male platypus have on each hind foot?",
+      "answers": [
+        "A venomous spur",
+        "A second thumb for climbing",
+        "A salt gland",
+        "A suction cup"
+      ],
+      "correct": "A venomous spur",
+      "explanation": "A male platypus has a spur on each hind foot that delivers venom.",
+      "difficulty": "medium",
+      "subject": "nature",
+      "source": "https://en.wikipedia.org/wiki/Platypus"
+    },
+    {
+      "id": "u009",
+      "question": "How many fleshy appendages sit on a star-nosed mole's nose?",
+      "answers": [
+        "22",
+        "8",
+        "12",
+        "36"
+      ],
+      "correct": "22",
+      "explanation": "A star-nosed mole has 22 fleshy appendages on its nose.",
+      "difficulty": "medium",
+      "subject": "nature",
+      "source": "https://en.wikipedia.org/wiki/Star-nosed_mole"
+    },
+    {
+      "id": "u010",
+      "question": "How does an aye-aye find grubs hidden inside a tree?",
+      "answers": [
+        "It taps the wood and listens",
+        "It smells sugar in the bark",
+        "It waits for the grubs to sing",
+        "It shines light from its eyes"
+      ],
+      "correct": "It taps the wood and listens",
+      "explanation": "An aye-aye taps on trees and listens for hollows that may hold grubs.",
+      "difficulty": "medium",
+      "subject": "nature",
+      "source": "https://en.wikipedia.org/wiki/Aye-aye"
+    },
+    {
+      "id": "u011",
+      "question": "What is the coconut crab among living animals that walk on land with jointed legs?",
+      "answers": [
+        "The largest land arthropod",
+        "The fastest land crab",
+        "The only crab that can fly",
+        "The smallest hermit crab"
+      ],
+      "correct": "The largest land arthropod",
+      "explanation": "The coconut crab is the largest living terrestrial arthropod.",
+      "difficulty": "medium",
+      "subject": "nature",
+      "source": "https://en.wikipedia.org/wiki/Coconut_crab"
+    },
+    {
+      "id": "u012",
+      "question": "What is unusual about the kakapo among parrots?",
+      "answers": [
+        "It cannot fly",
+        "It lives only in the sea",
+        "It has no feathers",
+        "It hunts fish at night"
+      ],
+      "correct": "It cannot fly",
+      "explanation": "The kakapo is the world's only flightless parrot.",
+      "difficulty": "easy",
+      "subject": "nature",
+      "source": "https://en.wikipedia.org/wiki/K%C4%81k%C4%81p%C5%8D"
+    },
+    {
+      "id": "u013",
+      "question": "What is a narwhal's long tusk, really?",
+      "answers": [
+        "A tooth",
+        "A horn of bone",
+        "A hardened whisker",
+        "A piece of coral"
+      ],
+      "correct": "A tooth",
+      "explanation": "A narwhal tusk is a protruding left canine tooth.",
+      "difficulty": "easy",
+      "subject": "nature",
+      "source": "https://en.wikipedia.org/wiki/Narwhal"
+    },
+    {
+      "id": "u014",
+      "question": "Which taste can cats not detect?",
+      "answers": [
+        "Sweet",
+        "Sour",
+        "Bitter",
+        "Salty"
+      ],
+      "correct": "Sweet",
+      "explanation": "Cats have a taste-receptor change that leaves them unable to taste sweetness.",
+      "difficulty": "easy",
+      "subject": "nature",
+      "source": "https://en.wikipedia.org/wiki/Cat"
+    },
+    {
+      "id": "u015",
+      "question": "How does an archerfish knock insects off leaves above the water?",
+      "answers": [
+        "It spits jets of water",
+        "It jumps and bites them",
+        "It blows bubbles of poison",
+        "It flicks sand with its tail"
+      ],
+      "correct": "It spits jets of water",
+      "explanation": "Archerfish shoot down prey with jets of water spit from their mouths.",
+      "difficulty": "easy",
+      "subject": "nature",
+      "source": "https://en.wikipedia.org/wiki/Archerfish"
+    },
+    {
+      "id": "u016",
+      "question": "What does a pistol shrimp use to stun prey?",
+      "answers": [
+        "A snapping claw",
+        "A cloud of ink",
+        "Electric shocks from its tail",
+        "A venomous bite only"
+      ],
+      "correct": "A snapping claw",
+      "explanation": "A pistol shrimp has an enlarged claw whose snap can stun prey.",
+      "difficulty": "medium",
+      "subject": "nature",
+      "source": "https://en.wikipedia.org/wiki/Alpheidae"
+    },
+    {
+      "id": "u017",
+      "question": "Besides camouflage, what most often drives a chameleon to change colour?",
+      "answers": [
+        "Social signals and temperature",
+        "Hunger for fruit only",
+        "The phase of the moon",
+        "The colour of nearby flowers only"
+      ],
+      "correct": "Social signals and temperature",
+      "explanation": "Chameleon colour change is used in camouflage, but most commonly in social signalling and reactions to temperature.",
+      "difficulty": "hard",
+      "subject": "nature",
+      "source": "https://en.wikipedia.org/wiki/Chameleon"
+    },
+    {
+      "id": "u018",
+      "question": "Despite its name, what kind of fish is an electric eel?",
+      "answers": [
+        "A knifefish",
+        "A true eel",
+        "A catfish",
+        "A lamprey"
+      ],
+      "correct": "A knifefish",
+      "explanation": "Electric eels are not true eels; they belong to the knifefish order.",
+      "difficulty": "medium",
+      "subject": "nature",
+      "source": "https://en.wikipedia.org/wiki/Electric_eel"
+    },
+    {
+      "id": "u019",
+      "question": "What can a sea cucumber do with some of its insides when threatened?",
+      "answers": [
+        "Push them out and grow them back",
+        "Turn them into ink",
+        "Hide them in a borrowed shell",
+        "Freeze them solid"
+      ],
+      "correct": "Push them out and grow them back",
+      "explanation": "A sea cucumber can expel internal tubules and later grow replacements.",
+      "difficulty": "hard",
+      "subject": "nature",
+      "source": "https://en.wikipedia.org/wiki/Sea_cucumber"
+    },
+    {
+      "id": "u020",
+      "question": "How heavy can a kiwi egg be compared with the mother bird?",
+      "answers": [
+        "Up to 20 percent of her weight",
+        "About 2 percent of her weight",
+        "Half her weight",
+        "The same as her weight"
+      ],
+      "correct": "Up to 20 percent of her weight",
+      "explanation": "Kiwi eggs can be up to 20 percent of the female's weight.",
+      "difficulty": "medium",
+      "subject": "nature",
+      "source": "https://en.wikipedia.org/wiki/Kiwi_%28bird%29"
+    },
+    {
+      "id": "u021",
+      "question": "What hot defence does a bombardier beetle spray at an attacker?",
+      "answers": [
+        "A near-boiling chemical spray",
+        "A cloud of dry ice",
+        "Sticky tree sap",
+        "A jet of boiling water from a pond"
+      ],
+      "correct": "A near-boiling chemical spray",
+      "explanation": "A bombardier beetle ejects a hot chemical spray brought near the boiling point of water.",
+      "difficulty": "medium",
+      "subject": "nature",
+      "source": "https://en.wikipedia.org/wiki/Bombardier_beetle"
+    },
+    {
+      "id": "u022",
+      "question": "What does a Komodo dragon put into a bite, besides the slash of its teeth?",
+      "answers": [
+        "Venom",
+        "Only mud",
+        "Electric shock",
+        "A sleeping pollen"
+      ],
+      "correct": "Venom",
+      "explanation": "A Komodo dragon bite includes neurotoxic venom and anticoagulant saliva.",
+      "difficulty": "medium",
+      "subject": "nature",
+      "source": "https://en.wikipedia.org/wiki/Komodo_dragon"
+    },
+    {
+      "id": "u023",
+      "question": "Which seahorse parent carries the eggs in a pouch?",
+      "answers": [
+        "The male",
+        "The female",
+        "Both parents take turns each day",
+        "Neither, the eggs float free"
+      ],
+      "correct": "The male",
+      "explanation": "The male seahorse has a brood pouch and carries the eggs.",
+      "difficulty": "easy",
+      "subject": "nature",
+      "source": "https://en.wikipedia.org/wiki/Seahorse"
+    },
+    {
+      "id": "u024",
+      "question": "What does a jellyfish lack, even though it can still sense and move?",
+      "answers": [
+        "A true brain",
+        "Any nerves at all",
+        "A mouth",
+        "Muscles"
+      ],
+      "correct": "A true brain",
+      "explanation": "Jellyfish lack a true brain and use a ring nervous system instead.",
+      "difficulty": "easy",
+      "subject": "nature",
+      "source": "https://en.wikipedia.org/wiki/Jellyfish"
+    },
+    {
+      "id": "u025",
+      "question": "Where did fortune cookies most likely come from?",
+      "answers": [
+        "Cookies made by Japanese immigrants in America",
+        "Imperial kitchens in Beijing",
+        "A bakery in Naples",
+        "Temple gifts from Kyoto only"
+      ],
+      "correct": "Cookies made by Japanese immigrants in America",
+      "explanation": "Fortune cookies most likely came from cookies made by Japanese immigrants to the United States.",
+      "difficulty": "medium",
+      "subject": "food",
+      "source": "https://en.wikipedia.org/wiki/Fortune_cookie"
+    },
+    {
+      "id": "u026",
+      "question": "Why did Britain spread the wartime story that carrots help you see in the dark?",
+      "answers": [
+        "To hide the use of radar",
+        "To sell extra carrots to pilots",
+        "To copy a French navy rule",
+        "To explain a new kind of night lamp"
+      ],
+      "correct": "To hide the use of radar",
+      "explanation": "The carrot night-vision story was wartime propaganda that hid Britain's use of radar.",
+      "difficulty": "medium",
+      "subject": "food",
+      "source": "https://en.wikipedia.org/wiki/Carrot"
+    },
+    {
+      "id": "u027",
+      "question": "What does searing meat actually do to the juices, despite the old kitchen saying?",
+      "answers": [
+        "It lets more moisture escape",
+        "It locks every drop inside",
+        "It turns the juices into fat",
+        "It pulls juices in from the pan"
+      ],
+      "correct": "It lets more moisture escape",
+      "explanation": "Searing causes a greater loss of moisture than cooking to the same inside temperature without searing.",
+      "difficulty": "medium",
+      "subject": "food",
+      "source": "https://en.wikipedia.org/wiki/Searing"
+    },
+    {
+      "id": "u028",
+      "question": "What is Marmite mainly made from?",
+      "answers": [
+        "Yeast extract",
+        "Mashed olives",
+        "Burnt sugar",
+        "Fish sauce"
+      ],
+      "correct": "Yeast extract",
+      "explanation": "Marmite is a British spread based on yeast extract.",
+      "difficulty": "easy",
+      "subject": "food",
+      "source": "https://en.wikipedia.org/wiki/Marmite"
+    },
+    {
+      "id": "u029",
+      "question": "Which older pastry inspired the shape of the croissant?",
+      "answers": [
+        "The Austrian kipferl",
+        "The English crumpet",
+        "The Italian cannoli",
+        "The Spanish churro"
+      ],
+      "correct": "The Austrian kipferl",
+      "explanation": "The croissant is inspired by the shape of the Austrian kipferl.",
+      "difficulty": "medium",
+      "subject": "food",
+      "source": "https://en.wikipedia.org/wiki/Croissant"
+    },
+    {
+      "id": "u030",
+      "question": "Where was Caesar salad created?",
+      "answers": [
+        "Tijuana, Mexico",
+        "Rome, Italy",
+        "Los Angeles, United States",
+        "Montreal, Canada"
+      ],
+      "correct": "Tijuana, Mexico",
+      "explanation": "Caesar salad was created by Caesar Cardini at his restaurant in Tijuana.",
+      "difficulty": "medium",
+      "subject": "food",
+      "source": "https://en.wikipedia.org/wiki/Caesar_salad"
+    },
+    {
+      "id": "u031",
+      "question": "What does the French fries article say about where the dish began?",
+      "answers": [
+        "The origin is disputed",
+        "It began only in Paris",
+        "It began only in Idaho",
+        "It began only in ancient Rome"
+      ],
+      "correct": "The origin is disputed",
+      "explanation": "French fries are described as a fried potato dish of disputed origin.",
+      "difficulty": "easy",
+      "subject": "food",
+      "source": "https://en.wikipedia.org/wiki/French_fries"
+    },
+    {
+      "id": "u032",
+      "question": "Where is chicken tikka masala thought to have been created?",
+      "answers": [
+        "Britain",
+        "India only",
+        "Portugal",
+        "Turkey"
+      ],
+      "correct": "Britain",
+      "explanation": "Chicken tikka masala is thought to have been created in Britain.",
+      "difficulty": "medium",
+      "subject": "food",
+      "source": "https://en.wikipedia.org/wiki/Chicken_tikka_masala"
+    },
+    {
+      "id": "u033",
+      "question": "Botanically, what is a strawberry?",
+      "answers": [
+        "Not a true berry",
+        "A true berry like a tomato",
+        "A citrus fruit",
+        "A kind of nut"
+      ],
+      "correct": "Not a true berry",
+      "explanation": "A strawberry is not a berry, but an aggregate accessory fruit.",
+      "difficulty": "medium",
+      "subject": "food",
+      "source": "https://en.wikipedia.org/wiki/Strawberry"
+    },
+    {
+      "id": "u034",
+      "question": "Outside Japan, what is the green paste sold as wasabi often made from?",
+      "answers": [
+        "Horseradish and mustard",
+        "Mashed peas only",
+        "Green tea powder only",
+        "Avocado and lime"
+      ],
+      "correct": "Horseradish and mustard",
+      "explanation": "A common wasabi substitute is a mix of horseradish, mustard, starch, and green colouring.",
+      "difficulty": "medium",
+      "subject": "food",
+      "source": "https://en.wikipedia.org/wiki/Wasabi"
+    },
+    {
+      "id": "u035",
+      "question": "What does white chocolate lack that dark chocolate has?",
+      "answers": [
+        "Cocoa solids",
+        "Sugar",
+        "Milk solids",
+        "Cocoa butter"
+      ],
+      "correct": "Cocoa solids",
+      "explanation": "White chocolate is made from cocoa butter, sugar, and milk, and it does not contain cocoa powder.",
+      "difficulty": "medium",
+      "subject": "food",
+      "source": "https://en.wikipedia.org/wiki/White_chocolate"
+    },
+    {
+      "id": "u036",
+      "question": "What did the ancestor of the word ketchup mean?",
+      "answers": [
+        "Brine of pickled fish",
+        "Tomato paste from Naples",
+        "Sweet vinegar from apples",
+        "Hot chili oil"
+      ],
+      "correct": "Brine of pickled fish",
+      "explanation": "The word ketchup comes from a name for the brine of pickled fish or shellfish.",
+      "difficulty": "hard",
+      "subject": "food",
+      "source": "https://en.wikipedia.org/wiki/Ketchup"
+    },
+    {
+      "id": "u037",
+      "question": "Where was Hawaiian pizza invented?",
+      "answers": [
+        "Canada",
+        "Hawaii",
+        "Italy",
+        "Australia"
+      ],
+      "correct": "Canada",
+      "explanation": "Hawaiian pizza was invented in Canada by Sam Panopoulos.",
+      "difficulty": "easy",
+      "subject": "food",
+      "source": "https://en.wikipedia.org/wiki/Hawaiian_pizza"
+    },
+    {
+      "id": "u038",
+      "question": "What do historians now say about the George Crum potato-chip story?",
+      "answers": [
+        "It is untrue",
+        "It is the only proven origin",
+        "It happened in Ireland",
+        "It was filmed in 1853"
+      ],
+      "correct": "It is untrue",
+      "explanation": "The popular George Crum story about inventing potato chips is known to be untrue.",
+      "difficulty": "medium",
+      "subject": "food",
+      "source": "https://en.wikipedia.org/wiki/Potato_chips"
+    },
+    {
+      "id": "u039",
+      "question": "Which world's fair is often linked with a famous ice cream cone story?",
+      "answers": [
+        "Saint Louis in 1904",
+        "Paris in 1889",
+        "Chicago in 1893",
+        "New York in 1939"
+      ],
+      "correct": "Saint Louis in 1904",
+      "explanation": "A well-known ice cream cone story is set at the Saint Louis World's Fair in 1904.",
+      "difficulty": "medium",
+      "subject": "food",
+      "source": "https://en.wikipedia.org/wiki/Ice_cream_cone"
+    },
+    {
+      "id": "u040",
+      "question": "Coca-Cola was first sold in which American city in 1886?",
+      "answers": [
+        "Atlanta",
+        "New York",
+        "Chicago",
+        "Philadelphia"
+      ],
+      "correct": "Atlanta",
+      "explanation": "Coca-Cola was first sold in Atlanta in 1886.",
+      "difficulty": "medium",
+      "subject": "food",
+      "source": "https://en.wikipedia.org/wiki/Coca-Cola"
+    },
+    {
+      "id": "u041",
+      "question": "What is true of a cashew shell and the raw seed inside?",
+      "answers": [
+        "They are toxic",
+        "They are sweeter than the nut",
+        "They are safe to eat raw",
+        "They taste like coconut"
+      ],
+      "correct": "They are toxic",
+      "explanation": "The cashew shell and raw seed are toxic, and the nut is eaten after it is shelled and heated.",
+      "difficulty": "medium",
+      "subject": "food",
+      "source": "https://en.wikipedia.org/wiki/Cashew"
+    },
+    {
+      "id": "u042",
+      "question": "Which animals can eat chili seeds without feeling the burn that mammals feel?",
+      "answers": [
+        "Birds",
+        "Cats",
+        "Cows",
+        "Mice"
+      ],
+      "correct": "Birds",
+      "explanation": "Bird taste receptors do not respond to capsaicin the way mammal receptors do.",
+      "difficulty": "medium",
+      "subject": "food",
+      "source": "https://en.wikipedia.org/wiki/Capsaicin"
+    },
+    {
+      "id": "u043",
+      "question": "Where did bubble tea begin?",
+      "answers": [
+        "Taiwan",
+        "Japan",
+        "Hong Kong",
+        "Singapore"
+      ],
+      "correct": "Taiwan",
+      "explanation": "Bubble tea originated in Taiwan in the 1980s.",
+      "difficulty": "easy",
+      "subject": "food",
+      "source": "https://en.wikipedia.org/wiki/Bubble_tea"
+    },
+    {
+      "id": "u044",
+      "question": "What older dish is linked to the history of sushi?",
+      "answers": [
+        "Narezushi, fish fermented in rice",
+        "Tempura from Portugal",
+        "Ramen from China only",
+        "Miso soup from Korea"
+      ],
+      "correct": "Narezushi, fish fermented in rice",
+      "explanation": "Narezushi, fish stored in fermented rice, is cited as an early influence on sushi.",
+      "difficulty": "hard",
+      "subject": "food",
+      "source": "https://en.wikipedia.org/wiki/Sushi"
+    },
+    {
+      "id": "u045",
+      "question": "What happens to bagel dough before it is baked?",
+      "answers": [
+        "It is boiled in water",
+        "It is frozen solid",
+        "It is smoked over wood",
+        "It is buried in salt"
+      ],
+      "correct": "It is boiled in water",
+      "explanation": "Bagel dough is briefly boiled in water and then baked.",
+      "difficulty": "easy",
+      "subject": "food",
+      "source": "https://en.wikipedia.org/wiki/Bagel"
+    },
+    {
+      "id": "u046",
+      "question": "Which two countries both claim the dessert pavlova?",
+      "answers": [
+        "Australia and New Zealand",
+        "France and Belgium",
+        "Austria and Hungary",
+        "Spain and Portugal"
+      ],
+      "correct": "Australia and New Zealand",
+      "explanation": "Pavlova originated in either Australia or New Zealand.",
+      "difficulty": "easy",
+      "subject": "food",
+      "source": "https://en.wikipedia.org/wiki/Pavlova"
+    },
+    {
+      "id": "u047",
+      "question": "Who are nachos named after?",
+      "answers": [
+        "Ignacio Anaya",
+        "A town called Nacho",
+        "A chili called nacho",
+        "A Spanish king"
+      ],
+      "correct": "Ignacio Anaya",
+      "explanation": "Nachos were created by and named after Ignacio Nacho Anaya.",
+      "difficulty": "medium",
+      "subject": "food",
+      "source": "https://en.wikipedia.org/wiki/Nachos"
+    },
+    {
+      "id": "u048",
+      "question": "Which bar is often named in the story of the first Buffalo wings?",
+      "answers": [
+        "The Anchor Bar in Buffalo",
+        "A dockside bar in Maine",
+        "A hotel bar in Chicago",
+        "A railway cafe in Ohio"
+      ],
+      "correct": "The Anchor Bar in Buffalo",
+      "explanation": "One origin story says Buffalo wings were first prepared in 1964 at the Anchor Bar in Buffalo.",
+      "difficulty": "medium",
+      "subject": "food",
+      "source": "https://en.wikipedia.org/wiki/Buffalo_wing"
+    },
+    {
+      "id": "u049",
+      "question": "Did Viking warriors really wear horned helmets?",
+      "answers": [
+        "No, that picture started in the 1800s",
+        "Yes, every warrior had them",
+        "Only kings wore them",
+        "Only on ships at night"
+      ],
+      "correct": "No, that picture started in the 1800s",
+      "explanation": "Horned helmets on Vikings are a modern association that began in the 1800s.",
+      "difficulty": "easy",
+      "subject": "history",
+      "source": "https://en.wikipedia.org/wiki/Horned_helmet"
+    },
+    {
+      "id": "u050",
+      "question": "How tall was Napoleon compared with men of his time?",
+      "answers": [
+        "About average",
+        "Far shorter than almost everyone",
+        "One of the tallest generals",
+        "Exactly five feet"
+      ],
+      "correct": "About average",
+      "explanation": "Napoleon was about 168 centimetres tall, which was average height.",
+      "difficulty": "easy",
+      "subject": "history",
+      "source": "https://en.wikipedia.org/wiki/Napoleon"
+    },
+    {
+      "id": "u051",
+      "question": "Can the Great Wall of China be seen from the Moon without a telescope?",
+      "answers": [
+        "No",
+        "Yes, it is the only human work visible there",
+        "Only at night",
+        "Only from the far side"
+      ],
+      "correct": "No",
+      "explanation": "The Great Wall cannot be seen by the unaided human eye from the Moon.",
+      "difficulty": "easy",
+      "subject": "history",
+      "source": "https://en.wikipedia.org/wiki/Great_Wall_of_China"
+    },
+    {
+      "id": "u052",
+      "question": "What did educated people in medieval Europe generally know about Earth's shape?",
+      "answers": [
+        "That Earth is round",
+        "That Earth is flat",
+        "That Earth is a cube",
+        "That Earth is hollow"
+      ],
+      "correct": "That Earth is round",
+      "explanation": "The idea that medieval scholars thought Earth was flat is a modern myth.",
+      "difficulty": "easy",
+      "subject": "history",
+      "source": "https://en.wikipedia.org/wiki/Myth_of_the_flat_Earth"
+    },
+    {
+      "id": "u053",
+      "question": "How early is there evidence of teaching at Oxford?",
+      "answers": [
+        "1096",
+        "1492",
+        "800",
+        "1215"
+      ],
+      "correct": "1096",
+      "explanation": "There is evidence of teaching at Oxford as early as 1096.",
+      "difficulty": "medium",
+      "subject": "history",
+      "source": "https://en.wikipedia.org/wiki/University_of_Oxford"
+    },
+    {
+      "id": "u054",
+      "question": "Which famous Egyptian monuments were already standing while some mammoths still lived?",
+      "answers": [
+        "The Great Pyramid and the Sphinx",
+        "The Colossus of Rhodes only",
+        "The Library of Alexandria only",
+        "Hadrian's Wall"
+      ],
+      "correct": "The Great Pyramid and the Sphinx",
+      "explanation": "Woolly mammoths survived after the Great Pyramid and Sphinx were built.",
+      "difficulty": "medium",
+      "subject": "history",
+      "source": "https://en.wikipedia.org/wiki/Woolly_mammoth"
+    },
+    {
+      "id": "u055",
+      "question": "What creature is in Grace Hopper's famous story about a computer fault?",
+      "answers": [
+        "A moth",
+        "A mouse",
+        "A beetle",
+        "A spider"
+      ],
+      "correct": "A moth",
+      "explanation": "Grace Hopper popularized a story about a moth found in an early computer.",
+      "difficulty": "easy",
+      "subject": "history",
+      "source": "https://en.wikipedia.org/wiki/Software_bug"
+    },
+    {
+      "id": "u056",
+      "question": "What crashed in the Dutch tulip mania in February 1637?",
+      "answers": [
+        "Tulip prices",
+        "A royal bank made of gold",
+        "The Amsterdam stock hall roof",
+        "A fleet of spice ships"
+      ],
+      "correct": "Tulip prices",
+      "explanation": "Tulip mania prices collapsed in February 1637.",
+      "difficulty": "medium",
+      "subject": "history",
+      "source": "https://en.wikipedia.org/wiki/Tulip_mania"
+    },
+    {
+      "id": "u057",
+      "question": "What object gave a 1325 war between Bologna and Modena its name?",
+      "answers": [
+        "A bucket",
+        "A golden goose",
+        "A stolen bell",
+        "A marble lion"
+      ],
+      "correct": "A bucket",
+      "explanation": "The War of the Bucket was fought in 1325 between Bologna and Modena.",
+      "difficulty": "medium",
+      "subject": "history",
+      "source": "https://en.wikipedia.org/wiki/War_of_the_Bucket"
+    },
+    {
+      "id": "u058",
+      "question": "What liquid flooded London streets in 1814 after a brewery vat burst?",
+      "answers": [
+        "Porter beer",
+        "Milk",
+        "Lamp oil",
+        "Molasses"
+      ],
+      "correct": "Porter beer",
+      "explanation": "The London Beer Flood began when a vat of fermenting porter burst.",
+      "difficulty": "medium",
+      "subject": "history",
+      "source": "https://en.wikipedia.org/wiki/London_Beer_Flood"
+    },
+    {
+      "id": "u059",
+      "question": "What were George Washington's false teeth not made of?",
+      "answers": [
+        "Wood",
+        "Ivory",
+        "Metal",
+        "Bone"
+      ],
+      "correct": "Wood",
+      "explanation": "Washington's false teeth were not made of wood, despite the common story.",
+      "difficulty": "easy",
+      "subject": "history",
+      "source": "https://en.wikipedia.org/wiki/George_Washington"
+    },
+    {
+      "id": "u060",
+      "question": "About how long did the Anglo-Zanzibar War last?",
+      "answers": [
+        "Between 38 and 45 minutes",
+        "Three days",
+        "Two weeks",
+        "One year"
+      ],
+      "correct": "Between 38 and 45 minutes",
+      "explanation": "The Anglo-Zanzibar War lasted between 38 and 45 minutes.",
+      "difficulty": "medium",
+      "subject": "history",
+      "source": "https://en.wikipedia.org/wiki/Anglo-Zanzibar_War"
+    },
+    {
+      "id": "u061",
+      "question": "Whose complaint helped give the Pastry War its name?",
+      "answers": [
+        "A French pastry cook",
+        "A Mexican chocolate maker",
+        "An Italian ice seller",
+        "A Spanish bread baker"
+      ],
+      "correct": "A French pastry cook",
+      "explanation": "The Pastry War is named in part for claims that included a pastry cook.",
+      "difficulty": "hard",
+      "subject": "history",
+      "source": "https://en.wikipedia.org/wiki/Pastry_War"
+    },
+    {
+      "id": "u062",
+      "question": "Which sport's World Cup qualifier gave a 1969 war its nickname?",
+      "answers": [
+        "Football",
+        "Cricket",
+        "Baseball",
+        "Rugby"
+      ],
+      "correct": "Football",
+      "explanation": "The Football War between El Salvador and Honduras took its nickname from a World Cup qualifier.",
+      "difficulty": "medium",
+      "subject": "history",
+      "source": "https://en.wikipedia.org/wiki/Football_War"
+    },
+    {
+      "id": "u063",
+      "question": "What did many people in Strasbourg do for weeks in 1518?",
+      "answers": [
+        "Dance",
+        "Sleep in the streets",
+        "Sing the same song",
+        "Walk in silence"
+      ],
+      "correct": "Dance",
+      "explanation": "In 1518, somewhere between 50 and 400 people in Strasbourg danced for weeks.",
+      "difficulty": "medium",
+      "subject": "history",
+      "source": "https://en.wikipedia.org/wiki/Dancing_plague_of_1518"
+    },
+    {
+      "id": "u064",
+      "question": "At what time did Levi Hutchins set his alarm clock to ring?",
+      "answers": [
+        "4 in the morning",
+        "Noon",
+        "6 in the evening",
+        "Midnight only"
+      ],
+      "correct": "4 in the morning",
+      "explanation": "Hutchins made an alarm clock that rang a bell at 4 in the morning.",
+      "difficulty": "medium",
+      "subject": "history",
+      "source": "https://en.wikipedia.org/wiki/Levi_Hutchins"
+    },
+    {
+      "id": "u065",
+      "question": "What did the Colosseum use to keep sun and rain off the crowd?",
+      "answers": [
+        "A retractable awning",
+        "A glass roof",
+        "Giant palm fans",
+        "A ring of fountains"
+      ],
+      "correct": "A retractable awning",
+      "explanation": "The Colosseum had a retractable awning called the velarium.",
+      "difficulty": "medium",
+      "subject": "history",
+      "source": "https://en.wikipedia.org/wiki/Colosseum"
+    },
+    {
+      "id": "u066",
+      "question": "What was the Eiffel Tower first meant to be?",
+      "answers": [
+        "A temporary structure",
+        "A permanent radio mast only",
+        "A water tower",
+        "A royal palace"
+      ],
+      "correct": "A temporary structure",
+      "explanation": "The Eiffel Tower was originally commissioned as a temporary structure for the 1889 exposition.",
+      "difficulty": "easy",
+      "subject": "history",
+      "source": "https://en.wikipedia.org/wiki/Eiffel_Tower"
+    },
+    {
+      "id": "u067",
+      "question": "What happened to officials in Prague in 1618 that gave English the word defenestrate?",
+      "answers": [
+        "They were thrown out of a window",
+        "They were locked in a tower",
+        "They were sent into exile by ship",
+        "They were made to walk barefoot"
+      ],
+      "correct": "They were thrown out of a window",
+      "explanation": "In 1618, officials in Prague were thrown out of a castle window.",
+      "difficulty": "medium",
+      "subject": "history",
+      "source": "https://en.wikipedia.org/wiki/Defenestrations_of_Prague"
+    },
+    {
+      "id": "u068",
+      "question": "Which birds did Australian soldiers try to stop with machine guns in 1932?",
+      "answers": [
+        "Emus",
+        "Cassowaries",
+        "Cockatoos",
+        "Wedge-tailed eagles"
+      ],
+      "correct": "Emus",
+      "explanation": "The Emu War was a 1932 army operation against emus damaging farmland.",
+      "difficulty": "easy",
+      "subject": "history",
+      "source": "https://en.wikipedia.org/wiki/Emu_War"
+    },
+    {
+      "id": "u069",
+      "question": "What sticky flood hit Boston's North End in 1919?",
+      "answers": [
+        "Molasses",
+        "Maple syrup",
+        "Beer",
+        "Crude oil"
+      ],
+      "correct": "Molasses",
+      "explanation": "The Great Molasses Flood happened in Boston in 1919 when a storage tank failed.",
+      "difficulty": "easy",
+      "subject": "history",
+      "source": "https://en.wikipedia.org/wiki/Great_Molasses_Flood"
+    },
+    {
+      "id": "u070",
+      "question": "What can Roman concrete do that helps old cracks close?",
+      "answers": [
+        "Self-repair the cracks",
+        "Melt and reset each winter",
+        "Grow moss that seals gaps",
+        "Turn into marble"
+      ],
+      "correct": "Self-repair the cracks",
+      "explanation": "Lime clasts in Roman concrete allowed it to self-repair cracks.",
+      "difficulty": "hard",
+      "subject": "history",
+      "source": "https://en.wikipedia.org/wiki/Roman_concrete"
+    },
+    {
+      "id": "u071",
+      "question": "Who wore heeled boots in the early story Wikipedia tells about high heels?",
+      "answers": [
+        "Persian cavalry",
+        "Venetian glassblowers",
+        "Egyptian priests",
+        "Roman senators"
+      ],
+      "correct": "Persian cavalry",
+      "explanation": "High heels spread from equestrian use, starting with Persian cavalry boots in the 10th century.",
+      "difficulty": "medium",
+      "subject": "history",
+      "source": "https://en.wikipedia.org/wiki/High-heeled_shoe"
+    },
+    {
+      "id": "u072",
+      "question": "What did Braveheart get wrong about Scottish dress in Wallace's time?",
+      "answers": [
+        "Kilts and belted plaids came later",
+        "Everyone wore Roman togas",
+        "Nobody wore wool",
+        "Only English soldiers wore tartan"
+      ],
+      "correct": "Kilts and belted plaids came later",
+      "explanation": "Belted plaids were not worn in Wallace's time and came later, in the 16th century.",
+      "difficulty": "medium",
+      "subject": "history",
+      "source": "https://en.wikipedia.org/wiki/Braveheart"
+    },
+    {
+      "id": "u073",
+      "question": "In Star Wars, what does a stormtrooper hit when troops break into the control room?",
+      "answers": [
+        "His head on the door frame",
+        "A hanging lamp",
+        "The ceiling hatch",
+        "A droid in the doorway"
+      ],
+      "correct": "His head on the door frame",
+      "explanation": "A stormtrooper hits his head on the door frame as the troops enter the control room.",
+      "difficulty": "easy",
+      "subject": "film",
+      "source": "https://www.moviemistakes.com/film1226"
+    },
+    {
+      "id": "u074",
+      "question": "In Gladiator, what modern object shows up in an overturned chariot?",
+      "answers": [
+        "A gas cylinder",
+        "A car battery",
+        "A plastic crate",
+        "A fire extinguisher"
+      ],
+      "correct": "A gas cylinder",
+      "explanation": "After a chariot turns over in the arena, a gas cylinder can be seen in the back.",
+      "difficulty": "medium",
+      "subject": "film",
+      "source": "https://www.moviemistakes.com/film541"
+    },
+    {
+      "id": "u075",
+      "question": "In Braveheart, what modern vehicle appears while horses charge?",
+      "answers": [
+        "A white car",
+        "A yellow bus",
+        "A red tractor",
+        "A blue van"
+      ],
+      "correct": "A white car",
+      "explanation": "A white car is visible at the left of the screen as the horses gallop.",
+      "difficulty": "easy",
+      "subject": "film",
+      "source": "https://www.moviemistakes.com/film207"
+    },
+    {
+      "id": "u076",
+      "question": "In The Wizard of Oz, what is Dorothy briefly wearing instead of ruby slippers?",
+      "answers": [
+        "Black shoes",
+        "Silver boots",
+        "Bare feet",
+        "Red socks"
+      ],
+      "correct": "Black shoes",
+      "explanation": "In one shot Dorothy is wearing black shoes, not her ruby slippers.",
+      "difficulty": "medium",
+      "subject": "film",
+      "source": "https://www.moviemistakes.com/film1418"
+    },
+    {
+      "id": "u077",
+      "question": "In Titanic, Jack says he went ice fishing on Lake Wissota, but what is odd about that lake?",
+      "answers": [
+        "It was filled with water only in 1918",
+        "It is in Canada, not Wisconsin",
+        "It never freezes",
+        "It did not exist until 1950"
+      ],
+      "correct": "It was filled with water only in 1918",
+      "explanation": "Lake Wissota was filled with water in 1918, after the Titanic story's 1912 setting.",
+      "difficulty": "hard",
+      "subject": "film",
+      "source": "https://www.moviemistakes.com/film1299"
+    },
+    {
+      "id": "u078",
+      "question": "In Jurassic Park, what keeps appearing and disappearing on the car during the T rex attack?",
+      "answers": [
+        "A goat's leg",
+        "A spare tire",
+        "A red flag",
+        "A child's shoe"
+      ],
+      "correct": "A goat's leg",
+      "explanation": "A goat's leg dropped on the car appears and disappears between shots.",
+      "difficulty": "medium",
+      "subject": "film",
+      "source": "https://www.moviemistakes.com/film690"
+    },
+    {
+      "id": "u079",
+      "question": "In Back to the Future, what is wrong with the guitar Marty plays in 1955?",
+      "answers": [
+        "That Gibson model came out later",
+        "It has no strings",
+        "It is a left-handed violin",
+        "It is a plastic toy"
+      ],
+      "correct": "That Gibson model came out later",
+      "explanation": "The Gibson ES345 debuted between 1957 and 1958, after the 1955 scene.",
+      "difficulty": "hard",
+      "subject": "film",
+      "source": "https://www.moviemistakes.com/film106"
+    },
+    {
+      "id": "u080",
+      "question": "In The Matrix, what can you see in Agent Smith's glasses while Neo is still in the chair?",
+      "answers": [
+        "Neo's reflection sitting down",
+        "A film crew",
+        "A second Smith",
+        "The red pill bottle"
+      ],
+      "correct": "Neo's reflection sitting down",
+      "explanation": "Smith's glasses show a reflection of Neo still sitting in the chair.",
+      "difficulty": "medium",
+      "subject": "film",
+      "source": "https://www.moviemistakes.com/film808"
+    },
+    {
+      "id": "u081",
+      "question": "In Fight Club, what happens to the bench used on a glass door?",
+      "answers": [
+        "It disappears in the next shot",
+        "It turns into a chair",
+        "It catches fire",
+        "It rolls into the street"
+      ],
+      "correct": "It disappears in the next shot",
+      "explanation": "After the glass door breaks, the bench used on it has disappeared.",
+      "difficulty": "medium",
+      "subject": "film",
+      "source": "https://www.moviemistakes.com/film473"
+    },
+    {
+      "id": "u082",
+      "question": "In The Fellowship of the Ring, what modern thing can be seen in the distance?",
+      "answers": [
+        "A car on a road",
+        "A plane trail only",
+        "A radio tower",
+        "A railway engine"
+      ],
+      "correct": "A car on a road",
+      "explanation": "A car can be seen traveling down a road in the distance.",
+      "difficulty": "medium",
+      "subject": "film",
+      "source": "https://www.moviemistakes.com/film1778"
+    },
+    {
+      "id": "u083",
+      "question": "In Harry Potter and the Philosopher's Stone, what crew item shows on Harry's broom?",
+      "answers": [
+        "The seat he sits on",
+        "A camera battery",
+        "A safety rope tag",
+        "A microphone pack"
+      ],
+      "correct": "The seat he sits on",
+      "explanation": "During the Quidditch match, the seat on Harry's broom is visible.",
+      "difficulty": "medium",
+      "subject": "film",
+      "source": "https://www.moviemistakes.com/film1654"
+    },
+    {
+      "id": "u084",
+      "question": "In Home Alone, what is under Kevin's toboggan as he flies off the porch?",
+      "answers": [
+        "Small wheels",
+        "Roller skates",
+        "A wooden sled runner only",
+        "Ice skates"
+      ],
+      "correct": "Small wheels",
+      "explanation": "Small wheels are mounted under the toboggan to help the jump.",
+      "difficulty": "medium",
+      "subject": "film",
+      "source": "https://www.moviemistakes.com/film621"
+    },
+    {
+      "id": "u085",
+      "question": "In The Dark Knight bank scene, what happens to the bus driver's body?",
+      "answers": [
+        "It is gone in a later shot",
+        "It sits up",
+        "It is moved onto the bus roof",
+        "It turns into a dummy on camera"
+      ],
+      "correct": "It is gone in a later shot",
+      "explanation": "The bus driver's body is visible, then gone after the Joker walks toward the bus.",
+      "difficulty": "medium",
+      "subject": "film",
+      "source": "https://www.moviemistakes.com/film6359"
+    },
+    {
+      "id": "u086",
+      "question": "In Die Hard, what happens to John McClane's shirt after he leaves the air duct?",
+      "answers": [
+        "It goes from white to green",
+        "It goes from blue to white",
+        "It loses both sleeves",
+        "It turns black with soot only on one side"
+      ],
+      "correct": "It goes from white to green",
+      "explanation": "After McClane climbs out of the air duct, his shirt goes from white to green.",
+      "difficulty": "easy",
+      "subject": "film",
+      "source": "https://www.moviemistakes.com/film361"
+    },
+    {
+      "id": "u087",
+      "question": "In Jaws, what is impossible about the shark tooth in Ben Gardner's boat?",
+      "answers": [
+        "The point faces up and the root is in the wood",
+        "The tooth is made of plastic",
+        "The tooth is from a whale",
+        "The tooth is painted gold"
+      ],
+      "correct": "The point faces up and the root is in the wood",
+      "explanation": "The tooth sits with its root in the wood and its point facing up, which could not happen that way.",
+      "difficulty": "hard",
+      "subject": "film",
+      "source": "https://www.moviemistakes.com/film670"
+    },
+    {
+      "id": "u088",
+      "question": "In Finding Nemo, what is odd about the dentist tank thermometer reading 82?",
+      "answers": [
+        "Australia uses Celsius, not Fahrenheit",
+        "The tank is boiling",
+        "The number is in Roman numerals",
+        "The thermometer is upside down"
+      ],
+      "correct": "Australia uses Celsius, not Fahrenheit",
+      "explanation": "The tank thermometer uses Fahrenheit, which is not the scale used in Australia.",
+      "difficulty": "medium",
+      "subject": "film",
+      "source": "https://www.moviemistakes.com/film3178"
+    },
+    {
+      "id": "u089",
+      "question": "In Frozen, what is wrong with Kristoff's guitar after he visits the merchant?",
+      "answers": [
+        "It has four strings but only three pegs",
+        "It has no neck",
+        "It is a violin",
+        "It has twelve strings"
+      ],
+      "correct": "It has four strings but only three pegs",
+      "explanation": "Kristoff's guitar has four strings but only three tuning pegs.",
+      "difficulty": "medium",
+      "subject": "film",
+      "source": "https://www.moviemistakes.com/film10082"
+    },
+    {
+      "id": "u090",
+      "question": "In The Godfather, a 1940s street scene shows an American flag with how many stars?",
+      "answers": [
+        "50",
+        "48",
+        "13",
+        "15"
+      ],
+      "correct": "50",
+      "explanation": "The flag has 50 stars, but the scene is set in the late 1940s when there were 48 states.",
+      "difficulty": "medium",
+      "subject": "film",
+      "source": "https://www.moviemistakes.com/film544"
+    },
+    {
+      "id": "u091",
+      "question": "In Psycho, what is wrong with the car while Marion is driving at night?",
+      "answers": [
+        "The gear lever is in park",
+        "The wheel is on the right",
+        "The lights are off",
+        "The roof is open"
+      ],
+      "correct": "The gear lever is in park",
+      "explanation": "The gear shift lever is in park while Marion is driving.",
+      "difficulty": "medium",
+      "subject": "film",
+      "source": "https://www.moviemistakes.com/film1024"
+    },
+    {
+      "id": "u092",
+      "question": "In Casablanca, what is odd about a man who just stood in the rain?",
+      "answers": [
+        "He is totally dry",
+        "He is covered in snow",
+        "His coat is inside out",
+        "His hat is on fire"
+      ],
+      "correct": "He is totally dry",
+      "explanation": "After rain, the man is standing on the train step totally dry.",
+      "difficulty": "easy",
+      "subject": "film",
+      "source": "https://www.moviemistakes.com/film241"
+    },
+    {
+      "id": "u093",
+      "question": "In Raiders of the Lost Ark, what gives away the cobra facing Indiana Jones?",
+      "answers": [
+        "Its reflection on safety glass",
+        "A zipper on its back",
+        "A puppet string",
+        "A price tag"
+      ],
+      "correct": "Its reflection on safety glass",
+      "explanation": "The cobra's reflection can be seen on the safety glass between the snake and Indy.",
+      "difficulty": "medium",
+      "subject": "film",
+      "source": "https://www.moviemistakes.com/film1040"
+    },
+    {
+      "id": "u094",
+      "question": "In The Shining, what can be seen in the sky while Jack drives to the Overlook?",
+      "answers": [
+        "A helicopter shadow",
+        "A plane with writing",
+        "A camera drone",
+        "A weather balloon crew"
+      ],
+      "correct": "A helicopter shadow",
+      "explanation": "The shadow of a helicopter can be seen at the bottom right of the driving scene.",
+      "difficulty": "medium",
+      "subject": "film",
+      "source": "https://www.moviemistakes.com/film1151"
+    },
+    {
+      "id": "u095",
+      "question": "In E T, what is wrong with the eye holes in the white sheet?",
+      "answers": [
+        "They are about a foot apart",
+        "They are on the back",
+        "There is only one hole",
+        "They are square"
+      ],
+      "correct": "They are about a foot apart",
+      "explanation": "The two eye holes in the sheet are about a foot apart so the actor could see.",
+      "difficulty": "medium",
+      "subject": "film",
+      "source": "https://www.moviemistakes.com/film426"
+    },
+    {
+      "id": "u096",
+      "question": "In The Lion King, what happens to Mufasa's eyes during the morning report?",
+      "answers": [
+        "They change from yellow to white and back",
+        "They turn blue",
+        "They close and stay shut",
+        "They swap sides"
+      ],
+      "correct": "They change from yellow to white and back",
+      "explanation": "Mufasa's eyes change from yellow to white and back during the morning report.",
+      "difficulty": "medium",
+      "subject": "film",
+      "source": "https://www.moviemistakes.com/film747"
+    },
+    {
+      "id": "u097",
+      "question": "The word salary comes from a Latin word about what?",
+      "answers": [
+        "Salt",
+        "Silver",
+        "Bread",
+        "Land"
+      ],
+      "correct": "Salt",
+      "explanation": "Salary comes from Latin salarium, pertaining to salt, though the exact connection is not known.",
+      "difficulty": "medium",
+      "subject": "language",
+      "source": "https://en.wikipedia.org/wiki/Salary"
+    },
+    {
+      "id": "u098",
+      "question": "The word muscle comes from a Latin word that means what?",
+      "answers": [
+        "Little mouse",
+        "Little rope",
+        "Little stone",
+        "Little fish"
+      ],
+      "correct": "Little mouse",
+      "explanation": "Muscle comes from Latin musculus, a diminutive of mus, meaning mouse.",
+      "difficulty": "medium",
+      "subject": "language",
+      "source": "https://en.wikipedia.org/wiki/Muscle"
+    },
+    {
+      "id": "u099",
+      "question": "The mare in nightmare originally meant what?",
+      "answers": [
+        "A folkloric demon, not a female horse",
+        "A female horse only",
+        "A night watchman",
+        "A locked door"
+      ],
+      "correct": "A folkloric demon, not a female horse",
+      "explanation": "Nightmare comes from mare, a folkloric being, and has no known link to the word for a female horse.",
+      "difficulty": "medium",
+      "subject": "language",
+      "source": "https://en.wikipedia.org/wiki/Nightmare"
+    },
+    {
+      "id": "u100",
+      "question": "The word disaster comes from Greek roots that mean what?",
+      "answers": [
+        "Bad star",
+        "Broken ship",
+        "Fallen tower",
+        "Dry river"
+      ],
+      "correct": "Bad star",
+      "explanation": "Disaster comes from Greek roots meaning bad and star.",
+      "difficulty": "medium",
+      "subject": "language",
+      "source": "https://en.wikipedia.org/wiki/Disaster"
+    },
+    {
+      "id": "u101",
+      "question": "The word trivia comes from Latin words that mean what?",
+      "answers": [
+        "Three roads",
+        "Three books",
+        "Three coins",
+        "Three days"
+      ],
+      "correct": "Three roads",
+      "explanation": "Trivia is formed from Latin tri and viae, literally three roads.",
+      "difficulty": "medium",
+      "subject": "language",
+      "source": "https://en.wikipedia.org/wiki/Trivia"
+    },
+    {
+      "id": "u102",
+      "question": "The word quarantine comes from a word meaning how many days?",
+      "answers": [
+        "Forty",
+        "Ten",
+        "Seven",
+        "Ninety"
+      ],
+      "correct": "Forty",
+      "explanation": "Quarantine comes from a Venetian or French word meaning forty days.",
+      "difficulty": "easy",
+      "subject": "language",
+      "source": "https://en.wikipedia.org/wiki/Quarantine"
+    },
+    {
+      "id": "u103",
+      "question": "What did the word nice once mean?",
+      "answers": [
+        "Ignorant",
+        "Angry",
+        "Hungry",
+        "Royal"
+      ],
+      "correct": "Ignorant",
+      "explanation": "Nice came through Old French from Latin nescius, meaning ignorant or not knowing.",
+      "difficulty": "medium",
+      "subject": "language",
+      "source": "https://en.wiktionary.org/wiki/nice"
+    },
+    {
+      "id": "u104",
+      "question": "What did the Old English word behind meat once mean?",
+      "answers": [
+        "Food in general",
+        "Only beef",
+        "A feast day",
+        "A hunting knife"
+      ],
+      "correct": "Food in general",
+      "explanation": "Meat comes from Old English mete, which meant food in general.",
+      "difficulty": "medium",
+      "subject": "language",
+      "source": "https://en.wikipedia.org/wiki/Meat"
+    },
+    {
+      "id": "u105",
+      "question": "What did the old root of silly mean?",
+      "answers": [
+        "Lucky or fortunate",
+        "Angry",
+        "Sleepy",
+        "Brave"
+      ],
+      "correct": "Lucky or fortunate",
+      "explanation": "Silly comes from Old English words meaning lucky or fortunate.",
+      "difficulty": "medium",
+      "subject": "language",
+      "source": "https://en.wiktionary.org/wiki/silly"
+    },
+    {
+      "id": "u106",
+      "question": "The Latin roots of companion literally mean what?",
+      "answers": [
+        "With bread",
+        "With fire",
+        "With a horse",
+        "With a song"
+      ],
+      "correct": "With bread",
+      "explanation": "Companion comes from Latin com and panis, literally with bread.",
+      "difficulty": "medium",
+      "subject": "language",
+      "source": "https://en.wiktionary.org/wiki/companion"
+    },
+    {
+      "id": "u107",
+      "question": "The Czech root of robot is about what kind of work?",
+      "answers": [
+        "Forced labour",
+        "Fine art",
+        "Night watch",
+        "Sea travel"
+      ],
+      "correct": "Forced labour",
+      "explanation": "Robot comes from Czech robota, meaning forced labour or compulsory service.",
+      "difficulty": "easy",
+      "subject": "language",
+      "source": "https://en.wikipedia.org/wiki/Robot"
+    },
+    {
+      "id": "u108",
+      "question": "The older French source of the word hazard named what?",
+      "answers": [
+        "A game of dice",
+        "A kind of hawk",
+        "A castle gate",
+        "A storm at sea"
+      ],
+      "correct": "A game of dice",
+      "explanation": "Hazard came through Old French hasart, a game of dice.",
+      "difficulty": "hard",
+      "subject": "language",
+      "source": "https://en.wiktionary.org/wiki/hazard"
+    },
+    {
+      "id": "u109",
+      "question": "The word magazine first meant what kind of place?",
+      "answers": [
+        "A storehouse",
+        "A printing shop",
+        "A coffee house",
+        "A school room"
+      ],
+      "correct": "A storehouse",
+      "explanation": "Magazine first referred to a storage space and comes from a word meaning storehouse.",
+      "difficulty": "medium",
+      "subject": "language",
+      "source": "https://en.wikipedia.org/wiki/Magazine"
+    },
+    {
+      "id": "u110",
+      "question": "The Old French roots of mortgage literally mean what?",
+      "answers": [
+        "Dead pledge",
+        "House key",
+        "Land tax",
+        "Long wait"
+      ],
+      "correct": "Dead pledge",
+      "explanation": "Mortgage comes from Old French mort gage, meaning dead pledge.",
+      "difficulty": "medium",
+      "subject": "language",
+      "source": "https://en.wiktionary.org/wiki/mortgage"
+    },
+    {
+      "id": "u111",
+      "question": "The Old English roots of daisy literally mean what?",
+      "answers": [
+        "Day's eye",
+        "Sun cup",
+        "White star",
+        "Meadow bell"
+      ],
+      "correct": "Day's eye",
+      "explanation": "Daisy comes from Old English words meaning day's eye, because the flower closes at night.",
+      "difficulty": "easy",
+      "subject": "language",
+      "source": "https://en.wiktionary.org/wiki/daisy"
+    },
+    {
+      "id": "u112",
+      "question": "The Old Norse roots of window literally mean what?",
+      "answers": [
+        "Wind eye",
+        "Light hole",
+        "Wall door",
+        "Rain screen"
+      ],
+      "correct": "Wind eye",
+      "explanation": "Window comes from Old Norse vindauga, from words for wind and eye.",
+      "difficulty": "easy",
+      "subject": "language",
+      "source": "https://en.wikipedia.org/wiki/Window"
+    },
+    {
+      "id": "u113",
+      "question": "The Greek roots of helicopter mean what?",
+      "answers": [
+        "Spiral wing",
+        "Fast bird",
+        "Sky boat",
+        "Turning wheel"
+      ],
+      "correct": "Spiral wing",
+      "explanation": "Helicopter comes from Greek roots meaning spiral and wing.",
+      "difficulty": "medium",
+      "subject": "language",
+      "source": "https://en.wikipedia.org/wiki/Helicopter"
+    },
+    {
+      "id": "u114",
+      "question": "The Greek roots of hippopotamus mean what?",
+      "answers": [
+        "River horse",
+        "Water pig",
+        "Mud cow",
+        "Lake bull"
+      ],
+      "correct": "River horse",
+      "explanation": "Hippopotamus comes from Greek words for horse and river.",
+      "difficulty": "easy",
+      "subject": "language",
+      "source": "https://en.wikipedia.org/wiki/Hippopotamus"
+    },
+    {
+      "id": "u115",
+      "question": "Who is the sandwich named after?",
+      "answers": [
+        "The Earl of Sandwich",
+        "A town baker in York",
+        "A French chef in Lyon",
+        "A ship cook named Sandy"
+      ],
+      "correct": "The Earl of Sandwich",
+      "explanation": "The sandwich is named after the 4th Earl of Sandwich, John Montagu.",
+      "difficulty": "easy",
+      "subject": "language",
+      "source": "https://en.wikipedia.org/wiki/Sandwich"
+    },
+    {
+      "id": "u116",
+      "question": "The word dunce comes from the name of which scholar?",
+      "answers": [
+        "John Duns Scotus",
+        "William of Ockham",
+        "Roger Bacon",
+        "Peter Abelard"
+      ],
+      "correct": "John Duns Scotus",
+      "explanation": "Dunce is derived from the name of John Duns Scotus.",
+      "difficulty": "hard",
+      "subject": "language",
+      "source": "https://en.wikipedia.org/wiki/Dunce"
+    },
+    {
+      "id": "u117",
+      "question": "Sideburns are named after which man?",
+      "answers": [
+        "Ambrose Burnside",
+        "Ulysses Grant",
+        "Robert E Lee",
+        "William Sherman"
+      ],
+      "correct": "Ambrose Burnside",
+      "explanation": "Sideburns is a later form of burnsides, named after Ambrose Burnside.",
+      "difficulty": "medium",
+      "subject": "language",
+      "source": "https://en.wikipedia.org/wiki/Sideburns"
+    },
+    {
+      "id": "u118",
+      "question": "Who was the teddy bear named after?",
+      "answers": [
+        "Theodore Roosevelt",
+        "Thomas Edison",
+        "Theodore Dreiser",
+        "Teddy the toy maker"
+      ],
+      "correct": "Theodore Roosevelt",
+      "explanation": "The teddy bear was named after Theodore Roosevelt.",
+      "difficulty": "easy",
+      "subject": "language",
+      "source": "https://en.wikipedia.org/wiki/Teddy_bear"
+    },
+    {
+      "id": "u119",
+      "question": "The Gaelic roots behind whisky are linked to a phrase meaning what?",
+      "answers": [
+        "Water of life",
+        "Fire drink",
+        "Barley milk",
+        "Night wine"
+      ],
+      "correct": "Water of life",
+      "explanation": "Whisky is linked to Gaelic uisce beatha, from a phrase meaning water of life.",
+      "difficulty": "medium",
+      "subject": "language",
+      "source": "https://en.wikipedia.org/wiki/Whisky"
+    },
+    {
+      "id": "u120",
+      "question": "The Arabic root behind the word alcohol first named what?",
+      "answers": [
+        "Kohl, a powder used as eyeliner",
+        "A desert well",
+        "A copper still",
+        "A sweet date wine"
+      ],
+      "correct": "Kohl, a powder used as eyeliner",
+      "explanation": "Alcohol comes from Arabic al-kuhl, the kohl, a powder used as an eyeliner.",
+      "difficulty": "hard",
+      "subject": "language",
+      "source": "https://en.wikipedia.org/wiki/Alcohol_%28chemistry%29"
+    }
+  ]
+}

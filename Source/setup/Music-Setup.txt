@@ -1,0 +1,14 @@
+MUSIC AND SPOTIFY
+
+Pause, next song, "what's playing" and "volume 30 percent" work without this. Music-Setup.cmd makes them faster.
+
+Optional: let Maya choose songs herself. Spotify asks for a Premium subscription for this.
+1. Open https://developer.spotify.com/dashboard, sign in and press Create app.
+2. Name: Maya. Redirect URI: http://127.0.0.1:8888/callback (not localhost). Tick Web API. Save.
+3. Copy the Client ID. Open the file .env in this folder with Notepad and add this line:
+   SPOTIFY_CLIENT_ID=your client id
+   SPOTIFY_CLIENT_SECRET can stay empty. Maya then uses the sign-in that needs no secret.
+4. Run Music-Setup.cmd, sign in at Spotify and press Agree.
+
+The sign-in is stored encrypted in .spotify.dpapi, only readable by your Windows account.
+Delete that file to disconnect. Never paste a Client Secret into a chat.

@@ -1,0 +1,7 @@
+{
+  "version": "5.0",
+  "shared": "../Shared",
+  "media": "C:/Jarvis",
+  "voice_lab": "%USERPROFILE%/Documents/Maya-Voice-Lab",
+  "health_file": "%USERPROFILE%/Documents/Jarvis/Jarvis-2.1-Results/jarvis/python/learned_data/seizures.dpapi"
+}

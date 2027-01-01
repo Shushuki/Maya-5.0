@@ -1,0 +1,20 @@
+/* Extra look for Voice, Highlights and Performance. Colours and spacing come from style.css. */
+.hl-list { display: grid; gap: 10px; margin-top: 12px; }
+.hl-item { padding: 12px 0; border-top: 1px solid rgba(191,201,232,.06); }
+.hl-item time { display: block; color: #c3b2f5; font-variant-numeric: tabular-nums; font-weight: 600; margin-bottom: 4px; font-size: 14px; }
+.pg .sub, .card .sub, .row small { font-size: 14px; }
+.hl-item p { font-size: 16px; line-height: 1.45; overflow-wrap: anywhere; }
+.hl-item .acts { margin-top: 10px; }
+.perf-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.perf1 .perf-value { font-size: 28px; font-weight: 600; line-height: 1.2; margin: 4px 0 8px; font-variant-numeric: tabular-nums; }
+.perf1 .tag { margin-left: auto; }
+input[type=range]:disabled { opacity: .45; cursor: default; }
+select:disabled, .sw:disabled { opacity: .45; cursor: default; }
+.card > header h2 { flex: 1; }
+@media (max-width: 900px) {
+  .perf-grid { grid-template-columns: 1fr; }
+  .row .slide { width: min(220px, 46vw); }
+}
+@media (min-width: 1920px) {
+  .pg { max-width: 1200px; }
+}

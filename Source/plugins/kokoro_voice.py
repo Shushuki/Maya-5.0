@@ -1,0 +1,302 @@
+import asyncio, itertools, os, re, threading, time
+from collections import OrderedDict
+from concurrent.futures import Future, ThreadPoolExecutor
+from pathlib import Path
+import speech_gate
+import places
+from registry import jarvis_tool, schema, STRING
+try:
+    import lumi_voice                # her second voice. Without that file everything is as before
+except Exception:
+    lumi_voice = None
+
+OUT_DIR = Path.home() / "Music" / "Maya_Voices"
+# How she sounds: a mix of Kokoro voices, and how many semitones higher. Before 28 December 2026: af_sky .55 and jf_alpha .45, 3 semitones.
+VOICE = (("zf_xiaobei", 0.6), ("jf_alpha", 0.4))
+PITCH = 1.5
+_KOKORO = None
+_LAST_LAUGH_TS = 0.0
+_MAKER = ThreadPoolExecutor(1)      # makes the sentences that still wait, one after another
+_MADE = OrderedDict()               # sentences that are ready or being made
+_MADE_LOCK = threading.Lock()
+_COUNT = itertools.count(1)
+
+def _get_kokoro():
+    global _KOKORO
+    if _KOKORO is None:
+        from kokoro_onnx import Kokoro
+        base = Path(__file__).resolve().parent.parent
+        for m_path, v_path in [
+            (places.VOICES/"kokoro"/"kokoro-v1.0.onnx", places.VOICES/"kokoro"/"voices-v1.0.bin"),
+            (base / "models" / "kokoro-v1.0.onnx", base / "models" / "voices-v1.0.bin"),
+        ]:
+            if m_path.exists() and v_path.exists():
+                _KOKORO = Kokoro(str(m_path), str(v_path))
+                break
+        if _KOKORO is None:
+            raise FileNotFoundError("Kokoro ONNX model files not found")
+    return _KOKORO
+
+def _pitch_shift(wav, semitones: float = 3.0):
+    import numpy as np
+    factor = 2.0 ** (semitones / 12.0)
+    idx = np.arange(0, len(wav), factor)
+    idx = idx[idx < len(wav) - 1]
+    return np.interp(idx, np.arange(len(wav)), wav).astype(np.float32)
+
+def _may_laugh():
+    """At most once in 25 seconds, whichever voice it is."""
+    global _LAST_LAUGH_TS
+    if time.time() - _LAST_LAUGH_TS < 25.0:
+        return False
+    _LAST_LAUGH_TS = time.time()
+    return True
+
+def _no_brackets(text):
+    """Words in square brackets are signs, or something a viewer wrote. Nobody hears them."""
+    return re.sub(r"\[[^\[\]]*\]", " ", str(text or ""))
+
+def _prepare_anime_text(text: str) -> str:
+    s = re.sub(r"[*_~`#]+", "", str(text or "")).strip()
+    if not s:
+        return s
+    s = re.sub(r"\b(haha+|hehe+|lmao|lol)\b", "<laugh>", s, flags=re.I)
+
+
+    # Render expressive laughter & reactions in Kokoro's exact unified anime voice!
+    if re.search(r"<(?:laugh|giggle|chuckle)>", s, flags=re.I):
+        if _may_laugh():
+            s = re.sub(r"<(?:laugh|giggle)>", "Ha-ha! ", s, flags=re.I)
+            s = re.sub(r"<chuckle>", "Haha, ", s, flags=re.I)
+        else:
+            s = re.sub(r"<(?:laugh|giggle|chuckle)>\s*", "", s, flags=re.I)
+    s = re.sub(r"<sigh>", "Ugh... ", s, flags=re.I)
+    s = re.sub(r"<gasp>", "Oh! ", s, flags=re.I)
+    s = re.sub(r"<cough>", "Ahem, ", s, flags=re.I)
+    s = re.sub(r"<[^>]+>", "", s)
+    for short, full in ((r"e\.\s?g\.", "for example"), (r"i\.\s?e\.", "that is"), (r"etc\.(?=\s+[a-z,])", "and so on"), (r"etc\.", "and so on."), (r"vs\.?", "versus")):
+        s = re.sub(r"(?<!\w)" + short + r"(?!\w)", full, s, flags=re.I)          # read letter by letter it was "in G"
+    return re.sub(r"\s{2,}", " ", s).strip()
+
+_BREAK = re.compile(r"(?<=[,;:]) | (?=(?:and|but|because|so|while|until|where|which|that)\b)", re.I)
+def _pieces(text, most=240, first=110):
+    """A very long sentence in parts, cut where a speaker would breathe. She begins with the first one while the others are being made. Usually it is just the text."""
+    text = str(text or "").strip()
+    out = []
+    while len(text) > (most if out or len(text) <= most else first):
+        size = most if out else first
+        cuts = [m.start() for m in _BREAK.finditer(text[:size + 1]) if m.start() > 35] or [m.start() for m in re.finditer(" ", text[:size + 1]) if m.start() > 35]
+        if not cuts or len(text) - cuts[-1] < 25:
+            break
+        out.append(text[:cuts[-1]].strip())
+        text = text[cuts[-1]:].strip()
+    return out + [text] if text else out
+
+def _make(text: str, sfx: str):
+    """One sentence as sound, or None when there is nothing to say."""
+    import numpy as np
+    text = _no_brackets(text)
+    sfx_prefix = "" if re.search(r"<(?:laugh|chuckle|giggle|sigh|gasp|cough)>", text or "", re.I) else {
+        "laugh": "<laugh> ", "sigh": "<sigh> ", "gasp": "<gasp> ", "cough": "<cough> "
+    }.get((sfx or "").lower(), "")
+    spoken = _prepare_anime_text(sfx_prefix + str(text or ""))
+    if not spoken or not re.search(r"[A-Za-z0-9]", spoken):
+        return None
+
+    kokoro = _get_kokoro()
+    avail = set(kokoro.get_voices())
+    mix = [(n, share) for n, share in VOICE if n in avail] or [(sorted(avail)[0], 1.0)]
+    voice_obj = sum(share * kokoro.get_voice_style(n) for n, share in mix) / sum(share for _, share in mix)
+
+    from Brain import studio
+    wav, sr = kokoro.create(spoken, voice=voice_obj, speed=studio.speed(), lang="en-us")
+    wav = _pitch_shift(wav, PITCH)
+
+    samples = np.concatenate([wav, np.zeros(int(sr * 0.20), dtype=np.float32)])
+    peak = float(np.max(np.abs(samples))) or 1.0
+    samples = (samples / peak) * 0.85
+    return samples, sr
+
+class Take(tuple):
+    """(samples, rate) of Lumi Spark, with the sound before the finishing step, for when the mood is known a little later."""
+    raw, style = None, ""
+
+def _make_lumi(text: str, sfx: str):
+    """The same sentence by Lumi Spark, with a real laugh or sigh. When that does not work, her normal voice makes it."""
+    global _LAST_LAUGH_TS
+    s = re.sub(r"[*_~`#]+", "", _no_brackets(text)).strip()
+    s = re.sub(r"\b(haha+|hehe+|lmao|lol)\b", "<laugh>", s, flags=re.I)
+    if sfx in ("laugh", "sigh", "gasp", "cough") and not re.search(r"<(?:laugh|chuckle|giggle|sigh|gasp|cough)>", s, re.I):
+        s = f"<{sfx}> {s}"
+    before = _LAST_LAUGH_TS
+    if re.search(r"<(?:laugh|giggle|chuckle)>", s, flags=re.I) and not _may_laugh():
+        s = re.sub(r"<(?:laugh|giggle|chuckle)>\s*", "", s, flags=re.I)
+    words, style = lumi_voice.tagged(s)
+    if not re.search(r"[A-Za-z0-9]", words):
+        return None
+    try:
+        raw = lumi_voice.make(words)
+        take = Take((lumi_voice.finish(raw, style), lumi_voice.RATE))
+    except speech_gate.Dropped:
+        _LAST_LAUGH_TS = before
+        raise
+    except Exception:
+        _LAST_LAUGH_TS = before          # nobody heard that laugh
+        return _make(text, sfx)
+    take.raw, take.style = raw, style
+    return take
+
+def _lumi():
+    return lumi_voice is not None and lumi_voice.on()
+
+def _keep(key, job):
+    _MADE[key] = time.time(), job
+    _MADE.move_to_end(key)
+    while len(_MADE) > 24:
+        _MADE.popitem(last=False)
+
+def _usable(key):
+    """The recording that is ready or being made. Not for ever: said again later, the laugh rule decides anew."""
+    from Brain import studio
+    if len(key)==2 and getattr(_usable,'pace',None)!=studio.speed():
+        for k in list(_MADE):
+            if len(k)==2:
+                _MADE.pop(k,None)
+        _usable.pace = studio.speed()
+    since, job = _MADE.get(key, (0, None))
+    if job is None or time.time() - since > 60 or job.cancelled():
+        return None
+    return None if job.done() and (job.exception() or job.result() is None) else job
+
+def _key(text, sfx="", lumi=False):
+    return (str(text or "").strip(), (sfx or "").lower()) + (("lumi",) if lumi else ())
+
+def _made(key):
+    return _make_lumi(*key[:2]) if len(key) > 2 else _make(*key)
+
+def prepare(text: str, born=None):
+    """Start making a sentence that is still waiting, so there is no silence before it."""
+    if _lumi():
+        for part in lumi_voice.pieces(text):
+            _prepare(_key(part, lumi=True), born)
+    else:
+        for part in _pieces(text)[:2]:
+            _prepare(_key(part), born)
+
+def _prepare(key, born):
+    born = speech_gate.epoch if born is None else born
+    def ahead():
+        if born != speech_gate.epoch:
+            raise speech_gate.Dropped()
+        return _made(key)
+    with _MADE_LOCK:
+        if _usable(key) is None:
+            _keep(key, _MAKER.submit(ahead))
+
+def sound(text: str, sfx: str = ""):
+    """(samples, rate) of a sentence that is needed now, or None. The PC and the phone share one recording, so a laugh is
+    in both. It never waits behind sentences that are only being prepared."""
+    global _STYLE
+    style, _STYLE = _STYLE, None
+    if not _lumi():
+        return _sound(_key(text, sfx))
+    import numpy as np
+    out = []
+    try:
+        for n, part in enumerate(lumi_voice.pieces(text)):
+            made = _sound(_key(part, sfx if not n else "", True))
+            if made and style is not None and isinstance(made, Take) and made.style != style:
+                made = lumi_voice.finish(made.raw, style), made[1]
+            out += [made[0]] if made else []
+    except speech_gate.Dropped:
+        return np.zeros(2400, dtype=np.float32), lumi_voice.RATE       # stopped: whoever asked looks at the epoch and plays nothing
+    return (np.concatenate(out), lumi_voice.RATE) if out else None
+
+_STYLE = None
+def deliver(data):
+    """How the next line for sound() is meant, from stage.say when Maya 3 is there. Only the tone of Lumi Spark follows it: the words are being made already."""
+    global _STYLE
+    _STYLE = lumi_voice.MOOD.get(data.get("emotion")) if _lumi() and isinstance(data, dict) else None
+
+def _sound(key):
+    since = speech_gate.epoch
+    while True:
+        with _MADE_LOCK:
+            job = _usable(key)
+            mine = job is None or job.cancel()       # cancel() works only while nobody has begun with it
+            if mine:
+                job = Future()
+                job.set_running_or_notify_cancel()
+                _keep(key, job)
+        if mine:
+            try:
+                job.set_result(_made(key))
+            except BaseException as exc:
+                job.set_exception(exc)
+        try:
+            return job.result()
+        except speech_gate.Dropped:
+            if len(key) > 2 and since != speech_gate.epoch:
+                raise
+            continue
+
+def _play_lumi(text, sfx, born):
+    """Piece by piece: the next ones are made while she says the first."""
+    parts, said = lumi_voice.pieces(text), False
+    for n, part in enumerate(parts):
+        try:
+            made = _sound(_key(part, sfx if not n else "", True)) if born == speech_gate.epoch else None
+        except speech_gate.Dropped:
+            made = None
+        if born != speech_gate.epoch:
+            return "Stopped, or the sound is off."
+        for later in parts[n + 1:]:
+            _prepare(_key(later, lumi=True), born)
+        if made is None:
+            continue
+        speech_gate.about(text=part)
+        if not speech_gate.play(*made, born):
+            return "Stopped, or the sound is off."
+        said = True
+    return "Maya Anime spoke." if said else "Nothing to speak."
+
+def _synth_and_play(text: str, voice: str = "maya_anime", speed: float = 1.0, save_only: bool = False, sfx: str = "", born=None) -> str:
+    born = speech_gate.epoch if born is None else born
+    if _lumi() and not save_only:
+        return _play_lumi(text, sfx, born)
+    parts = [text] if save_only else _pieces(text)
+    for n, part in enumerate(parts[:-1]):
+        for later in parts[n + 1:n + 3]:
+            _prepare(_key(later), born)
+        made = sound(part, sfx if not n else "")
+        speech_gate.about(text=part)
+        if born != speech_gate.epoch or made and not speech_gate.play(made[0][:-int(made[1] * 0.05)], made[1], born):          # a breath, and no full stop
+            return "Stopped, or the sound is off."
+    text, sfx = parts[-1] if parts else text, sfx if len(parts) < 2 else ""
+    ready = sound(text, sfx)
+    if ready is None:
+        return "Nothing to speak."
+    samples, sr = ready
+
+    if not save_only:
+        # Straight from memory: what she says is not kept as a file.
+        speech_gate.about(text=text)
+        return "Maya Anime spoke." if speech_gate.play(samples, sr, born) else "Stopped, or the sound is off."
+
+    import soundfile as sf
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    wav_out = OUT_DIR / f"maya_anime_{time.strftime('%Y-%m-%d_%H-%M-%S')}_{next(_COUNT):03d}.wav"
+    sf.write(str(wav_out), samples, sr)
+
+    return f"Maya Anime spoke -> {wav_out}"
+
+_dec_kv = (lambda *a, **k: (lambda f: f)) if __name__ == "_maya_kv_direct" else jarvis_tool
+@_dec_kv("kokoro_speak", "Speak using Maya's instant pitched anime voice with built-in laughter and reactions.", schema(text=STRING, voice=STRING, speed=STRING), "low")
+async def kokoro_speak(text: str, voice: str = "maya_anime", speed: str = "1.0") -> str:
+    clean = (text or "").strip()
+    if not clean:
+        return "Tell me what you want Maya to say!"
+    import stage
+    if not await stage.fit(clean):
+        return stage.NOT_NOW
+    return await asyncio.to_thread(_synth_and_play, clean, voice, 1.0, False)

@@ -1,0 +1,32 @@
+# Private or made on this PC: never in git
+/Data/
+/Logs/
+/.venv/
+/.venv-realtime/
+/Config/.env
+/Config/secrets/
+*.env
+*.dpapi
+*.sqlite3*
+*.key
+*token*.json
+client_secret*.json
+credentials.json
+seizures*
+# Models, sound, pictures and films that are made or bought
+*.onnx
+*.gguf
+*.pt
+*.safetensors
+*.mp4
+*.mkv
+*.wav
+*.mp3
+!/Source/sounds/*.wav
+!/Source/singer/voice.wav
+*.bak
+!/Source/interface/hud/hud.js.bak
+node_modules/
+__pycache__/
+*.pyc
+/Source/interface/gods-eye-view/.gev-*/

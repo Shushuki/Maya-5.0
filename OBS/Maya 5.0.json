@@ -1,0 +1,2927 @@
+{
+ "name": "Maya 5.0",
+ "DesktopAudioDevice1": {
+  "prev_ver": 553648131,
+  "name": "Desktop Audio",
+  "uuid": "7ab28b6b-7e62-56ec-b926-2191d1da0af6",
+  "id": "wasapi_output_capture",
+  "versioned_id": "wasapi_output_capture",
+  "settings": {
+   "device_id": "default"
+  },
+  "mixers": 255,
+  "sync": 0,
+  "flags": 0,
+  "volume": 1.0,
+  "balance": 0.5,
+  "enabled": true,
+  "muted": false,
+  "hotkeys": {},
+  "deinterlace_mode": 0,
+  "deinterlace_field_order": 0,
+  "monitoring_type": 0,
+  "private_settings": {},
+  "push-to-mute": false,
+  "push-to-mute-delay": 0,
+  "push-to-talk": false,
+  "push-to-talk-delay": 0
+ },
+ "AuxAudioDevice1": {
+  "prev_ver": 553648131,
+  "name": "Mic/Aux",
+  "uuid": "f7c5fa70-9da4-56fa-b953-60d02febac15",
+  "id": "wasapi_input_capture",
+  "versioned_id": "wasapi_input_capture",
+  "settings": {
+   "device_id": "default"
+  },
+  "mixers": 255,
+  "sync": 0,
+  "flags": 0,
+  "volume": 1.0,
+  "balance": 0.5,
+  "enabled": true,
+  "muted": false,
+  "hotkeys": {},
+  "deinterlace_mode": 0,
+  "deinterlace_field_order": 0,
+  "monitoring_type": 0,
+  "private_settings": {},
+  "push-to-mute": false,
+  "push-to-mute-delay": 0,
+  "push-to-talk": false,
+  "push-to-talk-delay": 0
+ },
+ "sources": [
+  {
+   "prev_ver": 553648131,
+   "name": "Picture starting",
+   "uuid": "a0e5d1c4-5219-51ce-9bb7-22a40651c86b",
+   "id": "image_source",
+   "versioned_id": "image_source",
+   "settings": {
+    "file": "C:/Users/robin/Documents/Maya/Maya-5.0/OBS/pages/starting.png",
+    "unload": false
+   },
+   "mixers": 0,
+   "sync": 0,
+   "flags": 0,
+   "volume": 1.0,
+   "balance": 0.5,
+   "enabled": true,
+   "muted": false,
+   "hotkeys": {},
+   "deinterlace_mode": 0,
+   "deinterlace_field_order": 0,
+   "monitoring_type": 0,
+   "private_settings": {},
+   "push-to-mute": false,
+   "push-to-mute-delay": 0,
+   "push-to-talk": false,
+   "push-to-talk-delay": 0
+  },
+  {
+   "prev_ver": 553648131,
+   "name": "Motion starting",
+   "uuid": "255e23fa-8a3c-54bb-a83f-1dc720377334",
+   "id": "browser_source",
+   "versioned_id": "browser_source",
+   "settings": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "css": "",
+    "shutdown": false,
+    "restart_when_active": false,
+    "reroute_audio": false,
+    "is_local_file": true,
+    "local_file": "C:/Users/robin/Documents/Maya/Maya-5.0/OBS/pages/starting.html"
+   },
+   "mixers": 255,
+   "sync": 0,
+   "flags": 0,
+   "volume": 1.0,
+   "balance": 0.5,
+   "enabled": true,
+   "muted": false,
+   "hotkeys": {},
+   "deinterlace_mode": 0,
+   "deinterlace_field_order": 0,
+   "monitoring_type": 0,
+   "private_settings": {},
+   "push-to-mute": false,
+   "push-to-mute-delay": 0,
+   "push-to-talk": false,
+   "push-to-talk-delay": 0
+  },
+  {
+   "prev_ver": 553648131,
+   "name": "Picture brb",
+   "uuid": "ae391dd0-b18b-5745-b66f-95a70fee0440",
+   "id": "image_source",
+   "versioned_id": "image_source",
+   "settings": {
+    "file": "C:/Users/robin/Documents/Maya/Maya-5.0/OBS/pages/brb.png",
+    "unload": false
+   },
+   "mixers": 0,
+   "sync": 0,
+   "flags": 0,
+   "volume": 1.0,
+   "balance": 0.5,
+   "enabled": true,
+   "muted": false,
+   "hotkeys": {},
+   "deinterlace_mode": 0,
+   "deinterlace_field_order": 0,
+   "monitoring_type": 0,
+   "private_settings": {},
+   "push-to-mute": false,
+   "push-to-mute-delay": 0,
+   "push-to-talk": false,
+   "push-to-talk-delay": 0
+  },
+  {
+   "prev_ver": 553648131,
+   "name": "Motion brb",
+   "uuid": "bfe8f489-ea03-5c80-b965-b766b8f68e5f",
+   "id": "browser_source",
+   "versioned_id": "browser_source",
+   "settings": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "css": "",
+    "shutdown": false,
+    "restart_when_active": false,
+    "reroute_audio": false,
+    "is_local_file": true,
+    "local_file": "C:/Users/robin/Documents/Maya/Maya-5.0/OBS/pages/brb.html"
+   },
+   "mixers": 255,
+   "sync": 0,
+   "flags": 0,
+   "volume": 1.0,
+   "balance": 0.5,
+   "enabled": true,
+   "muted": false,
+   "hotkeys": {},
+   "deinterlace_mode": 0,
+   "deinterlace_field_order": 0,
+   "monitoring_type": 0,
+   "private_settings": {},
+   "push-to-mute": false,
+   "push-to-mute-delay": 0,
+   "push-to-talk": false,
+   "push-to-talk-delay": 0
+  },
+  {
+   "prev_ver": 553648131,
+   "name": "Picture technical",
+   "uuid": "43b88571-2946-5ec1-9149-ef7b548c06b2",
+   "id": "image_source",
+   "versioned_id": "image_source",
+   "settings": {
+    "file": "C:/Users/robin/Documents/Maya/Maya-5.0/OBS/pages/technical.png",
+    "unload": false
+   },
+   "mixers": 0,
+   "sync": 0,
+   "flags": 0,
+   "volume": 1.0,
+   "balance": 0.5,
+   "enabled": true,
+   "muted": false,
+   "hotkeys": {},
+   "deinterlace_mode": 0,
+   "deinterlace_field_order": 0,
+   "monitoring_type": 0,
+   "private_settings": {},
+   "push-to-mute": false,
+   "push-to-mute-delay": 0,
+   "push-to-talk": false,
+   "push-to-talk-delay": 0
+  },
+  {
+   "prev_ver": 553648131,
+   "name": "Motion technical",
+   "uuid": "545f3813-cbc0-5e71-87c6-ef7e61329bf0",
+   "id": "browser_source",
+   "versioned_id": "browser_source",
+   "settings": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "css": "",
+    "shutdown": false,
+    "restart_when_active": false,
+    "reroute_audio": false,
+    "is_local_file": true,
+    "local_file": "C:/Users/robin/Documents/Maya/Maya-5.0/OBS/pages/technical.html"
+   },
+   "mixers": 255,
+   "sync": 0,
+   "flags": 0,
+   "volume": 1.0,
+   "balance": 0.5,
+   "enabled": true,
+   "muted": false,
+   "hotkeys": {},
+   "deinterlace_mode": 0,
+   "deinterlace_field_order": 0,
+   "monitoring_type": 0,
+   "private_settings": {},
+   "push-to-mute": false,
+   "push-to-mute-delay": 0,
+   "push-to-talk": false,
+   "push-to-talk-delay": 0
+  },
+  {
+   "prev_ver": 553648131,
+   "name": "Picture ending",
+   "uuid": "9c4c9ba5-fc38-5e26-837c-e36af5d1e9f7",
+   "id": "image_source",
+   "versioned_id": "image_source",
+   "settings": {
+    "file": "C:/Users/robin/Documents/Maya/Maya-5.0/OBS/pages/ending.png",
+    "unload": false
+   },
+   "mixers": 0,
+   "sync": 0,
+   "flags": 0,
+   "volume": 1.0,
+   "balance": 0.5,
+   "enabled": true,
+   "muted": false,
+   "hotkeys": {},
+   "deinterlace_mode": 0,
+   "deinterlace_field_order": 0,
+   "monitoring_type": 0,
+   "private_settings": {},
+   "push-to-mute": false,
+   "push-to-mute-delay": 0,
+   "push-to-talk": false,
+   "push-to-talk-delay": 0
+  },
+  {
+   "prev_ver": 553648131,
+   "name": "Motion ending",
+   "uuid": "e3934fc4-a15c-5855-a6dc-17c21a777659",
+   "id": "browser_source",
+   "versioned_id": "browser_source",
+   "settings": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "css": "",
+    "shutdown": false,
+    "restart_when_active": false,
+    "reroute_audio": false,
+    "is_local_file": true,
+    "local_file": "C:/Users/robin/Documents/Maya/Maya-5.0/OBS/pages/ending.html"
+   },
+   "mixers": 255,
+   "sync": 0,
+   "flags": 0,
+   "volume": 1.0,
+   "balance": 0.5,
+   "enabled": true,
+   "muted": false,
+   "hotkeys": {},
+   "deinterlace_mode": 0,
+   "deinterlace_field_order": 0,
+   "monitoring_type": 0,
+   "private_settings": {},
+   "push-to-mute": false,
+   "push-to-mute-delay": 0,
+   "push-to-talk": false,
+   "push-to-talk-delay": 0
+  },
+  {
+   "prev_ver": 553648131,
+   "name": "Picture intermission",
+   "uuid": "d01bd54b-68fc-5807-a10d-71137193d932",
+   "id": "image_source",
+   "versioned_id": "image_source",
+   "settings": {
+    "file": "C:/Users/robin/Documents/Maya/Maya-5.0/OBS/pages/intermission.png",
+    "unload": false
+   },
+   "mixers": 0,
+   "sync": 0,
+   "flags": 0,
+   "volume": 1.0,
+   "balance": 0.5,
+   "enabled": true,
+   "muted": false,
+   "hotkeys": {},
+   "deinterlace_mode": 0,
+   "deinterlace_field_order": 0,
+   "monitoring_type": 0,
+   "private_settings": {},
+   "push-to-mute": false,
+   "push-to-mute-delay": 0,
+   "push-to-talk": false,
+   "push-to-talk-delay": 0
+  },
+  {
+   "prev_ver": 553648131,
+   "name": "Motion intermission",
+   "uuid": "242cb09c-6a26-501f-9e91-522121cb54f2",
+   "id": "browser_source",
+   "versioned_id": "browser_source",
+   "settings": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "css": "",
+    "shutdown": false,
+    "restart_when_active": false,
+    "reroute_audio": false,
+    "is_local_file": true,
+    "local_file": "C:/Users/robin/Documents/Maya/Maya-5.0/OBS/pages/intermission.html"
+   },
+   "mixers": 255,
+   "sync": 0,
+   "flags": 0,
+   "volume": 1.0,
+   "balance": 0.5,
+   "enabled": true,
+   "muted": false,
+   "hotkeys": {},
+   "deinterlace_mode": 0,
+   "deinterlace_field_order": 0,
+   "monitoring_type": 0,
+   "private_settings": {},
+   "push-to-mute": false,
+   "push-to-mute-delay": 0,
+   "push-to-talk": false,
+   "push-to-talk-delay": 0
+  },
+  {
+   "prev_ver": 553648131,
+   "name": "Picture privacy",
+   "uuid": "ad48f299-88cf-579e-a552-9998a6e1b3bb",
+   "id": "image_source",
+   "versioned_id": "image_source",
+   "settings": {
+    "file": "C:/Users/robin/Documents/Maya/Maya-5.0/OBS/pages/privacy.png",
+    "unload": false
+   },
+   "mixers": 0,
+   "sync": 0,
+   "flags": 0,
+   "volume": 1.0,
+   "balance": 0.5,
+   "enabled": true,
+   "muted": false,
+   "hotkeys": {},
+   "deinterlace_mode": 0,
+   "deinterlace_field_order": 0,
+   "monitoring_type": 0,
+   "private_settings": {},
+   "push-to-mute": false,
+   "push-to-mute-delay": 0,
+   "push-to-talk": false,
+   "push-to-talk-delay": 0
+  },
+  {
+   "prev_ver": 553648131,
+   "name": "Picture chatting",
+   "uuid": "407582cc-7176-57d4-bcd2-a5644d696838",
+   "id": "image_source",
+   "versioned_id": "image_source",
+   "settings": {
+    "file": "C:/Users/robin/Documents/Maya/Maya-5.0/OBS/pages/chatting.png",
+    "unload": false
+   },
+   "mixers": 0,
+   "sync": 0,
+   "flags": 0,
+   "volume": 1.0,
+   "balance": 0.5,
+   "enabled": true,
+   "muted": false,
+   "hotkeys": {},
+   "deinterlace_mode": 0,
+   "deinterlace_field_order": 0,
+   "monitoring_type": 0,
+   "private_settings": {},
+   "push-to-mute": false,
+   "push-to-mute-delay": 0,
+   "push-to-talk": false,
+   "push-to-talk-delay": 0
+  },
+  {
+   "prev_ver": 553648131,
+   "name": "Motion chatting",
+   "uuid": "adf1e899-a4ad-568a-80d2-0d591b31c6ff",
+   "id": "browser_source",
+   "versioned_id": "browser_source",
+   "settings": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "css": "",
+    "shutdown": false,
+    "restart_when_active": false,
+    "reroute_audio": false,
+    "is_local_file": true,
+    "local_file": "C:/Users/robin/Documents/Maya/Maya-5.0/OBS/pages/chatting.html"
+   },
+   "mixers": 255,
+   "sync": 0,
+   "flags": 0,
+   "volume": 1.0,
+   "balance": 0.5,
+   "enabled": true,
+   "muted": false,
+   "hotkeys": {},
+   "deinterlace_mode": 0,
+   "deinterlace_field_order": 0,
+   "monitoring_type": 0,
+   "private_settings": {},
+   "push-to-mute": false,
+   "push-to-mute-delay": 0,
+   "push-to-talk": false,
+   "push-to-talk-delay": 0
+  },
+  {
+   "prev_ver": 553648131,
+   "name": "Maya",
+   "uuid": "a5c49d69-8232-5c56-8b62-f556e36eb800",
+   "id": "browser_source",
+   "versioned_id": "browser_source",
+   "settings": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "css": "",
+    "shutdown": false,
+    "restart_when_active": false,
+    "reroute_audio": false,
+    "url": "http://127.0.0.1:8766/?view=obs&y=.4&subs=.74"
+   },
+   "mixers": 255,
+   "sync": 0,
+   "flags": 0,
+   "volume": 1.0,
+   "balance": 0.5,
+   "enabled": true,
+   "muted": false,
+   "hotkeys": {},
+   "deinterlace_mode": 0,
+   "deinterlace_field_order": 0,
+   "monitoring_type": 0,
+   "private_settings": {},
+   "push-to-mute": false,
+   "push-to-mute-delay": 0,
+   "push-to-talk": false,
+   "push-to-talk-delay": 0
+  },
+  {
+   "prev_ver": 553648131,
+   "name": "Maya in the corner",
+   "uuid": "db39197c-2a92-51c3-839b-c0a92f9de1fb",
+   "id": "browser_source",
+   "versioned_id": "browser_source",
+   "settings": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "css": "",
+    "shutdown": false,
+    "restart_when_active": false,
+    "reroute_audio": false,
+    "url": "http://127.0.0.1:8766/?view=obs&x=.88&y=.8&zoom=.34&subs=.9"
+   },
+   "mixers": 255,
+   "sync": 0,
+   "flags": 0,
+   "volume": 1.0,
+   "balance": 0.5,
+   "enabled": true,
+   "muted": false,
+   "hotkeys": {},
+   "deinterlace_mode": 0,
+   "deinterlace_field_order": 0,
+   "monitoring_type": 0,
+   "private_settings": {},
+   "push-to-mute": false,
+   "push-to-mute-delay": 0,
+   "push-to-talk": false,
+   "push-to-talk-delay": 0
+  },
+  {
+   "prev_ver": 553648131,
+   "name": "Maya large",
+   "uuid": "23278905-ea6c-5c29-9f5a-839496ecdb4d",
+   "id": "browser_source",
+   "versioned_id": "browser_source",
+   "settings": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "css": "",
+    "shutdown": false,
+    "restart_when_active": false,
+    "reroute_audio": false,
+    "url": "http://127.0.0.1:8766/?view=obs&y=.44&zoom=1.35&subs=.84"
+   },
+   "mixers": 255,
+   "sync": 0,
+   "flags": 0,
+   "volume": 1.0,
+   "balance": 0.5,
+   "enabled": true,
+   "muted": false,
+   "hotkeys": {},
+   "deinterlace_mode": 0,
+   "deinterlace_field_order": 0,
+   "monitoring_type": 0,
+   "private_settings": {},
+   "push-to-mute": false,
+   "push-to-mute-delay": 0,
+   "push-to-talk": false,
+   "push-to-talk-delay": 0
+  },
+  {
+   "prev_ver": 553648131,
+   "name": "Maya at the side",
+   "uuid": "669b62f3-219c-50d8-bca3-16818caf324e",
+   "id": "browser_source",
+   "versioned_id": "browser_source",
+   "settings": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "css": "",
+    "shutdown": false,
+    "restart_when_active": false,
+    "reroute_audio": false,
+    "url": "http://127.0.0.1:8766/?view=obs&x=.76&y=.42&zoom=.62&subs=.88"
+   },
+   "mixers": 255,
+   "sync": 0,
+   "flags": 0,
+   "volume": 1.0,
+   "balance": 0.5,
+   "enabled": true,
+   "muted": false,
+   "hotkeys": {},
+   "deinterlace_mode": 0,
+   "deinterlace_field_order": 0,
+   "monitoring_type": 0,
+   "private_settings": {},
+   "push-to-mute": false,
+   "push-to-mute-delay": 0,
+   "push-to-talk": false,
+   "push-to-talk-delay": 0
+  },
+  {
+   "prev_ver": 553648131,
+   "name": "Maya beside Robin",
+   "uuid": "2f981ff9-9d99-5edd-8507-58f4b4eefb69",
+   "id": "browser_source",
+   "versioned_id": "browser_source",
+   "settings": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "css": "",
+    "shutdown": false,
+    "restart_when_active": false,
+    "reroute_audio": false,
+    "url": "http://127.0.0.1:8766/?view=obs&x=.76&y=.36&zoom=.62&subs=.88&askx=.6&asky=.55"
+   },
+   "mixers": 255,
+   "sync": 0,
+   "flags": 0,
+   "volume": 1.0,
+   "balance": 0.5,
+   "enabled": true,
+   "muted": false,
+   "hotkeys": {},
+   "deinterlace_mode": 0,
+   "deinterlace_field_order": 0,
+   "monitoring_type": 0,
+   "private_settings": {},
+   "push-to-mute": false,
+   "push-to-mute-delay": 0,
+   "push-to-talk": false,
+   "push-to-talk-delay": 0
+  },
+  {
+   "prev_ver": 553648131,
+   "name": "Game",
+   "uuid": "9572cd13-7bfe-57ec-8818-2deb8e968313",
+   "id": "game_capture",
+   "versioned_id": "game_capture",
+   "settings": {
+    "capture_mode": "any_fullscreen",
+    "capture_cursor": true
+   },
+   "mixers": 0,
+   "sync": 0,
+   "flags": 0,
+   "volume": 1.0,
+   "balance": 0.5,
+   "enabled": true,
+   "muted": false,
+   "hotkeys": {},
+   "deinterlace_mode": 0,
+   "deinterlace_field_order": 0,
+   "monitoring_type": 0,
+   "private_settings": {},
+   "push-to-mute": false,
+   "push-to-mute-delay": 0,
+   "push-to-talk": false,
+   "push-to-talk-delay": 0
+  },
+  {
+   "prev_ver": 553648131,
+   "name": "Maya figure",
+   "uuid": "e9fc22d7-bc35-5b8f-8636-d92f4dc67b1d",
+   "id": "game_capture",
+   "versioned_id": "game_capture",
+   "settings": {
+    "capture_mode": "window",
+    "window": "VTube Studio:UnityWndClass:VTube Studio.exe",
+    "allow_transparency": true,
+    "capture_cursor": false
+   },
+   "mixers": 0,
+   "sync": 0,
+   "flags": 0,
+   "volume": 1.0,
+   "balance": 0.5,
+   "enabled": true,
+   "muted": false,
+   "hotkeys": {},
+   "deinterlace_mode": 0,
+   "deinterlace_field_order": 0,
+   "monitoring_type": 0,
+   "private_settings": {},
+   "push-to-mute": false,
+   "push-to-mute-delay": 0,
+   "push-to-talk": false,
+   "push-to-talk-delay": 0
+  },
+  {
+   "prev_ver": 553648131,
+   "name": "Starting Soon",
+   "uuid": "5c798679-8e2f-53e0-bc5c-8df073d40283",
+   "id": "scene",
+   "versioned_id": "scene",
+   "settings": {
+    "custom_size": false,
+    "id_counter": 2,
+    "items": [
+     {
+      "name": "Picture starting",
+      "source_uuid": "a0e5d1c4-5219-51ce-9bb7-22a40651c86b",
+      "visible": true,
+      "locked": true,
+      "rot": 0.0,
+      "align": 5,
+      "bounds_type": 2,
+      "bounds_align": 0,
+      "bounds_crop": false,
+      "crop_left": 0,
+      "crop_top": 0,
+      "crop_right": 0,
+      "crop_bottom": 0,
+      "id": 1,
+      "group_item_backup": false,
+      "scale_ref": {
+       "x": 1920.0,
+       "y": 1080.0
+      },
+      "pos": {
+       "x": 0.0,
+       "y": 0.0
+      },
+      "pos_rel": {
+       "x": -1.7777777777777777,
+       "y": -1.0
+      },
+      "scale": {
+       "x": 1.0,
+       "y": 1.0
+      },
+      "scale_rel": {
+       "x": 1.0,
+       "y": 1.0
+      },
+      "bounds": {
+       "x": 1920.0,
+       "y": 1080.0
+      },
+      "bounds_rel": {
+       "x": 3.5555555555555554,
+       "y": 2.0
+      },
+      "scale_filter": "disable",
+      "blend_method": "default",
+      "blend_type": "normal",
+      "show_transition": {
+       "duration": 0
+      },
+      "hide_transition": {
+       "duration": 0
+      },
+      "private_settings": {}
+     },
+     {
+      "name": "Motion starting",
+      "source_uuid": "255e23fa-8a3c-54bb-a83f-1dc720377334",
+      "visible": true,
+      "locked": true,
+      "rot": 0.0,
+      "align": 5,
+      "bounds_type": 2,
+      "bounds_align": 0,
+      "bounds_crop": false,
+      "crop_left": 0,
+      "crop_top": 0,
+      "crop_right": 0,
+      "crop_bottom": 0,
+      "id": 2,
+      "group_item_backup": false,
+      "scale_ref": {
+       "x": 1920.0,
+       "y": 1080.0
+      },
+      "pos": {
+       "x": 0.0,
+       "y": 0.0
+      },
+      "pos_rel": {
+       "x": -1.7777777777777777,
+       "y": -1.0
+      },
+      "scale": {
+       "x": 1.0,
+       "y": 1.0
+      },
+      "scale_rel": {
+       "x": 1.0,
+       "y": 1.0
+      },
+      "bounds": {
+       "x": 1920.0,
+       "y": 1080.0
+      },
+      "bounds_rel": {
+       "x": 3.5555555555555554,
+       "y": 2.0
+      },
+      "scale_filter": "disable",
+      "blend_method": "default",
+      "blend_type": "normal",
+      "show_transition": {
+       "duration": 0
+      },
+      "hide_transition": {
+       "duration": 0
+      },
+      "private_settings": {}
+     }
+    ]
+   },
+   "mixers": 0,
+   "sync": 0,
+   "flags": 0,
+   "volume": 1.0,
+   "balance": 0.5,
+   "enabled": true,
+   "muted": false,
+   "hotkeys": {},
+   "deinterlace_mode": 0,
+   "deinterlace_field_order": 0,
+   "monitoring_type": 0,
+   "private_settings": {},
+   "push-to-mute": false,
+   "push-to-mute-delay": 0,
+   "push-to-talk": false,
+   "push-to-talk-delay": 0
+  },
+  {
+   "prev_ver": 553648131,
+   "name": "Just Chatting",
+   "uuid": "1da139bb-5932-5398-b952-d5c50cc956be",
+   "id": "scene",
+   "versioned_id": "scene",
+   "settings": {
+    "custom_size": false,
+    "id_counter": 4,
+    "items": [
+     {
+      "name": "Picture chatting",
+      "source_uuid": "407582cc-7176-57d4-bcd2-a5644d696838",
+      "visible": true,
+      "locked": true,
+      "rot": 0.0,
+      "align": 5,
+      "bounds_type": 2,
+      "bounds_align": 0,
+      "bounds_crop": false,
+      "crop_left": 0,
+      "crop_top": 0,
+      "crop_right": 0,
+      "crop_bottom": 0,
+      "id": 1,
+      "group_item_backup": false,
+      "scale_ref": {
+       "x": 1920.0,
+       "y": 1080.0
+      },
+      "pos": {
+       "x": 0.0,
+       "y": 0.0
+      },
+      "pos_rel": {
+       "x": -1.7777777777777777,
+       "y": -1.0
+      },
+      "scale": {
+       "x": 1.0,
+       "y": 1.0
+      },
+      "scale_rel": {
+       "x": 1.0,
+       "y": 1.0
+      },
+      "bounds": {
+       "x": 1920.0,
+       "y": 1080.0
+      },
+      "bounds_rel": {
+       "x": 3.5555555555555554,
+       "y": 2.0
+      },
+      "scale_filter": "disable",
+      "blend_method": "default",
+      "blend_type": "normal",
+      "show_transition": {
+       "duration": 0
+      },
+      "hide_transition": {
+       "duration": 0
+      },
+      "private_settings": {}
+     },
+     {
+      "name": "Motion chatting",
+      "source_uuid": "adf1e899-a4ad-568a-80d2-0d591b31c6ff",
+      "visible": true,
+      "locked": true,
+      "rot": 0.0,
+      "align": 5,
+      "bounds_type": 2,
+      "bounds_align": 0,
+      "bounds_crop": false,
+      "crop_left": 0,
+      "crop_top": 0,
+      "crop_right": 0,
+      "crop_bottom": 0,
+      "id": 2,
+      "group_item_backup": false,
+      "scale_ref": {
+       "x": 1920.0,
+       "y": 1080.0
+      },
+      "pos": {
+       "x": 0.0,
+       "y": 0.0
+      },
+      "pos_rel": {
+       "x": -1.7777777777777777,
+       "y": -1.0
+      },
+      "scale": {
+       "x": 1.0,
+       "y": 1.0
+      },
+      "scale_rel": {
+       "x": 1.0,
+       "y": 1.0
+      },
+      "bounds": {
+       "x": 1920.0,
+       "y": 1080.0
+      },
+      "bounds_rel": {
+       "x": 3.5555555555555554,
+       "y": 2.0
+      },
+      "scale_filter": "disable",
+      "blend_method": "default",
+      "blend_type": "normal",
+      "show_transition": {
+       "duration": 0
+      },
+      "hide_transition": {
+       "duration": 0
+      },
+      "private_settings": {}
+     },
+     {
+      "name": "Maya",
+      "source_uuid": "a5c49d69-8232-5c56-8b62-f556e36eb800",
+      "visible": true,
+      "locked": true,
+      "rot": 0.0,
+      "align": 5,
+      "bounds_type": 2,
+      "bounds_align": 0,
+      "bounds_crop": false,
+      "crop_left": 0,
+      "crop_top": 0,
+      "crop_right": 0,
+      "crop_bottom": 0,
+      "id": 3,
+      "group_item_backup": false,
+      "scale_ref": {
+       "x": 1920.0,
+       "y": 1080.0
+      },
+      "pos": {
+       "x": 0.0,
+       "y": 0.0
+      },
+      "pos_rel": {
+       "x": -1.7777777777777777,
+       "y": -1.0
+      },
+      "scale": {
+       "x": 1.0,
+       "y": 1.0
+      },
+      "scale_rel": {
+       "x": 1.0,
+       "y": 1.0
+      },
+      "bounds": {
+       "x": 1920.0,
+       "y": 1080.0
+      },
+      "bounds_rel": {
+       "x": 3.5555555555555554,
+       "y": 2.0
+      },
+      "scale_filter": "disable",
+      "blend_method": "default",
+      "blend_type": "normal",
+      "show_transition": {
+       "duration": 0
+      },
+      "hide_transition": {
+       "duration": 0
+      },
+      "private_settings": {}
+     },
+     {
+      "name": "Maya figure",
+      "source_uuid": "e9fc22d7-bc35-5b8f-8636-d92f4dc67b1d",
+      "visible": true,
+      "locked": true,
+      "rot": 0.0,
+      "align": 5,
+      "bounds_type": 2,
+      "bounds_align": 0,
+      "bounds_crop": false,
+      "crop_left": 0,
+      "crop_top": 0,
+      "crop_right": 0,
+      "crop_bottom": 0,
+      "id": 4,
+      "group_item_backup": false,
+      "scale_ref": {
+       "x": 1920.0,
+       "y": 1080.0
+      },
+      "pos": {
+       "x": 0.0,
+       "y": 0.0
+      },
+      "pos_rel": {
+       "x": -1.7777777777777777,
+       "y": -1.0
+      },
+      "scale": {
+       "x": 1.0,
+       "y": 1.0
+      },
+      "scale_rel": {
+       "x": 1.0,
+       "y": 1.0
+      },
+      "bounds": {
+       "x": 1920.0,
+       "y": 1080.0
+      },
+      "bounds_rel": {
+       "x": 3.5555555555555554,
+       "y": 2.0
+      },
+      "scale_filter": "disable",
+      "blend_method": "default",
+      "blend_type": "normal",
+      "show_transition": {
+       "duration": 0
+      },
+      "hide_transition": {
+       "duration": 0
+      },
+      "private_settings": {}
+     }
+    ]
+   },
+   "mixers": 0,
+   "sync": 0,
+   "flags": 0,
+   "volume": 1.0,
+   "balance": 0.5,
+   "enabled": true,
+   "muted": false,
+   "hotkeys": {},
+   "deinterlace_mode": 0,
+   "deinterlace_field_order": 0,
+   "monitoring_type": 0,
+   "private_settings": {},
+   "push-to-mute": false,
+   "push-to-mute-delay": 0,
+   "push-to-talk": false,
+   "push-to-talk-delay": 0
+  },
+  {
+   "prev_ver": 553648131,
+   "name": "Maya Solo",
+   "uuid": "44575f5b-2430-5320-9caa-d0bdaed5a089",
+   "id": "scene",
+   "versioned_id": "scene",
+   "settings": {
+    "custom_size": false,
+    "id_counter": 4,
+    "items": [
+     {
+      "name": "Picture chatting",
+      "source_uuid": "407582cc-7176-57d4-bcd2-a5644d696838",
+      "visible": true,
+      "locked": true,
+      "rot": 0.0,
+      "align": 5,
+      "bounds_type": 2,
+      "bounds_align": 0,
+      "bounds_crop": false,
+      "crop_left": 0,
+      "crop_top": 0,
+      "crop_right": 0,
+      "crop_bottom": 0,
+      "id": 1,
+      "group_item_backup": false,
+      "scale_ref": {
+       "x": 1920.0,
+       "y": 1080.0
+      },
+      "pos": {
+       "x": 0.0,
+       "y": 0.0
+      },
+      "pos_rel": {
+       "x": -1.7777777777777777,
+       "y": -1.0
+      },
+      "scale": {
+       "x": 1.0,
+       "y": 1.0
+      },
+      "scale_rel": {
+       "x": 1.0,
+       "y": 1.0
+      },
+      "bounds": {
+       "x": 1920.0,
+       "y": 1080.0
+      },
+      "bounds_rel": {
+       "x": 3.5555555555555554,
+       "y": 2.0
+      },
+      "scale_filter": "disable",
+      "blend_method": "default",
+      "blend_type": "normal",
+      "show_transition": {
+       "duration": 0
+      },
+      "hide_transition": {
+       "duration": 0
+      },
+      "private_settings": {}
+     },
+     {
+      "name": "Motion chatting",
+      "source_uuid": "adf1e899-a4ad-568a-80d2-0d591b31c6ff",
+      "visible": true,
+      "locked": true,
+      "rot": 0.0,
+      "align": 5,
+      "bounds_type": 2,
+      "bounds_align": 0,
+      "bounds_crop": false,
+      "crop_left": 0,
+      "crop_top": 0,
+      "crop_right": 0,
+      "crop_bottom": 0,
+      "id": 2,
+      "group_item_backup": false,
+      "scale_ref": {
+       "x": 1920.0,
+       "y": 1080.0
+      },
+      "pos": {
+       "x": 0.0,
+       "y": 0.0
+      },
+      "pos_rel": {
+       "x": -1.7777777777777777,
+       "y": -1.0
+      },
+      "scale": {
+       "x": 1.0,
+       "y": 1.0
+      },
+      "scale_rel": {
+       "x": 1.0,
+       "y": 1.0
+      },
+      "bounds": {
+       "x": 1920.0,
+       "y": 1080.0
+      },
+      "bounds_rel": {
+       "x": 3.5555555555555554,
+       "y": 2.0
+      },
+      "scale_filter": "disable",
+      "blend_method": "default",
+      "blend_type": "normal",
+      "show_transition": {
+       "duration": 0
+      },
+      "hide_transition": {
+       "duration": 0
+      },
+      "private_settings": {}
+     },
+     {
+      "name": "Maya large",
+      "source_uuid": "23278905-ea6c-5c29-9f5a-839496ecdb4d",
+      "visible": true,
+      "locked": true,
+      "rot": 0.0,
+      "align": 5,
+      "bounds_type": 2,
+      "bounds_align": 0,
+      "bounds_crop": false,
+      "crop_left": 0,
+      "crop_top": 0,
+      "crop_right": 0,
+      "crop_bottom": 0,
+      "id": 3,
+      "group_item_backup": false,
+      "scale_ref": {
+       "x": 1920.0,
+       "y": 1080.0
+      },
+      "pos": {
+       "x": 0.0,
+       "y": 0.0
+      },
+      "pos_rel": {
+       "x": -1.7777777777777777,
+       "y": -1.0
+      },
+      "scale": {
+       "x": 1.0,
+       "y": 1.0
+      },
+      "scale_rel": {
+       "x": 1.0,
+       "y": 1.0
+      },
+      "bounds": {
+       "x": 1920.0,
+       "y": 1080.0
+      },
+      "bounds_rel": {
+       "x": 3.5555555555555554,
+       "y": 2.0
+      },
+      "scale_filter": "disable",
+      "blend_method": "default",
+      "blend_type": "normal",
+      "show_transition": {
+       "duration": 0
+      },
+      "hide_transition": {
+       "duration": 0
+      },
+      "private_settings": {}
+     },
+     {
+      "name": "Maya figure",
+      "source_uuid": "e9fc22d7-bc35-5b8f-8636-d92f4dc67b1d",
+      "visible": true,
+      "locked": true,
+      "rot": 0.0,
+      "align": 5,
+      "bounds_type": 2,
+      "bounds_align": 0,
+      "bounds_crop": false,
+      "crop_left": 0,
+      "crop_top": 0,
+      "crop_right": 0,
+      "crop_bottom": 0,
+      "id": 4,
+      "group_item_backup": false,
+      "scale_ref": {
+       "x": 1920.0,
+       "y": 1080.0
+      },
+      "pos": {
+       "x": 0.0,
+       "y": 0.0
+      },
+      "pos_rel": {
+       "x": -1.7777777777777777,
+       "y": -1.0
+      },
+      "scale": {
+       "x": 1.0,
+       "y": 1.0
+      },
+      "scale_rel": {
+       "x": 1.0,
+       "y": 1.0
+      },
+      "bounds": {
+       "x": 1920.0,
+       "y": 1080.0
+      },
+      "bounds_rel": {
+       "x": 3.5555555555555554,
+       "y": 2.0
+      },
+      "scale_filter": "disable",
+      "blend_method": "default",
+      "blend_type": "normal",
+      "show_transition": {
+       "duration": 0
+      },
+      "hide_transition": {
+       "duration": 0
+      },
+      "private_settings": {}
+     }
+    ]
+   },
+   "mixers": 0,
+   "sync": 0,
+   "flags": 0,
+   "volume": 1.0,
+   "balance": 0.5,
+   "enabled": true,
+   "muted": false,
+   "hotkeys": {},
+   "deinterlace_mode": 0,
+   "deinterlace_field_order": 0,
+   "monitoring_type": 0,
+   "private_settings": {},
+   "push-to-mute": false,
+   "push-to-mute-delay": 0,
+   "push-to-talk": false,
+   "push-to-talk-delay": 0
+  },
+  {
+   "prev_ver": 553648131,
+   "name": "Robin and Maya",
+   "uuid": "c19a3fe5-e445-5e83-83b6-784618bdd06f",
+   "id": "scene",
+   "versioned_id": "scene",
+   "settings": {
+    "custom_size": false,
+    "id_counter": 4,
+    "items": [
+     {
+      "name": "Picture chatting",
+      "source_uuid": "407582cc-7176-57d4-bcd2-a5644d696838",
+      "visible": true,
+      "locked": true,
+      "rot": 0.0,
+      "align": 5,
+      "bounds_type": 2,
+      "bounds_align": 0,
+      "bounds_crop": false,
+      "crop_left": 0,
+      "crop_top": 0,
+      "crop_right": 0,
+      "crop_bottom": 0,
+      "id": 1,
+      "group_item_backup": false,
+      "scale_ref": {
+       "x": 1920.0,
+       "y": 1080.0
+      },
+      "pos": {
+       "x": 0.0,
+       "y": 0.0
+      },
+      "pos_rel": {
+       "x": -1.7777777777777777,
+       "y": -1.0
+      },
+      "scale": {
+       "x": 1.0,
+       "y": 1.0
+      },
+      "scale_rel": {
+       "x": 1.0,
+       "y": 1.0
+      },
+      "bounds": {
+       "x": 1920.0,
+       "y": 1080.0
+      },
+      "bounds_rel": {
+       "x": 3.5555555555555554,
+       "y": 2.0
+      },
+      "scale_filter": "disable",
+      "blend_method": "default",
+      "blend_type": "normal",
+      "show_transition": {
+       "duration": 0
+      },
+      "hide_transition": {
+       "duration": 0
+      },
+      "private_settings": {}
+     },
+     {
+      "name": "Motion chatting",
+      "source_uuid": "adf1e899-a4ad-568a-80d2-0d591b31c6ff",
+      "visible": true,
+      "locked": true,
+      "rot": 0.0,
+      "align": 5,
+      "bounds_type": 2,
+      "bounds_align": 0,
+      "bounds_crop": false,
+      "crop_left": 0,
+      "crop_top": 0,
+      "crop_right": 0,
+      "crop_bottom": 0,
+      "id": 2,
+      "group_item_backup": false,
+      "scale_ref": {
+       "x": 1920.0,
+       "y": 1080.0
+      },
+      "pos": {
+       "x": 0.0,
+       "y": 0.0
+      },
+      "pos_rel": {
+       "x": -1.7777777777777777,
+       "y": -1.0
+      },
+      "scale": {
+       "x": 1.0,
+       "y": 1.0
+      },
+      "scale_rel": {
+       "x": 1.0,
+       "y": 1.0
+      },
+      "bounds": {
+       "x": 1920.0,
+       "y": 1080.0
+      },
+      "bounds_rel": {
+       "x": 3.5555555555555554,
+       "y": 2.0
+      },
+      "scale_filter": "disable",
+      "blend_method": "default",
+      "blend_type": "normal",
+      "show_transition": {
+       "duration": 0
+      },
+      "hide_transition": {
+       "duration": 0
+      },
+      "private_settings": {}
+     },
+     {
+      "name": "Maya beside Robin",
+      "source_uuid": "2f981ff9-9d99-5edd-8507-58f4b4eefb69",
+      "visible": true,
+      "locked": true,
+      "rot": 0.0,
+      "align": 5,
+      "bounds_type": 2,
+      "bounds_align": 0,
+      "bounds_crop": false,
+      "crop_left": 0,
+      "crop_top": 0,
+      "crop_right": 0,
+      "crop_bottom": 0,
+      "id": 3,
+      "group_item_backup": false,
+      "scale_ref": {
+       "x": 1920.0,
+       "y": 1080.0
+      },
+      "pos": {
+       "x": 0.0,
+       "y": 0.0
+      },
+      "pos_rel": {
+       "x": -1.7777777777777777,
+       "y": -1.0
+      },
+      "scale": {
+       "x": 1.0,
+       "y": 1.0
+      },
+      "scale_rel": {
+       "x": 1.0,
+       "y": 1.0
+      },
+      "bounds": {
+       "x": 1920.0,
+       "y": 1080.0
+      },
+      "bounds_rel": {
+       "x": 3.5555555555555554,
+       "y": 2.0
+      },
+      "scale_filter": "disable",
+      "blend_method": "default",
+      "blend_type": "normal",
+      "show_transition": {
+       "duration": 0
+      },
+      "hide_transition": {
+       "duration": 0
+      },
+      "private_settings": {}
+     },
+     {
+      "name": "Maya figure",
+      "source_uuid": "e9fc22d7-bc35-5b8f-8636-d92f4dc67b1d",
+      "visible": true,
+      "locked": true,
+      "rot": 0.0,
+      "align": 5,
+      "bounds_type": 2,
+      "bounds_align": 0,
+      "bounds_crop": false,
+      "crop_left": 0,
+      "crop_top": 0,
+      "crop_right": 0,
+      "crop_bottom": 0,
+      "id": 4,
+      "group_item_backup": false,
+      "scale_ref": {
+       "x": 1920.0,
+       "y": 1080.0
+      },
+      "pos": {
+       "x": 0.0,
+       "y": 0.0
+      },
+      "pos_rel": {
+       "x": -1.7777777777777777,
+       "y": -1.0
+      },
+      "scale": {
+       "x": 1.0,
+       "y": 1.0
+      },
+      "scale_rel": {
+       "x": 1.0,
+       "y": 1.0
+      },
+      "bounds": {
+       "x": 1920.0,
+       "y": 1080.0
+      },
+      "bounds_rel": {
+       "x": 3.5555555555555554,
+       "y": 2.0
+      },
+      "scale_filter": "disable",
+      "blend_method": "default",
+      "blend_type": "normal",
+      "show_transition": {
+       "duration": 0
+      },
+      "hide_transition": {
+       "duration": 0
+      },
+      "private_settings": {}
+     }
+    ]
+   },
+   "mixers": 0,
+   "sync": 0,
+   "flags": 0,
+   "volume": 1.0,
+   "balance": 0.5,
+   "enabled": true,
+   "muted": false,
+   "hotkeys": {},
+   "deinterlace_mode": 0,
+   "deinterlace_field_order": 0,
+   "monitoring_type": 0,
+   "private_settings": {},
+   "push-to-mute": false,
+   "push-to-mute-delay": 0,
+   "push-to-talk": false,
+   "push-to-talk-delay": 0
+  },
+  {
+   "prev_ver": 553648131,
+   "name": "Gameplay",
+   "uuid": "0b8f7bd9-7578-5f6c-af1a-52e43ab5fed5",
+   "id": "scene",
+   "versioned_id": "scene",
+   "settings": {
+    "custom_size": false,
+    "id_counter": 2,
+    "items": [
+     {
+      "name": "Game",
+      "source_uuid": "9572cd13-7bfe-57ec-8818-2deb8e968313",
+      "visible": true,
+      "locked": true,
+      "rot": 0.0,
+      "align": 5,
+      "bounds_type": 2,
+      "bounds_align": 0,
+      "bounds_crop": false,
+      "crop_left": 0,
+      "crop_top": 0,
+      "crop_right": 0,
+      "crop_bottom": 0,
+      "id": 1,
+      "group_item_backup": false,
+      "scale_ref": {
+       "x": 1920.0,
+       "y": 1080.0
+      },
+      "pos": {
+       "x": 0.0,
+       "y": 0.0
+      },
+      "pos_rel": {
+       "x": -1.7777777777777777,
+       "y": -1.0
+      },
+      "scale": {
+       "x": 1.0,
+       "y": 1.0
+      },
+      "scale_rel": {
+       "x": 1.0,
+       "y": 1.0
+      },
+      "bounds": {
+       "x": 1920.0,
+       "y": 1080.0
+      },
+      "bounds_rel": {
+       "x": 3.5555555555555554,
+       "y": 2.0
+      },
+      "scale_filter": "disable",
+      "blend_method": "default",
+      "blend_type": "normal",
+      "show_transition": {
+       "duration": 0
+      },
+      "hide_transition": {
+       "duration": 0
+      },
+      "private_settings": {}
+     },
+     {
+      "name": "Maya in the corner",
+      "source_uuid": "db39197c-2a92-51c3-839b-c0a92f9de1fb",
+      "visible": true,
+      "locked": true,
+      "rot": 0.0,
+      "align": 5,
+      "bounds_type": 2,
+      "bounds_align": 0,
+      "bounds_crop": false,
+      "crop_left": 0,
+      "crop_top": 0,
+      "crop_right": 0,
+      "crop_bottom": 0,
+      "id": 2,
+      "group_item_backup": false,
+      "scale_ref": {
+       "x": 1920.0,
+       "y": 1080.0
+      },
+      "pos": {
+       "x": 0.0,
+       "y": 0.0
+      },
+      "pos_rel": {
+       "x": -1.7777777777777777,
+       "y": -1.0
+      },
+      "scale": {
+       "x": 1.0,
+       "y": 1.0
+      },
+      "scale_rel": {
+       "x": 1.0,
+       "y": 1.0
+      },
+      "bounds": {
+       "x": 1920.0,
+       "y": 1080.0
+      },
+      "bounds_rel": {
+       "x": 3.5555555555555554,
+       "y": 2.0
+      },
+      "scale_filter": "disable",
+      "blend_method": "default",
+      "blend_type": "normal",
+      "show_transition": {
+       "duration": 0
+      },
+      "hide_transition": {
+       "duration": 0
+      },
+      "private_settings": {}
+     }
+    ]
+   },
+   "mixers": 0,
+   "sync": 0,
+   "flags": 0,
+   "volume": 1.0,
+   "balance": 0.5,
+   "enabled": true,
+   "muted": false,
+   "hotkeys": {},
+   "deinterlace_mode": 0,
+   "deinterlace_field_order": 0,
+   "monitoring_type": 0,
+   "private_settings": {},
+   "push-to-mute": false,
+   "push-to-mute-delay": 0,
+   "push-to-talk": false,
+   "push-to-talk-delay": 0
+  },
+  {
+   "prev_ver": 553648131,
+   "name": "Watching Content",
+   "uuid": "fa6db9eb-f972-58d8-9e31-3908e529fe9a",
+   "id": "scene",
+   "versioned_id": "scene",
+   "settings": {
+    "custom_size": false,
+    "id_counter": 4,
+    "items": [
+     {
+      "name": "Picture chatting",
+      "source_uuid": "407582cc-7176-57d4-bcd2-a5644d696838",
+      "visible": true,
+      "locked": true,
+      "rot": 0.0,
+      "align": 5,
+      "bounds_type": 2,
+      "bounds_align": 0,
+      "bounds_crop": false,
+      "crop_left": 0,
+      "crop_top": 0,
+      "crop_right": 0,
+      "crop_bottom": 0,
+      "id": 1,
+      "group_item_backup": false,
+      "scale_ref": {
+       "x": 1920.0,
+       "y": 1080.0
+      },
+      "pos": {
+       "x": 0.0,
+       "y": 0.0
+      },
+      "pos_rel": {
+       "x": -1.7777777777777777,
+       "y": -1.0
+      },
+      "scale": {
+       "x": 1.0,
+       "y": 1.0
+      },
+      "scale_rel": {
+       "x": 1.0,
+       "y": 1.0
+      },
+      "bounds": {
+       "x": 1920.0,
+       "y": 1080.0
+      },
+      "bounds_rel": {
+       "x": 3.5555555555555554,
+       "y": 2.0
+      },
+      "scale_filter": "disable",
+      "blend_method": "default",
+      "blend_type": "normal",
+      "show_transition": {
+       "duration": 0
+      },
+      "hide_transition": {
+       "duration": 0
+      },
+      "private_settings": {}
+     },
+     {
+      "name": "Motion chatting",
+      "source_uuid": "adf1e899-a4ad-568a-80d2-0d591b31c6ff",
+      "visible": true,
+      "locked": true,
+      "rot": 0.0,
+      "align": 5,
+      "bounds_type": 2,
+      "bounds_align": 0,
+      "bounds_crop": false,
+      "crop_left": 0,
+      "crop_top": 0,
+      "crop_right": 0,
+      "crop_bottom": 0,
+      "id": 2,
+      "group_item_backup": false,
+      "scale_ref": {
+       "x": 1920.0,
+       "y": 1080.0
+      },
+      "pos": {
+       "x": 0.0,
+       "y": 0.0
+      },
+      "pos_rel": {
+       "x": -1.7777777777777777,
+       "y": -1.0
+      },
+      "scale": {
+       "x": 1.0,
+       "y": 1.0
+      },
+      "scale_rel": {
+       "x": 1.0,
+       "y": 1.0
+      },
+      "bounds": {
+       "x": 1920.0,
+       "y": 1080.0
+      },
+      "bounds_rel": {
+       "x": 3.5555555555555554,
+       "y": 2.0
+      },
+      "scale_filter": "disable",
+      "blend_method": "default",
+      "blend_type": "normal",
+      "show_transition": {
+       "duration": 0
+      },
+      "hide_transition": {
+       "duration": 0
+      },
+      "private_settings": {}
+     },
+     {
+      "name": "Maya in the corner",
+      "source_uuid": "db39197c-2a92-51c3-839b-c0a92f9de1fb",
+      "visible": true,
+      "locked": true,
+      "rot": 0.0,
+      "align": 5,
+      "bounds_type": 2,
+      "bounds_align": 0,
+      "bounds_crop": false,
+      "crop_left": 0,
+      "crop_top": 0,
+      "crop_right": 0,
+      "crop_bottom": 0,
+      "id": 3,
+      "group_item_backup": false,
+      "scale_ref": {
+       "x": 1920.0,
+       "y": 1080.0
+      },
+      "pos": {
+       "x": 0.0,
+       "y": 0.0
+      },
+      "pos_rel": {
+       "x": -1.7777777777777777,
+       "y": -1.0
+      },
+      "scale": {
+       "x": 1.0,
+       "y": 1.0
+      },
+      "scale_rel": {
+       "x": 1.0,
+       "y": 1.0
+      },
+      "bounds": {
+       "x": 1920.0,
+       "y": 1080.0
+      },
+      "bounds_rel": {
+       "x": 3.5555555555555554,
+       "y": 2.0
+      },
+      "scale_filter": "disable",
+      "blend_method": "default",
+      "blend_type": "normal",
+      "show_transition": {
+       "duration": 0
+      },
+      "hide_transition": {
+       "duration": 0
+      },
+      "private_settings": {}
+     },
+     {
+      "name": "Maya figure",
+      "source_uuid": "e9fc22d7-bc35-5b8f-8636-d92f4dc67b1d",
+      "visible": true,
+      "locked": true,
+      "rot": 0.0,
+      "align": 5,
+      "bounds_type": 2,
+      "bounds_align": 0,
+      "bounds_crop": false,
+      "crop_left": 0,
+      "crop_top": 0,
+      "crop_right": 0,
+      "crop_bottom": 0,
+      "id": 4,
+      "group_item_backup": false,
+      "scale_ref": {
+       "x": 1920.0,
+       "y": 1080.0
+      },
+      "pos": {
+       "x": 0.0,
+       "y": 0.0
+      },
+      "pos_rel": {
+       "x": -1.7777777777777777,
+       "y": -1.0
+      },
+      "scale": {
+       "x": 1.0,
+       "y": 1.0
+      },
+      "scale_rel": {
+       "x": 1.0,
+       "y": 1.0
+      },
+      "bounds": {
+       "x": 1920.0,
+       "y": 1080.0
+      },
+      "bounds_rel": {
+       "x": 3.5555555555555554,
+       "y": 2.0
+      },
+      "scale_filter": "disable",
+      "blend_method": "default",
+      "blend_type": "normal",
+      "show_transition": {
+       "duration": 0
+      },
+      "hide_transition": {
+       "duration": 0
+      },
+      "private_settings": {}
+     }
+    ]
+   },
+   "mixers": 0,
+   "sync": 0,
+   "flags": 0,
+   "volume": 1.0,
+   "balance": 0.5,
+   "enabled": true,
+   "muted": false,
+   "hotkeys": {},
+   "deinterlace_mode": 0,
+   "deinterlace_field_order": 0,
+   "monitoring_type": 0,
+   "private_settings": {},
+   "push-to-mute": false,
+   "push-to-mute-delay": 0,
+   "push-to-talk": false,
+   "push-to-talk-delay": 0
+  },
+  {
+   "prev_ver": 553648131,
+   "name": "Community Games",
+   "uuid": "e3fbd866-861f-56e3-84fc-9087cd3bb343",
+   "id": "scene",
+   "versioned_id": "scene",
+   "settings": {
+    "custom_size": false,
+    "id_counter": 4,
+    "items": [
+     {
+      "name": "Picture chatting",
+      "source_uuid": "407582cc-7176-57d4-bcd2-a5644d696838",
+      "visible": true,
+      "locked": true,
+      "rot": 0.0,
+      "align": 5,
+      "bounds_type": 2,
+      "bounds_align": 0,
+      "bounds_crop": false,
+      "crop_left": 0,
+      "crop_top": 0,
+      "crop_right": 0,
+      "crop_bottom": 0,
+      "id": 1,
+      "group_item_backup": false,
+      "scale_ref": {
+       "x": 1920.0,
+       "y": 1080.0
+      },
+      "pos": {
+       "x": 0.0,
+       "y": 0.0
+      },
+      "pos_rel": {
+       "x": -1.7777777777777777,
+       "y": -1.0
+      },
+      "scale": {
+       "x": 1.0,
+       "y": 1.0
+      },
+      "scale_rel": {
+       "x": 1.0,
+       "y": 1.0
+      },
+      "bounds": {
+       "x": 1920.0,
+       "y": 1080.0
+      },
+      "bounds_rel": {
+       "x": 3.5555555555555554,
+       "y": 2.0
+      },
+      "scale_filter": "disable",
+      "blend_method": "default",
+      "blend_type": "normal",
+      "show_transition": {
+       "duration": 0
+      },
+      "hide_transition": {
+       "duration": 0
+      },
+      "private_settings": {}
+     },
+     {
+      "name": "Motion chatting",
+      "source_uuid": "adf1e899-a4ad-568a-80d2-0d591b31c6ff",
+      "visible": true,
+      "locked": true,
+      "rot": 0.0,
+      "align": 5,
+      "bounds_type": 2,
+      "bounds_align": 0,
+      "bounds_crop": false,
+      "crop_left": 0,
+      "crop_top": 0,
+      "crop_right": 0,
+      "crop_bottom": 0,
+      "id": 2,
+      "group_item_backup": false,
+      "scale_ref": {
+       "x": 1920.0,
+       "y": 1080.0
+      },
+      "pos": {
+       "x": 0.0,
+       "y": 0.0
+      },
+      "pos_rel": {
+       "x": -1.7777777777777777,
+       "y": -1.0
+      },
+      "scale": {
+       "x": 1.0,
+       "y": 1.0
+      },
+      "scale_rel": {
+       "x": 1.0,
+       "y": 1.0
+      },
+      "bounds": {
+       "x": 1920.0,
+       "y": 1080.0
+      },
+      "bounds_rel": {
+       "x": 3.5555555555555554,
+       "y": 2.0
+      },
+      "scale_filter": "disable",
+      "blend_method": "default",
+      "blend_type": "normal",
+      "show_transition": {
+       "duration": 0
+      },
+      "hide_transition": {
+       "duration": 0
+      },
+      "private_settings": {}
+     },
+     {
+      "name": "Maya at the side",
+      "source_uuid": "669b62f3-219c-50d8-bca3-16818caf324e",
+      "visible": true,
+      "locked": true,
+      "rot": 0.0,
+      "align": 5,
+      "bounds_type": 2,
+      "bounds_align": 0,
+      "bounds_crop": false,
+      "crop_left": 0,
+      "crop_top": 0,
+      "crop_right": 0,
+      "crop_bottom": 0,
+      "id": 3,
+      "group_item_backup": false,
+      "scale_ref": {
+       "x": 1920.0,
+       "y": 1080.0
+      },
+      "pos": {
+       "x": 0.0,
+       "y": 0.0
+      },
+      "pos_rel": {
+       "x": -1.7777777777777777,
+       "y": -1.0
+      },
+      "scale": {
+       "x": 1.0,
+       "y": 1.0
+      },
+      "scale_rel": {
+       "x": 1.0,
+       "y": 1.0
+      },
+      "bounds": {
+       "x": 1920.0,
+       "y": 1080.0
+      },
+      "bounds_rel": {
+       "x": 3.5555555555555554,
+       "y": 2.0
+      },
+      "scale_filter": "disable",
+      "blend_method": "default",
+      "blend_type": "normal",
+      "show_transition": {
+       "duration": 0
+      },
+      "hide_transition": {
+       "duration": 0
+      },
+      "private_settings": {}
+     },
+     {
+      "name": "Maya figure",
+      "source_uuid": "e9fc22d7-bc35-5b8f-8636-d92f4dc67b1d",
+      "visible": true,
+      "locked": true,
+      "rot": 0.0,
+      "align": 5,
+      "bounds_type": 2,
+      "bounds_align": 0,
+      "bounds_crop": false,
+      "crop_left": 0,
+      "crop_top": 0,
+      "crop_right": 0,
+      "crop_bottom": 0,
+      "id": 4,
+      "group_item_backup": false,
+      "scale_ref": {
+       "x": 1920.0,
+       "y": 1080.0
+      },
+      "pos": {
+       "x": 0.0,
+       "y": 0.0
+      },
+      "pos_rel": {
+       "x": -1.7777777777777777,
+       "y": -1.0
+      },
+      "scale": {
+       "x": 1.0,
+       "y": 1.0
+      },
+      "scale_rel": {
+       "x": 1.0,
+       "y": 1.0
+      },
+      "bounds": {
+       "x": 1920.0,
+       "y": 1080.0
+      },
+      "bounds_rel": {
+       "x": 3.5555555555555554,
+       "y": 2.0
+      },
+      "scale_filter": "disable",
+      "blend_method": "default",
+      "blend_type": "normal",
+      "show_transition": {
+       "duration": 0
+      },
+      "hide_transition": {
+       "duration": 0
+      },
+      "private_settings": {}
+     }
+    ]
+   },
+   "mixers": 0,
+   "sync": 0,
+   "flags": 0,
+   "volume": 1.0,
+   "balance": 0.5,
+   "enabled": true,
+   "muted": false,
+   "hotkeys": {},
+   "deinterlace_mode": 0,
+   "deinterlace_field_order": 0,
+   "monitoring_type": 0,
+   "private_settings": {},
+   "push-to-mute": false,
+   "push-to-mute-delay": 0,
+   "push-to-talk": false,
+   "push-to-talk-delay": 0
+  },
+  {
+   "prev_ver": 553648131,
+   "name": "Be Right Back",
+   "uuid": "52c2cf57-f96f-545e-8aa6-8dd88b2afb59",
+   "id": "scene",
+   "versioned_id": "scene",
+   "settings": {
+    "custom_size": false,
+    "id_counter": 2,
+    "items": [
+     {
+      "name": "Picture brb",
+      "source_uuid": "ae391dd0-b18b-5745-b66f-95a70fee0440",
+      "visible": true,
+      "locked": true,
+      "rot": 0.0,
+      "align": 5,
+      "bounds_type": 2,
+      "bounds_align": 0,
+      "bounds_crop": false,
+      "crop_left": 0,
+      "crop_top": 0,
+      "crop_right": 0,
+      "crop_bottom": 0,
+      "id": 1,
+      "group_item_backup": false,
+      "scale_ref": {
+       "x": 1920.0,
+       "y": 1080.0
+      },
+      "pos": {
+       "x": 0.0,
+       "y": 0.0
+      },
+      "pos_rel": {
+       "x": -1.7777777777777777,
+       "y": -1.0
+      },
+      "scale": {
+       "x": 1.0,
+       "y": 1.0
+      },
+      "scale_rel": {
+       "x": 1.0,
+       "y": 1.0
+      },
+      "bounds": {
+       "x": 1920.0,
+       "y": 1080.0
+      },
+      "bounds_rel": {
+       "x": 3.5555555555555554,
+       "y": 2.0
+      },
+      "scale_filter": "disable",
+      "blend_method": "default",
+      "blend_type": "normal",
+      "show_transition": {
+       "duration": 0
+      },
+      "hide_transition": {
+       "duration": 0
+      },
+      "private_settings": {}
+     },
+     {
+      "name": "Motion brb",
+      "source_uuid": "bfe8f489-ea03-5c80-b965-b766b8f68e5f",
+      "visible": true,
+      "locked": true,
+      "rot": 0.0,
+      "align": 5,
+      "bounds_type": 2,
+      "bounds_align": 0,
+      "bounds_crop": false,
+      "crop_left": 0,
+      "crop_top": 0,
+      "crop_right": 0,
+      "crop_bottom": 0,
+      "id": 2,
+      "group_item_backup": false,
+      "scale_ref": {
+       "x": 1920.0,
+       "y": 1080.0
+      },
+      "pos": {
+       "x": 0.0,
+       "y": 0.0
+      },
+      "pos_rel": {
+       "x": -1.7777777777777777,
+       "y": -1.0
+      },
+      "scale": {
+       "x": 1.0,
+       "y": 1.0
+      },
+      "scale_rel": {
+       "x": 1.0,
+       "y": 1.0
+      },
+      "bounds": {
+       "x": 1920.0,
+       "y": 1080.0
+      },
+      "bounds_rel": {
+       "x": 3.5555555555555554,
+       "y": 2.0
+      },
+      "scale_filter": "disable",
+      "blend_method": "default",
+      "blend_type": "normal",
+      "show_transition": {
+       "duration": 0
+      },
+      "hide_transition": {
+       "duration": 0
+      },
+      "private_settings": {}
+     }
+    ]
+   },
+   "mixers": 0,
+   "sync": 0,
+   "flags": 0,
+   "volume": 1.0,
+   "balance": 0.5,
+   "enabled": true,
+   "muted": false,
+   "hotkeys": {},
+   "deinterlace_mode": 0,
+   "deinterlace_field_order": 0,
+   "monitoring_type": 0,
+   "private_settings": {},
+   "push-to-mute": false,
+   "push-to-mute-delay": 0,
+   "push-to-talk": false,
+   "push-to-talk-delay": 0
+  },
+  {
+   "prev_ver": 553648131,
+   "name": "Intermission",
+   "uuid": "cbd2d936-dd8a-5cf1-a7fe-ec2b38b69467",
+   "id": "scene",
+   "versioned_id": "scene",
+   "settings": {
+    "custom_size": false,
+    "id_counter": 2,
+    "items": [
+     {
+      "name": "Picture intermission",
+      "source_uuid": "d01bd54b-68fc-5807-a10d-71137193d932",
+      "visible": true,
+      "locked": true,
+      "rot": 0.0,
+      "align": 5,
+      "bounds_type": 2,
+      "bounds_align": 0,
+      "bounds_crop": false,
+      "crop_left": 0,
+      "crop_top": 0,
+      "crop_right": 0,
+      "crop_bottom": 0,
+      "id": 1,
+      "group_item_backup": false,
+      "scale_ref": {
+       "x": 1920.0,
+       "y": 1080.0
+      },
+      "pos": {
+       "x": 0.0,
+       "y": 0.0
+      },
+      "pos_rel": {
+       "x": -1.7777777777777777,
+       "y": -1.0
+      },
+      "scale": {
+       "x": 1.0,
+       "y": 1.0
+      },
+      "scale_rel": {
+       "x": 1.0,
+       "y": 1.0
+      },
+      "bounds": {
+       "x": 1920.0,
+       "y": 1080.0
+      },
+      "bounds_rel": {
+       "x": 3.5555555555555554,
+       "y": 2.0
+      },
+      "scale_filter": "disable",
+      "blend_method": "default",
+      "blend_type": "normal",
+      "show_transition": {
+       "duration": 0
+      },
+      "hide_transition": {
+       "duration": 0
+      },
+      "private_settings": {}
+     },
+     {
+      "name": "Motion intermission",
+      "source_uuid": "242cb09c-6a26-501f-9e91-522121cb54f2",
+      "visible": true,
+      "locked": true,
+      "rot": 0.0,
+      "align": 5,
+      "bounds_type": 2,
+      "bounds_align": 0,
+      "bounds_crop": false,
+      "crop_left": 0,
+      "crop_top": 0,
+      "crop_right": 0,
+      "crop_bottom": 0,
+      "id": 2,
+      "group_item_backup": false,
+      "scale_ref": {
+       "x": 1920.0,
+       "y": 1080.0
+      },
+      "pos": {
+       "x": 0.0,
+       "y": 0.0
+      },
+      "pos_rel": {
+       "x": -1.7777777777777777,
+       "y": -1.0
+      },
+      "scale": {
+       "x": 1.0,
+       "y": 1.0
+      },
+      "scale_rel": {
+       "x": 1.0,
+       "y": 1.0
+      },
+      "bounds": {
+       "x": 1920.0,
+       "y": 1080.0
+      },
+      "bounds_rel": {
+       "x": 3.5555555555555554,
+       "y": 2.0
+      },
+      "scale_filter": "disable",
+      "blend_method": "default",
+      "blend_type": "normal",
+      "show_transition": {
+       "duration": 0
+      },
+      "hide_transition": {
+       "duration": 0
+      },
+      "private_settings": {}
+     }
+    ]
+   },
+   "mixers": 0,
+   "sync": 0,
+   "flags": 0,
+   "volume": 1.0,
+   "balance": 0.5,
+   "enabled": true,
+   "muted": false,
+   "hotkeys": {},
+   "deinterlace_mode": 0,
+   "deinterlace_field_order": 0,
+   "monitoring_type": 0,
+   "private_settings": {},
+   "push-to-mute": false,
+   "push-to-mute-delay": 0,
+   "push-to-talk": false,
+   "push-to-talk-delay": 0
+  },
+  {
+   "prev_ver": 553648131,
+   "name": "Technical Difficulties",
+   "uuid": "689ae7cf-ba55-5437-84b8-74d7feb66592",
+   "id": "scene",
+   "versioned_id": "scene",
+   "settings": {
+    "custom_size": false,
+    "id_counter": 2,
+    "items": [
+     {
+      "name": "Picture technical",
+      "source_uuid": "43b88571-2946-5ec1-9149-ef7b548c06b2",
+      "visible": true,
+      "locked": true,
+      "rot": 0.0,
+      "align": 5,
+      "bounds_type": 2,
+      "bounds_align": 0,
+      "bounds_crop": false,
+      "crop_left": 0,
+      "crop_top": 0,
+      "crop_right": 0,
+      "crop_bottom": 0,
+      "id": 1,
+      "group_item_backup": false,
+      "scale_ref": {
+       "x": 1920.0,
+       "y": 1080.0
+      },
+      "pos": {
+       "x": 0.0,
+       "y": 0.0
+      },
+      "pos_rel": {
+       "x": -1.7777777777777777,
+       "y": -1.0
+      },
+      "scale": {
+       "x": 1.0,
+       "y": 1.0
+      },
+      "scale_rel": {
+       "x": 1.0,
+       "y": 1.0
+      },
+      "bounds": {
+       "x": 1920.0,
+       "y": 1080.0
+      },
+      "bounds_rel": {
+       "x": 3.5555555555555554,
+       "y": 2.0
+      },
+      "scale_filter": "disable",
+      "blend_method": "default",
+      "blend_type": "normal",
+      "show_transition": {
+       "duration": 0
+      },
+      "hide_transition": {
+       "duration": 0
+      },
+      "private_settings": {}
+     },
+     {
+      "name": "Motion technical",
+      "source_uuid": "545f3813-cbc0-5e71-87c6-ef7e61329bf0",
+      "visible": true,
+      "locked": true,
+      "rot": 0.0,
+      "align": 5,
+      "bounds_type": 2,
+      "bounds_align": 0,
+      "bounds_crop": false,
+      "crop_left": 0,
+      "crop_top": 0,
+      "crop_right": 0,
+      "crop_bottom": 0,
+      "id": 2,
+      "group_item_backup": false,
+      "scale_ref": {
+       "x": 1920.0,
+       "y": 1080.0
+      },
+      "pos": {
+       "x": 0.0,
+       "y": 0.0
+      },
+      "pos_rel": {
+       "x": -1.7777777777777777,
+       "y": -1.0
+      },
+      "scale": {
+       "x": 1.0,
+       "y": 1.0
+      },
+      "scale_rel": {
+       "x": 1.0,
+       "y": 1.0
+      },
+      "bounds": {
+       "x": 1920.0,
+       "y": 1080.0
+      },
+      "bounds_rel": {
+       "x": 3.5555555555555554,
+       "y": 2.0
+      },
+      "scale_filter": "disable",
+      "blend_method": "default",
+      "blend_type": "normal",
+      "show_transition": {
+       "duration": 0
+      },
+      "hide_transition": {
+       "duration": 0
+      },
+      "private_settings": {}
+     }
+    ]
+   },
+   "mixers": 0,
+   "sync": 0,
+   "flags": 0,
+   "volume": 1.0,
+   "balance": 0.5,
+   "enabled": true,
+   "muted": false,
+   "hotkeys": {},
+   "deinterlace_mode": 0,
+   "deinterlace_field_order": 0,
+   "monitoring_type": 0,
+   "private_settings": {},
+   "push-to-mute": false,
+   "push-to-mute-delay": 0,
+   "push-to-talk": false,
+   "push-to-talk-delay": 0
+  },
+  {
+   "prev_ver": 553648131,
+   "name": "Ending Soon",
+   "uuid": "991e4bc0-b485-5141-af9f-1fb99bad7b30",
+   "id": "scene",
+   "versioned_id": "scene",
+   "settings": {
+    "custom_size": false,
+    "id_counter": 2,
+    "items": [
+     {
+      "name": "Picture ending",
+      "source_uuid": "9c4c9ba5-fc38-5e26-837c-e36af5d1e9f7",
+      "visible": true,
+      "locked": true,
+      "rot": 0.0,
+      "align": 5,
+      "bounds_type": 2,
+      "bounds_align": 0,
+      "bounds_crop": false,
+      "crop_left": 0,
+      "crop_top": 0,
+      "crop_right": 0,
+      "crop_bottom": 0,
+      "id": 1,
+      "group_item_backup": false,
+      "scale_ref": {
+       "x": 1920.0,
+       "y": 1080.0
+      },
+      "pos": {
+       "x": 0.0,
+       "y": 0.0
+      },
+      "pos_rel": {
+       "x": -1.7777777777777777,
+       "y": -1.0
+      },
+      "scale": {
+       "x": 1.0,
+       "y": 1.0
+      },
+      "scale_rel": {
+       "x": 1.0,
+       "y": 1.0
+      },
+      "bounds": {
+       "x": 1920.0,
+       "y": 1080.0
+      },
+      "bounds_rel": {
+       "x": 3.5555555555555554,
+       "y": 2.0
+      },
+      "scale_filter": "disable",
+      "blend_method": "default",
+      "blend_type": "normal",
+      "show_transition": {
+       "duration": 0
+      },
+      "hide_transition": {
+       "duration": 0
+      },
+      "private_settings": {}
+     },
+     {
+      "name": "Motion ending",
+      "source_uuid": "e3934fc4-a15c-5855-a6dc-17c21a777659",
+      "visible": true,
+      "locked": true,
+      "rot": 0.0,
+      "align": 5,
+      "bounds_type": 2,
+      "bounds_align": 0,
+      "bounds_crop": false,
+      "crop_left": 0,
+      "crop_top": 0,
+      "crop_right": 0,
+      "crop_bottom": 0,
+      "id": 2,
+      "group_item_backup": false,
+      "scale_ref": {
+       "x": 1920.0,
+       "y": 1080.0
+      },
+      "pos": {
+       "x": 0.0,
+       "y": 0.0
+      },
+      "pos_rel": {
+       "x": -1.7777777777777777,
+       "y": -1.0
+      },
+      "scale": {
+       "x": 1.0,
+       "y": 1.0
+      },
+      "scale_rel": {
+       "x": 1.0,
+       "y": 1.0
+      },
+      "bounds": {
+       "x": 1920.0,
+       "y": 1080.0
+      },
+      "bounds_rel": {
+       "x": 3.5555555555555554,
+       "y": 2.0
+      },
+      "scale_filter": "disable",
+      "blend_method": "default",
+      "blend_type": "normal",
+      "show_transition": {
+       "duration": 0
+      },
+      "hide_transition": {
+       "duration": 0
+      },
+      "private_settings": {}
+     }
+    ]
+   },
+   "mixers": 0,
+   "sync": 0,
+   "flags": 0,
+   "volume": 1.0,
+   "balance": 0.5,
+   "enabled": true,
+   "muted": false,
+   "hotkeys": {},
+   "deinterlace_mode": 0,
+   "deinterlace_field_order": 0,
+   "monitoring_type": 0,
+   "private_settings": {},
+   "push-to-mute": false,
+   "push-to-mute-delay": 0,
+   "push-to-talk": false,
+   "push-to-talk-delay": 0
+  },
+  {
+   "prev_ver": 553648131,
+   "name": "Privacy",
+   "uuid": "8e88e62e-307c-5ea7-aec1-827763bc4f90",
+   "id": "scene",
+   "versioned_id": "scene",
+   "settings": {
+    "custom_size": false,
+    "id_counter": 1,
+    "items": [
+     {
+      "name": "Picture privacy",
+      "source_uuid": "ad48f299-88cf-579e-a552-9998a6e1b3bb",
+      "visible": true,
+      "locked": true,
+      "rot": 0.0,
+      "align": 5,
+      "bounds_type": 2,
+      "bounds_align": 0,
+      "bounds_crop": false,
+      "crop_left": 0,
+      "crop_top": 0,
+      "crop_right": 0,
+      "crop_bottom": 0,
+      "id": 1,
+      "group_item_backup": false,
+      "scale_ref": {
+       "x": 1920.0,
+       "y": 1080.0
+      },
+      "pos": {
+       "x": 0.0,
+       "y": 0.0
+      },
+      "pos_rel": {
+       "x": -1.7777777777777777,
+       "y": -1.0
+      },
+      "scale": {
+       "x": 1.0,
+       "y": 1.0
+      },
+      "scale_rel": {
+       "x": 1.0,
+       "y": 1.0
+      },
+      "bounds": {
+       "x": 1920.0,
+       "y": 1080.0
+      },
+      "bounds_rel": {
+       "x": 3.5555555555555554,
+       "y": 2.0
+      },
+      "scale_filter": "disable",
+      "blend_method": "default",
+      "blend_type": "normal",
+      "show_transition": {
+       "duration": 0
+      },
+      "hide_transition": {
+       "duration": 0
+      },
+      "private_settings": {}
+     }
+    ]
+   },
+   "mixers": 0,
+   "sync": 0,
+   "flags": 0,
+   "volume": 1.0,
+   "balance": 0.5,
+   "enabled": true,
+   "muted": false,
+   "hotkeys": {},
+   "deinterlace_mode": 0,
+   "deinterlace_field_order": 0,
+   "monitoring_type": 0,
+   "private_settings": {
+    "transition": "Cut",
+    "transition_duration": 0
+   },
+   "push-to-mute": false,
+   "push-to-mute-delay": 0,
+   "push-to-talk": false,
+   "push-to-talk-delay": 0
+  },
+  {
+   "prev_ver": 553648131,
+   "name": "Maya subtitles",
+   "uuid": "e645f2c8-9ba7-527e-ab82-d4dae486cd2c",
+   "id": "browser_source",
+   "versioned_id": "browser_source",
+   "settings": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "css": "",
+    "shutdown": false,
+    "restart_when_active": false,
+    "reroute_audio": false,
+    "url": "http://127.0.0.1:8766/?view=obs&subs=.74&lines=0"
+   },
+   "mixers": 255,
+   "sync": 0,
+   "flags": 0,
+   "volume": 1.0,
+   "balance": 0.5,
+   "enabled": true,
+   "muted": false,
+   "hotkeys": {},
+   "deinterlace_mode": 0,
+   "deinterlace_field_order": 0,
+   "monitoring_type": 0,
+   "private_settings": {},
+   "push-to-mute": false,
+   "push-to-mute-delay": 0,
+   "push-to-talk": false,
+   "push-to-talk-delay": 0
+  }
+ ],
+ "groups": [],
+ "scene_order": [
+  {
+   "name": "Starting Soon"
+  },
+  {
+   "name": "Just Chatting"
+  },
+  {
+   "name": "Maya Solo"
+  },
+  {
+   "name": "Robin and Maya"
+  },
+  {
+   "name": "Gameplay"
+  },
+  {
+   "name": "Watching Content"
+  },
+  {
+   "name": "Community Games"
+  },
+  {
+   "name": "Be Right Back"
+  },
+  {
+   "name": "Intermission"
+  },
+  {
+   "name": "Technical Difficulties"
+  },
+  {
+   "name": "Ending Soon"
+  },
+  {
+   "name": "Privacy"
+  }
+ ],
+ "current_scene": "Starting Soon",
+ "current_program_scene": "Starting Soon",
+ "current_transition": "Fade",
+ "transition_duration": 300,
+ "transitions": [],
+ "quick_transitions": [],
+ "saved_projectors": [],
+ "preview_locked": false,
+ "scaling_enabled": false,
+ "scaling_level": 0,
+ "scaling_off_x": 0.0,
+ "scaling_off_y": 0.0,
+ "modules": {},
+ "resolution": {
+  "x": 1920,
+  "y": 1080
+ },
+ "version": 2
+}

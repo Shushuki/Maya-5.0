@@ -1,0 +1,207 @@
+{
+  "kind": "predictions",
+  "title": "Light show predictions",
+  "note": "These are about the show itself. There is no money and no points that can be bought. Each item says how to decide who was right.",
+  "predictions": [
+    {
+      "id": "p001",
+      "prediction": "Maya will ask at least one trivia question in the next ten minutes of show time.",
+      "how_to_decide": "Start a ten-minute clock when this prediction is read. If a trivia question is asked before the clock ends, the prediction is right. If not, it is wrong."
+    },
+    {
+      "id": "p002",
+      "prediction": "The next trivia question will be marked easy.",
+      "how_to_decide": "Look at the difficulty field of the next trivia question that is asked. If it is easy, the prediction is right. Otherwise it is wrong."
+    },
+    {
+      "id": "p003",
+      "prediction": "The next trivia subject will be nature, space, food, history, film, music, language, or geography.",
+      "how_to_decide": "Read the subject of the next trivia question. If it is one of those eight words, the prediction is right. If it is technology or anything else, it is wrong."
+    },
+    {
+      "id": "p004",
+      "prediction": "Chat will hear all three riddle hints before someone is told the answer.",
+      "how_to_decide": "For the next riddle, count the hints Maya reads. If three hints are read before the answer is spoken, the prediction is right. If the answer is spoken earlier, it is wrong."
+    },
+    {
+      "id": "p005",
+      "prediction": "The next riddle answer will be a single word.",
+      "how_to_decide": "Look at the answer of the next riddle. If it is one word with no space, the prediction is right. If it has a space, it is wrong."
+    },
+    {
+      "id": "p006",
+      "prediction": "Maya will say the word thank you at least once in the next five minutes.",
+      "how_to_decide": "Listen for five minutes after this prediction. If the words thank you are spoken, it is right. If not, it is wrong."
+    },
+    {
+      "id": "p007",
+      "prediction": "A bingo field will be marked during the next trivia round.",
+      "how_to_decide": "Watch the bingo card from the start of the next trivia round until that round ends. If any field is marked in that time, the prediction is right. If none is marked, it is wrong."
+    },
+    {
+      "id": "p008",
+      "prediction": "The overlay will show four answer choices in the next trivia round.",
+      "how_to_decide": "Watch the overlay during the next trivia round. If four choices appear, the prediction is right. If fewer or more appear, or none appear, it is wrong."
+    },
+    {
+      "id": "p009",
+      "prediction": "The next correct trivia answer will begin with a letter from A to M.",
+      "how_to_decide": "Take the first letter of the next correct trivia answer, ignoring a leading The or A. If that letter is A through M, the prediction is right. If it is N through Z, it is wrong."
+    },
+    {
+      "id": "p010",
+      "prediction": "Maya will read a source link after the next trivia answer.",
+      "how_to_decide": "After the next trivia answer is given, check whether Maya speaks or the overlay shows the source link for that question. If yes, the prediction is right. If not, it is wrong."
+    },
+    {
+      "id": "p011",
+      "prediction": "The next game segment will be a riddle, not trivia.",
+      "how_to_decide": "Wait for the next game segment to start. If it is a riddle, the prediction is right. If it is trivia, bingo, or a prediction round, it is wrong."
+    },
+    {
+      "id": "p012",
+      "prediction": "Maya will say hello within the first two minutes of the show.",
+      "how_to_decide": "From the show start, listen for two minutes. If Maya says hello in that time, the prediction is right. If not, it is wrong."
+    },
+    {
+      "id": "p013",
+      "prediction": "At least one viewer chat name will be read out in the next ten minutes.",
+      "how_to_decide": "For ten minutes, note whether Maya speaks a viewer name that appeared in chat. If yes, the prediction is right. If no chat name is spoken, it is wrong."
+    },
+    {
+      "id": "p014",
+      "prediction": "The next trivia explanation will be one sentence.",
+      "how_to_decide": "Read the explanation of the next trivia question. If it is one sentence, the prediction is right. If it is more than one sentence, it is wrong."
+    },
+    {
+      "id": "p015",
+      "prediction": "A music sting or sound effect will play before the next game round.",
+      "how_to_decide": "Listen from now until the next game round starts. If a sting or sound effect plays in that gap, the prediction is right. If the round starts with no such sound, it is wrong."
+    },
+    {
+      "id": "p016",
+      "prediction": "The next riddle subject will be nature or food.",
+      "how_to_decide": "Read the subject of the next riddle. If it is nature or food, the prediction is right. Otherwise it is wrong."
+    },
+    {
+      "id": "p017",
+      "prediction": "Maya will ask chat to type A, B, C, or D in the next trivia round.",
+      "how_to_decide": "During the next trivia round, listen for Maya asking for A, B, C, or D. If she does, the prediction is right. If she does not, it is wrong."
+    },
+    {
+      "id": "p018",
+      "prediction": "The overlay will show a timer during the next game round.",
+      "how_to_decide": "Watch the overlay for the whole next game round. If a timer appears, the prediction is right. If no timer appears, it is wrong."
+    },
+    {
+      "id": "p019",
+      "prediction": "The next hard riddle hint will not contain the answer word.",
+      "how_to_decide": "Read the first hint of the next riddle and the answer. If the answer text does not appear in that hint, the prediction is right. If it does appear, it is wrong."
+    },
+    {
+      "id": "p020",
+      "prediction": "Maya will name an animal before she names a planet in the next fifteen minutes.",
+      "how_to_decide": "For fifteen minutes, note the first time an animal is named and the first time a planet is named. If an animal is named first, the prediction is right. If a planet is named first, or no animal is named, it is wrong."
+    },
+    {
+      "id": "p021",
+      "prediction": "The next trivia question will have exactly four answers.",
+      "how_to_decide": "Count the answers offered for the next trivia question. If there are exactly four, the prediction is right. Otherwise it is wrong."
+    },
+    {
+      "id": "p022",
+      "prediction": "A bingo field about hearing will be marked before a bingo field about seeing in the next ten minutes.",
+      "how_to_decide": "For ten minutes, note the first marked field whose can_notice is hear and the first whose can_notice is see. If a hear field is marked first, the prediction is right. If a see field is marked first, or no hear field is marked, it is wrong."
+    },
+    {
+      "id": "p023",
+      "prediction": "Maya will say the show is starting before she asks the first trivia question.",
+      "how_to_decide": "Check the show order. If the words show is starting, or a clear start greeting, come before the first trivia question, the prediction is right. If trivia comes first, it is wrong."
+    },
+    {
+      "id": "p024",
+      "prediction": "The next correct trivia answer will contain more than four letters.",
+      "how_to_decide": "Count the letters in the next correct trivia answer, ignoring spaces. If there are more than four letters, the prediction is right. If there are four or fewer, it is wrong."
+    },
+    {
+      "id": "p025",
+      "prediction": "Chat will get the easy riddle hint within three minutes of the first hint.",
+      "how_to_decide": "When the next riddle's first hint is read, start a three-minute clock. If the third hint is read before the clock ends, the prediction is right. If not, it is wrong."
+    },
+    {
+      "id": "p026",
+      "prediction": "The next prediction that is decided will be marked right or wrong on the overlay.",
+      "how_to_decide": "Watch the next prediction until its decide rule can be applied. If the overlay then shows right or wrong, this prediction is right. If the overlay does not show the result, this prediction is wrong."
+    },
+    {
+      "id": "p027",
+      "prediction": "Maya will not ask a technology trivia question in the next twenty minutes.",
+      "how_to_decide": "For twenty minutes, check the subject of every trivia question asked. If none has subject technology, the prediction is right. If any technology question is asked, it is wrong."
+    },
+    {
+      "id": "p028",
+      "prediction": "The next song or instrument name Maya says will be part of a music question or a music riddle.",
+      "how_to_decide": "Wait until Maya next says a song or instrument name. If that moment is inside a music trivia or music riddle, the prediction is right. If it happens outside those, it is wrong."
+    },
+    {
+      "id": "p029",
+      "prediction": "At least two different game kinds will be played in the next thirty minutes.",
+      "how_to_decide": "Game kinds are trivia, riddle, bingo, and prediction. In thirty minutes, count how many of those kinds start. If two or more kinds start, the prediction is right. If only one kind or none starts, it is wrong."
+    },
+    {
+      "id": "p030",
+      "prediction": "The overlay will show the word trivia before it shows the word riddle in the next show.",
+      "how_to_decide": "From show start, watch which word appears first on the overlay. If trivia appears first, the prediction is right. If riddle appears first, or trivia never appears, it is wrong."
+    },
+    {
+      "id": "p031",
+      "prediction": "Maya will repeat a viewer's short answer before saying if it is correct.",
+      "how_to_decide": "On the next answered trivia or riddle, listen to Maya's reply. If she repeats the viewer's answer and then says correct or not, the prediction is right. If she skips the repeat, it is wrong."
+    },
+    {
+      "id": "p032",
+      "prediction": "The next geography question or riddle will name a real place on Earth.",
+      "how_to_decide": "Wait for the next item whose subject is geography. If its question or answer names a real place on Earth, the prediction is right. If it does not, it is wrong."
+    },
+    {
+      "id": "p033",
+      "prediction": "A source link shown on the overlay will begin with https.",
+      "how_to_decide": "Watch the next source link that appears on the overlay. If it begins with https, the prediction is right. If it begins with anything else, or no source appears in the next trivia round, it is wrong."
+    },
+    {
+      "id": "p034",
+      "prediction": "Maya will say good night or see you next time before the show ends.",
+      "how_to_decide": "Listen until the show ends. If either phrase is spoken before the end, the prediction is right. If neither is spoken, it is wrong."
+    },
+    {
+      "id": "p035",
+      "prediction": "The next bingo card will use at least one field that is noticed by seeing.",
+      "how_to_decide": "Look at the next bingo card that is shown. If at least one field has can_notice see, the prediction is right. If every field is hear, it is wrong."
+    },
+    {
+      "id": "p036",
+      "prediction": "The next trivia difficulty will not be hard.",
+      "how_to_decide": "Read the difficulty of the next trivia question. If it is easy or medium, the prediction is right. If it is hard, it is wrong."
+    },
+    {
+      "id": "p037",
+      "prediction": "Maya will wait at least five seconds after a trivia question before giving the answer.",
+      "how_to_decide": "Time the gap from the end of the next trivia question to the moment the correct answer is spoken. If the gap is five seconds or more, the prediction is right. If it is shorter, it is wrong."
+    },
+    {
+      "id": "p038",
+      "prediction": "The next riddle will use three hints that are all different from each other.",
+      "how_to_decide": "Read the three hints of the next riddle. If all three texts are different, the prediction is right. If any two are the same, it is wrong."
+    },
+    {
+      "id": "p039",
+      "prediction": "In the next ten minutes, Maya will speak more game questions than predictions.",
+      "how_to_decide": "For ten minutes, count trivia questions plus riddles started, and count predictions read. If the game-question count is higher, the prediction is right. If it is equal or lower, it is wrong."
+    },
+    {
+      "id": "p040",
+      "prediction": "The last game item of the show will be decided before Maya says the show is ending.",
+      "how_to_decide": "Note the last trivia, riddle, bingo mark, or prediction result, and note when Maya says the show is ending. If that last item is finished first, the prediction is right. If the ending line comes first, it is wrong."
+    }
+  ]
+}

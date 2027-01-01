@@ -1,0 +1,43 @@
+CONNECT GOOGLE CALENDAR TO Maya (about 5 to 10 minutes, once)
+
+You make a small private "app" in your own Google account. Only you can use it.
+Names in Google may differ slightly, or be in Norwegian.
+Never send the key file or a picture of the secret to anyone, also not in a chat.
+
+1. MAKE THE KEY
+   Log in to Google in Firefox with the account that has your calendar. Check the picture
+   at the top right, because the key only works for the account that is active there.
+   Open this address (one line):
+
+   https://console.cloud.google.com/auth/overview/personal?apis=ws,wsmcp,tasksmcp&clientType=desktop&isAgent=true
+
+   Create a new project if it asks. "Desktop app" must be chosen.
+   "Use this client for an AI-powered agent" must be ticked. Maya is one.
+   Accept the terms and click Continue. You do not need a card or a free trial.
+
+2. DOWNLOAD THE KEY
+   In the window "OAuth client created", click Download JSON before you close it.
+   Google does not show the secret again. The file lands in Downloads
+   and starts with client_secret.
+
+3. CONNECT
+   Double-click Google-Setup.cmd in this folder. It finds the file by itself.
+   Firefox opens Google. Choose the same account and allow access to your calendar.
+   Then go back to the black window.
+
+4. TRY IT
+   Start Maya and say: "Hey Maya, what's on my calendar this week?"
+
+5. GMAIL, IF YOU WANT IT
+   Say "Hey Maya, connect my mail" and approve reading in Firefox. No new key is needed.
+
+IF SOMETHING IS WRONG
+   client_user_mismatch: you chose another account than the one that made the key.
+   "Still switched off": open these two addresses, choose your project at the top and click Enable:
+      https://console.cloud.google.com/apis/library/calendar-json.googleapis.com
+      https://console.cloud.google.com/apis/library/calendarmcp.googleapis.com
+   The same for Gmail:
+      https://console.cloud.google.com/apis/library/gmail.googleapis.com
+      https://console.cloud.google.com/apis/library/gmailmcp.googleapis.com
+   "Google does not allow that": make a new key, and check that the AI-powered agent box is ticked.
+   To remove everything: say "Hey Maya, disconnect my calendar", then delete the project in Google.

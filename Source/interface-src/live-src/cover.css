@@ -1,0 +1,5 @@
+
+/* While others can see this window the clock has no words, see cover.js */
+.covered #careBtn,.covered #carePill,.covered #clockCard .careNote,.covered #clockOpen{display:none!important}
+.covered #say:has(#clockCard:not([hidden])){opacity:1!important;visibility:visible!important}.covered #clockCard:not([hidden]){display:flex!important}
+.covered:has(#clockCard:not([hidden])) #coverGo{display:none}

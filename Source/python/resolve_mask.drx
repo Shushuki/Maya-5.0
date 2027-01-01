@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--DbAppVer="20.3.1.0006" DbPrjVer="15"-->
+<Gallery::GyStill DbId="72102f53-5988-4ff8-a546-a71dab9b06fd">
+ <FieldsBlob>00000001000000040000001c004d0065006400690061004600720061006d006500520061007400650000000c00000000100000000000003e4000000000000000000000002e00470072006100700068005400680075006d0062006e00610069006c0042004100560065007200730069006f006e000000020000000001000000280043006f006e0066006f0072006d005300740061007200740053006f0075007200630065005400430000000a000000001600300030003a00300030003a00300030003a00300030000000240043006f006e0066006f0072006d0045006e00640053006f0075007200630065005400430000000a000000001600300030003a00300030003a00300033003a00320039</FieldsBlob>
+ <SrcHint>Jarvis</SrcHint>
+ <SrcType>1</SrcType>
+ <GalleryPath/>
+ <Label>1.1</Label>
+ <RecTC>01:00:02:00</RecTC>
+ <SrcTC>00:00:02:00</SrcTC>
+ <DpxDescriptor>50</DpxDescriptor>
+ <Width>1920</Width>
+ <Height>1080</Height>
+ <BitDepth>10</BitDepth>
+ <PAR>1</PAR>
+ <Endianship>1</Endianship>
+ <CreateTime>2026-12-24T21:06:31.539</CreateTime>
+ <pClipFullVer>
+  <ListMgt::LmVersion DbId="93add2e1-c969-4eb4-acea-cf5c32d200f3">
+   <FieldsBlob/>
+   <Name/>
+   <HasCorrection>false</HasCorrection>
+   <VerType>0</VerType>
+   <ImplVersion>1</ImplVersion>
+   <IncludedInRecording>true</IncludedInRecording>
+   <FlatPassEnabled>false</FlatPassEnabled>
+   <RGBAOutputEnabled>false</RGBAOutputEnabled>
+   <Body>@CLICK@</Body>
+   <UseVersionClipProcParams>true</UseVersionClipProcParams>
+  </ListMgt::LmVersion>
+ </pClipFullVer>
+ <pTrackVer>
+  <ListMgt::LmVersion DbId="2b3c4fb2-ae99-4d51-903d-99966eb02bd3">
+   <FieldsBlob/>
+   <Name/>
+   <HasCorrection>false</HasCorrection>
+   <VerType>1</VerType>
+   <ImplVersion>1</ImplVersion>
+   <IncludedInRecording>true</IncludedInRecording>
+   <FlatPassEnabled>false</FlatPassEnabled>
+   <RGBAOutputEnabled>false</RGBAOutputEnabled>
+   <Body>8128b52ffd20684103000a4408ffffffff0f10011a2208800f10b8081d0000803f20800f28b808350000803f38800f40b80848ffffffff0f20b8980d4a04080110405204080210405801608c80f59f031a2020be0128b401380140554a00520c0a0a08818080800c120210026086c0facf01</Body>
+   <UseVersionClipProcParams>true</UseVersionClipProcParams>
+  </ListMgt::LmVersion>
+ </pTrackVer>
+ <PrimaryCCMode>0</PrimaryCCMode>
+ <Vsr/>
+ <ClipThumbnails/>
+ <TrackThumbnails/>
+ <ReelName/>
+</Gallery::GyStill>

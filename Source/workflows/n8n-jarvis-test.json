@@ -1,0 +1,36 @@
+{
+  "name": "Jarvis test",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "jarvis-test",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "5b0f4c0e-6a57-4d0b-9c39-0c5a6f0e1a01",
+      "name": "Jarvis calls",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [0, 0],
+      "webhookId": "5b0f4c0e-6a57-4d0b-9c39-0c5a6f0e1a02"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: true, answer: 'Hello Shadow, n8n received the call from Jarvis.', time: $now.toISO() }) }}",
+        "options": {}
+      },
+      "id": "5b0f4c0e-6a57-4d0b-9c39-0c5a6f0e1a03",
+      "name": "Answer Jarvis",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [260, 0]
+    }
+  ],
+  "connections": {
+    "Jarvis calls": { "main": [[{ "node": "Answer Jarvis", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1" },
+  "pinData": {}
+}

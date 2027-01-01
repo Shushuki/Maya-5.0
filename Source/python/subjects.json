@@ -1,0 +1,5432 @@
+[
+  {
+    "id": "debate-01",
+    "kind": "debate",
+    "title": "Window rights",
+    "angle": "Scenery versus a fellow passenger’s nap.",
+    "question": "Who controls the shade on a shared train ride?",
+    "follow_ups": [
+      "Sunrise versus a sleeping stranger",
+      "Does the window ticket buy daylight?",
+      "Tunnel breaks for peace negotiations"
+    ],
+    "fiction": false,
+    "tags": [
+      "window",
+      "rights",
+      "controls"
+    ]
+  },
+  {
+    "id": "debate-02",
+    "kind": "debate",
+    "title": "Encore etiquette",
+    "angle": "Surprise can feel rehearsed.",
+    "question": "Should a band plan its encore?",
+    "follow_ups": [
+      "Spot the suspiciously tuned spare guitar",
+      "Clapping after the lights come on",
+      "A refund for a third farewell"
+    ],
+    "fiction": false,
+    "tags": [
+      "encore",
+      "etiquette",
+      "band"
+    ]
+  },
+  {
+    "id": "debate-03",
+    "kind": "debate",
+    "title": "Last slice",
+    "angle": "Work and fairness pull apart.",
+    "question": "Does the pizza cutter get first pick?",
+    "follow_ups": [
+      "One slice has all the olives",
+      "Cut blindfolded with imaginary scissors",
+      "Let the last picker direct the cuts"
+    ],
+    "fiction": false,
+    "tags": [
+      "last",
+      "slice",
+      "pizza"
+    ]
+  },
+  {
+    "id": "debate-04",
+    "kind": "debate",
+    "title": "Garden paths",
+    "angle": "Feet redraw careful plans.",
+    "question": "Should parks pave shortcuts across grass?",
+    "follow_ups": [
+      "Footprints as unofficial city planning",
+      "Rain reveals the shortcut’s fatal flaw",
+      "Who gets naming rights?"
+    ],
+    "fiction": false,
+    "tags": [
+      "garden",
+      "paths",
+      "parks"
+    ]
+  },
+  {
+    "id": "debate-05",
+    "kind": "debate",
+    "title": "Finish line",
+    "angle": "Friendship meets a stopwatch.",
+    "question": "Should two runners be allowed to share a win?",
+    "follow_ups": [
+      "Two champions sharing one tiny podium",
+      "A rematch over breakfast",
+      "Split the medal or melt another?"
+    ],
+    "fiction": false,
+    "tags": [
+      "finish",
+      "line",
+      "runners"
+    ]
+  },
+  {
+    "id": "debate-06",
+    "kind": "debate",
+    "title": "Mystery menus",
+    "angle": "Curiosity has a price.",
+    "question": "Should a café reveal the daily special before guests sit?",
+    "follow_ups": [
+      "The chalkboard sells out mid-queue",
+      "Mystery soup as a trust exercise",
+      "Would a smell count as disclosure?"
+    ],
+    "fiction": false,
+    "tags": [
+      "mystery",
+      "menus",
+      "reveal"
+    ]
+  },
+  {
+    "id": "debate-07",
+    "kind": "debate",
+    "title": "Quiet carriages",
+    "angle": "Volume and meaning compete.",
+    "question": "Does whispering belong in a silent carriage?",
+    "follow_ups": [
+      "A whisper louder than normal speech",
+      "Silent mime for passing the biscuits",
+      "Where does rustling fit?"
+    ],
+    "fiction": false,
+    "tags": [
+      "quiet",
+      "carriages",
+      "whispering"
+    ]
+  },
+  {
+    "id": "debate-08",
+    "kind": "debate",
+    "title": "Borrowed books",
+    "angle": "A second reader changes the story.",
+    "question": "May a borrower leave removable notes inside a novel?",
+    "follow_ups": [
+      "Spoilers hiding under sticky tabs",
+      "Two readers arguing across the margins",
+      "Borrower number three inherits a mystery"
+    ],
+    "fiction": false,
+    "tags": [
+      "borrowed",
+      "books",
+      "borrower"
+    ]
+  },
+  {
+    "id": "debate-09",
+    "kind": "debate",
+    "title": "Museum copies",
+    "angle": "Touch teaches what sight misses.",
+    "question": "Should visitors be allowed to touch replica sculptures?",
+    "follow_ups": [
+      "Polished noses reveal favourite statues",
+      "An exhibit designed for elbows",
+      "Original fingerprints on a perfect copy"
+    ],
+    "fiction": false,
+    "tags": [
+      "museum",
+      "copies",
+      "visitors"
+    ]
+  },
+  {
+    "id": "debate-10",
+    "kind": "debate",
+    "title": "Street performers",
+    "angle": "A crowd can block a newcomer.",
+    "question": "How long should one performer keep the busiest corner?",
+    "follow_ups": [
+      "A violinist with one endless song",
+      "Who times the corner shift?",
+      "Dueling acts across the street"
+    ],
+    "fiction": false,
+    "tags": [
+      "street",
+      "performers",
+      "long"
+    ]
+  },
+  {
+    "id": "debate-11",
+    "kind": "debate",
+    "title": "Photo finishes",
+    "angle": "A shared memory has many owners.",
+    "question": "Should everyone approve the group photo before it is displayed?",
+    "follow_ups": [
+      "Everyone picks a different favourite shot",
+      "A veto for the background pigeon",
+      "Group portraits stitched from separate takes"
+    ],
+    "fiction": false,
+    "tags": [
+      "photo",
+      "finishes",
+      "approve"
+    ]
+  },
+  {
+    "id": "debate-12",
+    "kind": "debate",
+    "title": "Party arrivals",
+    "angle": "Good intentions can rush a host.",
+    "question": "Is arriving ten minutes early helpful?",
+    "follow_ups": [
+      "Catching the host still moving furniture",
+      "Ten minutes pacing outside instead",
+      "Early guests earn potato duty"
+    ],
+    "fiction": false,
+    "tags": [
+      "party",
+      "arrivals",
+      "arriving"
+    ]
+  },
+  {
+    "id": "debate-13",
+    "kind": "debate",
+    "title": "Lost balloons",
+    "angle": "Bad luck blurs responsibility.",
+    "question": "Should a prize balloon be replaced if it drifts away?",
+    "follow_ups": [
+      "String knots under cross-examination",
+      "A second escape from the same hand",
+      "Grounded prizes for windy days"
+    ],
+    "fiction": false,
+    "tags": [
+      "lost",
+      "balloons",
+      "prize"
+    ]
+  },
+  {
+    "id": "debate-14",
+    "kind": "debate",
+    "title": "Picnic boundaries",
+    "angle": "Empty space can look occupied.",
+    "question": "Can a blanket reserve a park spot for an hour?",
+    "follow_ups": [
+      "Empty blanket versus actual picnic",
+      "One pebble claiming an entire lawn",
+      "A park ranger’s lost blanket collection"
+    ],
+    "fiction": false,
+    "tags": [
+      "picnic",
+      "boundaries",
+      "blanket"
+    ]
+  },
+  {
+    "id": "debate-15",
+    "kind": "debate",
+    "title": "Birthday choices",
+    "angle": "Celebration and inclusion can clash.",
+    "question": "Does the birthday guest get to choose every activity?",
+    "follow_ups": [
+      "A birthday hike nobody packed for",
+      "One guest gets a surprise veto",
+      "Birthday power expires at dessert"
+    ],
+    "fiction": false,
+    "tags": [
+      "birthday",
+      "choices",
+      "guest"
+    ]
+  },
+  {
+    "id": "debate-16",
+    "kind": "debate",
+    "title": "Bumpy pottery",
+    "angle": "Imperfection can be a signature.",
+    "question": "Should a handmade mug cost more with a visible flaw?",
+    "follow_ups": [
+      "A crooked rim that pours better",
+      "Where handmade ends and wobbly begins",
+      "Matching flaws across twelve mugs"
+    ],
+    "fiction": false,
+    "tags": [
+      "bumpy",
+      "pottery",
+      "handmade"
+    ]
+  },
+  {
+    "id": "debate-17",
+    "kind": "debate",
+    "title": "Waterfront views",
+    "angle": "Two quiet hobbies need the same space.",
+    "question": "Should the best pier spot go to anglers or painters?",
+    "follow_ups": [
+      "Casting lines through a sunset painting",
+      "Who needs the last light more?",
+      "Payment in tiny fish portraits"
+    ],
+    "fiction": false,
+    "tags": [
+      "waterfront",
+      "views",
+      "pier"
+    ]
+  },
+  {
+    "id": "debate-18",
+    "kind": "debate",
+    "title": "Friendly spoilers",
+    "angle": "Expectations change a first viewing.",
+    "question": "Is revealing the mood of an ending a spoiler?",
+    "follow_ups": [
+      "Calling it bittersweet before opening night",
+      "The suspicious box of tissues",
+      "Fake emotional clues to defeat guessers"
+    ],
+    "fiction": false,
+    "tags": [
+      "friendly",
+      "spoilers",
+      "revealing"
+    ]
+  },
+  {
+    "id": "debate-19",
+    "kind": "debate",
+    "title": "Festival maps",
+    "angle": "Discovery competes with access.",
+    "question": "Should a festival leave one stage unmarked?",
+    "follow_ups": [
+      "Following bass through a maze",
+      "Finding the same stage three times",
+      "Secret acts need accessible directions too"
+    ],
+    "fiction": false,
+    "tags": [
+      "festival",
+      "maps",
+      "leave"
+    ]
+  },
+  {
+    "id": "debate-20",
+    "kind": "debate",
+    "title": "Dinner seats",
+    "angle": "An awkward start can make friends.",
+    "question": "Should hosts assign seats at a small dinner?",
+    "follow_ups": [
+      "Two quiet guests beside the loudest storyteller",
+      "Place cards swapped during soup",
+      "A seat lottery after every course"
+    ],
+    "fiction": false,
+    "tags": [
+      "dinner",
+      "seats",
+      "hosts"
+    ]
+  },
+  {
+    "id": "debate-21",
+    "kind": "debate",
+    "title": "Team names",
+    "angle": "A fresh start can bury tradition.",
+    "question": "Should a losing team get to rename itself midseason?",
+    "follow_ups": [
+      "Old jerseys become rare overnight",
+      "Can the losses follow the mascot?",
+      "Fans voting to keep the embarrassing name"
+    ],
+    "fiction": false,
+    "tags": [
+      "team",
+      "names",
+      "losing"
+    ]
+  },
+  {
+    "id": "debate-22",
+    "kind": "debate",
+    "title": "Rain checks",
+    "angle": "Atmosphere comes at a cost.",
+    "question": "Should an outdoor cinema pause for drizzle?",
+    "follow_ups": [
+      "Umbrellas block the big reveal",
+      "Drizzle during a desert scene",
+      "Pause long enough to rescue popcorn"
+    ],
+    "fiction": false,
+    "tags": [
+      "rain",
+      "checks",
+      "outdoor"
+    ]
+  },
+  {
+    "id": "debate-23",
+    "kind": "debate",
+    "title": "Keeping score",
+    "angle": "Friendly rivalry changes the afternoon.",
+    "question": "Should family mini golf have a scoreboard?",
+    "follow_ups": [
+      "An aunt keeping suspiciously precise totals",
+      "Windmill penalties paid in ice cream",
+      "Secret scores announced years later"
+    ],
+    "fiction": false,
+    "tags": [
+      "keeping",
+      "score",
+      "family"
+    ]
+  },
+  {
+    "id": "debate-24",
+    "kind": "debate",
+    "title": "Queue favours",
+    "angle": "One small favour multiplies.",
+    "question": "May a friend save a spot for three late arrivals?",
+    "follow_ups": [
+      "Three friends each saving three places",
+      "Leaving the queue for snacks",
+      "How far back does friendship stretch?"
+    ],
+    "fiction": false,
+    "tags": [
+      "queue",
+      "favours",
+      "friend"
+    ]
+  },
+  {
+    "id": "debate-25",
+    "kind": "debate",
+    "title": "Guest art",
+    "angle": "Process can outshine polish.",
+    "question": "Should a gallery show unfinished work?",
+    "follow_ups": [
+      "Pencil marks tell on the painter",
+      "A half-finished horse invites guesses",
+      "Would a frame make it finished?"
+    ],
+    "fiction": false,
+    "tags": [
+      "guest",
+      "gallery",
+      "show"
+    ]
+  },
+  {
+    "id": "debate-26",
+    "kind": "debate",
+    "title": "Coffee tables",
+    "angle": "A cosy space also needs turnover.",
+    "question": "Can a café ask readers to leave after an hour?",
+    "follow_ups": [
+      "One chapter lasts all afternoon",
+      "A fresh cup resets the clock",
+      "The empty café at closing time"
+    ],
+    "fiction": false,
+    "tags": [
+      "coffee",
+      "tables",
+      "readers"
+    ]
+  },
+  {
+    "id": "debate-27",
+    "kind": "debate",
+    "title": "Talent shows",
+    "angle": "Delight and technique differ.",
+    "question": "Should a crowd vote outweigh the judges?",
+    "follow_ups": [
+      "A cousin with fifty cheering friends",
+      "Blind voting behind a curtain",
+      "One performance wins every second choice"
+    ],
+    "fiction": false,
+    "tags": [
+      "talent",
+      "shows",
+      "crowd"
+    ]
+  },
+  {
+    "id": "debate-28",
+    "kind": "debate",
+    "title": "Beach castles",
+    "angle": "Beauty and resilience pull apart.",
+    "question": "Should a contest score sandcastles after the tide rises?",
+    "follow_ups": [
+      "Moats finally get a real job",
+      "A collapsing tower steals the show",
+      "Prize for the last surviving staircase"
+    ],
+    "fiction": false,
+    "tags": [
+      "beach",
+      "castles",
+      "contest"
+    ]
+  },
+  {
+    "id": "debate-29",
+    "kind": "debate",
+    "title": "Park benches",
+    "angle": "Scenery competes with conversation.",
+    "question": "Should every bench face the same view?",
+    "follow_ups": [
+      "Watching people versus watching water",
+      "Benches facing each other invite conversation",
+      "A swivel seat with a sunset queue"
+    ],
+    "fiction": false,
+    "tags": [
+      "park",
+      "benches",
+      "bench"
+    ]
+  },
+  {
+    "id": "debate-30",
+    "kind": "debate",
+    "title": "Costume rules",
+    "angle": "A good idea may need no fabric.",
+    "question": "Can a pun count as a costume?",
+    "follow_ups": [
+      "Explaining the joke costs costume points",
+      "Two people dressed as a pair",
+      "A pun that only works aloud"
+    ],
+    "fiction": false,
+    "tags": [
+      "costume",
+      "rules",
+      "count"
+    ]
+  },
+  {
+    "id": "choice-01",
+    "kind": "would_you_rather",
+    "title": "Compass or map",
+    "angle": "Noise changes the route.",
+    "question": "Would you rather carry a compass that finds music or a map that finds quiet?",
+    "follow_ups": [
+      "Compass chasing a whistler",
+      "Quiet map pointing offshore",
+      "A duet ruins both routes"
+    ],
+    "fiction": true,
+    "tags": [
+      "compass",
+      "carry",
+      "finds"
+    ]
+  },
+  {
+    "id": "choice-02",
+    "kind": "would_you_rather",
+    "title": "Cloud camp",
+    "angle": "Two ways to watch the sky.",
+    "question": "Would you rather sleep on a cloud or under a glass lake?",
+    "follow_ups": [
+      "Cloud pillows drifting apart",
+      "Fish watching bedtime routines",
+      "Curtains for the entire lake"
+    ],
+    "fiction": true,
+    "tags": [
+      "cloud",
+      "camp",
+      "sleep"
+    ]
+  },
+  {
+    "id": "choice-03",
+    "kind": "would_you_rather",
+    "title": "Voice swap",
+    "angle": "A gift complicates ordinary talk.",
+    "question": "Would you rather speak in rhyme or hear every sentence as a tune?",
+    "follow_ups": [
+      "Rhyming an emergency announcement",
+      "Grocery lists in opera",
+      "Which curse improves arguments?"
+    ],
+    "fiction": true,
+    "tags": [
+      "voice",
+      "swap",
+      "speak"
+    ]
+  },
+  {
+    "id": "choice-04",
+    "kind": "would_you_rather",
+    "title": "Pocket seasons",
+    "angle": "Weather becomes portable.",
+    "question": "Would you rather keep autumn in a pocket or spring in a hat?",
+    "follow_ups": [
+      "Pocket leaves clogging every seam",
+      "Hat flowers attracting bees",
+      "Swapping seasons with a stranger"
+    ],
+    "fiction": true,
+    "tags": [
+      "pocket",
+      "seasons",
+      "autumn"
+    ]
+  },
+  {
+    "id": "choice-05",
+    "kind": "would_you_rather",
+    "title": "Secret stair",
+    "angle": "Access and knowledge differ.",
+    "question": "Would you rather find a staircase into yesterday or a window into next week?",
+    "follow_ups": [
+      "Yesterday’s staircase missing one step",
+      "Next week without sound",
+      "Peek at tomorrow’s winning outfit"
+    ],
+    "fiction": true,
+    "tags": [
+      "secret",
+      "stair",
+      "find"
+    ]
+  },
+  {
+    "id": "choice-06",
+    "kind": "would_you_rather",
+    "title": "Sand or stone",
+    "angle": "Both masterpieces escape.",
+    "question": "Would you rather sculpt with drifting sand or paint with moving shadows?",
+    "follow_ups": [
+      "A sand face slowly sneezing",
+      "Shadow portraits at noon",
+      "Selling artwork by the minute"
+    ],
+    "fiction": true,
+    "tags": [
+      "sand",
+      "stone",
+      "sculpt"
+    ]
+  },
+  {
+    "id": "choice-07",
+    "kind": "would_you_rather",
+    "title": "Night journey",
+    "angle": "Distance feels different after dark.",
+    "question": "Would you rather cross a glowing desert by camel or a silver marsh by raft?",
+    "follow_ups": [
+      "Camel footprints dimming behind you",
+      "Silver reeds hiding the shore",
+      "Navigation by reflected stars"
+    ],
+    "fiction": true,
+    "tags": [
+      "night",
+      "journey",
+      "cross"
+    ]
+  },
+  {
+    "id": "choice-08",
+    "kind": "would_you_rather",
+    "title": "Tiny stage",
+    "angle": "Small performers have big demands.",
+    "question": "Would you rather conduct a beetle orchestra or direct a mouse circus?",
+    "follow_ups": [
+      "Beetle drummer stuck upside down",
+      "Mouse acrobats demanding cheese royalties",
+      "Tiny batons versus enormous applause"
+    ],
+    "fiction": true,
+    "tags": [
+      "tiny",
+      "stage",
+      "conduct"
+    ]
+  },
+  {
+    "id": "choice-09",
+    "kind": "would_you_rather",
+    "title": "Echo parcel",
+    "angle": "Memories can travel without words.",
+    "question": "Would you rather mail a laugh or receive a forgotten smell?",
+    "follow_ups": [
+      "Postage for a giggle",
+      "A scent with no memory attached",
+      "Opening the wrong laugh at dinner"
+    ],
+    "fiction": true,
+    "tags": [
+      "echo",
+      "parcel",
+      "mail"
+    ]
+  },
+  {
+    "id": "choice-10",
+    "kind": "would_you_rather",
+    "title": "Undercover talent",
+    "angle": "Talent depends on timing.",
+    "question": "Would you rather master juggling only in fog or dancing only in moonlight?",
+    "follow_ups": [
+      "Juggling unseen by anyone",
+      "Cloudy nights cancel dance practice",
+      "Staging a foggy moonlit finale"
+    ],
+    "fiction": true,
+    "tags": [
+      "undercover",
+      "talent",
+      "master"
+    ]
+  },
+  {
+    "id": "choice-11",
+    "kind": "would_you_rather",
+    "title": "Memory market",
+    "angle": "An ordinary day has value.",
+    "question": "Would you rather trade a dull afternoon for a new colour or a strange accent?",
+    "follow_ups": [
+      "Naming the colour before seeing it",
+      "Accent nobody can place",
+      "Boredom as a luxury currency"
+    ],
+    "fiction": true,
+    "tags": [
+      "memory",
+      "market",
+      "trade"
+    ]
+  },
+  {
+    "id": "choice-12",
+    "kind": "would_you_rather",
+    "title": "Sideways travel",
+    "angle": "Convenience depends on terrain.",
+    "question": "Would you rather float up hills or glide down steps?",
+    "follow_ups": [
+      "Hilltop landings in crosswinds",
+      "Stairs that turn halfway down",
+      "Carrying soup under either rule"
+    ],
+    "fiction": true,
+    "tags": [
+      "sideways",
+      "travel",
+      "float"
+    ]
+  },
+  {
+    "id": "choice-13",
+    "kind": "would_you_rather",
+    "title": "Wild companions",
+    "angle": "A city secret competes with an ocean journey.",
+    "question": "Would you rather have a translator for crows or a guidebook written by whales?",
+    "follow_ups": [
+      "Crows reviewing local hairstyles of statues",
+      "Whale directions measured in songs",
+      "Which author exaggerates distances?"
+    ],
+    "fiction": true,
+    "tags": [
+      "wild",
+      "companions",
+      "translator"
+    ]
+  },
+  {
+    "id": "choice-14",
+    "kind": "would_you_rather",
+    "title": "Travelling shelter",
+    "angle": "Home would choose its own neighbours.",
+    "question": "Would you rather live in a walking tree or a drifting lighthouse?",
+    "follow_ups": [
+      "Tree roots picking new neighbours",
+      "Lighthouse confusing every sailor",
+      "Mail forwarding by migrating birds"
+    ],
+    "fiction": true,
+    "tags": [
+      "travelling",
+      "shelter",
+      "live"
+    ]
+  },
+  {
+    "id": "choice-15",
+    "kind": "would_you_rather",
+    "title": "Miniature expedition",
+    "angle": "Scale changes what counts as adventure.",
+    "question": "Would you rather explore a flower at ant size or a canyon at giant size?",
+    "follow_ups": [
+      "Pollen boulders blocking the trail",
+      "Canyon echoes at giant volume",
+      "Packing lunch at both scales"
+    ],
+    "fiction": true,
+    "tags": [
+      "miniature",
+      "expedition",
+      "explore"
+    ]
+  },
+  {
+    "id": "choice-16",
+    "kind": "would_you_rather",
+    "title": "Painted door",
+    "angle": "Colour competes with freedom to redraw.",
+    "question": "Would you rather enter a landscape painting or step into a pencil sketch?",
+    "follow_ups": [
+      "Painted mountains flat from behind",
+      "Pencil rain leaving smudges",
+      "Escaping through the signature"
+    ],
+    "fiction": true,
+    "tags": [
+      "painted",
+      "door",
+      "enter"
+    ]
+  },
+  {
+    "id": "choice-17",
+    "kind": "would_you_rather",
+    "title": "Odd applause",
+    "angle": "Attention falls at inconvenient times.",
+    "question": "Would you rather receive fireworks for quiet achievements or confetti for mistakes?",
+    "follow_ups": [
+      "Fireworks for finishing a puzzle",
+      "Confetti exposing a secret typo",
+      "Sweeping up a spectacular failure"
+    ],
+    "fiction": true,
+    "tags": [
+      "applause",
+      "receive",
+      "fireworks"
+    ]
+  },
+  {
+    "id": "choice-18",
+    "kind": "would_you_rather",
+    "title": "Clock bargain",
+    "angle": "Small bonuses compete with long breaks.",
+    "question": "Would you rather gain an hour every Monday or a minute every hour?",
+    "follow_ups": [
+      "Monday’s hidden breakfast hour",
+      "Saving spare minutes in a jar",
+      "Who ages during bonus time?"
+    ],
+    "fiction": true,
+    "tags": [
+      "clock",
+      "bargain",
+      "gain"
+    ]
+  },
+  {
+    "id": "choice-19",
+    "kind": "would_you_rather",
+    "title": "Midnight snacks",
+    "angle": "Two senses swap jobs.",
+    "question": "Would you rather taste colours or see the flavour of soup?",
+    "follow_ups": [
+      "Purple tasting disappointingly plain",
+      "Soup changing colour with pepper",
+      "A menu printed in flavours"
+    ],
+    "fiction": true,
+    "tags": [
+      "midnight",
+      "snacks",
+      "taste"
+    ]
+  },
+  {
+    "id": "choice-20",
+    "kind": "would_you_rather",
+    "title": "Island routes",
+    "angle": "The journey may beat the destination.",
+    "question": "Would you rather visit an island by giant kite or underwater tunnel?",
+    "follow_ups": [
+      "Kite luggage limits",
+      "Sharks watching tunnel commuters",
+      "Arrival during a windless afternoon"
+    ],
+    "fiction": true,
+    "tags": [
+      "island",
+      "routes",
+      "visit"
+    ]
+  },
+  {
+    "id": "choice-21",
+    "kind": "would_you_rather",
+    "title": "Hands full",
+    "angle": "Capacity competes with finding things.",
+    "question": "Would you rather have pockets of endless depth or a bag that always feels empty?",
+    "follow_ups": [
+      "Lost coins falling forever",
+      "An empty-feeling bag full of rocks",
+      "Customs inspecting endless pockets"
+    ],
+    "fiction": true,
+    "tags": [
+      "hands",
+      "full",
+      "pockets"
+    ]
+  },
+  {
+    "id": "choice-22",
+    "kind": "would_you_rather",
+    "title": "Famous footprints",
+    "angle": "A signature follows every move.",
+    "question": "Would you rather leave glowing tracks or have a shadow that takes bows?",
+    "follow_ups": [
+      "Footprints spoil hide-and-seek",
+      "Shadow bows during serious speeches",
+      "Walking backwards to confuse fans"
+    ],
+    "fiction": true,
+    "tags": [
+      "famous",
+      "footprints",
+      "leave"
+    ]
+  },
+  {
+    "id": "choice-23",
+    "kind": "would_you_rather",
+    "title": "Treasure trade",
+    "angle": "Many clues compete with one mystery.",
+    "question": "Would you rather discover a chest of unusual keys or one door with a hundred locks?",
+    "follow_ups": [
+      "A key shaped like lightning",
+      "Lock ninety-nine jams",
+      "Finding both treasures miles apart"
+    ],
+    "fiction": true,
+    "tags": [
+      "treasure",
+      "trade",
+      "discover"
+    ]
+  },
+  {
+    "id": "choice-24",
+    "kind": "would_you_rather",
+    "title": "Space souvenir",
+    "angle": "One prize lasts and one shines.",
+    "question": "Would you rather bring home a moon pebble or a jar of glowing comet dust?",
+    "follow_ups": [
+      "Pebble used as a paperweight",
+      "Dust escaping through the lid",
+      "Souvenirs that miss home"
+    ],
+    "fiction": true,
+    "tags": [
+      "space",
+      "souvenir",
+      "bring"
+    ]
+  },
+  {
+    "id": "choice-25",
+    "kind": "would_you_rather",
+    "title": "Market magic",
+    "angle": "Intangible goods need unusual rules.",
+    "question": "Would you rather run a shop selling whispers or rent out sunsets?",
+    "follow_ups": [
+      "A whisper with a return policy",
+      "Clouds trigger sunset refunds",
+      "Pricing the final second of daylight"
+    ],
+    "fiction": true,
+    "tags": [
+      "market",
+      "magic",
+      "shop"
+    ]
+  },
+  {
+    "id": "choice-26",
+    "kind": "would_you_rather",
+    "title": "Woodland lunch",
+    "angle": "Manners change a meal.",
+    "question": "Would you rather share tea with a polite bear or lunch with a boastful squirrel?",
+    "follow_ups": [
+      "Bear balancing a tiny cup",
+      "Squirrel bragging about buried lunches",
+      "Table manners after spilled jam"
+    ],
+    "fiction": true,
+    "tags": [
+      "woodland",
+      "lunch",
+      "share"
+    ]
+  },
+  {
+    "id": "choice-27",
+    "kind": "would_you_rather",
+    "title": "Tunnel concert",
+    "angle": "Venue changes every note.",
+    "question": "Would you rather hear a concert inside a glacier or a canyon at dawn?",
+    "follow_ups": [
+      "Ice walls humming along",
+      "Sunrise hitting the first note",
+      "Encore delayed by echoes"
+    ],
+    "fiction": true,
+    "tags": [
+      "tunnel",
+      "concert",
+      "hear"
+    ]
+  },
+  {
+    "id": "choice-28",
+    "kind": "would_you_rather",
+    "title": "Weather shoes",
+    "angle": "One choice invites showmanship.",
+    "question": "Would you rather jump over puddles in one leap or walk across snow without sinking?",
+    "follow_ups": [
+      "Puddles wider than streets",
+      "Snow tracks nobody can follow",
+      "A race through spring slush"
+    ],
+    "fiction": true,
+    "tags": [
+      "weather",
+      "shoes",
+      "jump"
+    ]
+  },
+  {
+    "id": "choice-29",
+    "kind": "would_you_rather",
+    "title": "Puzzle holiday",
+    "angle": "Rest competes with exploration.",
+    "question": "Would you rather stay in a maze hotel or ride a train with changing carriages?",
+    "follow_ups": [
+      "Breakfast hidden behind thirteen turns",
+      "Returning to a different seat",
+      "Luggage developing its own itinerary"
+    ],
+    "fiction": true,
+    "tags": [
+      "puzzle",
+      "holiday",
+      "stay"
+    ]
+  },
+  {
+    "id": "choice-30",
+    "kind": "would_you_rather",
+    "title": "Story senses",
+    "angle": "A setting becomes vivid in unexpected ways.",
+    "question": "Would you rather smell every place in a book or hear its background sounds?",
+    "follow_ups": [
+      "Detective clues carried by perfume",
+      "Footsteps beyond the printed page",
+      "Skipping the chapter at the docks"
+    ],
+    "fiction": true,
+    "tags": [
+      "story",
+      "senses",
+      "smell"
+    ]
+  },
+  {
+    "id": "ranking-01",
+    "kind": "ranking",
+    "title": "Best picnic fruit",
+    "angle": "Juice is both reward and risk.",
+    "question": "Which takes first place for “Best picnic fruit” — peach, grape or watermelon?",
+    "follow_ups": [
+      "Peach juice on a white blanket",
+      "Grapes roll downhill",
+      "Watermelon wins by sheer audience capacity"
+    ],
+    "fiction": false,
+    "tags": [
+      "picnic",
+      "fruit",
+      "rank"
+    ]
+  },
+  {
+    "id": "ranking-02",
+    "kind": "ranking",
+    "title": "Most satisfying sounds",
+    "angle": "Texture reaches the ear.",
+    "question": "Which takes first place for “Most satisfying sounds” — velcro rip, ice crack or page turn?",
+    "follow_ups": [
+      "Velcro in a silent hall",
+      "Ice cracking in stereo",
+      "A page turn before the reveal"
+    ],
+    "fiction": false,
+    "tags": [
+      "satisfying",
+      "sounds",
+      "rank"
+    ]
+  },
+  {
+    "id": "ranking-03",
+    "kind": "ranking",
+    "title": "Greatest entrance",
+    "angle": "Drama needs timing.",
+    "question": "Which takes first place for “Greatest entrance” — spiral stairs, stage curtain or double doors?",
+    "follow_ups": [
+      "Spiral stairs demand patience",
+      "Curtain opens on the wrong cue",
+      "Both doors or just one?"
+    ],
+    "fiction": false,
+    "tags": [
+      "greatest",
+      "entrance",
+      "rank"
+    ]
+  },
+  {
+    "id": "ranking-04",
+    "kind": "ranking",
+    "title": "Best travel keepsake",
+    "angle": "Small objects carry different memories.",
+    "question": "Which takes first place for “Best travel keepsake” — ticket stub, postcard or pressed flower?",
+    "follow_ups": [
+      "Ticket ink fading first",
+      "Postcards mailed to yourself",
+      "Pressed petals mark the exact chapter"
+    ],
+    "fiction": false,
+    "tags": [
+      "travel",
+      "keepsake",
+      "rank"
+    ]
+  },
+  {
+    "id": "ranking-05",
+    "kind": "ranking",
+    "title": "Best campsite skill",
+    "angle": "Useful can mean comforting.",
+    "question": "Which takes first place for “Best campsite skill” — knot tying, stargazing or making cocoa?",
+    "follow_ups": [
+      "Knots during a downpour",
+      "Finding north without showing off",
+      "Cocoa earns votes after midnight"
+    ],
+    "fiction": false,
+    "tags": [
+      "campsite",
+      "skill",
+      "rank"
+    ]
+  },
+  {
+    "id": "ranking-06",
+    "kind": "ranking",
+    "title": "Most dramatic bird",
+    "angle": "Posture competes with colour.",
+    "question": "Which takes first place for “Most dramatic bird” — peacock, puffin or flamingo?",
+    "follow_ups": [
+      "Peacock arriving fashionably late",
+      "Puffin carrying too many fish",
+      "Flamingo standing ovation on one leg"
+    ],
+    "fiction": false,
+    "tags": [
+      "dramatic",
+      "bird",
+      "rank"
+    ]
+  },
+  {
+    "id": "ranking-07",
+    "kind": "ranking",
+    "title": "Best dance floor",
+    "angle": "Footwork changes with friction.",
+    "question": "Which takes first place for “Best dance floor” — polished wood, grass or wet sand?",
+    "follow_ups": [
+      "Wood rewards a spin",
+      "Grass stains as dance records",
+      "Tide erases the choreography"
+    ],
+    "fiction": false,
+    "tags": [
+      "dance",
+      "floor",
+      "rank"
+    ]
+  },
+  {
+    "id": "ranking-08",
+    "kind": "ranking",
+    "title": "Best winter outing",
+    "angle": "Speed competes with atmosphere.",
+    "question": "Which takes first place for “Best winter outing” — sled ride, lantern walk or snow sculpture?",
+    "follow_ups": [
+      "Sled uphill return costs",
+      "Lantern shadows on fresh snow",
+      "Sculpture contest during a thaw"
+    ],
+    "fiction": false,
+    "tags": [
+      "winter",
+      "outing",
+      "rank"
+    ]
+  },
+  {
+    "id": "ranking-09",
+    "kind": "ranking",
+    "title": "Most heroic stationery",
+    "angle": "Small tools rescue big plans.",
+    "question": "Which takes first place for “Most heroic stationery” — paper clip, marker or eraser?",
+    "follow_ups": [
+      "Paper clip rescues loose pages",
+      "Marker signing a treaty",
+      "Eraser quietly fixes the treaty"
+    ],
+    "fiction": false,
+    "tags": [
+      "heroic",
+      "stationery",
+      "rank"
+    ]
+  },
+  {
+    "id": "ranking-10",
+    "kind": "ranking",
+    "title": "Best place for a secret meeting",
+    "angle": "Privacy and intrigue rarely agree.",
+    "question": "Which takes first place for “Best place for a secret meeting” — bookshop, botanical garden or ferry deck?",
+    "follow_ups": [
+      "Bookshop passwords disguised as titles",
+      "Talking behind giant leaves",
+      "Ferry escape limited by timetable"
+    ],
+    "fiction": false,
+    "tags": [
+      "place",
+      "secret",
+      "meeting"
+    ]
+  },
+  {
+    "id": "ranking-11",
+    "kind": "ranking",
+    "title": "Best parade finale",
+    "angle": "A final image can beat a final sound.",
+    "question": "Which takes first place for “Best parade finale” — giant puppet, marching band or flower float?",
+    "follow_ups": [
+      "Puppet ducks under a bridge",
+      "Last drumbeat miles away",
+      "Flower petals outlasting the parade"
+    ],
+    "fiction": false,
+    "tags": [
+      "parade",
+      "finale",
+      "rank"
+    ]
+  },
+  {
+    "id": "ranking-12",
+    "kind": "ranking",
+    "title": "Best smell after rain",
+    "angle": "Weather unlocks familiar places.",
+    "question": "Which takes first place for “Best smell after rain” — pine needles, pavement or wet earth?",
+    "follow_ups": [
+      "Pine scent through an open window",
+      "Warm pavement after summer showers",
+      "Earth clinging to muddy boots"
+    ],
+    "fiction": false,
+    "tags": [
+      "smell",
+      "rain",
+      "rank"
+    ]
+  },
+  {
+    "id": "ranking-13",
+    "kind": "ranking",
+    "title": "Best movie prop",
+    "angle": "A single object can suggest a plot.",
+    "question": "Which takes first place for “Best movie prop” — ancient compass, velvet cape or mysterious suitcase?",
+    "follow_ups": [
+      "Compass points at the villain",
+      "Cape upstages its owner",
+      "Suitcase never opens on camera"
+    ],
+    "fiction": false,
+    "tags": [
+      "movie",
+      "prop",
+      "rank"
+    ]
+  },
+  {
+    "id": "ranking-14",
+    "kind": "ranking",
+    "title": "Most fun playground ride",
+    "angle": "Control changes the thrill.",
+    "question": "Which takes first place for “Most fun playground ride” — swing, slide or roundabout?",
+    "follow_ups": [
+      "Swing timing with a friend",
+      "Slide static ruining a grand exit",
+      "Roundabout passenger versus official pusher"
+    ],
+    "fiction": false,
+    "tags": [
+      "playground",
+      "ride",
+      "rank"
+    ]
+  },
+  {
+    "id": "ranking-15",
+    "kind": "ranking",
+    "title": "Best beach find",
+    "angle": "A discovery suggests a journey.",
+    "question": "Which takes first place for “Best beach find” — sea glass, striped shell or twisted driftwood?",
+    "follow_ups": [
+      "Glass matching the ocean",
+      "Shell stripes like tiny maps",
+      "Driftwood resembling a sleeping dragon"
+    ],
+    "fiction": false,
+    "tags": [
+      "beach",
+      "find",
+      "rank"
+    ]
+  },
+  {
+    "id": "ranking-16",
+    "kind": "ranking",
+    "title": "Best fairground prize",
+    "angle": "Victory must survive the trip home.",
+    "question": "Which takes first place for “Best fairground prize” — giant plush, golden whistle or novelty crown?",
+    "follow_ups": [
+      "Plush needs its own ride home",
+      "Whistle banned before dinner",
+      "Crown grants dubious queue privileges"
+    ],
+    "fiction": false,
+    "tags": [
+      "fairground",
+      "prize",
+      "rank"
+    ]
+  },
+  {
+    "id": "ranking-17",
+    "kind": "ranking",
+    "title": "Best quiet hobby",
+    "angle": "Precision can help or interrupt calm.",
+    "question": "Which takes first place for “Best quiet hobby” — origami, sketching or calligraphy?",
+    "follow_ups": [
+      "Origami rustles under pressure",
+      "Sketching the person judging",
+      "Ink drying as spectator sport"
+    ],
+    "fiction": false,
+    "tags": [
+      "quiet",
+      "hobby",
+      "rank"
+    ]
+  },
+  {
+    "id": "ranking-18",
+    "kind": "ranking",
+    "title": "Most elegant sport",
+    "angle": "A split second can decide style.",
+    "question": "Which takes first place for “Most elegant sport” — fencing, figure skating or diving?",
+    "follow_ups": [
+      "Fencer salutes after losing",
+      "Skater spins without music",
+      "Diver disappears at the best moment"
+    ],
+    "fiction": false,
+    "tags": [
+      "elegant",
+      "sport",
+      "rank"
+    ]
+  },
+  {
+    "id": "ranking-19",
+    "kind": "ranking",
+    "title": "Best fruit dessert",
+    "angle": "Temperature changes the finish.",
+    "question": "Which takes first place for “Best fruit dessert” — apple crumble, lemon tart or berry sorbet?",
+    "follow_ups": [
+      "Crumble topping stolen first",
+      "Lemon sharpness after a feast",
+      "Sorbet racing the sunshine"
+    ],
+    "fiction": false,
+    "tags": [
+      "fruit",
+      "dessert",
+      "rank"
+    ]
+  },
+  {
+    "id": "ranking-20",
+    "kind": "ranking",
+    "title": "Best road trip stop",
+    "angle": "A detour needs a payoff.",
+    "question": "Which takes first place for “Best road trip stop” — lookout, roadside stall or waterfall?",
+    "follow_ups": [
+      "Lookout swallowed by fog",
+      "Stall selling one mysterious fruit",
+      "Waterfall audible before arrival"
+    ],
+    "fiction": false,
+    "tags": [
+      "road",
+      "trip",
+      "stop"
+    ]
+  },
+  {
+    "id": "ranking-21",
+    "kind": "ranking",
+    "title": "Most magical light",
+    "angle": "Rarity competes with intimacy.",
+    "question": "Which takes first place for “Most magical light” — aurora, fireflies or moonbeam?",
+    "follow_ups": [
+      "Aurora makes everyone look up",
+      "Fireflies bring light within reach",
+      "Moonbeam spotlight on an empty stage"
+    ],
+    "fiction": false,
+    "tags": [
+      "magical",
+      "light",
+      "rank"
+    ]
+  },
+  {
+    "id": "ranking-22",
+    "kind": "ranking",
+    "title": "Best welcome gesture",
+    "angle": "Distance changes warmth.",
+    "question": "Which takes first place for “Best welcome gesture” — wave, bow or high five?",
+    "follow_ups": [
+      "Waving at the wrong person",
+      "Double bows that never end",
+      "High five missed in slow motion"
+    ],
+    "fiction": false,
+    "tags": [
+      "welcome",
+      "gesture",
+      "rank"
+    ]
+  },
+  {
+    "id": "ranking-23",
+    "kind": "ranking",
+    "title": "Best way to tell time",
+    "angle": "Beauty competes with accuracy.",
+    "question": "Which takes first place for “Best way to tell time” — hourglass, sundial or pocket watch?",
+    "follow_ups": [
+      "Sand running out mid-speech",
+      "Sundial on a cloudy birthday",
+      "Pocket watch with theatrical chain"
+    ],
+    "fiction": false,
+    "tags": [
+      "tell",
+      "rank",
+      "these"
+    ]
+  },
+  {
+    "id": "ranking-24",
+    "kind": "ranking",
+    "title": "Best festival instrument",
+    "angle": "A crowd changes the sound.",
+    "question": "Which takes first place for “Best festival instrument” — accordion, trumpet or hand drum?",
+    "follow_ups": [
+      "Accordion carries its own harmony",
+      "Trumpet reaches the next village",
+      "Drum invites accidental dancers"
+    ],
+    "fiction": false,
+    "tags": [
+      "festival",
+      "instrument",
+      "rank"
+    ]
+  },
+  {
+    "id": "ranking-25",
+    "kind": "ranking",
+    "title": "Best roof on a rainy day",
+    "angle": "Shelter has a soundtrack.",
+    "question": "Which takes first place for “Best roof on a rainy day” — canvas, copper or glass?",
+    "follow_ups": [
+      "Tent rain drowning out stories",
+      "Copper turning hail into percussion",
+      "Glass roof under moving clouds"
+    ],
+    "fiction": false,
+    "tags": [
+      "roof",
+      "rainy",
+      "rank"
+    ]
+  },
+  {
+    "id": "ranking-26",
+    "kind": "ranking",
+    "title": "Most useful explorer accessory",
+    "angle": "Curiosity competes with utility.",
+    "question": "Which takes first place for “Most useful explorer accessory” — notebook, binoculars or rope?",
+    "follow_ups": [
+      "Notebook survives a muddy expedition?",
+      "Binoculars reveal a shorter route",
+      "Rope doubles as a washing line"
+    ],
+    "fiction": false,
+    "tags": [
+      "useful",
+      "explorer",
+      "accessory"
+    ]
+  },
+  {
+    "id": "ranking-27",
+    "kind": "ranking",
+    "title": "Best gift wrapping",
+    "angle": "Opening can be part of the gift.",
+    "question": "Which takes first place for “Best gift wrapping” — cloth knot, printed paper or carved box?",
+    "follow_ups": [
+      "Cloth becomes a second gift",
+      "Paper ripped along perfect seams",
+      "Box more valuable than contents"
+    ],
+    "fiction": false,
+    "tags": [
+      "gift",
+      "wrapping",
+      "rank"
+    ]
+  },
+  {
+    "id": "ranking-28",
+    "kind": "ranking",
+    "title": "Best seat at a play",
+    "angle": "Faces and full scenes compete.",
+    "question": "Which takes first place for “Best seat at a play” — front row, centre aisle or balcony?",
+    "follow_ups": [
+      "Front row sees every prop seam",
+      "Aisle seat during audience participation",
+      "Balcony catches hidden stage patterns"
+    ],
+    "fiction": false,
+    "tags": [
+      "seat",
+      "play",
+      "rank"
+    ]
+  },
+  {
+    "id": "ranking-29",
+    "kind": "ranking",
+    "title": "Best garden guest",
+    "angle": "A tiny visitor changes the mood.",
+    "question": "Which takes first place for “Best garden guest” — hedgehog, butterfly or bumblebee?",
+    "follow_ups": [
+      "Hedgehog on evening patrol",
+      "Butterfly colour coordination",
+      "Bumblebee testing every blossom"
+    ],
+    "fiction": false,
+    "tags": [
+      "garden",
+      "guest",
+      "rank"
+    ]
+  },
+  {
+    "id": "ranking-30",
+    "kind": "ranking",
+    "title": "Best cliffhanger",
+    "angle": "A question can outlast a scene.",
+    "question": "Which takes first place for “Best cliffhanger” — unopened letter, distant whistle or missing portrait?",
+    "follow_ups": [
+      "Letter addressed to the reader",
+      "Whistle answered from indoors",
+      "Portrait frame still warm"
+    ],
+    "fiction": false,
+    "tags": [
+      "cliffhanger",
+      "rank",
+      "these"
+    ]
+  },
+  {
+    "id": "story-01",
+    "kind": "story_idea",
+    "title": "The late shadow",
+    "angle": "A dancer’s shadow runs one beat behind.",
+    "question": "Why does it stop at midnight?",
+    "follow_ups": [
+      "Shadow improvises during a pause",
+      "Dancer follows for once",
+      "Two bows finally land together"
+    ],
+    "fiction": true,
+    "tags": [
+      "late",
+      "shadow",
+      "stop"
+    ]
+  },
+  {
+    "id": "story-02",
+    "kind": "story_idea",
+    "title": "The inland buoy",
+    "angle": "A buoy rings in a dry valley.",
+    "question": "What is it warning the hikers about?",
+    "follow_ups": [
+      "Old sailor recognises the bell",
+      "Sand ripples at high tide",
+      "Valley fills with phantom ships"
+    ],
+    "fiction": true,
+    "tags": [
+      "inland",
+      "buoy",
+      "warning"
+    ]
+  },
+  {
+    "id": "story-03",
+    "kind": "story_idea",
+    "title": "The shy comet",
+    "angle": "A comet hides before its grand appearance.",
+    "question": "Who persuades it to come out?",
+    "follow_ups": [
+      "Stage fright among celestial bodies",
+      "An understudy meteor takes credit",
+      "Comet peeks through the applause"
+    ],
+    "fiction": true,
+    "tags": [
+      "comet",
+      "persuades",
+      "hides"
+    ]
+  },
+  {
+    "id": "story-04",
+    "kind": "story_idea",
+    "title": "The spare horizon",
+    "angle": "A painter rolls up the last horizon.",
+    "question": "Where can it be hung safely?",
+    "follow_ups": [
+      "Ships crowd the painted edge",
+      "A child unrolls one corner",
+      "Dawn comes back upside down"
+    ],
+    "fiction": true,
+    "tags": [
+      "spare",
+      "horizon",
+      "hung"
+    ]
+  },
+  {
+    "id": "story-05",
+    "kind": "story_idea",
+    "title": "The silent auctioneer",
+    "angle": "A voice collector loses every sound at auction.",
+    "question": "Which sound escapes first?",
+    "follow_ups": [
+      "Bidders mime their offers",
+      "A sneeze breaks the silence",
+      "Auctioneer buys back a whisper"
+    ],
+    "fiction": true,
+    "tags": [
+      "silent",
+      "auctioneer",
+      "sound"
+    ]
+  },
+  {
+    "id": "story-06",
+    "kind": "story_idea",
+    "title": "The northbound river",
+    "angle": "A river asks to change direction for a day.",
+    "question": "Which town agrees first?",
+    "follow_ups": [
+      "Upstream fish demand tickets",
+      "Waterfalls become fountains",
+      "River misses its favourite bend"
+    ],
+    "fiction": true,
+    "tags": [
+      "northbound",
+      "river",
+      "town"
+    ]
+  },
+  {
+    "id": "story-07",
+    "kind": "story_idea",
+    "title": "The borrowed ending",
+    "angle": "A librarian lends the last page of a mystery.",
+    "question": "What does the next reader find?",
+    "follow_ups": [
+      "Detectives queue for the ending",
+      "Overdue fines paid in clues",
+      "A second culprit writes an appeal"
+    ],
+    "fiction": true,
+    "tags": [
+      "borrowed",
+      "ending",
+      "next"
+    ]
+  },
+  {
+    "id": "story-08",
+    "kind": "story_idea",
+    "title": "One-way umbrella",
+    "angle": "An umbrella only opens indoors.",
+    "question": "What falls from the ballroom ceiling?",
+    "follow_ups": [
+      "Rain falling inside the ballroom",
+      "Umbrella shelters a tiny chandelier",
+      "Open doorway tests the rule"
+    ],
+    "fiction": true,
+    "tags": [
+      "umbrella",
+      "falls",
+      "ballroom"
+    ]
+  },
+  {
+    "id": "story-09",
+    "kind": "story_idea",
+    "title": "The curious cobbler",
+    "angle": "A cobbler makes boots that insist on travelling in opposite directions.",
+    "question": "Where can both boots meet?",
+    "follow_ups": [
+      "Boots negotiate alternate Tuesdays",
+      "A split journey on roller skates",
+      "Round earth reunites the pair"
+    ],
+    "fiction": true,
+    "tags": [
+      "curious",
+      "cobbler",
+      "both"
+    ]
+  },
+  {
+    "id": "story-10",
+    "kind": "story_idea",
+    "title": "The lost applause",
+    "angle": "A theatre janitor finds applause in a jar.",
+    "question": "Which performer deserves it?",
+    "follow_ups": [
+      "One clap escapes at rehearsal",
+      "Jar applauds only the janitor",
+      "Opening night ends with a broom solo"
+    ],
+    "fiction": true,
+    "tags": [
+      "lost",
+      "applause",
+      "performer"
+    ]
+  },
+  {
+    "id": "story-11",
+    "kind": "story_idea",
+    "title": "Snow globe village",
+    "angle": "A village in a snow globe wakes under a second glass dome.",
+    "question": "What is outside the second dome?",
+    "follow_ups": [
+      "Smaller village visible in a snowflake",
+      "Someone knocks from outside both domes",
+      "A third snowfall rises upwards"
+    ],
+    "fiction": true,
+    "tags": [
+      "snow",
+      "globe",
+      "village"
+    ]
+  },
+  {
+    "id": "story-12",
+    "kind": "story_idea",
+    "title": "The singing canyon",
+    "angle": "A canyon returns tomorrow’s conversations.",
+    "question": "Which sentence makes a guide turn back?",
+    "follow_ups": [
+      "A future apology arrives first",
+      "Villagers try changing their lines",
+      "Tomorrow echoes yesterday instead"
+    ],
+    "fiction": true,
+    "tags": [
+      "singing",
+      "canyon",
+      "sentence"
+    ]
+  },
+  {
+    "id": "story-13",
+    "kind": "story_idea",
+    "title": "The stubborn stamp",
+    "angle": "A stamp refuses to travel by post.",
+    "question": "How does the letter reach the coast?",
+    "follow_ups": [
+      "Stamp hitchhikes on a postcard sketch",
+      "Letter arrives ahead of postage",
+      "Collector offers a permanent address"
+    ],
+    "fiction": true,
+    "tags": [
+      "stubborn",
+      "stamp",
+      "letter"
+    ]
+  },
+  {
+    "id": "story-14",
+    "kind": "story_idea",
+    "title": "The invisible parade",
+    "angle": "A brass band follows invisible footsteps.",
+    "question": "What marks the end of the route?",
+    "follow_ups": [
+      "Bootprints pause for a solo",
+      "Tuba player spots invisible footprints in flour",
+      "Final march leads backstage"
+    ],
+    "fiction": true,
+    "tags": [
+      "invisible",
+      "parade",
+      "marks"
+    ]
+  },
+  {
+    "id": "story-15",
+    "kind": "story_idea",
+    "title": "The colour thief",
+    "angle": "A magpie steals every shade of blue.",
+    "question": "Where does it keep the sky?",
+    "follow_ups": [
+      "Sea turns suspiciously beige",
+      "Magpie nests inside a rainbow",
+      "Blue returns one feather at a time"
+    ],
+    "fiction": true,
+    "tags": [
+      "colour",
+      "thief",
+      "magpie"
+    ]
+  },
+  {
+    "id": "story-16",
+    "kind": "story_idea",
+    "title": "Lost and found island",
+    "angle": "An island collects misplaced umbrellas and hats.",
+    "question": "What arrives with a map home?",
+    "follow_ups": [
+      "Names stitched into every brim",
+      "Umbrellas sail home as boats",
+      "Island keeps one favourite hat"
+    ],
+    "fiction": true,
+    "tags": [
+      "lost",
+      "found",
+      "island"
+    ]
+  },
+  {
+    "id": "story-17",
+    "kind": "story_idea",
+    "title": "The clockmaker’s minute",
+    "angle": "A clockmaker finds sixty spare seconds.",
+    "question": "Who needs them before sunset?",
+    "follow_ups": [
+      "Minute hidden in a watch spring",
+      "Whole town bids for extra time",
+      "Clockmaker spends it deciding"
+    ],
+    "fiction": true,
+    "tags": [
+      "clockmaker",
+      "minute",
+      "needs"
+    ]
+  },
+  {
+    "id": "story-18",
+    "kind": "story_idea",
+    "title": "The moonlit orchard",
+    "angle": "A pear tree grows tiny lanterns.",
+    "question": "Why does one glow in daylight?",
+    "follow_ups": [
+      "Lantern pears ripen at dusk",
+      "Moths appointed harvest inspectors",
+      "One seed lights the orchard path"
+    ],
+    "fiction": true,
+    "tags": [
+      "moonlit",
+      "orchard",
+      "glow"
+    ]
+  },
+  {
+    "id": "story-19",
+    "kind": "story_idea",
+    "title": "The paper mountain",
+    "angle": "A folded mountain begins to unfold.",
+    "question": "What message is inside?",
+    "follow_ups": [
+      "Creases reveal a secret village",
+      "Hikers slide down a paper ridge",
+      "Mountain becomes a giant map"
+    ],
+    "fiction": true,
+    "tags": [
+      "paper",
+      "mountain",
+      "message"
+    ]
+  },
+  {
+    "id": "story-20",
+    "kind": "story_idea",
+    "title": "The impossible reservation",
+    "angle": "A table is booked for a guest from tomorrow.",
+    "question": "What is already on the plate?",
+    "follow_ups": [
+      "Guest orders yesterday’s leftovers",
+      "Receipt predicts a spilled drink",
+      "Waiter recognises tomorrow’s regular"
+    ],
+    "fiction": true,
+    "tags": [
+      "impossible",
+      "reservation",
+      "already"
+    ]
+  },
+  {
+    "id": "story-21",
+    "kind": "story_idea",
+    "title": "A whale in the rafters",
+    "angle": "An airship mistakes a concert hall for home.",
+    "question": "What draws it to the violinist?",
+    "follow_ups": [
+      "Airship nestles above the orchestra",
+      "Organ notes sound like landing signals",
+      "Roof opens for a farewell tour"
+    ],
+    "fiction": true,
+    "tags": [
+      "whale",
+      "rafters",
+      "draws"
+    ]
+  },
+  {
+    "id": "story-22",
+    "kind": "story_idea",
+    "title": "The sleepy volcano",
+    "angle": "A volcano wants a quieter neighbourhood.",
+    "question": "Who teaches the village to tiptoe?",
+    "follow_ups": [
+      "Volcano complains about singing birds",
+      "Lava bubbles interrupt mediation",
+      "Neighbourhood negotiates quiet eruptions"
+    ],
+    "fiction": true,
+    "tags": [
+      "sleepy",
+      "volcano",
+      "teaches"
+    ]
+  },
+  {
+    "id": "story-23",
+    "kind": "story_idea",
+    "title": "The wandering fountain",
+    "angle": "A fountain moves a block every night.",
+    "question": "What is it searching for?",
+    "follow_ups": [
+      "Street artists follow wet footprints",
+      "Fountain pauses outside a dry garden",
+      "Mapmakers pencil in tomorrow’s stop"
+    ],
+    "fiction": true,
+    "tags": [
+      "wandering",
+      "fountain",
+      "searching"
+    ]
+  },
+  {
+    "id": "story-24",
+    "kind": "story_idea",
+    "title": "The velvet tunnel",
+    "angle": "A tailor sews a tunnel through a hill.",
+    "question": "What goes wrong with the zipper?",
+    "follow_ups": [
+      "Loose thread leads to daylight",
+      "Train catches on a button",
+      "Tailor adds a zip for repairs"
+    ],
+    "fiction": true,
+    "tags": [
+      "velvet",
+      "tunnel",
+      "goes"
+    ]
+  },
+  {
+    "id": "story-25",
+    "kind": "story_idea",
+    "title": "The glass forest",
+    "angle": "A wind chime maker gets lost among glass trees.",
+    "question": "Which note leads home?",
+    "follow_ups": [
+      "One tree rings a familiar chord",
+      "Echoes point in opposite directions",
+      "Glass leaf becomes a tuning fork"
+    ],
+    "fiction": true,
+    "tags": [
+      "glass",
+      "forest",
+      "note"
+    ]
+  },
+  {
+    "id": "story-26",
+    "kind": "story_idea",
+    "title": "The apologetic dragon",
+    "angle": "A dragon accidentally melts a prize ice sculpture.",
+    "question": "What could replace it by dawn?",
+    "follow_ups": [
+      "Meltwater reveals a hidden medal",
+      "Dragon enters the puddle category",
+      "Sculptor designs a steam finale"
+    ],
+    "fiction": true,
+    "tags": [
+      "apologetic",
+      "dragon",
+      "replace"
+    ]
+  },
+  {
+    "id": "story-27",
+    "kind": "story_idea",
+    "title": "The pebble post",
+    "angle": "A village receives a polished stone every Friday.",
+    "question": "Who sends the first cracked one?",
+    "follow_ups": [
+      "Each pebble fits the previous one",
+      "Missing Friday reveals a pattern",
+      "Completed mosaic points to the sender"
+    ],
+    "fiction": true,
+    "tags": [
+      "pebble",
+      "post",
+      "sends"
+    ]
+  },
+  {
+    "id": "story-28",
+    "kind": "story_idea",
+    "title": "The travelling bakery sign",
+    "angle": "A painted cupcake escapes its sign.",
+    "question": "Where does it hide during rain?",
+    "follow_ups": [
+      "Frosting leaves a paint trail",
+      "Baker frames the empty sign",
+      "Cupcake joins a still life"
+    ],
+    "fiction": true,
+    "tags": [
+      "travelling",
+      "bakery",
+      "sign"
+    ]
+  },
+  {
+    "id": "story-29",
+    "kind": "story_idea",
+    "title": "The final ferry",
+    "angle": "A ferry arrives carrying only empty suitcases.",
+    "question": "Which case makes a sound?",
+    "follow_ups": [
+      "Suitcases click in perfect rhythm",
+      "One luggage tag names the ferry",
+      "Passengers emerge from tiny pockets"
+    ],
+    "fiction": true,
+    "tags": [
+      "final",
+      "ferry",
+      "case"
+    ]
+  },
+  {
+    "id": "story-30",
+    "kind": "story_idea",
+    "title": "The kite keeper",
+    "angle": "A kite catches a piece of sunset.",
+    "question": "How can the keeper put it back?",
+    "follow_ups": [
+      "Sky left with a triangular gap",
+      "Kite string glowing after midnight",
+      "Returned fragment gives dawn a pink stripe"
+    ],
+    "fiction": true,
+    "tags": [
+      "kite",
+      "keeper",
+      "back"
+    ]
+  },
+  {
+    "id": "what_if-01",
+    "kind": "what_if",
+    "title": "Hills on wheels",
+    "angle": "Road maps would age quickly.",
+    "question": "What if hills moved one metre each morning?",
+    "follow_ups": [
+      "Boundary fences slowly climbing slopes",
+      "Hills racing towards the seaside",
+      "A surveyor’s endlessly outdated notebook"
+    ],
+    "fiction": true,
+    "tags": [
+      "hills",
+      "wheels",
+      "moved"
+    ]
+  },
+  {
+    "id": "what_if-02",
+    "kind": "what_if",
+    "title": "Scented songs",
+    "angle": "Harmony becomes a recipe.",
+    "question": "What if each note released a scent?",
+    "follow_ups": [
+      "Baking aromas from a bass solo",
+      "Perfume composers arguing over chords",
+      "A sour note clears the room"
+    ],
+    "fiction": true,
+    "tags": [
+      "scented",
+      "songs",
+      "each"
+    ]
+  },
+  {
+    "id": "what_if-03",
+    "kind": "what_if",
+    "title": "Tangible promises",
+    "angle": "Commitments would have weight.",
+    "question": "What if every promise became a pebble?",
+    "follow_ups": [
+      "Pockets heavy after New Year",
+      "Broken promises become gravel?",
+      "Building a bridge out of vows"
+    ],
+    "fiction": true,
+    "tags": [
+      "tangible",
+      "promises",
+      "promise"
+    ]
+  },
+  {
+    "id": "what_if-04",
+    "kind": "what_if",
+    "title": "Elastic distances",
+    "angle": "A shy group must cooperate.",
+    "question": "What if paths shrank whenever people sang together?",
+    "follow_ups": [
+      "Choirs hired by weary hikers",
+      "Off-key shortcut disasters",
+      "A duet accidentally merges towns"
+    ],
+    "fiction": true,
+    "tags": [
+      "elastic",
+      "distances",
+      "paths"
+    ]
+  },
+  {
+    "id": "what_if-05",
+    "kind": "what_if",
+    "title": "Reversed rainbows",
+    "angle": "Colour could guide plans.",
+    "question": "What if rainbows appeared before rain?",
+    "follow_ups": [
+      "Forecasting storms by colour intensity",
+      "Umbrella sellers chasing violet",
+      "Double rainbow panic at picnics"
+    ],
+    "fiction": true,
+    "tags": [
+      "reversed",
+      "rainbows",
+      "appeared"
+    ]
+  },
+  {
+    "id": "what_if-06",
+    "kind": "what_if",
+    "title": "Night gardens",
+    "angle": "Gardeners would need plots.",
+    "question": "What if flowers only opened to stories?",
+    "follow_ups": [
+      "Roses demanding mystery novels",
+      "Cliffhangers leave petals half open",
+      "Bees learn bedtime stories"
+    ],
+    "fiction": true,
+    "tags": [
+      "night",
+      "gardens",
+      "flowers"
+    ]
+  },
+  {
+    "id": "what_if-07",
+    "kind": "what_if",
+    "title": "Public dreams",
+    "angle": "Private imagination becomes a public show.",
+    "question": "What if volunteers could project dreams on clouds?",
+    "follow_ups": [
+      "Dream festivals on clear days",
+      "Clouds drifting away mid-scene",
+      "Two dreamers sharing a thunderhead"
+    ],
+    "fiction": true,
+    "tags": [
+      "public",
+      "dreams",
+      "volunteers"
+    ]
+  },
+  {
+    "id": "what_if-08",
+    "kind": "what_if",
+    "title": "Undo whistle",
+    "angle": "A sport gets a new strategy.",
+    "question": "What if one whistle reversed the last throw?",
+    "follow_ups": [
+      "Referee whistles cause chaos",
+      "Boomerang caught in permanent indecision",
+      "Retrieving a tossed bouquet"
+    ],
+    "fiction": true,
+    "tags": [
+      "undo",
+      "whistle",
+      "reversed"
+    ]
+  },
+  {
+    "id": "what_if-09",
+    "kind": "what_if",
+    "title": "Mountains of music",
+    "angle": "Climbing becomes composing.",
+    "question": "What if mountain peaks hummed at different pitches?",
+    "follow_ups": [
+      "Climbers tuning forks at summits",
+      "Mountain ranges forming chords",
+      "An avalanche of wrong notes"
+    ],
+    "fiction": true,
+    "tags": [
+      "mountains",
+      "music",
+      "mountain"
+    ]
+  },
+  {
+    "id": "what_if-10",
+    "kind": "what_if",
+    "title": "Moving doorways",
+    "angle": "Schedules need imagination.",
+    "question": "What if doors led somewhere new each Tuesday?",
+    "follow_ups": [
+      "Tuesday delivery routes need explorers",
+      "Closet opens into an opera house",
+      "Doorstops become precious overnight"
+    ],
+    "fiction": true,
+    "tags": [
+      "moving",
+      "doorways",
+      "doors"
+    ]
+  },
+  {
+    "id": "what_if-11",
+    "kind": "what_if",
+    "title": "Shadow gardens",
+    "angle": "Shade gains a harvest.",
+    "question": "What if shadows grew fruit?",
+    "follow_ups": [
+      "Harvesting apples from a lamppost",
+      "Shade farmers working at sunset",
+      "Clouds wipe out lunch"
+    ],
+    "fiction": true,
+    "tags": [
+      "shadow",
+      "gardens",
+      "shadows"
+    ]
+  },
+  {
+    "id": "what_if-12",
+    "kind": "what_if",
+    "title": "A town without corners",
+    "angle": "Directions would need new words.",
+    "question": "What if every street curved?",
+    "follow_ups": [
+      "Marathons accidentally return home",
+      "Corners rented for surprise parties",
+      "Straight rulers banned from planning meetings"
+    ],
+    "fiction": true,
+    "tags": [
+      "town",
+      "corners",
+      "street"
+    ]
+  },
+  {
+    "id": "what_if-13",
+    "kind": "what_if",
+    "title": "Ten minute summers",
+    "angle": "Planning meets constant surprise.",
+    "question": "What if the seasons changed every ten minutes?",
+    "follow_ups": [
+      "Ski rental beside beach umbrellas",
+      "Ten-minute harvest festivals",
+      "Packing four outfits for lunch"
+    ],
+    "fiction": true,
+    "tags": [
+      "minute",
+      "summers",
+      "seasons"
+    ]
+  },
+  {
+    "id": "what_if-14",
+    "kind": "what_if",
+    "title": "Floating ink",
+    "angle": "A note gains a deadline.",
+    "question": "What if written words lifted off paper at noon?",
+    "follow_ups": [
+      "Librarians armed with butterfly nets",
+      "Love letters mingle with invoices",
+      "Heavy dictionaries need anchors"
+    ],
+    "fiction": true,
+    "tags": [
+      "floating",
+      "written",
+      "words"
+    ]
+  },
+  {
+    "id": "what_if-15",
+    "kind": "what_if",
+    "title": "Moon rent",
+    "angle": "Humour becomes currency.",
+    "question": "What if the moon charged one joke per visit?",
+    "follow_ups": [
+      "Customs rejects recycled puns",
+      "Astronauts rehearsing on the launchpad",
+      "A laugh earns a return ticket"
+    ],
+    "fiction": true,
+    "tags": [
+      "moon",
+      "rent",
+      "charged"
+    ]
+  },
+  {
+    "id": "what_if-16",
+    "kind": "what_if",
+    "title": "Colourful speed",
+    "angle": "Movement becomes public art.",
+    "question": "What if speed left a temporary colour trail?",
+    "follow_ups": [
+      "Sprinters painting giant murals",
+      "Snails leave barely visible signatures",
+      "Colour collision at busy crossings"
+    ],
+    "fiction": true,
+    "tags": [
+      "colourful",
+      "speed",
+      "left"
+    ]
+  },
+  {
+    "id": "what_if-17",
+    "kind": "what_if",
+    "title": "Trading places",
+    "angle": "Landmarks gain preferences.",
+    "question": "What if statues could swap places overnight?",
+    "follow_ups": [
+      "Empty plinths become alibis",
+      "Tour guides follow bronze footprints",
+      "Two statues exchange hats instead"
+    ],
+    "fiction": true,
+    "tags": [
+      "trading",
+      "places",
+      "statues"
+    ]
+  },
+  {
+    "id": "what_if-18",
+    "kind": "what_if",
+    "title": "Animal architects",
+    "angle": "Homes might favour perches.",
+    "question": "What if birds designed our balconies?",
+    "follow_ups": [
+      "Pigeon balconies built for crumbs",
+      "Eagle architects forget the stairs",
+      "Swallows demand runway clearance"
+    ],
+    "fiction": true,
+    "tags": [
+      "animal",
+      "architects",
+      "birds"
+    ]
+  },
+  {
+    "id": "what_if-19",
+    "kind": "what_if",
+    "title": "One shared birthday",
+    "angle": "A personal occasion becomes a festival.",
+    "question": "What if everyone celebrated on the same date?",
+    "follow_ups": [
+      "One enormous queue for cake",
+      "Midnight dividing rival time zones",
+      "Celebrating on the wrong day becomes fashionable"
+    ],
+    "fiction": true,
+    "tags": [
+      "shared",
+      "birthday",
+      "celebrated"
+    ]
+  },
+  {
+    "id": "what_if-20",
+    "kind": "what_if",
+    "title": "Payment in stories",
+    "angle": "Travel rewards good storytellers.",
+    "question": "What if every ticket cost a story?",
+    "follow_ups": [
+      "Commuters running out of adventures",
+      "Tall tales earn longer journeys",
+      "Ticket inspectors checking plot holes"
+    ],
+    "fiction": true,
+    "tags": [
+      "payment",
+      "stories",
+      "ticket"
+    ]
+  },
+  {
+    "id": "what_if-21",
+    "kind": "what_if",
+    "title": "Laughing weather",
+    "angle": "Comedy changes sailing.",
+    "question": "What if laughter made a local breeze?",
+    "follow_ups": [
+      "Comedy clubs powering windmills",
+      "A giggle rescues a sailboat",
+      "Deadpan comics blamed for still air"
+    ],
+    "fiction": true,
+    "tags": [
+      "laughing",
+      "weather",
+      "laughter"
+    ]
+  },
+  {
+    "id": "what_if-22",
+    "kind": "what_if",
+    "title": "Beach planets",
+    "angle": "A holiday changes basic movement.",
+    "question": "What if every beach had different gravity?",
+    "follow_ups": [
+      "Sandcastles towering in low gravity",
+      "Beach balls enter orbit",
+      "Crossing beaches with a full bucket"
+    ],
+    "fiction": true,
+    "tags": [
+      "beach",
+      "planets",
+      "different"
+    ]
+  },
+  {
+    "id": "what_if-23",
+    "kind": "what_if",
+    "title": "The bonus direction",
+    "angle": "Explorers lose control of routes.",
+    "question": "What if compasses pointed towards surprises?",
+    "follow_ups": [
+      "Needle spins at birthday parties",
+      "Knowing ruins the surprise",
+      "Lost hikers hunting predictable landmarks"
+    ],
+    "fiction": true,
+    "tags": [
+      "bonus",
+      "direction",
+      "compasses"
+    ]
+  },
+  {
+    "id": "what_if-24",
+    "kind": "what_if",
+    "title": "Invisible instruments",
+    "angle": "Sound becomes the only clue.",
+    "question": "What if instruments vanished while being played?",
+    "follow_ups": [
+      "Air guitar becomes impossible to judge",
+      "Finding the piano between notes",
+      "An orchestra of suspicious hand movements"
+    ],
+    "fiction": true,
+    "tags": [
+      "invisible",
+      "instruments",
+      "vanished"
+    ]
+  },
+  {
+    "id": "what_if-25",
+    "kind": "what_if",
+    "title": "Time by flavour",
+    "angle": "Lunch would depend on timing.",
+    "question": "What if each hour tasted different?",
+    "follow_ups": [
+      "Breakfast at the minty hour",
+      "Midnight tastes different abroad",
+      "Clock changes spoil a recipe"
+    ],
+    "fiction": true,
+    "tags": [
+      "flavour",
+      "each",
+      "hour"
+    ]
+  },
+  {
+    "id": "what_if-26",
+    "kind": "what_if",
+    "title": "Tree mail",
+    "angle": "Seasons limit delivery.",
+    "question": "What if touching a tree sent a note to its oldest leaf?",
+    "follow_ups": [
+      "Autumn mail with a deadline",
+      "Leaf replies through rustling",
+      "Ancient oak accumulating unread notes"
+    ],
+    "fiction": true,
+    "tags": [
+      "tree",
+      "mail",
+      "touching"
+    ]
+  },
+  {
+    "id": "what_if-27",
+    "kind": "what_if",
+    "title": "Weightless applause",
+    "angle": "Success changes stage design.",
+    "question": "What if applause made performers float?",
+    "follow_ups": [
+      "Encore requires a landing crew",
+      "Polite claps lift one shoe",
+      "Standing ovation reaches the rafters"
+    ],
+    "fiction": true,
+    "tags": [
+      "weightless",
+      "applause",
+      "made"
+    ]
+  },
+  {
+    "id": "what_if-28",
+    "kind": "what_if",
+    "title": "Silent footwear",
+    "angle": "An everyday cue disappears.",
+    "question": "What if footsteps made no sound?",
+    "follow_ups": [
+      "Tap dancers switch to bells",
+      "Silent staircases spoil ghost stories",
+      "A marching band loses its beat"
+    ],
+    "fiction": true,
+    "tags": [
+      "silent",
+      "footwear",
+      "footsteps"
+    ]
+  },
+  {
+    "id": "what_if-29",
+    "kind": "what_if",
+    "title": "Mirror intervals",
+    "angle": "Small mistakes linger.",
+    "question": "What if mirrors showed five minutes ago?",
+    "follow_ups": [
+      "Late reflections reveal forgotten keys",
+      "Haircuts require patience",
+      "Two mirrors disagree about the past"
+    ],
+    "fiction": true,
+    "tags": [
+      "mirror",
+      "intervals",
+      "mirrors"
+    ]
+  },
+  {
+    "id": "what_if-30",
+    "kind": "what_if",
+    "title": "Round windows only",
+    "angle": "A frame changes a view.",
+    "question": "What if all windows were circles?",
+    "follow_ups": [
+      "Curtains cut like pie slices",
+      "Round window washers roll downhill",
+      "A lighthouse feels suddenly ordinary"
+    ],
+    "fiction": true,
+    "tags": [
+      "round",
+      "windows",
+      "circles"
+    ]
+  },
+  {
+    "id": "habit-01",
+    "kind": "human_habit",
+    "title": "Doorway dance",
+    "angle": "Politeness creates a tiny stalemate.",
+    "question": "Why do two walkers dodge the same way?",
+    "follow_ups": [
+      "Eye contact makes the dance worse",
+      "Pointing left while stepping right",
+      "A universal pavement truce signal"
+    ],
+    "fiction": false,
+    "tags": [
+      "doorway",
+      "dance",
+      "walkers"
+    ]
+  },
+  {
+    "id": "habit-02",
+    "kind": "human_habit",
+    "title": "Pen tests",
+    "angle": "A scribble can become a signature.",
+    "question": "What do you draw to test a pen?",
+    "follow_ups": [
+      "Spirals versus tiny signatures",
+      "Stationery shops as accidental galleries",
+      "One pen tested by writing another colour"
+    ],
+    "fiction": false,
+    "tags": [
+      "tests",
+      "draw",
+      "test"
+    ]
+  },
+  {
+    "id": "habit-03",
+    "kind": "human_habit",
+    "title": "Bag checking",
+    "angle": "Trust competes with routine.",
+    "question": "Why check a zipped bag twice before leaving?",
+    "follow_ups": [
+      "Listening for the zip click",
+      "Reopening ruins the certainty",
+      "A packed bag beside an identical bag"
+    ],
+    "fiction": false,
+    "tags": [
+      "checking",
+      "check",
+      "zipped"
+    ]
+  },
+  {
+    "id": "habit-04",
+    "kind": "human_habit",
+    "title": "Elevator gaze",
+    "angle": "Silence needs a focal point.",
+    "question": "Where do you look in a crowded lift?",
+    "follow_ups": [
+      "Floor numbers suddenly fascinating",
+      "Mirror doubles the audience",
+      "Last person faces the wrong wall"
+    ],
+    "fiction": false,
+    "tags": [
+      "elevator",
+      "gaze",
+      "look"
+    ]
+  },
+  {
+    "id": "habit-05",
+    "kind": "human_habit",
+    "title": "Saved stickers",
+    "angle": "A tiny choice feels permanent.",
+    "question": "What makes a sticker too good to use?",
+    "follow_ups": [
+      "Waiting for a worthy surface",
+      "Sticker collections outliving their owners’ hobbies",
+      "Cheap duplicates lift the pressure"
+    ],
+    "fiction": false,
+    "tags": [
+      "saved",
+      "stickers",
+      "makes"
+    ]
+  },
+  {
+    "id": "habit-06",
+    "kind": "human_habit",
+    "title": "Walking speed",
+    "angle": "Coordination happens quietly.",
+    "question": "Who sets the pace when friends walk together?",
+    "follow_ups": [
+      "Long strides beside window shoppers",
+      "The invisible leader at crossings",
+      "Walking three abreast on narrow paths"
+    ],
+    "fiction": false,
+    "tags": [
+      "walking",
+      "speed",
+      "sets"
+    ]
+  },
+  {
+    "id": "habit-07",
+    "kind": "human_habit",
+    "title": "Last bite",
+    "angle": "Order shapes the final memory.",
+    "question": "Which part of a meal do you save for last?",
+    "follow_ups": [
+      "A perfect bite getting cold",
+      "Someone asks to share the best bit",
+      "Dessert changes the strategy"
+    ],
+    "fiction": false,
+    "tags": [
+      "last",
+      "bite",
+      "part"
+    ]
+  },
+  {
+    "id": "habit-08",
+    "kind": "human_habit",
+    "title": "Reading ahead",
+    "angle": "A small preview changes commitment.",
+    "question": "Do you peek at the length of the next chapter?",
+    "follow_ups": [
+      "Short chapters that steal an hour",
+      "Accidentally reading the last line",
+      "Bookmark placement as self-control"
+    ],
+    "fiction": false,
+    "tags": [
+      "reading",
+      "ahead",
+      "peek"
+    ]
+  },
+  {
+    "id": "habit-09",
+    "kind": "human_habit",
+    "title": "Gift shaking",
+    "angle": "Curiosity competes with surprise.",
+    "question": "How much can a gentle shake reveal about a present?",
+    "follow_ups": [
+      "A rattle planted as misdirection",
+      "Guessing by weight alone",
+      "Gift shaker meets gift wrapper"
+    ],
+    "fiction": false,
+    "tags": [
+      "gift",
+      "shaking",
+      "much"
+    ]
+  },
+  {
+    "id": "habit-10",
+    "kind": "human_habit",
+    "title": "Map turning",
+    "angle": "Direction depends on viewpoint.",
+    "question": "Do you rotate a map to match the road?",
+    "follow_ups": [
+      "North stubbornly facing backwards",
+      "Passenger navigating upside down",
+      "Turning your entire body instead"
+    ],
+    "fiction": false,
+    "tags": [
+      "turning",
+      "rotate",
+      "match"
+    ]
+  },
+  {
+    "id": "habit-11",
+    "kind": "human_habit",
+    "title": "Coin wishes",
+    "angle": "Small rituals give choices meaning.",
+    "question": "Why pause before a fountain toss?",
+    "follow_ups": [
+      "Choosing a wish under pressure",
+      "Fishing for a lucky coin",
+      "A toss that hits the rim"
+    ],
+    "fiction": false,
+    "tags": [
+      "coin",
+      "wishes",
+      "pause"
+    ]
+  },
+  {
+    "id": "habit-12",
+    "kind": "human_habit",
+    "title": "Leaving early",
+    "angle": "Spare time has different values.",
+    "question": "How early do you arrive for a train?",
+    "follow_ups": [
+      "Platform regulars versus last-second sprinters",
+      "Buying snacks with two minutes left",
+      "Delay announced after a heroic sprint"
+    ],
+    "fiction": false,
+    "tags": [
+      "leaving",
+      "early",
+      "arrive"
+    ]
+  },
+  {
+    "id": "habit-13",
+    "kind": "human_habit",
+    "title": "Snack sorting",
+    "angle": "Order can be part of enjoyment.",
+    "question": "Do you arrange sweets by colour before eating?",
+    "follow_ups": [
+      "Eating the rarest colour first",
+      "Matching pairs before every bite",
+      "One extra green ruins symmetry"
+    ],
+    "fiction": false,
+    "tags": [
+      "snack",
+      "sorting",
+      "arrange"
+    ]
+  },
+  {
+    "id": "habit-14",
+    "kind": "human_habit",
+    "title": "Favourite seats",
+    "angle": "Familiarity can beat a better view.",
+    "question": "Why return to the same place in a room?",
+    "follow_ups": [
+      "Claiming a spot by day two",
+      "An unfamiliar bag in your usual seat",
+      "Sunlight moves but habits stay"
+    ],
+    "fiction": false,
+    "tags": [
+      "favourite",
+      "seats",
+      "return"
+    ]
+  },
+  {
+    "id": "habit-15",
+    "kind": "human_habit",
+    "title": "Weather small talk",
+    "angle": "Shared surroundings lower the stakes.",
+    "question": "What makes rain such an easy conversation opener?",
+    "follow_ups": [
+      "Shared inconvenience under one awning",
+      "Rain talk after six dry weeks",
+      "How weather small talk ends"
+    ],
+    "fiction": false,
+    "tags": [
+      "weather",
+      "talk",
+      "makes"
+    ]
+  },
+  {
+    "id": "habit-16",
+    "kind": "human_habit",
+    "title": "Silent counting",
+    "angle": "Repetition creates its own rhythm.",
+    "question": "Do you count stairs without meaning to?",
+    "follow_ups": [
+      "Losing count near the landing",
+      "Steps grouped into musical beats",
+      "A surprise extra stair"
+    ],
+    "fiction": false,
+    "tags": [
+      "silent",
+      "counting",
+      "count"
+    ]
+  },
+  {
+    "id": "habit-17",
+    "kind": "human_habit",
+    "title": "The final gesture",
+    "angle": "A gesture marks the end.",
+    "question": "Why clap dust off your hands after finishing a task?",
+    "follow_ups": [
+      "Clean hands after invisible work",
+      "Clapping marks the official finish",
+      "Watching someone clap too soon"
+    ],
+    "fiction": false,
+    "tags": [
+      "final",
+      "gesture",
+      "clap"
+    ]
+  },
+  {
+    "id": "habit-18",
+    "kind": "human_habit",
+    "title": "End credit patience",
+    "angle": "A story can need breathing room.",
+    "question": "What keeps you seated after a film ends?",
+    "follow_ups": [
+      "Credits treasure hunting",
+      "Staying until the final note",
+      "Waiting for the aisle to clear"
+    ],
+    "fiction": false,
+    "tags": [
+      "credit",
+      "patience",
+      "keeps"
+    ]
+  },
+  {
+    "id": "habit-19",
+    "kind": "human_habit",
+    "title": "Drawing borders",
+    "angle": "A margin invites invention.",
+    "question": "Why do people decorate the edges of notes?",
+    "follow_ups": [
+      "Flowers creeping into the main text",
+      "A whole city in the margins",
+      "Doodles as accidental memory clues"
+    ],
+    "fiction": false,
+    "tags": [
+      "drawing",
+      "borders",
+      "people"
+    ]
+  },
+  {
+    "id": "habit-20",
+    "kind": "human_habit",
+    "title": "Packing order",
+    "angle": "A starting choice shapes the puzzle.",
+    "question": "Which item goes in a suitcase first?",
+    "follow_ups": [
+      "Shoes form the foundation",
+      "Packing the least useful luxury first",
+      "One forgotten item forces a rebuild"
+    ],
+    "fiction": false,
+    "tags": [
+      "packing",
+      "order",
+      "item"
+    ]
+  },
+  {
+    "id": "habit-21",
+    "kind": "human_habit",
+    "title": "Looking back",
+    "angle": "A final scan is its own ritual.",
+    "question": "Why glance back after leaving a picnic spot?",
+    "follow_ups": [
+      "Counting cups from a distance",
+      "A final look for tiny litter",
+      "Remembering the view on purpose"
+    ],
+    "fiction": false,
+    "tags": [
+      "looking",
+      "back",
+      "glance"
+    ]
+  },
+  {
+    "id": "habit-22",
+    "kind": "human_habit",
+    "title": "Wrong lyrics",
+    "angle": "Familiarity can beat accuracy.",
+    "question": "When do you keep singing a mistaken lyric?",
+    "follow_ups": [
+      "Wrong words funnier than originals",
+      "Friends adopting the same mistake",
+      "Karaoke exposes a decade of confidence"
+    ],
+    "fiction": false,
+    "tags": [
+      "wrong",
+      "lyrics",
+      "singing"
+    ]
+  },
+  {
+    "id": "habit-23",
+    "kind": "human_habit",
+    "title": "Window shopping",
+    "angle": "Daydreams make their own itinerary.",
+    "question": "Why browse a shop with no plan to buy?",
+    "follow_ups": [
+      "Imaginary shopping lists",
+      "Testing every chair in the showroom",
+      "Browsing as a rainy afternoon walk"
+    ],
+    "fiction": false,
+    "tags": [
+      "window",
+      "shopping",
+      "browse"
+    ]
+  },
+  {
+    "id": "habit-24",
+    "kind": "human_habit",
+    "title": "Saying goodbye",
+    "angle": "Everyone waits for a shared cue.",
+    "question": "How many goodbyes end a group call?",
+    "follow_ups": [
+      "Waving after the screen freezes",
+      "One last question resets everyone",
+      "The bravest person leaves first"
+    ],
+    "fiction": false,
+    "tags": [
+      "saying",
+      "goodbye",
+      "many"
+    ]
+  },
+  {
+    "id": "habit-25",
+    "kind": "human_habit",
+    "title": "Barefoot sand",
+    "angle": "A small ritual marks arrival.",
+    "question": "How soon do you take your shoes off at the beach?",
+    "follow_ups": [
+      "Sand temperature decides the timing",
+      "Shoe piles as unofficial landmarks",
+      "The awkward walk across gravel"
+    ],
+    "fiction": false,
+    "tags": [
+      "barefoot",
+      "sand",
+      "soon"
+    ]
+  },
+  {
+    "id": "habit-26",
+    "kind": "human_habit",
+    "title": "Menu loyalty",
+    "angle": "Discovery competes with certainty.",
+    "question": "Why order the same dish after reading the whole menu?",
+    "follow_ups": [
+      "Menu reading as loyalty testing",
+      "A favourite disappears without warning",
+      "Ordering envy when other plates arrive"
+    ],
+    "fiction": false,
+    "tags": [
+      "menu",
+      "loyalty",
+      "order"
+    ]
+  },
+  {
+    "id": "habit-27",
+    "kind": "human_habit",
+    "title": "Name rehearsal",
+    "angle": "Confidence changes pronunciation.",
+    "question": "Do you practise a new place name before asking directions?",
+    "follow_ups": [
+      "Rehearsing perfectly until someone listens",
+      "Pointing at the map as backup",
+      "Locals shorten the name to one syllable"
+    ],
+    "fiction": false,
+    "tags": [
+      "name",
+      "rehearsal",
+      "practise"
+    ]
+  },
+  {
+    "id": "habit-28",
+    "kind": "human_habit",
+    "title": "New notebook",
+    "angle": "Possibility makes starting harder.",
+    "question": "What deserves the first page of a notebook?",
+    "follow_ups": [
+      "Blank page intimidation",
+      "Writing on page two first",
+      "A grand title for ordinary errands"
+    ],
+    "fiction": false,
+    "tags": [
+      "notebook",
+      "deserves",
+      "page"
+    ]
+  },
+  {
+    "id": "habit-29",
+    "kind": "human_habit",
+    "title": "Mirror writing",
+    "angle": "Temporary art invites play.",
+    "question": "Why draw on a misty window?",
+    "follow_ups": [
+      "Tiny faces vanish in sunshine",
+      "Reverse writing for passersby",
+      "Old drawings return next time"
+    ],
+    "fiction": false,
+    "tags": [
+      "mirror",
+      "writing",
+      "draw"
+    ]
+  },
+  {
+    "id": "habit-30",
+    "kind": "human_habit",
+    "title": "Crowd clapping",
+    "angle": "A crowd finds a shared rhythm.",
+    "question": "Who decides when applause ends?",
+    "follow_ups": [
+      "The lone final clap",
+      "A second wave from the balcony",
+      "Musicians trapped halfway through a bow"
+    ],
+    "fiction": false,
+    "tags": [
+      "crowd",
+      "clapping",
+      "decides"
+    ]
+  },
+  {
+    "id": "fact-01",
+    "kind": "odd_fact",
+    "title": "A sprint around the Sun",
+    "angle": "Mercury completes an orbit in 88 Earth days.",
+    "question": "How would you divide that year into festivals?",
+    "follow_ups": [
+      "How many Mercury birthdays fit in a school year?",
+      "Draw an 88-square calendar",
+      "Which festivals survive the squeeze?"
+    ],
+    "fiction": false,
+    "tags": [
+      "sprint",
+      "around",
+      "divide"
+    ],
+    "source": "https://science.nasa.gov/mercury/facts/"
+  },
+  {
+    "id": "fact-02",
+    "kind": "odd_fact",
+    "title": "The hotter neighbour",
+    "angle": "Venus is hotter than Mercury despite being farther from the Sun.",
+    "question": "Which planet would you have guessed was hottest?",
+    "follow_ups": [
+      "Why does distance mislead us?",
+      "Imagine swapping their atmospheres",
+      "Design a planetary oven warning"
+    ],
+    "fiction": false,
+    "tags": [
+      "hotter",
+      "neighbour",
+      "planet"
+    ],
+    "source": "https://science.nasa.gov/venus/facts/"
+  },
+  {
+    "id": "fact-03",
+    "kind": "odd_fact",
+    "title": "A desert with ice caps",
+    "angle": "Mars has both polar ice caps and a dusty desert landscape.",
+    "question": "Which would you photograph first?",
+    "follow_ups": [
+      "Ice postcards from a desert planet",
+      "Where would a Martian snow sculptor settle?",
+      "Sketch a route between extremes"
+    ],
+    "fiction": false,
+    "tags": [
+      "desert",
+      "caps",
+      "photograph"
+    ],
+    "source": "https://science.nasa.gov/mars/facts/"
+  },
+  {
+    "id": "fact-04",
+    "kind": "odd_fact",
+    "title": "The inner heavyweight",
+    "angle": "Earth is the largest of the four inner rocky planets.",
+    "question": "Which two inner planets look closest in size?",
+    "follow_ups": [
+      "Arrange the rocky worlds by eye",
+      "Which silhouette looks most Earthlike?",
+      "Give the smallest planet a trophy"
+    ],
+    "fiction": false,
+    "tags": [
+      "inner",
+      "heavyweight",
+      "planets"
+    ],
+    "source": "https://science.nasa.gov/earth/facts/"
+  },
+  {
+    "id": "fact-05",
+    "kind": "odd_fact",
+    "title": "Giant in a hurry",
+    "angle": "Jupiter rotates in about ten hours despite its size.",
+    "question": "What belongs on a ten-hour clock?",
+    "follow_ups": [
+      "How short is a Jupiter lunch break?",
+      "Time a whole rotation by bedtime",
+      "Picture the sunrise commute"
+    ],
+    "fiction": false,
+    "tags": [
+      "giant",
+      "hurry",
+      "belongs"
+    ],
+    "source": "https://science.nasa.gov/jupiter/facts/"
+  },
+  {
+    "id": "fact-06",
+    "kind": "odd_fact",
+    "title": "A planet before telescopes",
+    "angle": "Saturn is the most distant planet discovered by unaided eyesight.",
+    "question": "What symbol would you draw for a wandering point of light?",
+    "follow_ups": [
+      "Spotting Saturn before telescopes",
+      "Could you recognise it without rings?",
+      "Recreate an ancient skywatch party"
+    ],
+    "fiction": false,
+    "tags": [
+      "planet",
+      "telescopes",
+      "symbol"
+    ],
+    "source": "https://science.nasa.gov/saturn/facts/"
+  },
+  {
+    "id": "fact-07",
+    "kind": "odd_fact",
+    "title": "Sideways spin",
+    "angle": "Uranus spins on an axis tilted almost sideways.",
+    "question": "What object best demonstrates this spin?",
+    "follow_ups": [
+      "Spin a tilted globe on the table",
+      "What would sideways seasons look like?",
+      "Invent a compass for confused visitors"
+    ],
+    "fiction": false,
+    "tags": [
+      "sideways",
+      "spin",
+      "object"
+    ],
+    "source": "https://science.nasa.gov/uranus/facts/"
+  },
+  {
+    "id": "fact-08",
+    "kind": "odd_fact",
+    "title": "Supersonic weather",
+    "angle": "Winds on Neptune can exceed the local speed of sound.",
+    "question": "What emblem suits that kind of wind?",
+    "follow_ups": [
+      "Could a shout outrun the wind?",
+      "Name an imaginary Neptune gust",
+      "Forecast a disastrous kite festival"
+    ],
+    "fiction": false,
+    "tags": [
+      "supersonic",
+      "weather",
+      "emblem"
+    ],
+    "source": "https://science.nasa.gov/neptune/facts/"
+  },
+  {
+    "id": "fact-09",
+    "kind": "odd_fact",
+    "title": "A cratered record",
+    "angle": "Space impacts left pits across the Moon’s rocky surface.",
+    "question": "What would you name a circular lunar valley?",
+    "follow_ups": [
+      "Crater shapes in side lighting",
+      "Pick a lunar golf course site",
+      "Guess the oldest overlapping pit"
+    ],
+    "fiction": false,
+    "tags": [
+      "cratered",
+      "record",
+      "name"
+    ],
+    "source": "https://science.nasa.gov/moon/facts/"
+  },
+  {
+    "id": "fact-10",
+    "kind": "odd_fact",
+    "title": "A hundred Earth widths",
+    "angle": "The Sun is roughly a hundred Earth diameters across.",
+    "question": "If Earth were a bead what could represent the Sun?",
+    "follow_ups": [
+      "Line up imaginary Earth marbles",
+      "How big would the model Sun need to be?",
+      "Find a hallway long enough"
+    ],
+    "fiction": false,
+    "tags": [
+      "hundred",
+      "earth",
+      "widths"
+    ],
+    "source": "https://science.nasa.gov/sun/facts/"
+  },
+  {
+    "id": "fact-11",
+    "kind": "odd_fact",
+    "title": "Rivers without water",
+    "angle": "Titan has rivers and lakes of liquid hydrocarbons.",
+    "question": "What detail would give away a postcard from Titan?",
+    "follow_ups": [
+      "What would a Titan boat need?",
+      "Sketch an alien lakeside resort",
+      "Rain gear for a very different river"
+    ],
+    "fiction": false,
+    "tags": [
+      "rivers",
+      "water",
+      "detail"
+    ],
+    "source": "https://science.nasa.gov/saturn/moons/titan/facts/"
+  },
+  {
+    "id": "fact-12",
+    "kind": "odd_fact",
+    "title": "A heart from far away",
+    "angle": "New Horizons photographed a heart-shaped region on Pluto in 2015.",
+    "question": "Which shape would you look for next?",
+    "follow_ups": [
+      "Who gets to name an icy heart?",
+      "Trace another shape in the outline",
+      "Send Pluto a belated postcard"
+    ],
+    "fiction": false,
+    "tags": [
+      "heart",
+      "away",
+      "shape"
+    ],
+    "source": "https://science.nasa.gov/dwarf-planets/pluto/facts/"
+  },
+  {
+    "id": "fact-13",
+    "kind": "odd_fact",
+    "title": "A hollow giant",
+    "angle": "A hollow sphere the size of Jupiter could hold roughly a thousand Earths.",
+    "question": "How would you show that volume on a stage?",
+    "follow_ups": [
+      "Volume versus packing actual balls",
+      "Where do the gaps go?",
+      "Fill a giant pretend jar with worlds"
+    ],
+    "fiction": false,
+    "tags": [
+      "hollow",
+      "giant",
+      "show"
+    ],
+    "source": "https://science.nasa.gov/jupiter/facts/"
+  },
+  {
+    "id": "fact-14",
+    "kind": "odd_fact",
+    "title": "A warmer ancient world",
+    "angle": "Mission evidence suggests Mars was wetter and warmer billions of years ago.",
+    "question": "Which detail would you include in a speculative ancient landscape?",
+    "follow_ups": [
+      "Design an ancient Mars travel poster",
+      "Which clues would a river leave?",
+      "Compare yesterday’s imagined shoreline with today’s dust"
+    ],
+    "fiction": false,
+    "tags": [
+      "warmer",
+      "ancient",
+      "world"
+    ],
+    "source": "https://science.nasa.gov/mars/facts/"
+  },
+  {
+    "id": "fact-15",
+    "kind": "odd_fact",
+    "title": "The missing red",
+    "angle": "Water absorbs red wavelengths and helps the ocean appear blue.",
+    "question": "Which colour would you leave out of an underwater palette?",
+    "follow_ups": [
+      "What colour disappears first underwater?",
+      "Pack paints for a submarine artist",
+      "Imagine an ocean that absorbs blue instead"
+    ],
+    "fiction": false,
+    "tags": [
+      "missing",
+      "colour",
+      "leave"
+    ],
+    "source": "https://oceanservice.noaa.gov/facts/oceanblue.html"
+  },
+  {
+    "id": "fact-16",
+    "kind": "odd_fact",
+    "title": "Two sky dancers",
+    "angle": "Both solar and lunar gravity help drive tides.",
+    "question": "How would two dancers illustrate a changing tide?",
+    "follow_ups": [
+      "Draw two teams in a tidal tug",
+      "When would their pulls line up?",
+      "Write a timetable for a moonless pier"
+    ],
+    "fiction": false,
+    "tags": [
+      "dancers",
+      "illustrate",
+      "changing"
+    ],
+    "source": "https://oceanservice.noaa.gov/facts/tides.html"
+  },
+  {
+    "id": "fact-17",
+    "kind": "odd_fact",
+    "title": "A stationary animal",
+    "angle": "Corals are animals even though they grow anchored in place.",
+    "question": "Which feature makes coral look like a plant?",
+    "follow_ups": [
+      "How does a stationary animal dine?",
+      "Plan a coral portrait without branches",
+      "Sort a pretend reef by movement alone"
+    ],
+    "fiction": false,
+    "tags": [
+      "stationary",
+      "animal",
+      "feature"
+    ],
+    "source": "https://oceanservice.noaa.gov/facts/coral.html"
+  },
+  {
+    "id": "fact-18",
+    "kind": "odd_fact",
+    "title": "A sea without shores",
+    "angle": "The Sargasso Sea has no land boundary.",
+    "question": "How would you draw its edge on a map?",
+    "follow_ups": [
+      "Draw a coastline without land",
+      "How would sailors know they arrived?",
+      "Pick a border marker that floats"
+    ],
+    "fiction": false,
+    "tags": [
+      "shores",
+      "draw",
+      "edge"
+    ],
+    "source": "https://oceanservice.noaa.gov/facts/sargassosea.html"
+  },
+  {
+    "id": "fact-19",
+    "kind": "odd_fact",
+    "title": "A watery silhouette",
+    "angle": "About 95 percent of a jellyfish is water.",
+    "question": "What material would you use for a jellyfish sculpture?",
+    "follow_ups": [
+      "Estimate the leftovers in a jellyfish litre",
+      "Design a watery mascot",
+      "Would a jellyfish win a swimming weigh-in?"
+    ],
+    "fiction": false,
+    "tags": [
+      "watery",
+      "silhouette",
+      "material"
+    ],
+    "source": "https://oceanservice.noaa.gov/facts/jellyfish.html"
+  },
+  {
+    "id": "fact-20",
+    "kind": "odd_fact",
+    "title": "An iceberg’s origin",
+    "angle": "Icebergs break away from glaciers or ice shelves.",
+    "question": "What would you call a newly detached iceberg?",
+    "follow_ups": [
+      "Name a newborn iceberg",
+      "Trace its imagined first voyage",
+      "A glacier’s farewell note to the ice"
+    ],
+    "fiction": false,
+    "tags": [
+      "iceberg",
+      "origin",
+      "call"
+    ],
+    "source": "https://oceanservice.noaa.gov/facts/iceberg.html"
+  },
+  {
+    "id": "fact-21",
+    "kind": "odd_fact",
+    "title": "Below zero at sea",
+    "angle": "Salt lowers seawater’s freezing point to roughly minus 1.9 degrees Celsius.",
+    "question": "Which freezes first under similar conditions, fresh water or seawater?",
+    "follow_ups": [
+      "Predict which ice tray wins",
+      "Why might a harbour stay liquid?",
+      "Invent a salty winter thermometer"
+    ],
+    "fiction": false,
+    "tags": [
+      "below",
+      "zero",
+      "freezes"
+    ],
+    "source": "https://oceanservice.noaa.gov/facts/oceanfreeze.html"
+  },
+  {
+    "id": "fact-22",
+    "kind": "odd_fact",
+    "title": "Fish-made sand",
+    "angle": "Some beach sand passes through parrotfish.",
+    "question": "Which beach souvenir would best tell that story?",
+    "follow_ups": [
+      "Trace a grain back to its maker",
+      "Who gets credit for a beach?",
+      "Design a parrotfish souvenir label"
+    ],
+    "fiction": false,
+    "tags": [
+      "fish",
+      "made",
+      "sand"
+    ],
+    "source": "https://oceanservice.noaa.gov/facts/sand.html"
+  },
+  {
+    "id": "fact-23",
+    "kind": "odd_fact",
+    "title": "An underwater neighbourhood",
+    "angle": "Kelp forests shelter and feed thousands of species.",
+    "question": "Where would you place a camera in a kelp forest?",
+    "follow_ups": [
+      "Plan a tour through waving kelp",
+      "Which tenant needs the best hiding place?",
+      "Draw a reef apartment listing"
+    ],
+    "fiction": false,
+    "tags": [
+      "underwater",
+      "neighbourhood",
+      "place"
+    ],
+    "source": "https://oceanservice.noaa.gov/facts/kelp.html"
+  },
+  {
+    "id": "fact-24",
+    "kind": "odd_fact",
+    "title": "The size of seaweed",
+    "angle": "The term seaweed can cover both microscopic forms and huge kelp.",
+    "question": "Which end of that scale would make a better exhibit?",
+    "follow_ups": [
+      "Fit both sizes into a field guide",
+      "Would a magnifier or boat help more?",
+      "Suggest separate nicknames for the extremes"
+    ],
+    "fiction": false,
+    "tags": [
+      "size",
+      "seaweed",
+      "scale"
+    ],
+    "source": "https://oceanservice.noaa.gov/facts/seaweed.html"
+  },
+  {
+    "id": "fact-25",
+    "kind": "odd_fact",
+    "title": "A tree in cubic metres",
+    "angle": "The General Sherman Tree has an estimated volume near 1487 cubic metres.",
+    "question": "What familiar space could help show this volume?",
+    "follow_ups": [
+      "Picture the trunk in metre cubes",
+      "How would you measure an uneven giant?",
+      "Volume contest versus height contest"
+    ],
+    "fiction": false,
+    "tags": [
+      "tree",
+      "cubic",
+      "metres"
+    ],
+    "source": "https://www.nps.gov/seki/learn/nature/sherman.htm"
+  },
+  {
+    "id": "fact-26",
+    "kind": "odd_fact",
+    "title": "Jurassic relatives",
+    "angle": "Ancient relatives of coast redwoods flourished around 160 million years ago.",
+    "question": "What would go beside a fossil in a redwood exhibit?",
+    "follow_ups": [
+      "Build a timeline from tree rings on paper",
+      "What could share an ancient forest postcard?",
+      "Imagine the family reunion"
+    ],
+    "fiction": false,
+    "tags": [
+      "jurassic",
+      "relatives",
+      "beside"
+    ],
+    "source": "https://www.nps.gov/redw/learn/nature/about-the-trees.htm"
+  },
+  {
+    "id": "fact-27",
+    "kind": "odd_fact",
+    "title": "A river’s sculpture",
+    "angle": "The Colorado River carved the Grand Canyon through parts of four plateaus.",
+    "question": "Which viewpoint best shows the river’s work?",
+    "follow_ups": [
+      "Track a pretend pebble downstream",
+      "Give each plateau a chapter",
+      "Choose frame one of a canyon time-lapse"
+    ],
+    "fiction": false,
+    "tags": [
+      "river",
+      "sculpture",
+      "viewpoint"
+    ],
+    "source": "https://www.nps.gov/grca/learn/nature/geologicformations.htm"
+  },
+  {
+    "id": "fact-28",
+    "kind": "odd_fact",
+    "title": "Pores in stone",
+    "angle": "Entrada Sandstone formed from ancient dunes and contains many tiny spaces.",
+    "question": "How would you model the spaces between grains?",
+    "follow_ups": [
+      "Find yesterday’s dunes in a rock sketch",
+      "What fits inside those tiny spaces?",
+      "Rebuild a cliff from loose grains"
+    ],
+    "fiction": false,
+    "tags": [
+      "pores",
+      "stone",
+      "model"
+    ],
+    "source": "https://www.nps.gov/arch/learn/nature/arches.htm"
+  },
+  {
+    "id": "fact-29",
+    "kind": "odd_fact",
+    "title": "Bats beyond caves",
+    "angle": "Some bats at Carlsbad Caverns National Park roost in trees or rock cracks.",
+    "question": "Which roost would surprise you most?",
+    "follow_ups": [
+      "Write a bat rental advert",
+      "Which crack offers a quiet morning?",
+      "Compare treetop views with cave ceilings"
+    ],
+    "fiction": false,
+    "tags": [
+      "bats",
+      "beyond",
+      "caves"
+    ],
+    "source": "https://www.nps.gov/cave/learn/nature/bats.htm"
+  },
+  {
+    "id": "fact-30",
+    "kind": "odd_fact",
+    "title": "An underground timeline",
+    "angle": "Mammoth Cave reveals rock beds formed over hundreds of millions of years.",
+    "question": "How would you represent that much time on a walkway?",
+    "follow_ups": [
+      "Read rock layers like stacked postcards",
+      "How many birthdays fit between layers?",
+      "Choose a colour for the oldest chapter"
+    ],
+    "fiction": false,
+    "tags": [
+      "underground",
+      "timeline",
+      "represent"
+    ],
+    "source": "https://www.nps.gov/maca/learn/nature/geology.htm"
+  },
+  {
+    "id": "opinion-01",
+    "kind": "unpopular_opinion",
+    "title": "The best fries are the tiny crispy ones",
+    "angle": "Texture can beat size.",
+    "question": "Do you agree that the best fries are the tiny crispy ones?",
+    "follow_ups": [
+      "Bottom-of-the-bag treasure rights",
+      "Crispness versus dip capacity",
+      "An entire carton of crunchy corners"
+    ],
+    "fiction": false,
+    "tags": [
+      "fries",
+      "tiny",
+      "crispy"
+    ]
+  },
+  {
+    "id": "opinion-02",
+    "kind": "unpopular_opinion",
+    "title": "Every orchestra needs a kazoo",
+    "angle": "A silly note can frame a serious one.",
+    "question": "Do you agree that every orchestra needs a kazoo?",
+    "follow_ups": [
+      "Kazoo solo during a majestic finale",
+      "Where does the kazoo section sit?",
+      "Auditions behind a very small curtain"
+    ],
+    "fiction": false,
+    "tags": [
+      "orchestra",
+      "needs",
+      "kazoo"
+    ]
+  },
+  {
+    "id": "opinion-03",
+    "kind": "unpopular_opinion",
+    "title": "Grey skies make better portraits",
+    "angle": "Soft light can outrank sunshine.",
+    "question": "Do you agree that grey skies make better portraits?",
+    "follow_ups": [
+      "Clouds as unpaid lighting assistants",
+      "A yellow coat steals the frame",
+      "Sunset photographers demand a rematch"
+    ],
+    "fiction": false,
+    "tags": [
+      "grey",
+      "skies",
+      "portraits"
+    ]
+  },
+  {
+    "id": "opinion-04",
+    "kind": "unpopular_opinion",
+    "title": "A wrong turn improves a city walk",
+    "angle": "Discovery rewards imperfect planning.",
+    "question": "Do you agree that a wrong turn improves a city walk?",
+    "follow_ups": [
+      "A hidden square beats the itinerary",
+      "Lost five minutes before lunch",
+      "Deliberate detours stop feeling accidental"
+    ],
+    "fiction": false,
+    "tags": [
+      "wrong",
+      "turn",
+      "improves"
+    ]
+  },
+  {
+    "id": "opinion-05",
+    "kind": "unpopular_opinion",
+    "title": "Plain vanilla deserves top billing",
+    "angle": "Subtle flavour has nowhere to hide.",
+    "question": "Do you agree that plain vanilla deserves top billing?",
+    "follow_ups": [
+      "Vanilla judging a topping contest",
+      "Plain scoops expose poor craftsmanship",
+      "Give sprinkles the night off"
+    ],
+    "fiction": false,
+    "tags": [
+      "plain",
+      "vanilla",
+      "deserves"
+    ]
+  },
+  {
+    "id": "opinion-06",
+    "kind": "unpopular_opinion",
+    "title": "Bad puns improve long journeys",
+    "angle": "Shared groans can break awkward silence.",
+    "question": "Do you agree that bad puns improve long journeys?",
+    "follow_ups": [
+      "One groan per kilometre",
+      "Worst pun wins the front seat",
+      "Silence after a perfect road joke"
+    ],
+    "fiction": false,
+    "tags": [
+      "puns",
+      "improve",
+      "long"
+    ]
+  },
+  {
+    "id": "opinion-07",
+    "kind": "unpopular_opinion",
+    "title": "Tiny museums beat giant ones",
+    "angle": "One odd exhibit can steal a day.",
+    "question": "Do you agree that tiny museums beat giant ones?",
+    "follow_ups": [
+      "One exhibit with a dedicated fan",
+      "Tiny gift shop bigger than museum",
+      "A giant hall with nobody else inside"
+    ],
+    "fiction": false,
+    "tags": [
+      "tiny",
+      "museums",
+      "beat"
+    ]
+  },
+  {
+    "id": "opinion-08",
+    "kind": "unpopular_opinion",
+    "title": "All trophies should double as vases",
+    "angle": "A victory can have an everyday use.",
+    "question": "Do you agree that all trophies should double as vases?",
+    "follow_ups": [
+      "Victory flowers included in the prize",
+      "Leaky trophy ruins the ceremony",
+      "Last year’s champion grows tulips"
+    ],
+    "fiction": false,
+    "tags": [
+      "trophies",
+      "double",
+      "vases"
+    ]
+  },
+  {
+    "id": "opinion-09",
+    "kind": "unpopular_opinion",
+    "title": "The opening act deserves the biggest stage",
+    "angle": "First impressions can be harder than finales.",
+    "question": "Do you agree that the opening act deserves the biggest stage?",
+    "follow_ups": [
+      "Unknown singers testing a huge runway",
+      "Half-empty arena at opening time",
+      "Headliner squeezed onto a stool"
+    ],
+    "fiction": false,
+    "tags": [
+      "opening",
+      "deserves",
+      "biggest"
+    ]
+  },
+  {
+    "id": "opinion-10",
+    "kind": "unpopular_opinion",
+    "title": "Rectangular pools are too predictable",
+    "angle": "Curved lanes change the view.",
+    "question": "Do you agree that rectangular pools are too predictable?",
+    "follow_ups": [
+      "A star-shaped swimming race",
+      "Lifeguard sightlines around corners",
+      "Round pool lap counting"
+    ],
+    "fiction": false,
+    "tags": [
+      "rectangular",
+      "pools",
+      "predictable"
+    ]
+  },
+  {
+    "id": "opinion-11",
+    "kind": "unpopular_opinion",
+    "title": "Every train station deserves a resident storyteller",
+    "angle": "A wait becomes an event.",
+    "question": "Do you agree that every train station deserves a resident storyteller?",
+    "follow_ups": [
+      "Delay announcements become cliffhangers",
+      "Commuters miss the final twist",
+      "Platform tales passed between trains"
+    ],
+    "fiction": false,
+    "tags": [
+      "train",
+      "station",
+      "deserves"
+    ]
+  },
+  {
+    "id": "opinion-12",
+    "kind": "unpopular_opinion",
+    "title": "A rainy zoo is more interesting",
+    "angle": "Unexpected weather changes the visit.",
+    "question": "Do you agree that a rainy zoo is more interesting?",
+    "follow_ups": [
+      "Animals sheltering alongside visitors",
+      "Muddy footprints become clues",
+      "Rain turns the penguin queue upside down"
+    ],
+    "fiction": false,
+    "tags": [
+      "rainy",
+      "interesting",
+      "agree"
+    ]
+  },
+  {
+    "id": "opinion-13",
+    "kind": "unpopular_opinion",
+    "title": "Every hike needs a silly landmark",
+    "angle": "Humour can make a route memorable.",
+    "question": "Do you agree that every hike needs a silly landmark?",
+    "follow_ups": [
+      "A boulder shaped like a teapot",
+      "Naming rights for the slowest hiker",
+      "Souvenir photo at the wrong rock"
+    ],
+    "fiction": false,
+    "tags": [
+      "hike",
+      "needs",
+      "silly"
+    ]
+  },
+  {
+    "id": "opinion-14",
+    "kind": "unpopular_opinion",
+    "title": "The villain needs the best costume",
+    "angle": "A striking silhouette builds tension.",
+    "question": "Do you agree that the villain needs the best costume?",
+    "follow_ups": [
+      "Cape budget versus believable motives",
+      "Villain trying to sneak through crowds",
+      "Hero borrowing the outfit for once"
+    ],
+    "fiction": false,
+    "tags": [
+      "villain",
+      "needs",
+      "costume"
+    ]
+  },
+  {
+    "id": "opinion-15",
+    "kind": "unpopular_opinion",
+    "title": "Evening markets deserve slow lanes",
+    "angle": "Browsing and buying need different speeds.",
+    "question": "Do you agree that evening markets deserve slow lanes?",
+    "follow_ups": [
+      "Fruit inspection without elbow traffic",
+      "Passing lanes for hungry shoppers",
+      "Slow walkers overtaken by a tasting queue"
+    ],
+    "fiction": false,
+    "tags": [
+      "evening",
+      "markets",
+      "deserve"
+    ]
+  },
+  {
+    "id": "opinion-16",
+    "kind": "unpopular_opinion",
+    "title": "Chess pieces should wear hats",
+    "angle": "Visual cues can make strategy playful.",
+    "question": "Do you agree that chess pieces should wear hats?",
+    "follow_ups": [
+      "Knight’s hat needs ear holes",
+      "Pawn promotion includes a fitting",
+      "A rook in a rooftop garden hat"
+    ],
+    "fiction": false,
+    "tags": [
+      "chess",
+      "pieces",
+      "wear"
+    ]
+  },
+  {
+    "id": "opinion-17",
+    "kind": "unpopular_opinion",
+    "title": "A tiny concert beats a stadium show",
+    "angle": "Closeness changes the performance.",
+    "question": "Do you agree that a tiny concert beats a stadium show?",
+    "follow_ups": [
+      "Missing a note in front of twelve people",
+      "Thousands singing the quiet part",
+      "Front row close enough to turn pages"
+    ],
+    "fiction": false,
+    "tags": [
+      "tiny",
+      "concert",
+      "beats"
+    ]
+  },
+  {
+    "id": "opinion-18",
+    "kind": "unpopular_opinion",
+    "title": "The pencil sketch beats the polished poster",
+    "angle": "Visible decisions can be more compelling.",
+    "question": "Do you agree that the pencil sketch beats the polished poster?",
+    "follow_ups": [
+      "Smudges reveal abandoned plans",
+      "Poster colours hide a great outline",
+      "An exhibition of rejected drafts"
+    ],
+    "fiction": false,
+    "tags": [
+      "pencil",
+      "sketch",
+      "beats"
+    ]
+  },
+  {
+    "id": "opinion-19",
+    "kind": "unpopular_opinion",
+    "title": "Trail mix needs a surprise ingredient",
+    "angle": "Uncertainty can improve an ordinary handful.",
+    "question": "Do you agree that trail mix needs a surprise ingredient?",
+    "follow_ups": [
+      "Crunch nobody can identify",
+      "Mystery ingredient sinks to the bottom",
+      "Each hiker contributes one safe favourite"
+    ],
+    "fiction": false,
+    "tags": [
+      "trail",
+      "needs",
+      "surprise"
+    ]
+  },
+  {
+    "id": "opinion-20",
+    "kind": "unpopular_opinion",
+    "title": "A picnic tastes better at dusk",
+    "angle": "Light can become part of a meal.",
+    "question": "Do you agree that a picnic tastes better at dusk?",
+    "follow_ups": [
+      "Last sunlight on the strawberries",
+      "Ants arriving for the late sitting",
+      "Guessing sandwich fillings in fading light"
+    ],
+    "fiction": false,
+    "tags": [
+      "picnic",
+      "tastes",
+      "dusk"
+    ]
+  },
+  {
+    "id": "opinion-21",
+    "kind": "unpopular_opinion",
+    "title": "The best photographs are slightly crooked",
+    "angle": "A tilted frame can feel alive.",
+    "question": "Do you agree that the best photographs are slightly crooked?",
+    "follow_ups": [
+      "Tilted horizon during a boat trip",
+      "Straightening the photo loses the joke",
+      "Architecture fights back"
+    ],
+    "fiction": false,
+    "tags": [
+      "photographs",
+      "slightly",
+      "crooked"
+    ]
+  },
+  {
+    "id": "opinion-22",
+    "kind": "unpopular_opinion",
+    "title": "Every town deserves a signature whistle",
+    "angle": "Sound could give a place identity.",
+    "question": "Do you agree that every town deserves a signature whistle?",
+    "follow_ups": [
+      "Two nearby towns harmonising",
+      "Visitors accidentally calling a parade",
+      "A whispered version after dark"
+    ],
+    "fiction": false,
+    "tags": [
+      "town",
+      "deserves",
+      "signature"
+    ]
+  },
+  {
+    "id": "opinion-23",
+    "kind": "unpopular_opinion",
+    "title": "Short poems deserve giant billboards",
+    "angle": "A few words can fill a skyline.",
+    "question": "Do you agree that short poems deserve giant billboards?",
+    "follow_ups": [
+      "One word per passing bus",
+      "Tiny punctuation on a huge wall",
+      "Reading a poem across two streets"
+    ],
+    "fiction": false,
+    "tags": [
+      "short",
+      "poems",
+      "deserve"
+    ]
+  },
+  {
+    "id": "opinion-24",
+    "kind": "unpopular_opinion",
+    "title": "The final rehearsal is the best performance",
+    "angle": "A little uncertainty creates energy.",
+    "question": "Do you agree that the final rehearsal is the best performance?",
+    "follow_ups": [
+      "Nobody claps for the best take",
+      "Director interrupts a perfect scene",
+      "Audience laughter changes every pause"
+    ],
+    "fiction": false,
+    "tags": [
+      "final",
+      "rehearsal",
+      "performance"
+    ]
+  },
+  {
+    "id": "opinion-25",
+    "kind": "unpopular_opinion",
+    "title": "A maze should have several exits",
+    "angle": "Getting lost can offer meaningful choices.",
+    "question": "Do you agree that a maze should have several exits?",
+    "follow_ups": [
+      "Exit nearest the entrance",
+      "Friends emerging in different towns",
+      "A secret prize for the longest route"
+    ],
+    "fiction": false,
+    "tags": [
+      "maze",
+      "several",
+      "exits"
+    ]
+  },
+  {
+    "id": "opinion-26",
+    "kind": "unpopular_opinion",
+    "title": "Hot cocoa needs a pinch of salt",
+    "angle": "Contrast can sharpen sweetness.",
+    "question": "Do you agree that hot cocoa needs a pinch of salt?",
+    "follow_ups": [
+      "Salted rim versus hidden pinch",
+      "Marshmallows complicate the experiment",
+      "Blind tasting after a snowy walk"
+    ],
+    "fiction": false,
+    "tags": [
+      "cocoa",
+      "needs",
+      "pinch"
+    ]
+  },
+  {
+    "id": "opinion-27",
+    "kind": "unpopular_opinion",
+    "title": "The best mascot is a snail",
+    "angle": "Slow progress deserves a cheer.",
+    "question": "Do you agree that the best mascot is a snail?",
+    "follow_ups": [
+      "Snail victory lap scheduled for tomorrow",
+      "Merchandise with a spiral pocket",
+      "Mascot carries the team clubhouse"
+    ],
+    "fiction": false,
+    "tags": [
+      "mascot",
+      "snail",
+      "agree"
+    ]
+  },
+  {
+    "id": "opinion-28",
+    "kind": "unpopular_opinion",
+    "title": "A souvenir should fit inside a matchbox",
+    "angle": "A limit forces a better choice.",
+    "question": "Do you agree that a souvenir should fit inside a matchbox?",
+    "follow_ups": [
+      "A whole seaside trip in one shell",
+      "Miniature gifts with enormous stories",
+      "Matchbox collection needs a suitcase"
+    ],
+    "fiction": false,
+    "tags": [
+      "souvenir",
+      "inside",
+      "matchbox"
+    ]
+  },
+  {
+    "id": "opinion-29",
+    "kind": "unpopular_opinion",
+    "title": "Instrumental tunes make better alarms",
+    "angle": "A melody can set the pace of a morning.",
+    "question": "Do you agree that instrumental tunes make better alarms?",
+    "follow_ups": [
+      "Trumpet blast versus gentle strings",
+      "Favourite tune ruined by Monday",
+      "Waking before the drum solo"
+    ],
+    "fiction": false,
+    "tags": [
+      "instrumental",
+      "tunes",
+      "alarms"
+    ]
+  },
+  {
+    "id": "opinion-30",
+    "kind": "unpopular_opinion",
+    "title": "An empty seat belongs in every group portrait",
+    "angle": "Absence invites a story.",
+    "question": "Do you agree that an empty seat belongs in every group portrait?",
+    "follow_ups": [
+      "Seat reserved for the photographer",
+      "Empty chair moves between annual pictures",
+      "Future group member gets a place"
+    ],
+    "fiction": false,
+    "tags": [
+      "empty",
+      "seat",
+      "belongs"
+    ]
+  },
+  {
+    "id": "challenge-01",
+    "kind": "chat_challenge",
+    "title": "Six-word voyage",
+    "angle": "Describe a sea journey in exactly six words. Compare a literal entry with a playful one.",
+    "question": "Can you describe a sea journey in exactly six words?",
+    "follow_ups": [
+      "Spend one word on a storm",
+      "Swap the captain for a gull",
+      "Read the six words backwards"
+    ],
+    "fiction": false,
+    "tags": [
+      "word",
+      "voyage",
+      "describe"
+    ]
+  },
+  {
+    "id": "challenge-02",
+    "kind": "chat_challenge",
+    "title": "One vowel menu",
+    "angle": "Name a dish using only one kind of vowel. See how many different answers fit one rule.",
+    "question": "Can you name a dish using only one kind of vowel?",
+    "follow_ups": [
+      "Dessert with the same vowel",
+      "Would a silent letter disqualify it?",
+      "Build a menu around O"
+    ],
+    "fiction": false,
+    "tags": [
+      "vowel",
+      "menu",
+      "name"
+    ]
+  },
+  {
+    "id": "challenge-03",
+    "kind": "chat_challenge",
+    "title": "Reverse charades",
+    "angle": "Describe a job using three actions and no title. Reward the cleverest use of the limit.",
+    "question": "Can you describe a job using three actions and no title?",
+    "follow_ups": [
+      "Replace one action with a sound",
+      "Guess two jobs from identical gestures",
+      "A fourth action gives everything away"
+    ],
+    "fiction": false,
+    "tags": [
+      "reverse",
+      "charades",
+      "describe"
+    ]
+  },
+  {
+    "id": "challenge-04",
+    "kind": "chat_challenge",
+    "title": "Flag workshop",
+    "angle": "Design a flag for a city of musicians using two colours. Compare a literal entry with a playful one.",
+    "question": "Can you design a flag for a city of musicians using two colours?",
+    "follow_ups": [
+      "Flag still readable without notes?",
+      "Reverse the colours for night concerts",
+      "Turn the stripes into a rhythm"
+    ],
+    "fiction": false,
+    "tags": [
+      "flag",
+      "workshop",
+      "design"
+    ]
+  },
+  {
+    "id": "challenge-05",
+    "kind": "chat_challenge",
+    "title": "Impossible shop",
+    "angle": "Name a product a cloud might buy. See how many different answers fit one rule.",
+    "question": "Can you name a product a cloud might buy?",
+    "follow_ups": [
+      "Cloud shopping during a drought",
+      "Return receipt soaked through",
+      "Advert aimed at thunderclouds"
+    ],
+    "fiction": false,
+    "tags": [
+      "impossible",
+      "shop",
+      "name"
+    ]
+  },
+  {
+    "id": "challenge-06",
+    "kind": "chat_challenge",
+    "title": "Pet poet",
+    "angle": "Write a two-word poem for a sleepy cat. Reward the cleverest use of the limit.",
+    "question": "Can you write a two-word poem for a sleepy cat?",
+    "follow_ups": [
+      "One word must purr",
+      "Wake the cat by changing a syllable",
+      "A two-word sequel for the dog"
+    ],
+    "fiction": false,
+    "tags": [
+      "poet",
+      "write",
+      "word"
+    ]
+  },
+  {
+    "id": "challenge-07",
+    "kind": "chat_challenge",
+    "title": "Sound scenery",
+    "angle": "Describe a train station with three sound words. Compare a literal entry with a playful one.",
+    "question": "Can you describe a train station with three sound words?",
+    "follow_ups": [
+      "Station sounds after the last departure",
+      "Guess which platform from echoes",
+      "Remove the obvious whistle"
+    ],
+    "fiction": false,
+    "tags": [
+      "sound",
+      "scenery",
+      "describe"
+    ]
+  },
+  {
+    "id": "challenge-08",
+    "kind": "chat_challenge",
+    "title": "Fruit disguise",
+    "angle": "Hide a fruit name across two ordinary words. See how many different answers fit one rule.",
+    "question": "Can you hide a fruit name across two ordinary words?",
+    "follow_ups": [
+      "Move the word break one letter",
+      "A second fruit inside the same phrase",
+      "Hide lunch in a weather report"
+    ],
+    "fiction": false,
+    "tags": [
+      "fruit",
+      "disguise",
+      "hide"
+    ]
+  },
+  {
+    "id": "challenge-09",
+    "kind": "chat_challenge",
+    "title": "New constellation",
+    "angle": "Name a constellation shaped like a spoon. Reward the cleverest use of the limit.",
+    "question": "Can you name a constellation shaped like a spoon?",
+    "follow_ups": [
+      "Where would the handle point?",
+      "Add a neighbouring bowl",
+      "Sailors navigating by imaginary soup"
+    ],
+    "fiction": false,
+    "tags": [
+      "constellation",
+      "name",
+      "shaped"
+    ]
+  },
+  {
+    "id": "challenge-10",
+    "kind": "chat_challenge",
+    "title": "Tiny town motto",
+    "angle": "Give a town of seven people a four-word motto. Compare a literal entry with a playful one.",
+    "question": "Can you give a town of seven people a four-word motto?",
+    "follow_ups": [
+      "Seven residents each demand a word",
+      "Fit a local boast into four beats",
+      "Population doubles before unveiling"
+    ],
+    "fiction": false,
+    "tags": [
+      "tiny",
+      "town",
+      "motto"
+    ]
+  },
+  {
+    "id": "challenge-11",
+    "kind": "chat_challenge",
+    "title": "Invisible sport",
+    "angle": "Invent one rule for a sport with no ball. See how many different answers fit one rule.",
+    "question": "Can you invent one rule for a sport with no ball?",
+    "follow_ups": [
+      "Scoring with shadows alone",
+      "Referee catches a loophole",
+      "Fans invent a victory gesture"
+    ],
+    "fiction": false,
+    "tags": [
+      "invisible",
+      "sport",
+      "invent"
+    ]
+  },
+  {
+    "id": "challenge-12",
+    "kind": "chat_challenge",
+    "title": "Alliterative animal",
+    "angle": "Give an animal a job starting with the same letter. Reward the cleverest use of the limit.",
+    "question": "Can you give an animal a job starting with the same letter?",
+    "follow_ups": [
+      "Animal needing a tiny uniform",
+      "One wildly unsuitable qualification",
+      "First day on the job goes sideways"
+    ],
+    "fiction": false,
+    "tags": [
+      "alliterative",
+      "animal",
+      "give"
+    ]
+  },
+  {
+    "id": "challenge-13",
+    "kind": "chat_challenge",
+    "title": "Mixed metaphor",
+    "angle": "Combine two familiar sayings into one ridiculous piece of advice. Compare a literal entry with a playful one.",
+    "question": "Can you combine two familiar sayings into one ridiculous piece of advice?",
+    "follow_ups": [
+      "Trace the two original sayings",
+      "Apply the advice to a picnic",
+      "Repair the wisdom by swapping endings"
+    ],
+    "fiction": false,
+    "tags": [
+      "mixed",
+      "metaphor",
+      "combine"
+    ]
+  },
+  {
+    "id": "challenge-14",
+    "kind": "chat_challenge",
+    "title": "Shape detective",
+    "angle": "Describe a bicycle without naming its parts. See how many different answers fit one rule.",
+    "question": "Can you describe a bicycle without naming its parts?",
+    "follow_ups": [
+      "Mime a steep climb",
+      "Describe the ride to a fish",
+      "Ban the word ride too"
+    ],
+    "fiction": false,
+    "tags": [
+      "shape",
+      "detective",
+      "describe"
+    ]
+  },
+  {
+    "id": "challenge-15",
+    "kind": "chat_challenge",
+    "title": "Miniature menu",
+    "angle": "Invent a three-course meal for a bee. Reward the cleverest use of the limit.",
+    "question": "Can you invent a three-course meal for a bee?",
+    "follow_ups": [
+      "Nectar pairings for each course",
+      "A menu written on one petal",
+      "Queen sends compliments to the garden"
+    ],
+    "fiction": false,
+    "tags": [
+      "miniature",
+      "menu",
+      "invent"
+    ]
+  },
+  {
+    "id": "challenge-16",
+    "kind": "chat_challenge",
+    "title": "Album art",
+    "angle": "Describe an imaginary album cover using exactly five nouns. Compare a literal entry with a playful one.",
+    "question": "Can you describe an imaginary album cover using exactly five nouns?",
+    "follow_ups": [
+      "Pick the noun in the foreground",
+      "Guess the genre from those objects",
+      "Replace one noun to make it jazz"
+    ],
+    "fiction": false,
+    "tags": [
+      "album",
+      "describe",
+      "imaginary"
+    ]
+  },
+  {
+    "id": "challenge-17",
+    "kind": "chat_challenge",
+    "title": "Silent movie",
+    "angle": "Pitch a silent comedy with a single prop. See how many different answers fit one rule.",
+    "question": "Can you pitch a silent comedy with a single prop?",
+    "follow_ups": [
+      "Halfway through the prop breaks",
+      "One actor plays both rivals",
+      "Audience must spot the prop’s secret"
+    ],
+    "fiction": false,
+    "tags": [
+      "silent",
+      "movie",
+      "pitch"
+    ]
+  },
+  {
+    "id": "challenge-18",
+    "kind": "chat_challenge",
+    "title": "Tour guide",
+    "angle": "Sell a trip to an empty field in eight words. Reward the cleverest use of the limit.",
+    "question": "Can you sell a trip to an empty field in eight words?",
+    "follow_ups": [
+      "Sell the absence of queues",
+      "Make one word sound luxurious",
+      "A cow wanders into the advert"
+    ],
+    "fiction": false,
+    "tags": [
+      "tour",
+      "guide",
+      "sell"
+    ]
+  },
+  {
+    "id": "challenge-19",
+    "kind": "chat_challenge",
+    "title": "Secret ingredient",
+    "angle": "Rename a carrot as if it were treasure. Compare a literal entry with a playful one.",
+    "question": "Can you rename a carrot as if it were treasure?",
+    "follow_ups": [
+      "A treasure map through the garden",
+      "Appraisal by a suspicious rabbit",
+      "Carrot displayed under velvet ropes"
+    ],
+    "fiction": false,
+    "tags": [
+      "secret",
+      "ingredient",
+      "rename"
+    ]
+  },
+  {
+    "id": "challenge-20",
+    "kind": "chat_challenge",
+    "title": "Odd units",
+    "angle": "Invent a unit for measuring excitement. See how many different answers fit one rule.",
+    "question": "Can you invent a unit for measuring excitement?",
+    "follow_ups": [
+      "Calibrate against a surprise party",
+      "How excited is a stadium?",
+      "A meter that tops out at giggles"
+    ],
+    "fiction": false,
+    "tags": [
+      "units",
+      "invent",
+      "unit"
+    ]
+  },
+  {
+    "id": "challenge-21",
+    "kind": "chat_challenge",
+    "title": "Two-line mystery",
+    "angle": "Write a mystery in two sentences ending in a question. Reward the cleverest use of the limit.",
+    "question": "Can you write a mystery in two sentences ending in a question?",
+    "follow_ups": [
+      "Change only the final question mark",
+      "Clue hidden in the first verb",
+      "Solve it with a third sentence"
+    ],
+    "fiction": false,
+    "tags": [
+      "line",
+      "mystery",
+      "write"
+    ]
+  },
+  {
+    "id": "challenge-22",
+    "kind": "chat_challenge",
+    "title": "Colour naming",
+    "angle": "Name a new paint shade inspired by a rainy harbour. Compare a literal entry with a playful one.",
+    "question": "Can you name a new paint shade inspired by a rainy harbour?",
+    "follow_ups": [
+      "A rival shade from the same pier",
+      "Colour under a shop lamp",
+      "Paint a fishing boat to match"
+    ],
+    "fiction": false,
+    "tags": [
+      "colour",
+      "naming",
+      "name"
+    ]
+  },
+  {
+    "id": "challenge-23",
+    "kind": "chat_challenge",
+    "title": "Word bridge",
+    "angle": "Connect mountain to teacup using three middle words. See how many different answers fit one rule.",
+    "question": "Can you connect mountain to teacup using three middle words?",
+    "follow_ups": [
+      "Find a route without water",
+      "Reverse the chain using fresh links",
+      "Which middle word works hardest?"
+    ],
+    "fiction": false,
+    "tags": [
+      "word",
+      "bridge",
+      "connect"
+    ]
+  },
+  {
+    "id": "challenge-24",
+    "kind": "chat_challenge",
+    "title": "Friendly warning",
+    "angle": "Write a sign for a pond full of dramatic ducks. Reward the cleverest use of the limit.",
+    "question": "Can you write a sign for a pond full of dramatic ducks?",
+    "follow_ups": [
+      "Duck demands a bigger font",
+      "Pond rules during an encore",
+      "Sign translated into emphatic quacks"
+    ],
+    "fiction": false,
+    "tags": [
+      "friendly",
+      "warning",
+      "write"
+    ]
+  },
+  {
+    "id": "challenge-25",
+    "kind": "chat_challenge",
+    "title": "Festival pitch",
+    "angle": "Invent a festival dedicated to a punctuation mark. Compare a literal entry with a playful one.",
+    "question": "Can you invent a festival dedicated to a punctuation mark?",
+    "follow_ups": [
+      "Parade stops at every comma",
+      "Question marks run the information tent",
+      "Exclamation marks banned from quiet hour"
+    ],
+    "fiction": false,
+    "tags": [
+      "festival",
+      "pitch",
+      "invent"
+    ]
+  },
+  {
+    "id": "challenge-26",
+    "kind": "chat_challenge",
+    "title": "Weather announcer",
+    "angle": "Give a forecast for a planet made of jelly. See how many different answers fit one rule.",
+    "question": "Can you give a forecast for a planet made of jelly?",
+    "follow_ups": [
+      "Wobble warnings for the coast",
+      "Will the mountains hold their shape?",
+      "A spoon appears on the radar"
+    ],
+    "fiction": false,
+    "tags": [
+      "weather",
+      "announcer",
+      "give"
+    ]
+  },
+  {
+    "id": "challenge-27",
+    "kind": "chat_challenge",
+    "title": "Alphabet market",
+    "angle": "List four market finds in consecutive alphabetical order. Reward the cleverest use of the limit.",
+    "question": "Can you list four market finds in consecutive alphabetical order?",
+    "follow_ups": [
+      "Start near the end of the alphabet",
+      "All four fit in one basket?",
+      "Trade one item without breaking order"
+    ],
+    "fiction": false,
+    "tags": [
+      "alphabet",
+      "market",
+      "list"
+    ]
+  },
+  {
+    "id": "challenge-28",
+    "kind": "chat_challenge",
+    "title": "Hidden title",
+    "angle": "Name a made-up film using three words that start with P. Compare a literal entry with a playful one.",
+    "question": "Can you name a made-up film using three words that start with P?",
+    "follow_ups": [
+      "Cast the least likely lead",
+      "Movie poster with no letter P",
+      "Sequel changes just the middle word"
+    ],
+    "fiction": false,
+    "tags": [
+      "hidden",
+      "title",
+      "name"
+    ]
+  },
+  {
+    "id": "challenge-29",
+    "kind": "chat_challenge",
+    "title": "Odd invention",
+    "angle": "Give a bookmark one unexpected second use. See how many different answers fit one rule.",
+    "question": "Can you give a bookmark one unexpected second use?",
+    "follow_ups": [
+      "Emergency prop in a puppet show",
+      "Keep the page marked while using it",
+      "A librarian judges the invention"
+    ],
+    "fiction": false,
+    "tags": [
+      "invention",
+      "give",
+      "bookmark"
+    ]
+  },
+  {
+    "id": "challenge-30",
+    "kind": "chat_challenge",
+    "title": "Tiny translation",
+    "angle": "Explain a sunset without using any colour words. Reward the cleverest use of the limit.",
+    "question": "Can you explain a sunset without using any colour words?",
+    "follow_ups": [
+      "Describe the change in shadows",
+      "Sunset heard from inside a tent",
+      "Make sunrise distinct with one verb"
+    ],
+    "fiction": false,
+    "tags": [
+      "tiny",
+      "translation",
+      "explain"
+    ]
+  },
+  {
+    "id": "daily-01",
+    "kind": "question_of_the_day",
+    "title": "A spare hour",
+    "angle": "One unclaimed hour reveals what people miss when plans fill the day.",
+    "question": "What would you do with an unexpected free hour today?",
+    "follow_ups": [
+      "First five minutes versus last five",
+      "An hour nobody can interrupt",
+      "Spend it entirely outdoors?"
+    ],
+    "fiction": false,
+    "tags": [
+      "spare",
+      "hour",
+      "unexpected"
+    ]
+  },
+  {
+    "id": "daily-02",
+    "kind": "question_of_the_day",
+    "title": "Small victory",
+    "angle": "An ordinary task gets a grand sporting ceremony.",
+    "question": "What tiny achievement deserves a medal today?",
+    "follow_ups": [
+      "Acceptance speech for finding a missing lid",
+      "Design the smallest medal possible",
+      "Who would notice the achievement first?"
+    ],
+    "fiction": false,
+    "tags": [
+      "victory",
+      "tiny",
+      "achievement"
+    ]
+  },
+  {
+    "id": "daily-03",
+    "kind": "question_of_the_day",
+    "title": "A perfect perch",
+    "angle": "A hammock makes people choose between a view and a good nap.",
+    "question": "Where would you put a hammock for one afternoon?",
+    "follow_ups": [
+      "Two perfect trees beside a noisy path",
+      "Book or nap in the hammock?",
+      "Shade moves halfway through"
+    ],
+    "fiction": false,
+    "tags": [
+      "perfect",
+      "perch",
+      "hammock"
+    ]
+  },
+  {
+    "id": "daily-04",
+    "kind": "question_of_the_day",
+    "title": "New flavour",
+    "angle": "Guessing texture before tasting can change the first bite.",
+    "question": "Which unfamiliar fruit would you try today?",
+    "follow_ups": [
+      "Guess the texture from its skin",
+      "Signs of ripeness on a mystery fruit",
+      "A fruit tasting with mystery labels"
+    ],
+    "fiction": false,
+    "tags": [
+      "flavour",
+      "unfamiliar",
+      "fruit"
+    ]
+  },
+  {
+    "id": "daily-05",
+    "kind": "question_of_the_day",
+    "title": "Making something",
+    "angle": "A handful of clay forces a choice between useful and funny.",
+    "question": "What would you make with a lump of clay this afternoon?",
+    "follow_ups": [
+      "Thumbprint as a maker’s signature",
+      "An accidental dent becomes a handle",
+      "Give the finished lump a job"
+    ],
+    "fiction": false,
+    "tags": [
+      "making",
+      "something",
+      "lump"
+    ]
+  },
+  {
+    "id": "daily-06",
+    "kind": "question_of_the_day",
+    "title": "Instant lesson",
+    "angle": "Ten minutes favours a clever shortcut over mastery.",
+    "question": "Which circus skill would you learn in ten minutes?",
+    "follow_ups": [
+      "Minute nine before the audience arrives",
+      "Safest trick with a grand entrance",
+      "Costume sells the illusion"
+    ],
+    "fiction": false,
+    "tags": [
+      "instant",
+      "lesson",
+      "circus"
+    ]
+  },
+  {
+    "id": "daily-07",
+    "kind": "question_of_the_day",
+    "title": "Between the shelves",
+    "angle": "An unexpected exhibit can change who visits a familiar building.",
+    "question": "Which unusual exhibit would make you visit a library today?",
+    "follow_ups": [
+      "Forbidden whispers in a sound exhibit",
+      "A museum case inside a book",
+      "Which book would sit beside it?"
+    ],
+    "fiction": false,
+    "tags": [
+      "between",
+      "shelves",
+      "unusual"
+    ]
+  },
+  {
+    "id": "daily-08",
+    "kind": "question_of_the_day",
+    "title": "One borrowed word",
+    "angle": "A single word can unlock a joke or a greeting.",
+    "question": "Which word from another language would you like to learn today?",
+    "follow_ups": [
+      "Learn the word through gestures",
+      "Imagine its first useful conversation",
+      "A meaning that takes a paragraph to translate"
+    ],
+    "fiction": false,
+    "tags": [
+      "borrowed",
+      "word",
+      "another"
+    ]
+  },
+  {
+    "id": "daily-09",
+    "kind": "question_of_the_day",
+    "title": "A perfect pause",
+    "angle": "Different people need different signals to switch off.",
+    "question": "What would signal the start of a good break today?",
+    "follow_ups": [
+      "A break announced by a particular sound",
+      "Leave one unfinished task behind",
+      "What ends the break too soon?"
+    ],
+    "fiction": false,
+    "tags": [
+      "perfect",
+      "pause",
+      "signal"
+    ]
+  },
+  {
+    "id": "daily-10",
+    "kind": "question_of_the_day",
+    "title": "The next page",
+    "angle": "A short read has little room for a slow opening.",
+    "question": "Which genre would you choose for a ten-page read tonight?",
+    "follow_ups": [
+      "Plot twist by page seven",
+      "Story that deserves page eleven",
+      "A cover for such a tiny volume"
+    ],
+    "fiction": false,
+    "tags": [
+      "next",
+      "page",
+      "genre"
+    ]
+  },
+  {
+    "id": "daily-11",
+    "kind": "question_of_the_day",
+    "title": "Sunday swap",
+    "angle": "A ritual can mark the passing week without a date.",
+    "question": "Which weekly ritual would tell you it was Sunday without a calendar?",
+    "follow_ups": [
+      "Sunday distinguished by a kitchen smell",
+      "A ritual that survives travel",
+      "Move it to Wednesday for a week"
+    ],
+    "fiction": false,
+    "tags": [
+      "sunday",
+      "swap",
+      "replace"
+    ]
+  },
+  {
+    "id": "daily-12",
+    "kind": "question_of_the_day",
+    "title": "Snow calligraphy",
+    "angle": "An oversized letter turns handwriting into landscape art.",
+    "question": "Which letter would look best drawn across fresh snow?",
+    "follow_ups": [
+      "One continuous snowy footprint trail",
+      "Readable only from a hilltop",
+      "Fresh flakes erase half the letter"
+    ],
+    "fiction": false,
+    "tags": [
+      "snow",
+      "calligraphy",
+      "letter"
+    ]
+  },
+  {
+    "id": "daily-13",
+    "kind": "question_of_the_day",
+    "title": "Pocket collection",
+    "angle": "Choosing the first item sets the rules of a collection.",
+    "question": "Which natural object would start a miniature collection?",
+    "follow_ups": [
+      "Choose a display case from nature",
+      "Second specimen changes the theme",
+      "An unusually ordinary stone earns pride of place"
+    ],
+    "fiction": false,
+    "tags": [
+      "pocket",
+      "collection",
+      "natural"
+    ]
+  },
+  {
+    "id": "daily-14",
+    "kind": "question_of_the_day",
+    "title": "Parrot school",
+    "angle": "A trick can be charming once and tiresome by the tenth repeat.",
+    "question": "Which simple trick would you teach a parrot today?",
+    "follow_ups": [
+      "Trick the parrot teaches back",
+      "A whistle with very precise timing",
+      "Reward negotiated in seeds"
+    ],
+    "fiction": false,
+    "tags": [
+      "parrot",
+      "school",
+      "simple"
+    ]
+  },
+  {
+    "id": "daily-15",
+    "kind": "question_of_the_day",
+    "title": "Imaginary workshop",
+    "angle": "The most satisfying craft to watch may be the hardest to try.",
+    "question": "Which craft would you watch an expert demonstrate today?",
+    "follow_ups": [
+      "Pause the expert at the hardest step",
+      "Which tool looks easiest to misuse?",
+      "Guess the hours behind one smooth motion"
+    ],
+    "fiction": false,
+    "tags": [
+      "imaginary",
+      "workshop",
+      "craft"
+    ]
+  },
+  {
+    "id": "daily-16",
+    "kind": "question_of_the_day",
+    "title": "Today in fabric",
+    "angle": "A texture gives a mood a physical form.",
+    "question": "Which fabric best matches the mood of the day?",
+    "follow_ups": [
+      "Today’s texture changes by evening",
+      "Cloth that makes the right noise",
+      "Turn the mood into a scarf"
+    ],
+    "fiction": false,
+    "tags": [
+      "fabric",
+      "matches",
+      "mood"
+    ]
+  },
+  {
+    "id": "daily-17",
+    "kind": "question_of_the_day",
+    "title": "Wandering lunch",
+    "angle": "A good location can give a stall its signature dish.",
+    "question": "Where would you park a travelling noodle stall for one afternoon?",
+    "follow_ups": [
+      "Follow the lunchtime foot traffic",
+      "A noodle queue with a view",
+      "Name a bowl after the street"
+    ],
+    "fiction": false,
+    "tags": [
+      "wandering",
+      "lunch",
+      "park"
+    ]
+  },
+  {
+    "id": "daily-18",
+    "kind": "question_of_the_day",
+    "title": "Newspaper corner",
+    "angle": "A small column can become the reason to open a paper.",
+    "question": "What lighthearted column would you add to a weekend paper?",
+    "follow_ups": [
+      "Reader letters from imaginary pets",
+      "The column gets a surprise rival",
+      "Headline for the debut edition"
+    ],
+    "fiction": false,
+    "tags": [
+      "newspaper",
+      "corner",
+      "lighthearted"
+    ]
+  },
+  {
+    "id": "daily-19",
+    "kind": "question_of_the_day",
+    "title": "One more colour",
+    "angle": "One bold colour could transform an otherwise dull walk.",
+    "question": "Which colour deserves more space on a city street?",
+    "follow_ups": [
+      "A single bright doorway versus a whole block",
+      "Rain changes the chosen colour",
+      "Where should the colour stop?"
+    ],
+    "fiction": false,
+    "tags": [
+      "colour",
+      "deserves",
+      "space"
+    ]
+  },
+  {
+    "id": "daily-20",
+    "kind": "question_of_the_day",
+    "title": "Seasonal souvenir",
+    "angle": "A season feels different when it has to fit into a jar.",
+    "question": "What would you put in a jar to capture this season?",
+    "follow_ups": [
+      "Open the jar six months later",
+      "A seasonal sound worth bottling",
+      "Label it without naming the season"
+    ],
+    "fiction": false,
+    "tags": [
+      "seasonal",
+      "souvenir",
+      "capture"
+    ]
+  },
+  {
+    "id": "daily-21",
+    "kind": "question_of_the_day",
+    "title": "Evening sky",
+    "angle": "The first target reveals whether scale or detail matters more.",
+    "question": "What would you look for first through a telescope tonight?",
+    "follow_ups": [
+      "First glimpse through a cloudy gap",
+      "Trade magnification for a wider view?",
+      "Sketch the target before looking"
+    ],
+    "fiction": false,
+    "tags": [
+      "evening",
+      "look",
+      "through"
+    ]
+  },
+  {
+    "id": "daily-22",
+    "kind": "question_of_the_day",
+    "title": "A good smell",
+    "angle": "An imaginary garden invites scents that flowers rarely have.",
+    "question": "Which scent belongs in an imaginary moon garden?",
+    "follow_ups": [
+      "Flowers scented like distant places",
+      "A garden visitor guesses the source",
+      "Name a night-blooming lunar plant"
+    ],
+    "fiction": false,
+    "tags": [
+      "good",
+      "smell",
+      "scent"
+    ]
+  },
+  {
+    "id": "daily-23",
+    "kind": "question_of_the_day",
+    "title": "Detective duo",
+    "angle": "Opposite talents can make a better partnership.",
+    "question": "Which two animals would make an unlikely detective duo?",
+    "follow_ups": [
+      "One detective leaves obvious footprints",
+      "Partners disagree over a tiny clue",
+      "Which animal handles interviews?"
+    ],
+    "fiction": false,
+    "tags": [
+      "detective",
+      "animals",
+      "unlikely"
+    ]
+  },
+  {
+    "id": "daily-24",
+    "kind": "question_of_the_day",
+    "title": "Today's headline",
+    "angle": "The same weather can sound dramatic or cosy.",
+    "question": "What headline would suit the weather today?",
+    "follow_ups": [
+      "Local drizzle makes front page",
+      "Forecast written by a sunbather",
+      "A correction printed after lunch"
+    ],
+    "fiction": false,
+    "tags": [
+      "headline",
+      "suit",
+      "weather"
+    ]
+  },
+  {
+    "id": "daily-25",
+    "kind": "question_of_the_day",
+    "title": "A tiny garden",
+    "angle": "A tiny patch of soil forces a choice between colour and flavour.",
+    "question": "What would you grow in a single flowerpot?",
+    "follow_ups": [
+      "One pot shared by two rivals",
+      "Grow something just for its scent",
+      "A plant worth moving house with"
+    ],
+    "fiction": false,
+    "tags": [
+      "tiny",
+      "garden",
+      "grow"
+    ]
+  },
+  {
+    "id": "daily-26",
+    "kind": "question_of_the_day",
+    "title": "A craft revival",
+    "angle": "An old technique might attract a surprising modern crowd.",
+    "question": "Which old-fashioned skill would you bring to a modern festival?",
+    "follow_ups": [
+      "Festival crowd tries the skill together",
+      "Tools packed into a single bag",
+      "Applause for the slowest demonstration"
+    ],
+    "fiction": false,
+    "tags": [
+      "craft",
+      "revival",
+      "fashioned"
+    ]
+  },
+  {
+    "id": "daily-27",
+    "kind": "question_of_the_day",
+    "title": "Three-minute stage",
+    "angle": "Three minutes leave just enough time for one memorable trick.",
+    "question": "Which talent would you share at a casual open mic?",
+    "follow_ups": [
+      "Opening act without a microphone",
+      "A talent that takes twelve seconds",
+      "Audience joins the last part"
+    ],
+    "fiction": false,
+    "tags": [
+      "three",
+      "minute",
+      "stage"
+    ]
+  },
+  {
+    "id": "daily-28",
+    "kind": "question_of_the_day",
+    "title": "A new badge",
+    "angle": "Patience is hard to show in a still picture.",
+    "question": "What symbol would go on a badge for patience?",
+    "follow_ups": [
+      "Time spent earning the badge",
+      "An emblem still waiting to be finished",
+      "Award ceremony delayed again"
+    ],
+    "fiction": false,
+    "tags": [
+      "badge",
+      "symbol",
+      "patience"
+    ]
+  },
+  {
+    "id": "daily-29",
+    "kind": "question_of_the_day",
+    "title": "Perfect stationery",
+    "angle": "The tool changes the look and mood of an invitation.",
+    "question": "Which writing tool would you choose for a handwritten invitation?",
+    "follow_ups": [
+      "Ink colour sets the dress code",
+      "An elaborate first letter",
+      "Smudge becomes a decorative flourish"
+    ],
+    "fiction": false,
+    "tags": [
+      "perfect",
+      "stationery",
+      "writing"
+    ]
+  },
+  {
+    "id": "daily-30",
+    "kind": "question_of_the_day",
+    "title": "A shared mural",
+    "angle": "A corner of a big artwork needs a detail worth discovering.",
+    "question": "What would you add to the corner of a community mural?",
+    "follow_ups": [
+      "A miniature clue for returning visitors",
+      "Connect your corner to the neighbouring scene",
+      "Something only visible from across the street"
+    ],
+    "fiction": false,
+    "tags": [
+      "shared",
+      "mural",
+      "corner"
+    ]
+  }
+]

@@ -1,0 +1,18 @@
+
+/* ---- Real 3D for what she looks up (space.js) ---- */
+#space{position:fixed;inset:0;z-index:8;width:100%;height:100%;pointer-events:none}#loose{position:fixed;inset:0;z-index:8;pointer-events:none}
+.spaced header,.spaced #bar{z-index:10}.spaced #say:has(#clockCard:not([hidden])){z-index:10}
+.loose{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:auto;touch-action:none;cursor:grab;user-select:none;outline-offset:12px;border-radius:4px}.loose:focus-visible{outline:3px solid #fff}
+.loose img{display:none;width:100%;height:100%;object-fit:cover;border-radius:4px;box-shadow:0 0 0 2px rgb(var(--glow)),0 20px 50px rgba(0,0,0,.5);pointer-events:none}.loose.plain img,#loose.plain .loose img{display:block}
+.looseBar{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);display:flex;gap:4px;opacity:0;transition:opacity .2s;pointer-events:none}.loose:is(:hover,:focus-within) .looseBar{opacity:1;pointer-events:auto}.loose.over .looseBar{transform:translateX(-50%) scaleX(-1)}
+.looseBar button{min-height:34px;padding:0 12px;font-size:15px;white-space:nowrap;background:rgba(6,10,20,.88);color:#fff;border:1px solid rgba(var(--glow),.7)}.looseBar button:hover{background:rgb(var(--glow));color:#0b0f18}
+.holding,.holding *{cursor:grabbing!important;user-select:none!important}
+#tidy{position:fixed;z-index:9;left:24px;bottom:calc(var(--dock) + 18px);background:rgba(8,13,27,.9);border:1px solid rgba(var(--glow),.6);color:#fff;font-size:16px;min-height:42px;padding:0 18px}#tidy:hover{background:rgba(var(--glow),.45)}.ghost #tidy{display:none}
+.holo.slab{transform-origin:0 0;will-change:transform;backface-visibility:hidden}.holo.slab .holoBar{cursor:grab}
+.floating #nodes{opacity:0;pointer-events:none;visibility:hidden}#nodes{transition:opacity .5s}
+.holo:not(.stream):not(.small):not(.fullscreen):not(.loading){bottom:auto;max-height:calc(100% - var(--dock) - 108px)}
+.holoPic.lifted,.canvasBox.lifted{background:none!important;cursor:grab;touch-action:none}.lifted>*{opacity:0}
+.holoPic.taken,.canvasBox.taken{background:none!important;border:2px dashed rgba(var(--glow),.45)!important}.taken>*{opacity:0}
+body:has(#clockCard:not([hidden])) #tidy,body:has(#renderLine:not([hidden])) #tidy{bottom:calc(var(--dock) + 100px)}body:has(#cam:not([hidden])) #tidy{bottom:calc(var(--dock) + 310px)}
+@media(max-width:899px){#tidy{left:12px}}
+@media(prefers-reduced-motion:reduce){.looseBar{transition:none}}

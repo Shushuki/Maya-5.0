@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Maya</title><style>
+*{margin:0;box-sizing:border-box}html,body{height:100%;overflow:hidden;background:#07060f;color:#eeeaff;font-family:"Segoe UI Variable Display","Segoe UI",sans-serif}
+body{background:radial-gradient(70vw 60vh at 22% 18%,#2a1a5a 0,transparent 62%),radial-gradient(60vw 60vh at 82% 88%,#1d1850 0,transparent 60%),radial-gradient(30vw 26vh at 60% 40%,rgba(150,110,255,.13) 0,transparent 70%),#07060f}
+canvas{position:fixed;inset:0;width:100%;height:100%}main{position:fixed;left:8vw;bottom:13vh;max-width:70vw}
+.mark{position:fixed;left:8vw;top:8vh;display:flex;align-items:center;gap:1.1vw;font-size:2.1vw;font-weight:600;letter-spacing:.02em}.mark i{width:2.5vw;height:2.5vw;border-radius:50%;background:radial-gradient(circle at 68% 34%,#07060f 0 46%,transparent 48%),linear-gradient(140deg,#b59bff,#6f47e6)}
+h1{font-size:6.4vw;font-weight:650;line-height:1.02;letter-spacing:-.025em}p{margin-top:2.2vh;font-size:1.75vw;color:#bdb4de}time{display:block;margin-top:3vh;font-size:3.4vw;font-weight:300;font-variant-numeric:tabular-nums;color:#cbbcff}time:empty{display:none}
+</style></head><body><canvas></canvas><div class="mark"><i></i><span>Maya</span></div><main><h1>Intermission</h1><p>A few minutes to stretch your legs.</p><time></time></main><script>
+// Works from the disk: no program, no brain and no internet. Slow lines. minutes of countdown: 0
+const c=document.querySelector('canvas'),x=c.getContext('2d'),still=false,minutes=0;let W,H;
+const fit=()=>{W=c.width=innerWidth;H=c.height=innerHeight};addEventListener('resize',fit);fit();
+function draw(t){x.clearRect(0,0,W,H);x.globalCompositeOperation='lighter';for(let n=0;n<26;n++){const k=n/25,y=H*0.42;x.beginPath();for(let i=0;i<=80;i++){const u=i/80,e=Math.sin(Math.PI*u)**1.5,v=y+e*H*(.17*Math.sin(u*5+t*.16+k*2.1)+.09*Math.sin(u*11-t*.11+k*4.2))*(1-.55*k);i?x.lineTo(u*W,v):x.moveTo(0,v)}
+ x.strokeStyle=`hsla(${252+k*26},90%,${66+k*14}%,${.05+.15*(1-Math.abs(k-.5)*2)})`;x.lineWidth=W/1920*(1+k*1.2);x.stroke()}}
+let last=0;function step(ms){if(ms-last>31){last=ms;draw(ms/1000)}requestAnimationFrame(step)}still?draw(9):requestAnimationFrame(step);
+let end=0;const begin=()=>{end=Date.now()+minutes*6e4};if(minutes){begin();addEventListener('obsSourceActiveChanged',e=>{if(e.detail.active)begin()});const el=document.querySelector('time'),tick=()=>{const s=Math.max(0,Math.round((end-Date.now())/1000));el.textContent=still?'':s?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):'Any moment now'};tick();setInterval(tick,250)}
+</script></body></html>

@@ -1,0 +1,1092 @@
+const $=s=>document.querySelector(s), ws=new WebSocket('ws://'+location.host+'/ws')
+let state='Standing by',record=false,playing=false,level=0,line=null,ticket=null
+const send=(kind,data)=>{if(ws.readyState===1)ws.send(JSON.stringify({kind,data}))}
+const clock=()=>new Date().toLocaleTimeString('en-GB')
+setInterval(()=>$('time').textContent=clock(),500)
+function add(parent,tag,text=''){
+ const el=document.createElement(tag);el.textContent=text;parent.append(el);return el
+}
+function log(text){
+ const el=add($('#log'),'div');add(el,'span',clock());el.append(text)
+ if($('#log').children.length>120)$('#log').firstChild.remove()
+ $('#log').scrollTop=1e8
+}
+function message(text,user=false,who='J.A.R.V.I.S.'){
+ const el=add($('#chat'),'div');if(user)el.className='user'
+ add(el,'label',user?'YOU':who)
+ const p=add(el,'p',text);$('#chat').scrollTop=1e8;return p
+}
+// Chatbot team: one chip each, lit while it works. Click a chip to ask that chatbot directly.
+let partial='',talkKey='Caps Lock',team=[],speaker,autoGaming=true
+const busy=new Set()
+const marks={waiting:'○',busy:'▸',done:'✓',partly:'≈',failed:'✕',skipped:'–'}
+function brain(profile,model){
+ const el=$('#model');el.replaceChildren();if(profile)add(el,'em',profile);el.append(model);el.title='Say: switch your brain to fast, heavy, uncensored or standard'
+}
+let cam={on:false},obs={on:false}
+const clockOf=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')
+function badges(){
+ const rows=[],film=cam.on&&cam.since
+ if(film)rows.push(['rec','● REC '+clockOf((Date.now()-cam.since)/1000),'The webcam is being recorded'])
+ if(obs.on){
+  if(obs.live)rows.push(['live','● LIVE','You are live with OBS'])
+  if(obs.recording)rows.push(['rec',obs.paused?'❚❚ OBS REC':'● OBS REC',obs.paused?'The recording in OBS is paused':'OBS is recording'])
+  if(obs.muted)rows.push(['mute','MIC MUTED','Your microphone is muted in OBS'])
+  if(obs.scene)rows.push(['scene','OBS · '+obs.scene,'The scene in OBS'])
+ }
+ const box=$('#badges')
+ // Only touch what changed, so the pulse does not start again every second
+ rows.forEach(([kind,text,about],n)=>{const b=box.children[n]||add(box,'span');if(b.className!==kind)b.className=kind;if(b.textContent!==text)b.textContent=text;b.title=about})
+ while(box.children.length>rows.length)box.lastChild.remove()
+ box.hidden=!rows.length;const t=$('#camTitle');t.textContent=film?'● REC '+clockOf((Date.now()-cam.since)/1000):'● CAM ON';t.classList.toggle('rec',!!film)
+}
+setInterval(()=>{if(cam.on&&cam.since)badges()},500)
+// Asks for the next picture only when the last one is on the screen, so the picture never runs behind.
+async function camLoop(key){
+ const c=$('#cam canvas'),g=c.getContext('2d');let at=0,bad=0
+ while(cam.on&&cam.key===key){
+  if(document.hidden){await new Promise(r=>setTimeout(r,300));continue}
+  try{
+   const r=await fetch('/webcam/'+key+'?after='+at,{cache:'no-store'})
+   if(r.status===404)return
+   if(r.status===200){
+    const pic=await createImageBitmap(await r.blob());at=+r.headers.get('X-Number')||at
+    if(c.width!==pic.width||c.height!==pic.height){c.width=pic.width;c.height=pic.height}
+    g.drawImage(pic,0,0);pic.close()
+   }
+   bad=0
+  }catch{if(++bad>20)return;await new Promise(r=>setTimeout(r,200))}
+ }
+}
+function showCam(data){
+ const el=$('#cam'),fresh=data.on&&cam.key!==data.key
+ cam=data;if(fresh)camLoop(data.key);cam.since=data.rec!=null?Date.now()-data.rec*1000:0;badges();el.hidden=!data.on
+ for(const k of ['watch','mouse']){const b=$(`#cam [data-k=${k}]`);b.classList.toggle('on',!!data[k]);b.setAttribute('aria-pressed',!!data[k])}
+ $('#cam [data-k=mouse]').disabled=!data.hands;$('#cam p').textContent=data.on?data.note||'':'';$('#cam p').hidden=!data.note
+}
+$('#cam').onclick=e=>{
+ const k=e.target.dataset?.k
+ if(k==='close')send('webcamClose',true)
+ if(k==='signs')openSigns()
+ if(k==='watch')send('question',cam.watch?'Stop the commentary':'Start the commentary')
+ if(k==='mouse')send('question',cam.mouse?'Turn off the gesture mouse':'Turn on the gesture mouse')
+}
+function showTask(data){
+ $('#task').hidden=!data
+ if(!data)return
+ $('#taskTitle').textContent=data.title
+ $('#taskState').textContent={question:'NEEDS AN ANSWER',plan:'READY',running:'WORKING',done:'DONE',stopped:'STOPPED',failed:'FAILED'}[data.state]||''
+ $('#taskSteps').replaceChildren()
+ for(const s of data.steps){
+  const row=add($('#taskSteps'),'li');row.className=s.state;row.title=s.who+': '+s.do
+  add(row,'i',marks[s.state]||'○').setAttribute('aria-label',s.state);add(row,'span',s.do)
+ }
+ const now=$('#taskSteps .busy');if(now)$('#taskSteps').scrollTop=now.offsetTop-$('#taskSteps').offsetTop-20
+ $('#taskStop').textContent=data.state==='running'?'Stop':'Close'
+}
+function showLook(data){
+ // What JARVIS saw, only on this page. It is gone after a reload.
+ document.querySelectorAll('.look .row').forEach(x=>x.remove())
+ const old=[...document.querySelectorAll('.look')];old.slice(0,data?-2:undefined).forEach(x=>x.remove());if(!data)return
+ const el=add($('#chat'),'div');el.className='look'
+ if(data.picture){const img=add(el,'img');img.alt='What JARVIS sees';img.src='data:image/jpeg;base64,'+data.picture;img.onload=()=>$('#chat').scrollTop=1e8}
+ if(data.ask){
+  const row=add(el,'div');row.className='row'
+  for(const word of ['Yes','No']){const b=add(row,'button',word);b.type='button';b.onclick=()=>{row.remove();send('question',word)}}
+ }
+}
+function handoff(text){$('#handoff').textContent=text.length>90?text.slice(0,89)+'…':text}
+function askBot(bot){$('input').value='Ask '+bot.name+' to ';$('input').focus()}
+function showTeam(){
+ $('#team').replaceChildren()
+ for(const bot of team){
+  const lead=bot.id==='jarvis',on=busy.has(bot.id)||lead&&!busy.size&&(state==='Thinking'||state==='Working')
+  const chip=add($('#team'),'button',bot.name)
+  chip.type='button';chip.title=bot.enabled?bot.job:bot.name+' is switched off'
+  chip.classList.toggle('busy',on);chip.disabled=!bot.enabled
+  chip.setAttribute('aria-label',bot.name+(on?', working':bot.enabled?', ready':', off'))
+  chip.onclick=()=>lead?$('input').focus():askBot(bot)
+ }
+}
+const meters=['cpu','gpu','ram'].map(key=>{
+ const row=add($('#meters'),'div');row.className='row';add(row,'span',key.toUpperCase())
+ const value=add(row,'span','—'),track=add($('#meters'),'div');track.className='track'
+ const bar=add(track,'div');bar.style.width='0'
+ return data=>{value.textContent=data[key]==null?'N/A':Math.round(data[key])+'%';if(key==='gpu'){const more=[data.temp!=null&&data.temp+'°C',data.vram!=null&&data.vram+' GB'].filter(Boolean);if(more.length)value.textContent+=' · '+more.join(' · ');value.classList.toggle('hot',data.temp>85||data.vram>14.5)}bar.style.width=(data[key]||0)+'%'}
+})
+ws.onopen=()=>$('#link').textContent='● CONNECTED'
+ws.onclose=()=>{$('#link').textContent='OFFLINE';$('dialog').close();log('Disconnected. Close other HUD tabs and reload.');$('#state').textContent='Disconnected'}
+ws.onmessage=e=>{
+ const {kind,data}=JSON.parse(e.data)
+ orb.hear(kind,data)
+ switch(kind){
+ case 'resultRequest':window.postMessage(JSON.stringify({jarvisLinkRequest:data}),location.origin);break
+ case 'armory':armory=data;if(data.hint)hints[data.hint.id]=data.hint.text;if(panel.open&&mode==='armory')renderArmory();break
+ case 'catalog':catalog=data;if(panel.open&&mode==='plugins')renderPlugins();break
+ case 'events':if(panel.open&&mode==='logs'&&journalTab==='events')renderLogs(data);break
+ case 'journalSetting':
+  saveTurns=data
+  $('#logsBtn').textContent=data?'Logs · On':'Logs · Off'
+  break
+ case 'journalRows':if(panel.open&&mode==='logs'&&journalTab==='turns')renderTurns(data);break
+ case 'task':showTask(data);break
+ case 'teaching':$('#watching').hidden=!data;document.title='J.A.R.V.I.S. • '+(data?'WATCHING':'Local console');break
+ case 'stream_source':holo.source(data);break
+ case 'visualizer':holo.show(data);break
+ case 'visualizer_size':if(data)holo.size(data.window,data.size);break
+ case 'visualizerSaved':holo.saved(data);break
+ case 'tiktok_creators':holo.creators(data);break
+ case 'tiktok_chat':holo.chat(data);break
+ case 'look':showLook(data);break
+ case 'webcam':showCam(data);break
+ case 'obs':obs=data;badges();break
+ case 'phone':if(panel.open&&mode==='phone')renderPhone(data);break
+ case 'panel':if(data==='logs'&&!panel.open&&!ticket)openPanel('logs');break
+ case 'partial':partial=String(data||'');break
+ case 'provider':{
+  const b=$('#fish')
+  b.classList.toggle('on',data.enabled)
+  b.dataset.ready=String(data.ready)
+  b.textContent=data.enabled?(data.name||'Fish')+' · cloud':(data.local||'Piper')+' · local'
+  b.title=data.enabled?'Switch to the local voice':data.ready?'Enable '+(data.name||'Fish Audio'):'Run Ryan-Setup.cmd and restart';b.dataset.company=data.company||'Fish Audio'
+  break
+ }
+ case 'talkKey':talkKey=String(data);break
+ case 'log':log(data);if(/^\w+ → \w+ · /.test(data))handoff(data);break
+ case 'state':state=data;if(data==='Standing by'){busy.clear();handoff('')}showTeam();break
+ case 'team':team=data;showTeam();if(panel.open&&mode==='plugins')renderPlugins();break
+ case 'reminders':planned=data;countdown();if(panel.open&&mode==='reminders')renderReminders();break
+ case 'reminder':message(data);break
+ case 'memories':if(panel.open&&mode==='memory')renderMemory(data);break
+ case 'signs':if(data.open&&!ticket)openSigns(data);else if(panel.open&&mode==='signs')renderSigns(data);break
+ case 'autoGaming':autoGaming=data;if(panel.open&&mode==='plugins')renderPlugins();break
+ case 'bot':data.busy?busy.add(data.id):busy.delete(data.id);showTeam();break
+ case 'playing':playing=data;break
+ case 'record':record=data;break
+ case 'level':level=data;break
+ case 'user':message(data,true);break
+ case 'start':line=null;speaker=data?data.toUpperCase():undefined;break
+ case 'token':if(!line)line=message('',false,speaker);line.append(data);$('#chat').scrollTop=1e8;break
+ case 'mic':case 'output':{
+  const b=$('#'+kind);b.classList.toggle('on',data);b.textContent=(kind==='mic'?'Mic':'Voice')+(data?' on':' off');break
+ }
+ case 'brain':brain(data.profile,data.model);$('#engine').textContent={online:'Online',loading:'Loading the new brain…',offline:'Ollama offline'}[data.state]||'';break
+ case 'stats':
+  meters.forEach(fn=>fn(data));brain(data.brain,data.model)
+  $('#gaming').classList.toggle('on',!!data.gaming);$('#gaming').textContent=(data.game?data.game+' · ':'')+'Gaming mode '+(data.gaming?'on':'off')
+  $('#engine').textContent=data.loaded?'Loaded in memory':data.online?'Online · on demand':'Ollama offline';break
+ case 'approval':
+  ticket=data?.id
+  if(!data){$('dialog').close();break}
+  panel.close()
+  $('dialog label').textContent='AUTHORISATION REQUIRED · ASKED BY '+(data.who||'Jarvis').toUpperCase()
+  $('h1').textContent=data.name;$('pre').textContent=data.name==='run_program'?data.args.purpose+'\n\nRuns sealed off: no internet, no files.\n\n'+data.args.code:JSON.stringify(data.args,null,2)
+  $('dialog').showModal();$('#deny').focus();break
+ }
+ $('#state').textContent=ticket?'Awaiting approval':record?'Listening':playing?'Speaking':state
+ $('#hint').textContent=partial?'“'+partial+'”':record?'Pause to finish':$('#mic').classList.contains('on')?'Microphone enabled · '+talkKey+' to talk':'Type a command or press '+talkKey
+}
+$('#allow').onclick=()=>send('decision',{id:ticket,allow:true})
+$('#deny').onclick=()=>send('decision',{id:ticket,allow:false})
+$('dialog').oncancel=e=>{e.preventDefault();$('#deny').click()}
+$('form').onsubmit=e=>{e.preventDefault();send('question',$('input').value);$('input').value=''}
+document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>send('question',b.dataset.q))
+for(const id of ['mic','output'])$('#'+id).onclick=e=>send(id+'Set',!e.currentTarget.classList.contains('on'))
+$('#watching button').onclick=()=>send('question','Got it')
+$('#push').onclick=()=>send('push')
+$('#stop').onclick=()=>send('interrupt')
+onkeydown=e=>{if(e.key==='Escape'&&!ticket)send('interrupt')}
+// ---- Holographic windows ----
+// Two of them: one for a card, one for a live stream, so a price can open while a stream plays.
+// Everything on a card comes from shops and websites. It is only ever written as text, and pictures arrive as data.
+const holo=(()=>{
+ const wins={card:$('#visualizer'),stream:$('#stream')},sizes={card:'normal',stream:'normal'},ids={card:null,stream:null}
+ const names={small:['▁','Small'],normal:['◫','Normal size'],fullscreen:['⛶','Full screen']}
+ let player=null,video=null,wanted=.6,source=()=>{},page='',saved_=[],who='',aside=false
+ function button(to,text,title,run){const b=add(to,'button',text);b.type='button';b.title=title;b.setAttribute('aria-label',title);b.onclick=run;return b}
+ function frame(which,label){
+  const el=wins[which];el.replaceChildren();for(let n=0;n<4;n++)add(el,'i').setAttribute('aria-hidden','true')
+  const bar=add(el,'div');bar.className='holoBar';add(bar,'label',label)
+  for(const s in names){const b=button(bar,...names[s],()=>size(which,s));b.dataset.size=s}
+  button(bar,'✕','Close',()=>{send('visualizerClose',ids[which]);close(which)})
+  const body=add(el,'div');body.className='holoBody';return body
+ }
+ // The audio core moves aside for a window of normal size
+ function room(){
+  const w=!wins.stream.hidden&&sizes.stream==='normal'?'stream':!wins.card.hidden&&sizes.card==='normal'?wins.card.classList.contains('compare')?'compare':'intel':''
+  document.body.dataset.holo=!wins.card.hidden&&sizes.card==='normal'&&wins.card.classList.contains('compare')?'compare':w
+ }
+ function size(which,to){
+  which=wins[which]?which:'card'
+  if(!names[to]||wins[which].hidden)return
+  const el=wins[which];sizes[which]=to
+  for(const s in names)el.classList.toggle(s,s===to)
+  room();el.querySelectorAll('[data-size]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.size===to))
+  // The browser only gives the whole screen after a click. By voice the window fills the page.
+  if(to==='fullscreen'){if(navigator.userActivation?.isActive&&!document.fullscreenElement)document.documentElement.requestFullscreen?.().catch(()=>{})}
+  else if(document.fullscreenElement&&!Object.values(sizes).includes('fullscreen'))document.exitFullscreen().catch(()=>{})
+ }
+ function close(which){
+  if(which==='stream'){halt();who='';docks()}
+  if(which==='card'){tape?.pause();tape=null}
+  sizes[which]='normal';ids[which]=null;wins[which].hidden=true;wins[which].replaceChildren();room()
+  if(which==='card'&&aside&&sizes.stream==='small')size('stream','normal')
+  aside=false
+  if(document.fullscreenElement&&!Object.values(sizes).includes('fullscreen'))document.exitFullscreen().catch(()=>{})
+ }
+ function safe(url){try{const u=new URL(url);return /^https?:$/.test(u.protocol)?u.href:''}catch{return ''}}
+ function link(to,url,text){
+  if(!(url=safe(url)))return
+  const a=add(to,'a',text);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a
+ }
+ function picture(to,data,alt){
+  const box=add(to,'div');box.className='holoPic'
+  const none=()=>{
+   box.classList.remove('photo')
+   const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 48 48');svg.setAttribute('role','img');svg.setAttribute('aria-label','No picture')
+   for(const d of ['M24 3 42 13.5v21L24 45 6 34.5v-21Z','M24 13a11 11 0 1 0 .01 0Z','M24 19.5a4.5 4.5 0 1 0 .01 0Z','M24 3v10M24 35v10M6 13.5l8.5 5M33.500 29.500l8.500 5']){const path=document.createElementNS(ns,'path');path.setAttribute('d',d);svg.append(path)}
+   box.replaceChildren(svg)
+  }
+  if(!data)return none()
+  const img=add(box,'img');img.alt=alt;img.onerror=none;box.classList.add('photo');img.src='data:image/jpeg;base64,'+data
+ }
+ function list(to,rows,kind){if(!rows?.length)return;const ul=add(to,'ul');if(kind)ul.className=kind;for(const r of rows)add(ul,'li',r)}
+ function cost(to,item){
+  if(!item.price&&item.stock==null)return
+  const p=add(to,'p');if(item.price)add(p,'span',item.price).className='price'
+  if(item.stock!=null){const s=add(p,'span',item.stock?'In stock':'Not in stock');s.className='stock'+(item.stock?'':' out')}
+ }
+ function show(data){
+  if(!data)return close('card')
+  if(data.mode==='skill')return skill(data)
+  if(data.mode==='media')return media(data)
+  if(data.mode==='stream')return data.id?live(data):close('stream')
+  const fresh=ids.card!==data.id||wins.card.hidden,el=wins.card,mode=data.mode
+  const body=frame('card',{card:'HOLOGRAPHIC INTEL',compare:'SIDE BY SIDE',brief:'BRIEFING'}[mode]||'INTEL')
+  ids.card=data.id;el.hidden=false;el.className='holo '+(mode==='card'?'intel':mode)+(data.loading?' loading':'')
+  if(fresh){sizes.card='normal';el.style.animation='none';void el.offsetWidth;el.style.animation=''}
+  size('card',sizes.card)
+  // A stream steps into the corner for a card, and comes back afterwards
+  if(fresh&&!wins.stream.hidden&&sizes.stream==='normal'){aside=true;size('stream','small')}
+  const one=data.items?.[0]
+  if(mode==='compare'){
+   add(body,'h3',data.title);const grid=add(body,'div');grid.className='holoGrid'
+   data.items.forEach((item,n)=>{
+    const col=add(grid,'div');if(n===data.best)col.className='best'
+    picture(col,item.picture,item.name);add(col,'h3',item.name);cost(col,item);list(col,item.specs);list(col,item.pros,'good');list(col,item.cons,'bad');link(col,item.url,item.source||'Source')
+   })
+   if(!data.loading){const v=add(body,'div');v.className='verdict';add(v,'b','JARVIS VERDICT');add(v,'span',(data.best!=null?data.items[data.best].name+'. ':'No clear winner. ')+(data.reason||''))}
+  }else{
+   if(one||mode==='card'||data.loading)picture(body,one?.picture,data.title)
+   add(body,'h3',data.title)
+   if(mode==='card'&&one){if(one.name!==data.title)add(body,'p',one.name);cost(body,one);list(body,one.specs);if(one.text)add(body,'p',one.text)}
+   else if(one?.text)add(body,'p',one.text).className='by'
+   if(data.text)add(body,'p',data.text)
+   if(mode==='card'&&data.points?.length)add(body,'label','ALSO')
+   list(body,data.points)
+  }
+  if(data.loading)add(body,'p','Scanning…')
+  const foot=add(body,'div');foot.className='holoFoot'
+  if(mode!=='compare')link(foot,data.url||one?.url,'Open '+((data.url?data.source:one?.source)||'source')+' ↗')
+  else link(foot,data.url,'More about this at '+data.source+' ↗')
+  if(data.save){const b=button(foot,'Save to '+data.save,'Save this card as a note',()=>{b.disabled=true;send('visualizerSave',data.id)});b.dataset.save=data.id;b.dataset.text=b.textContent}
+ }
+ // A recording: how far he is, and then the summary. A chapter jumps to that moment in the player.
+ let tape=null
+ function media(data){
+  const el=wins.card,fresh=ids.card!==data.id||el.hidden
+  // Only the words change while he works, so nothing blinks
+  if(!fresh&&data.loading&&el.classList.contains('media')&&el.querySelector('.share')){
+   el.querySelector('.share i').style.width=data.share*100+'%';el.querySelector('.share').setAttribute('aria-valuenow',Math.round(data.share*100));el.querySelector('.now').textContent=data.text;return
+  }
+  const from=tape&&!fresh?tape.currentTime:0,body=frame('card',data.loading?'GOING THROUGH A RECORDING':data.film?'VIDEO COACH':'CALL COACH')
+  tape=null;ids.card=data.id;el.hidden=false;el.className='holo media'+(data.loading?' loading':'')
+  if(fresh)sizes.card='normal';size('card',sizes.card)
+  if(fresh&&!wins.stream.hidden&&sizes.stream==='normal'){aside=true;size('stream','small')}
+  add(body,'h3',data.title);if(data.facts)add(body,'p',data.facts).className='by'
+  if(data.loading){
+   const bar=add(body,'div');bar.className='share';bar.setAttribute('role','progressbar');bar.setAttribute('aria-label','Progress');bar.setAttribute('aria-valuemin',0);bar.setAttribute('aria-valuemax',100);bar.setAttribute('aria-valuenow',Math.round(data.share*100))
+   add(bar,'i').style.width=data.share*100+'%';add(body,'p',data.text).className='now'
+   const foot=add(body,'div');foot.className='holoFoot';button(foot,'Stop','Stop going through this recording',()=>send('mediaStop'));return
+  }
+  let me=null
+  if(data.key){
+   me=tape=add(body,data.film?'video':'audio');me.controls=true;me.preload='metadata';me.playsInline=true;me.src='/media/'+data.key;if(from)me.currentTime=from
+   me.onerror=()=>{if(tape===me)tape=null;me.remove();me=null;const p=document.createElement('p');p.className='note';p.textContent='This browser cannot play this kind of file. A chapter shows what is said there.';body.querySelector('.by')?.after(p)}
+  }
+  add(body,'p',data.text)
+  if(data.chapters.length){
+   add(body,'label','CHAPTERS');const ol=add(body,'ol');ol.className='chapters';const rows=[]
+   for(const c of data.chapters){
+    const li=add(ol,'li'),b=add(li,'button');b.type='button';add(b,'b',c.stamp);add(b,'span',c.title);const words=add(li,'p',c.text);words.hidden=true;rows.push([c.at,li])
+    b.setAttribute('aria-expanded','false')
+    b.onclick=()=>{
+     const open=words.hidden||!!me;ol.querySelectorAll('p').forEach(p=>p.hidden=true);ol.querySelectorAll('button').forEach(x=>x.setAttribute('aria-expanded','false'))
+     words.hidden=!open;b.setAttribute('aria-expanded',String(open));if(me){me.currentTime=c.at;me.play().catch(()=>{})}
+    }
+   }
+   if(me)me.ontimeupdate=()=>{const here=rows.findLast(([at])=>at<=me.currentTime+.3);for(const [,li] of rows)li.classList.toggle('now',li===here?.[1])}
+  }
+  if(data.points.length){add(body,'label','TO DO');list(body,data.points)}
+  if(data.pace.length){add(body,'label','HOW IT SOUNDS');const dl=add(body,'dl');for(const [k,v] of data.pace){add(dl,'dt',k);add(dl,'dd',v)}}
+  if(data.coach){add(body,'label','COACHING');add(body,'p',data.coach).className='coach'}
+  if(data.note)add(body,'p',data.note).className='note'
+  const foot=add(body,'div'),ask=(text,q)=>button(foot,text,text,()=>send('question',q));foot.className='holoFoot'
+  if(data.cloud)ask('Coach me with '+data.cloud,'How did I sound?')
+  ask('15-second pitch','Turn this into a 15-second pitch')
+  if(data.save){const b=button(foot,'Save to '+data.save,'Save this card as a note',()=>{b.disabled=true;send('visualizerSave',data.id)});b.dataset.save=data.id;b.dataset.text=b.textContent}
+ }
+ // A task that the user showed once: the steps, and how far it is
+ function skill(data){
+  const el=wins.card,fresh=ids.card!==data.id||el.hidden,body=frame('card',{watching:'● WATCHING YOU',learning:'LEARNING',learned:'LEARNED TASK',ready:'READY',running:'WORKING',waiting:'WAITING FOR YOUR YES',stopped:'STOPPED',done:'DONE'}[data.state]||'TASK')
+  ids.card=data.id;el.hidden=false;el.className='holo skill '+data.state+(data.loading?' loading':'')
+  if(fresh)sizes.card='normal';size('card',sizes.card)
+  add(body,'h3',data.title);if(data.text)add(body,'p',data.text)
+  if(data.inputs.length){const box=add(body,'div');box.className='blanks';for(const i of data.inputs){const b=add(box,'span');add(b,'b',i.name);b.append(' '+i.value)}}
+  if(data.steps.length){const ol=add(body,'ol');for(const s of data.steps){const li=add(ol,'li',s.text);li.className=s.state;if(s.final)add(li,'em','asks first')}}
+  const now=body.querySelector('li.now');if(now)body.scrollTop=now.offsetTop-90
+  const foot=add(body,'div'),say=(text,q)=>button(foot,text,text,()=>send('question',q));foot.className='holoFoot'
+  if(data.state==='watching'){say('Got it','Got it');say('Throw away','Cancel')}
+  if(data.state==='waiting'||data.state==='ready'){say('Yes','Yes');say('No','No')}
+  if(data.state==='learned'||data.state==='done'){button(foot,'Your turn…','Do it with new details',()=>{const i=$('form input');i.value='Your turn, for ';i.focus()});say('Forget this task','Forget the '+data.title+' task')}
+  if(data.state==='stopped')say('Continue','Continue the task')
+  if(data.state==='running')button(foot,'Stop','Stop',()=>send('interrupt'))
+ }
+ function saved(data){
+  const b=wins.card.querySelector(`[data-save="${Number(data.id)}"]`);if(!b)return
+  const good=data.text.startsWith('Saved');b.textContent=data.text;b.disabled=good
+  if(!good)setTimeout(()=>{b.textContent=b.dataset.text},5000)
+ }
+ // ---- saved creators ----
+ function pills(to,inside){
+  to.replaceChildren()
+  for(const c of saved_){
+   const b=add(to,'button',c.name);b.type='button';b.title='@'+c.user+(c.live?' is live':'');b.classList.toggle('live',!!c.live);b.classList.toggle('now',c.user===who)
+   if(c.live)b.setAttribute('aria-label',c.name+', live');b.onclick=()=>send('question','Open @'+c.user+' TikTok live')
+   // Two clicks, so a slip removes nobody
+   const x=add(b.parentNode,'button','×');x.type='button';x.className='drop';x.title='Remove '+c.name;x.setAttribute('aria-label','Remove '+c.name)
+   x.onclick=()=>{if(x.dataset.sure){send('question','Remove @'+c.user+' from my bookmarks');return}x.dataset.sure=1;x.textContent='Remove?';setTimeout(()=>{delete x.dataset.sure;x.textContent='×'},4000)}
+   const pair=document.createElement('span');pair.className='pair';b.before(pair);pair.append(b,x)
+  }
+  if(saved_.length){const b=add(to,'button','Who is live?');b.type='button';b.className='ask';b.onclick=()=>send('question','Who is live on TikTok?')}
+  if(inside&&who&&!saved_.some(c=>c.user===who)){const b=add(to,'button','+ Bookmark Creator');b.type='button';b.className='plus';b.onclick=()=>send('question','Bookmark this creator')}
+  to.hidden=!to.children.length
+ }
+ function docks(){pills($('#dock'),false);const d=$('#stream .dock');if(d)pills(d,true)}
+ function creators(data){saved_=data.creators||[];who=data.playing||'';docks()}
+ // ---- chat of the live ----
+ function chat(data){
+  const box=$('#stream .chatLines');if(!box||data.id!==ids.stream)return
+  const head=$('#stream .chatState');head.textContent=data.viewers!=null?'◉ '+data.viewers.toLocaleString('en-GB')+' watching':{connecting:'Connecting…',on:'Connected',unavailable:''}[data.state]||''
+  $('#stream .chatBadge').hidden=data.state!=='unavailable'
+  // Only follow the newest line when the user has not scrolled up to read
+  const follow=box.scrollHeight-box.scrollTop-box.clientHeight<50
+  for(const m of data.messages||[]){const p=add(box,'p');if(m.gift)p.className='gift';add(p,'b',m.name);p.append(' '+m.text)}
+  while(box.children.length>80)box.firstChild.remove()
+  if(follow)box.scrollTop=1e8
+ }
+ // ---- live ----
+ function script(src){return new Promise((ok,bad)=>{if(document.querySelector(`script[src="${src}"]`)?.dataset.ready)return ok();const s=document.createElement('script');s.src=src;s.onload=()=>{s.dataset.ready=1;ok()};s.onerror=()=>{s.remove();bad(new Error('The player is missing. Run Video-Obsidian-Setup.cmd once.'))};document.head.append(s)})}
+ function halt(){
+  const old=player;player=null
+  if(old)try{old.destroy()}catch{}
+  if(video){video.pause();video.removeAttribute('src');video.load();video=null}
+ }
+ // While he listens or talks, the stream is much softer
+ function duck(){if(video){const v=wanted*(record||playing?.12:1);if(Math.abs(video.volume-v)>.004)video.volume=v}
+  if(tape){const v=record||playing?.12:1;if(Math.abs(tape.volume-v)>.004)tape.volume=v}}
+ async function live(data){
+  halt();ids.stream=data.id;page=data.url
+  const el=wins.stream,body=frame('stream','LIVE · @'+data.creator);el.hidden=false;el.className='holo stream loading';size('stream','normal')
+  const dock=document.createElement('div');dock.className='dock';body.before(dock);who=data.user||'';docks()
+  const stage=add(body,'div');stage.className='stage'
+  const me=video=add(stage,'video');video.playsInline=true;video.autoplay=true
+  const note=add(stage,'div');note.className='liveNote';note.setAttribute('role','status');note.textContent='Connecting…'
+  const side=add(body,'aside');side.className='chatSide';const top=add(side,'div');top.className='chatTop';add(top,'label','LIVE CHAT // TELEMETRY');add(top,'span','Connecting…').className='chatState'
+  const badge=add(side,'div','Chat feed unavailable');badge.className='chatBadge';badge.hidden=true
+  const lines=add(side,'div');lines.className='chatLines';lines.tabIndex=0;lines.setAttribute('aria-label','Live chat')
+  const bar=add(el,'div');bar.className='liveBar';add(bar,'em','LIVE');add(bar,'span',data.title)
+  const mute=button(bar,'🔊','Mute',()=>{me.muted=!me.muted;note.textContent='';if(me.paused)me.play().catch(()=>{})})
+  const slide=add(bar,'input');slide.type='range';slide.min=0;slide.max=100;slide.value=wanted*100;slide.setAttribute('aria-label','Volume of the stream')
+  slide.oninput=()=>{wanted=slide.value/100;me.muted=false;duck()}
+  me.onvolumechange=()=>{mute.textContent=me.muted?'🔇':'🔊';mute.setAttribute('aria-label',me.muted?'Sound on':'Mute')}
+  me.onplaying=()=>{el.classList.remove('loading');clearTimeout(guard);if(!me.muted)note.textContent=''}
+  duck()
+  let retried=false,guard=0
+  // First the same source once more, then Jarvis looks for another one
+  const lost=why=>{
+   if(video!==me)return
+   clearTimeout(guard);halt2();el.classList.add('loading')
+   if(!retried&&me.currentTime>5){retried=true;note.textContent='Connection lost. Trying again…';setTimeout(()=>run(),1200);return}
+   note.textContent='That did not work. Trying another way…';send('streamFailed',{id:data.id,why:String(why||'unknown')})
+  }
+  source=next=>{
+   if(video!==me||next.id!==data.id)return
+   if(next.kind){data.kind=next.kind;retried=false;run();return}
+   el.classList.remove('loading');note.textContent='The live has ended, or TikTok does not send the video now. '
+   button(note,'Try again','Look for this live again',()=>send('question','Open '+page))
+  }
+  const halt2=()=>{const old=player;player=null;if(old)try{old.destroy()}catch{}}
+  const begin=()=>me.play().catch(e=>{
+   if(e.name!=='NotAllowedError'||video!==me)return
+   // Without a click on the page, the browser only plays without sound
+   me.muted=true;note.textContent='Press the speaker once for sound.';me.play().catch(()=>{})
+  })
+  const start=async()=>{
+   const flv=data.kind==='flv',root='/stream/'+data.id+'/'
+   await script(flv?'/vendor/mpegts.js':'/vendor/hls.min.js')
+   if(video!==me)return
+   if(flv){
+    player=mpegts.createPlayer({type:'flv',isLive:true,url:location.origin+root+'live.flv'},{enableWorker:false,liveBufferLatencyChasing:true,autoCleanupSourceBuffer:true})
+    player.on(mpegts.Events.ERROR,(type,detail,info)=>lost('mpegts '+detail+' '+(info?.code??'')+' '+(info?.msg||'')));player.on(mpegts.Events.LOADING_COMPLETE,()=>lost('flv ended'));player.attachMediaElement(me);player.load()
+   }else{
+    if(!Hls.isSupported())throw new Error('This browser cannot play the stream.')
+    player=new Hls({enableWorker:false,liveSyncDurationCount:3,backBufferLength:20});let healed=0
+    player.on(Hls.Events.ERROR,(_,e)=>{if(!e.fatal)return;if(e.type===Hls.ErrorTypes.MEDIA_ERROR&&healed++<2)return player?.recoverMediaError();lost('hls '+e.details+' '+(e.response?.code??''))})
+    player.on(Hls.Events.MANIFEST_PARSED,begin);player.loadSource(root+'index.m3u8');player.attachMedia(me);return
+   }
+   begin()
+  }
+  const run=async()=>{
+   clearTimeout(guard);guard=setTimeout(()=>{if(video===me&&!(me.readyState>2&&me.currentTime>0))lost('no picture in 15 seconds')},15000)
+   try{await start()}catch(e){lost(e.message)}
+  }
+  run()
+ }
+ setInterval(duck,60)
+ document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)for(const w in wins)if(sizes[w]==='fullscreen')size(w,'normal')})
+ return {show,size,saved,source:data=>source(data),creators,chat,close,duck,get sizes(){return {...sizes}},get volume(){return video?.volume},get stream(){return !!video},get tape(){return tape}}
+})()
+// ---- Neural orb ----
+// The core is JARVIS himself. Each satellite is one of his parts and lights up when that part works.
+// Everything is driven by the signals above: state, record (listening), playing (speaking), level (sound), bot, log, task and look.
+const canvas=$('canvas'),ctx=canvas.getContext('2d'),tau=2*Math.PI
+const orb=(()=>{
+ // The core is cyan, aqua when he listens and blue when he thinks. What works lights up in warm gold, like the rest of the page.
+ const CYAN=[34,190,255],TEAL=[40,255,214],BLUE=[70,132,255],ICE=[150,232,255],GOLD=[255,196,84],GREY=[96,112,128]
+ // speed: rotation, orbit: satellites, size: core, spread: distance of rings and satellites, light: brightness, rate: light pulses per second
+ const MODES={
+  idle:{speed:.16,orbit:.085,size:1,spread:1,light:.72,rate:.9,color:CYAN},
+  listening:{speed:.26,orbit:.11,size:1.14,spread:1.08,light:.95,rate:2,color:TEAL},
+  thinking:{speed:.85,orbit:.58,size:.97,spread:.98,light:1,rate:36,color:BLUE},
+  speaking:{speed:.3,orbit:.13,size:1.02,spread:1.02,light:.95,rate:3,color:ICE},
+  offline:{speed:.04,orbit:.02,size:.92,spread:.96,light:.3,rate:0,color:GREY}}
+ // name, chatbots that belong to it, tools that belong to it
+ const PARTS=[
+  ['Memory',[],/^(?:remember|save_memory|suggest_memory|forget|recall|day_agent|switch_brain|which_brain)/],
+  ['Vision',['vision'],/^(?:inspect_view|analyze_media|ask_about_last|stop_media|\w*webcam|what_am_i|keep_watching|gesture_mouse|gods_eye)/],
+  ['Tasks',['gaming','pc'],/^(?:run_program|set_timer|set_reminder|add_reminder|ask_when|list_reminders|cancel_reminder|snooze|game_status|gaming_mode|play_game|which_game|application|system_stats|performance_agent|clipboard|macro|drag_item|build_simulation|modify_simulation|shell|local_time|obs_|start_watching_demo|stop_watching_demo|replay_learned_task|\w*learned_task)/],
+  ['Files',['files'],/^(?:files|open_place|make_folder|organize_folder|undo_organize|obsidian_|save_note|change_file|workspace_agent)/],
+  ['Voice',[],/^(?:media$|media_|volume|music|now_playing|play_music)/],
+  ['Calendar',['calendar'],/^(?:calendar_|briefing)/],
+  ['Mail',['mail'],/^(?:mail_|send_telegram)/],
+  ['Web',['browser','research'],/^(?:web_search|browser|shop_prices|open_site|firefox|google_|weather|home_weather|show_picture|compare_items|price_card|brief_topic|video_summary|tiktok_|open_source|\w*web_agent|inspect_website|check_domain|osint)/]]
+ // Three orbits: lean of the plane, turn of the plane, distance in core radii, direction
+ const ORBITS=[[.34,.25,2,1],[-.4,.5,1.72,-1],[.5,-.55,2.28,1]]
+ const sats=PARTS.map(([name,bots,tools],i)=>{
+  const o=i%3,same=PARTS.filter((_,j)=>j%3===o).length
+  return {name,bots,tools,o,angle:tau*Math.floor(i/3)/same+o*.7,until:0,heat:0,off:false,seed:i*1.7,x:0,y:0,z:0,s:1}
+ })
+ const RINGS=[[1.24,1.15,.25,.5],[1.38,-1.05,-.5,-.38],[1.53,.35,1.2,.27]]   // radius, lean, turn, own speed
+ // Nodes spread evenly over a sphere, each joined to its nearest neighbours
+ const nodes=[],edges=[]
+ function sphere(count,radius){
+  const from=nodes.length
+  for(let i=0;i<count;i++){
+   const y=1-2*(i+.5)/count,r=Math.sqrt(1-y*y),a=i*2.399963
+   nodes.push({x:r*Math.cos(a)*radius,y:y*radius,z:r*Math.sin(a)*radius,k:i*.77,X:0,Y:0,Z:0})
+  }
+  const reach=(3.05/Math.sqrt(count)*radius)*1.28
+  for(let i=from;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){
+   const a=nodes[i],b=nodes[j],d=Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z)
+   if(d<reach)edges.push([i,j,1-d/reach*.75])
+  }
+ }
+ sphere(230,1);sphere(54,.52)
+ // Lines are drawn in groups of equal brightness, which is much faster than one at a time
+ const STEPS=10,groups=Array.from({length:STEPS},()=>[])
+ const sprites={}
+ function glow(color){
+  // A soft light, painted once per colour and then reused
+  const key=color.map(v=>Math.round(v/12)*12).join()
+  if(sprites[key])return sprites[key]
+  if(Object.keys(sprites).length>60)for(const k in sprites)delete sprites[k]
+  const c=document.createElement('canvas');c.width=c.height=64
+  const g=c.getContext('2d'),f=g.createRadialGradient(32,32,0,32,32,32)
+  f.addColorStop(0,`rgba(255,255,255,1)`);f.addColorStop(.12,`rgba(${key},.95)`);f.addColorStop(.35,`rgba(${key},.28)`);f.addColorStop(1,`rgba(${key},0)`)
+  g.fillStyle=f;g.fillRect(0,0,64,64)
+  return sprites[key]=c
+ }
+ const mix=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k),rgba=(c,a)=>`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${Math.max(0,Math.min(1,a)).toFixed(3)})`
+ const now={...MODES.idle,color:[...CYAN]},calm=matchMedia('(prefers-reduced-motion: reduce)')
+ let spin=0,turn=0,sound=0,last=0,debt=0,wait=0,pulses=[],ripples=[],scale=1,slow=0
+ function mode(){
+  if(ws.readyState>1)return 'offline'
+  if(ticket)return 'idle'
+  if(record)return 'listening'
+  if(playing)return 'speaking'
+  return state==='Standing by'?'idle':'thinking'
+ }
+ function fire(name,seconds=1.8){
+  const s=sats.find(s=>s.name===name)
+  if(s)s.until=Math.max(s.until,performance.now()+seconds*1000)
+ }
+ function tool(name){const s=sats.find(s=>s.tools.test(name));if(s)fire(s.name)}
+ // Every message from JARVIS passes here first. It only looks, and changes nothing.
+ function hear(kind,data){
+  if(kind==='log'){
+   const m=/^(?:Executing|Direct|Allowed by your setting|Local analysis) · (\w+)/.exec(data)
+   if(m)tool(m[1]);else if(/^Task · /.test(data))fire('Tasks',3);else if(/^Web agent · /.test(data))fire('Web',4)
+  }else if(kind==='look'&&data)fire('Vision',2.5)
+  else if(kind==='visualizer'&&data?.mode==='media'&&data.loading){fire('Vision',4);if(data.share<.72)fire('Voice',4)}
+  else if(kind==='reminder')fire('Tasks',4)
+  else if(kind==='memories')fire('Memory')
+  else if(kind==='task'&&data)fire('Tasks',2)
+  else if(kind==='approval'&&data)tool(data.name)
+ }
+ function active(s,ms){
+  return s.until>ms||s.bots.some(b=>busy.has(b))||s.name==='Voice'&&(record||playing)
+ }
+ function place(x,y,z,R){
+  // Perspective: near things are larger. z runs from about -2.5 (behind) to 2.5 (in front).
+  const p=5.2/(5.2-z);return [x*R*p,y*R*p,p]
+ }
+ function tilt(x,z,lean,twist){
+  // A point on a flat circle, leaned over and turned
+  const y=z*Math.sin(lean),d=z*Math.cos(lean)
+  return [x*Math.cos(twist)-y*Math.sin(twist),x*Math.sin(twist)+y*Math.cos(twist),d]
+ }
+ function dot(x,y,size,color,alpha){
+  ctx.globalAlpha=Math.max(0,Math.min(1,alpha));ctx.drawImage(glow(color),x-size,y-size,2*size,2*size);ctx.globalAlpha=1
+ }
+ function ring([rad,lean,twist,own],i,front,R,t){
+  const wide=rad*now.spread*(1+sound*(.1+.05*i)),a=twist+turn*own*1.6
+  ctx.beginPath()
+  let pen=false
+  for(let k=0;k<=96;k++){
+   const f=k/96*tau,[x,y,z]=tilt(Math.cos(f)*wide,Math.sin(f)*wide,lean+.12*Math.sin(t*.3+i),a)
+   if(z>=0!==front){pen=false;continue}
+   const [X,Y]=place(x,y,z,R)
+   pen?ctx.lineTo(X,Y):ctx.moveTo(X,Y);pen=true
+  }
+  ctx.strokeStyle=rgba(now.color,(front?.8:.28)*now.light+sound*.3);ctx.lineWidth=front?1.4:.9;ctx.stroke()
+  // Two small lights run along each ring
+  for(const n of [0,1]){
+   const f=spin*own*5+n*Math.PI+i,[x,y,z]=tilt(Math.cos(f)*wide,Math.sin(f)*wide,lean+.12*Math.sin(t*.3+i),a)
+   if(z>=0!==front)continue
+   const [X,Y,p]=place(x,y,z,R);dot(X,Y,R*.055*p,n?GOLD:now.color,front?.95:.35)
+  }
+ }
+ function tether(s,R,t){
+  // From the surface of the core to the satellite, with a slow bend
+  const d=Math.hypot(s.x,s.y)||1,k=Math.min(.9,R*.62/d),x=s.x*k,y=s.y*k,b=Math.sin(t*.9+s.seed)*R*.12
+  return [x,y,(x+s.x)/2-s.y/d*b,(y+s.y)/2+s.x/d*b,s.x,s.y]
+ }
+ const along=([a,b,c,d,e,f],u)=>[(1-u)*(1-u)*a+2*u*(1-u)*c+u*u*e,(1-u)*(1-u)*b+2*u*(1-u)*d+u*u*f]
+ function satellite(s,R,t){
+  const near=Math.max(0,Math.min(1,(s.z+2.3)/4.6)),shade=(.28+.72*near)*(s.off?.35:1),color=mix(now.color,GOLD,s.heat)
+  const line=tether(s,R,t),beat=.5+.5*Math.sin(t*2.2+s.seed)
+  ctx.beginPath();ctx.moveTo(line[0],line[1]);ctx.quadraticCurveTo(...line.slice(2))
+  ctx.strokeStyle=rgba(color,(.3+.3*beat)*shade*now.light+.5*s.heat*shade);ctx.lineWidth=(1+1.4*s.heat)*(.7+.6*near);ctx.stroke()
+  for(const p of pulses)if(p.s===s){
+   const u=p.out?p.u:1-p.u,[x,y]=along(line,u)
+   dot(x,y,R*(.06+.03*s.heat)*(.7+.6*near),s.heat>.4?GOLD:ICE,Math.sin(Math.PI*p.u)*(.45+.55*near))
+  }
+  const size=R*.085*s.s*(1+.1*beat+.45*s.heat+(s.name==='Voice'?sound*.5:0))
+  dot(s.x,s.y,size*2.6,color,(.5+.5*s.heat)*shade);dot(s.x,s.y,size*1.15,mix(color,[255,255,255],.35),shade)
+  ctx.beginPath();ctx.arc(s.x,s.y,size*1.25,0,tau);ctx.strokeStyle=rgba(color,(.35+.6*s.heat)*shade);ctx.lineWidth=1;ctx.stroke()
+  if(s.heat>.05){
+   const f=(t*1.3+s.seed)%1
+   ctx.beginPath();ctx.arc(s.x,s.y,size*(1.3+f*1.9),0,tau);ctx.strokeStyle=rgba(GOLD,(1-f)*.7*s.heat*shade);ctx.stroke()
+  }
+  // Behind the core it is only half seen
+  s.near=s.z<0&&Math.hypot(s.x,s.y)<R*1.05?near*.35:near;s.size=size
+ }
+ function labels(w,h){
+  // Front ones first. A label that would cover another one moves above its orb, or stays faint.
+  const used=[],px=Math.max(10,Math.min(14,h*.034))
+  ctx.font=`500 ${px}px 'Segoe UI',sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle'
+  for(const s of [...sats].sort((a,b)=>b.heat-a.heat||b.z-a.z)){
+   const wide=ctx.measureText(s.name).width+10,x=Math.max(-w/2+wide/2+2,Math.min(w/2-wide/2-2,s.x))
+   let y=null
+   for(const side of [1,-1]){
+    const at=s.y+side*(s.size*1.35+px*.85)
+    if(Math.abs(at)>h/2-px*.6||used.some(u=>Math.abs(u[0]-x)<(u[2]+wide)/2&&Math.abs(u[1]-at)<px*1.25))continue
+    y=at;break
+   }
+   if(y===null)continue
+   used.push([x,y,wide])
+   ctx.fillStyle=rgba(s.heat>.3?[255,226,170]:[196,236,255],(.38+.55*s.near+.4*s.heat)*(s.off?.45:1));ctx.fillText(s.name,x,y)
+  }
+ }
+ function draw(ms){
+  requestAnimationFrame(draw)
+  // While a game runs the page leaves the processor to the game
+  const limit=$('#gaming').classList.contains('on')?48:0
+  if(ms-last<limit)return
+  const dt=Math.min(.1,(ms-last)/1000||.016);last=ms
+  // The canvas fills the whole middle, so no light is cut off. The orb itself stays between the chips and the status text.
+  const w=canvas.clientWidth,full=canvas.clientHeight,h=full*.85-146
+  if(!w||h<40)return
+  const began=performance.now(),d=Math.max(1,Math.min(devicePixelRatio||1,2)*scale)
+  if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(full*d)){canvas.width=Math.round(w*d);canvas.height=Math.round(full*d)}
+  ctx.setTransform(d,0,0,d,w*d/2,(112+h/2)*d);ctx.clearRect(-w/2,-112-h/2,w,full)
+  const which=mode(),aim=MODES[which],ease=1-Math.exp(-dt*4.5),t=ms/1000,still=calm.matches?.25:1
+  for(const k of ['speed','orbit','size','spread','light','rate'])now[k]+=(aim[k]-now[k])*ease
+  now.color=mix(now.color,aim.color,ease)
+  // Sound rises at once and falls softly
+  const heard=which==='listening'||which==='speaking'?Math.min(1,level*1.7):0
+  sound+=(heard-sound)*(1-Math.exp(-dt*(heard>sound?28:7)));level*=Math.exp(-dt*3.7)
+  spin+=dt*now.speed*still;turn+=dt*now.orbit*still
+  const breath=1+.025*Math.sin(t*1.15),R=Math.min(h*.272,w*.182),core=now.size*breath*(1+sound*(which==='speaking'?.28:.2))
+  // Light behind everything
+  const back=ctx.createRadialGradient(0,0,0,0,0,R*2.3)
+  back.addColorStop(0,rgba(now.color,.42*now.light+sound*.3));back.addColorStop(.42,rgba(now.color,.13*now.light+sound*.1));back.addColorStop(1,rgba(now.color,0))
+  ctx.fillStyle=back;ctx.fillRect(-R*2.3,-R*2.3,R*4.6,R*4.6)
+  // Satellites: where they are, and which ones work
+  for(const s of sats){
+   const [lean,twist,far,way]=ORBITS[s.o],a=s.angle+way*turn,wide=far*now.spread,[x,y,z]=tilt(Math.cos(a)*wide,Math.sin(a)*wide,lean,twist*.35)
+   const [X,Y,p]=place(x,y,z,R),low=h*.41;Object.assign(s,{x:X,y:low*Math.tanh(Y/low),z,s:p})      // never down into the status text
+   s.heat+=((active(s,ms)?1:0)-s.heat)*(1-Math.exp(-dt*(active(s,ms)?9:2.4)))
+   s.off=s.bots.length>0&&team.length>0&&s.bots.every(b=>team.some(x=>x.id===b&&!x.enabled))
+  }
+  // Light pulses between the core and the satellites
+  debt+=dt*now.rate*still
+  while(debt>=1){debt--;pulses.push({s:sats[Math.random()*sats.length|0],u:0,out:Math.random()<.6,v:which==='thinking'?1.7:.7})}
+  wait+=dt
+  if(wait>.13){wait=0;for(const s of sats)if(s.heat>.5)pulses.push({s,u:0,out:Math.random()<.5,v:1.6})}
+  for(const p of pulses)p.u+=dt*p.v
+  pulses=pulses.filter(p=>p.u<1).slice(-90)
+  // Sound waves from the microphone
+  if(which==='listening'&&!calm.matches&&(!ripples.length||ripples.at(-1).u>.22-.12*sound))ripples.push({u:0,power:.15+.85*sound})
+  for(const r of ripples)r.u+=dt*.75
+  ripples=ripples.filter(r=>r.u<1).slice(-8)
+  ctx.globalCompositeOperation='lighter'
+  for(const r of ripples){
+   ctx.beginPath();ctx.arc(0,0,R*(1.05+r.u*1.25),0,tau);ctx.strokeStyle=rgba(TEAL,(1-r.u)**2*.75*r.power);ctx.lineWidth=1+2.2*r.power*(1-r.u);ctx.stroke()
+  }
+  // Links between satellites that are close to each other
+  for(let i=0;i<sats.length;i++)for(let j=i+1;j<sats.length;j++){
+   const a=sats[i],b=sats[j],gap=Math.hypot(a.x-b.x,a.y-b.y,(a.z-b.z)*R)/R
+   if(gap>2.1)continue
+   const k=(1-gap/2.1)*(.35+.65*Math.max(0,(a.z+b.z+4.6)/9.2))*now.light
+   ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.strokeStyle=rgba(mix(now.color,GOLD,Math.min(a.heat,b.heat)),k*.6);ctx.lineWidth=.8;ctx.stroke()
+  }
+  const order=[...sats].sort((a,b)=>a.z-b.z)
+  for(const s of order)if(s.z<0)satellite(s,R,t)
+  RINGS.forEach((r,i)=>ring(r,i,false,R,t))
+  // The core: every node turned, moved by the sound and put into perspective
+  const ca=Math.cos(spin),sa=Math.sin(spin),cb=Math.cos(.38+.12*Math.sin(t*.21)),sb=Math.sin(.38+.12*Math.sin(t*.21)),shake=which==='speaking'?.2:.09
+  for(const n of nodes){
+   const grow=core*(1+sound*shake*Math.sin(n.k*3.1+t*9)+.018*Math.sin(n.k+t*1.7)),x=n.x*ca+n.z*sa,z=n.z*ca-n.x*sa,y=n.y*cb-z*sb,Z=(n.y*sb+z*cb)*grow
+   const p=5.2/(5.2-Z);n.X=x*grow*R*p;n.Y=y*grow*R*p;n.Z=Z
+  }
+  for(const g of groups)g.length=0
+  for(const e of edges){
+   const depth=(nodes[e[0]].Z+nodes[e[1]].Z+2.4)/4.8
+   groups[Math.max(0,Math.min(STEPS-1,Math.floor(e[2]*depth*depth*1.9*STEPS)))].push(e)
+  }
+  groups.forEach((g,i)=>{
+   if(!g.length)return
+   ctx.beginPath();for(const [a,b] of g){ctx.moveTo(nodes[a].X,nodes[a].Y);ctx.lineTo(nodes[b].X,nodes[b].Y)}
+   ctx.strokeStyle=rgba(mix(now.color,ICE,.5*i/STEPS),(.06+.9*i/STEPS)*(now.light+sound*.8));ctx.lineWidth=.7+.6*i/STEPS;ctx.stroke()
+  })
+  for(const n of nodes){
+   const depth=Math.max(0,Math.min(1,(n.Z+1.2)/2.4)),spark=.75+.25*Math.sin(t*2.6+n.k*5)
+   dot(n.X,n.Y,R*(.026+.052*depth)*(1+sound*.5),now.color,(.1+.9*depth*depth)*spark*(.55+.45*now.light+sound*.4))
+  }
+  dot(0,0,R*(.42+.3*sound)*breath,now.color,.55*now.light+sound*.4)
+  RINGS.forEach((r,i)=>ring(r,i,true,R,t))
+  for(const s of order)if(s.z>=0)satellite(s,R,t)
+  ctx.globalCompositeOperation='source-over'
+  labels(w,h)
+  // On a slow PC the picture gets a little coarser instead of the page getting slow
+  slow=slow*.95+(performance.now()-began)*.05
+  if(slow>11&&scale>.5){scale-=.25;slow=6}
+ }
+ requestAnimationFrame(draw)
+ return {hear,mode,fire,sats,get sound(){return sound},get now(){return now},get pulses(){return pulses.length},get ripples(){return ripples.length},get cost(){return slow}}
+})()
+// ---- Drop a recording ----
+// The file goes to JARVIS on this same PC, and nowhere else.
+const drop=(()=>{
+ const el=$('#drop'),what=$('#drop p'),bar=$('#drop .share'),KINDS=/\.(mp4|mkv|mov|webm|mp3|wav|m4a)$/i
+ let depth=0,busy=null,timer=0
+ const ours=e=>[...(e.dataTransfer?.types||[])].includes('Files')
+ function view(kind,text){clearTimeout(timer);el.hidden=!kind;el.className=kind||'';what.textContent=text||'';bar.hidden=kind!=='sending'}
+ function sorry(text){view('wrong',text);timer=setTimeout(()=>view(),4200)}
+ function take(files){
+  const file=files[0]
+  if(!file)return view()
+  if(busy)return
+  if(files.length>1)return sorry('One file at a time, please.')
+  if(!KINDS.test(file.name))return sorry('I can watch MP4, MKV, MOV and WebM, and listen to MP3, WAV and M4A.')
+  view('sending','Bringing in '+file.name+'…');bar.firstElementChild.style.width='0'
+  const ask=busy=new XMLHttpRequest()
+  ask.open('POST','/media?name='+encodeURIComponent(file.name));ask.setRequestHeader('X-Jarvis','1')
+  ask.upload.onprogress=e=>{if(e.lengthComputable)bar.firstElementChild.style.width=e.loaded/e.total*100+'%';orb.fire('Files',1.5)}
+  ask.onload=()=>{busy=null;if(ask.status===200)return view();let text='';try{text=JSON.parse(ask.response).error}catch{}sorry(text||'That did not work. Reload the page and try again.')}
+  ask.onerror=()=>{busy=null;sorry('The file did not arrive. Is JARVIS still running?')}
+  ask.onabort=()=>{busy=null;view()}
+  ask.send(file)
+ }
+ addEventListener('dragenter',e=>{if(!ours(e))return;e.preventDefault();depth++;if(!busy)view('ready','Drop your video or call here')})
+ addEventListener('dragover',e=>{if(!ours(e))return;e.preventDefault();e.dataTransfer.dropEffect=busy?'none':'copy'})
+ addEventListener('dragleave',e=>{if(!ours(e))return;depth=Math.max(0,depth-1);if(!depth&&!busy)view()})
+ // Also next to the orb, because otherwise the browser would leave this page and open the file
+ addEventListener('drop',e=>{if(!ours(e))return;e.preventDefault();depth=0;take([...e.dataTransfer.files])})
+ $('#drop button').onclick=()=>busy?busy.abort():view()
+ $('#pick').onclick=()=>$('#file').click()
+ $('#file').onchange=e=>{take([...e.target.files]);e.target.value=''}
+ return {take,view}
+})()
+const panel=$('#manager'),contents=$('#contents')
+let catalog=[],mode=''
+function renderPlugins(){
+ const previous=contents.scrollTop
+ contents.replaceChildren()
+ add(contents,'button','← Tool armory').onclick=openArmory
+ add(contents,'h3','Chatbot team')
+ for(const bot of team){
+  const row=add(contents,'div');row.className='card bot'
+  const info=add(row,'div')
+  add(info,'strong',bot.name)
+  add(info,'p',bot.job)
+  add(info,'small',bot.id==='jarvis'?'Hands out the work':'Tools: '+bot.tools.map(t=>t.replaceAll('_',' ')).join(', '))
+  if(bot.id==='jarvis')continue
+  if(bot.id==='gaming'){
+   const auto=add(info,'button','Gaming mode when a game starts · '+(autoGaming?'On':'Off'))
+   auto.setAttribute('aria-label','Automatic gaming mode')
+   auto.onclick=()=>send('autoGaming',!autoGaming)
+  }
+  const btn=add(row,'button',bot.enabled?'On':'Off')
+  btn.className=bot.enabled?'on':''
+  btn.setAttribute('aria-label',bot.name+' chatbot')
+  btn.setAttribute('aria-pressed',String(bot.enabled))
+  btn.onclick=()=>send('teamSet',{id:bot.id,enabled:!bot.enabled})
+ }
+ for(const agent of [true,false]){
+  add(contents,'h3',agent?'Local agents':'Tool permissions')
+  for(const tool of catalog.filter(t=>t.name.endsWith('_agent')===agent)){
+   const row=add(contents,'div');row.className='card'
+   const info=add(row,'div')
+   add(info,'strong',tool.name.replaceAll('_',' '))
+   add(info,'small',tool.risk!=='high'?'DIRECT':tool.auto?'RUNS WITHOUT ASKING':'ASKS FIRST')
+   add(info,'p',tool.description)
+   if(agent){
+    const run=add(info,'button','Run analysis')
+    run.disabled=!tool.enabled
+    run.onclick=()=>{panel.close();send('question','run '+tool.name.replaceAll('_',' '))}
+   }
+   if(tool.auto!==null&&tool.auto!==undefined){
+    const ask=add(info,'button',tool.auto?'Ask me first':'Stop asking me')
+    ask.setAttribute('aria-label',tool.name+(tool.auto?' ask first':' stop asking'))
+    ask.disabled=!tool.enabled
+    ask.onclick=()=>send('autoSet',{name:tool.name,auto:!tool.auto})
+   }
+   const btn=add(row,'button',tool.enabled?'On':'Off')
+   btn.className=tool.enabled?'on':''
+   btn.setAttribute('aria-label',tool.name)
+   btn.setAttribute('aria-pressed',String(tool.enabled))
+   btn.onclick=()=>send('catalogSet',{name:tool.name,enabled:!tool.enabled})
+  }
+ }
+ contents.scrollTop=previous
+}
+function renderLogs(data){
+ contents.replaceChildren()
+ logControls()
+ $('#panelNote').textContent='Latest 500 activity events. Open Conversations for commands, replies and tool details.'
+ for(const [stamp,name,status,ms] of data){
+  const row=add(contents,'div');row.className='entry'
+  add(row,'small',stamp.slice(5,19).replace('T',' '))
+  add(row,'strong',name)
+  add(row,'span',status)
+  add(row,'small',ms===null?'':ms+' ms')
+ }
+ if(!data.length)add(contents,'p','No recorded events yet.')
+}
+// ---- What each hand sign does ----
+function openSigns(data){
+ mode='signs';$('#panelTitle').textContent='HAND SIGNS'
+ $('#panelNote').textContent='Choose what each sign in front of the webcam does, and how long you hold it. Changes count at once. A sentence of your own works as if you typed it, for example “pause the music”.'
+ contents.replaceChildren();if(!panel.open)panel.showModal();data?renderSigns(data):send('signsGet')
+}
+function renderSigns(data){
+ const icons={palm:'✋',thumb:'👍',peace:'✌️',fist:'✊',point:'☝️',three:'3️⃣'},say=x=>send('signsSet',x)
+ // What the user is typing stays, when the answer to another change comes in
+ const held=document.activeElement?.dataset?.sign,draft=document.activeElement?.tagName==='INPUT'&&document.activeElement.type==='text'?document.activeElement.value:null
+ contents.replaceChildren()
+ if(!data.hands)add(contents,'p','The hand tracker is not installed yet. Close JARVIS and run Webcam-Setup.cmd once.')
+ for(const r of data.rows){
+  const row=add(contents,'div');row.className='card sign';row.classList.toggle('idle',r.action==='off')
+  const icon=add(row,'span',icons[r.sign]||'');icon.className='signIcon';icon.setAttribute('aria-hidden','true')
+  const info=add(row,'div');add(info,'strong',r.name)
+  const pick=add(info,'select');pick.setAttribute('aria-label',r.name+' does');for(const a of data.actions){const o=add(pick,'option',a.name);o.value=a.id}pick.value=r.action
+  const own=add(info,'input');own.type='text';own.maxLength=200;own.placeholder='For example: pause the music';own.value=r.text;own.hidden=r.action!=='say';own.dataset.sign=r.sign;own.setAttribute('aria-label',r.name+' says')
+  const wrong=add(info,'p',data.sign===r.sign?data.wrong||'':'');wrong.className='wrong';wrong.setAttribute('role','alert')
+  const time=add(row,'label'),shown=add(time,'span',r.hold.toFixed(1)+' s'),slide=add(time,'input');time.className='signTime';slide.type='range';slide.min=.3;slide.max=5;slide.step=.1;slide.value=r.hold;slide.setAttribute('aria-label',r.name+' seconds to hold');time.hidden=r.action==='off'
+  slide.oninput=()=>shown.textContent=(+slide.value).toFixed(1)+' s';slide.onchange=()=>say({sign:r.sign,hold:+slide.value})
+  pick.onchange=()=>{if(pick.value==='say'){own.hidden=time.hidden=false;own.focus()}else say({sign:r.sign,action:pick.value})}
+  own.onchange=()=>{if(own.value.trim())say({sign:r.sign,action:'say',text:own.value.trim()})};own.onkeydown=e=>{if(e.key==='Enter')own.blur()}
+  if(held===r.sign&&draft!==null&&draft!==r.text&&!data.wrong){own.hidden=false;own.value=draft}
+ }
+ const end=add(contents,'div');end.className='card sign';const text=add(end,'div');add(text,'strong','Pause between two signs');const time=add(end,'label'),shown=add(time,'span',data.rest.toFixed(1)+' s'),slide=add(time,'input');time.className='signTime'
+ slide.type='range';slide.min=.5;slide.max=10;slide.step=.5;slide.value=data.rest;slide.setAttribute('aria-label','Seconds between two signs');slide.oninput=()=>shown.textContent=(+slide.value).toFixed(1)+' s';slide.onchange=()=>say({rest:+slide.value})
+ const back=add(contents,'button','Back to how it was at first');back.onclick=()=>send('signsReset',true)
+ add(contents,'p','A sign never buys, sends, deletes or goes live. In a game only the palm, the thumb, the peace sign, pointing and three fingers count, and only with OBS open.')
+}
+$('#signsBtn').onclick=()=>openSigns()
+// ---- Tool armory: one card for each app ----
+let armory=null,armoryTimer=0,armoryWanted=''
+// Plain drawings of our own, 24 by 24
+const GLYPHS={studio:['#58a6ff','M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9'],calendar:['#4b8dff','M5 6h14v13H5zM5 10h14M9 4v4M15 4v4M9 14h2M13 14h2'],mail:['#ff6b5e','M4 6h16v12H4zM4 7l8 6 8-6'],telegram:['#35b6f2','M21 4L3 11l6 2 2 6 3-4 4 3zM9 13l8-6'],spotify:['#3ddc84','M9 18V6l10-2v12M9 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0zM19 16a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z'],
+ obsidian:['#a78bfa','M6 3h10l3 3v15H6zM9 9h7M9 13h7M9 17h4'],obs:['#c3cad6','M12 12m-8 0a8 8 0 1 0 16 0 8 8 0 1 0-16 0M12 12m-3 0a3 3 0 1 0 6 0 3 3 0 1 0-6 0'],web_agent:['#ffb800','M4 5h16v14H4zM4 9h16M10 12l6 3-3 1-1 2z'],search:['#5eead4','M10.5 10.5m-6 0a6 6 0 1 0 12 0 6 6 0 1 0-12 0M15 15l5 5'],
+ firefox:['#ff9f43','M12 12m-8 0a8 8 0 1 0 16 0 8 8 0 1 0-16 0M4 12h16M12 4c5 5 5 11 0 16M12 4c-5 5-5 11 0 16'],tiktok:['#ff5c8a','M4 8h16v9H4zM8 4l4 4 4-4M10 10.5v4l4-2z'],youtube:['#ff5a4d','M3 6h18v12H3zM10 9v6l5-3z'],coach:['#22d3ee','M4 12h2M8 8v8M12 5v14M16 8v8M20 12h-2'],
+ vision:['#7dd3fc','M2 12c5-8 15-8 20 0-5 8-15 8-20 0zM12 12m-3 0a3 3 0 1 0 6 0 3 3 0 1 0-6 0'],webcam:['#f0abfc','M3 7h12v10H3zM15 11l6-3v8l-6-3'],godseye:['#60a5fa','M12 12m-5 0a5 5 0 1 0 10 0 5 5 0 1 0-10 0M3 15c-2 4 6 3 11-1S23 5 20 6'],inspector:['#a3e635','M12 3l7 3v6c0 5-4 8-7 9-3-1-7-4-7-9V6zM9 12l2 2 4-4'],
+ teach:['#fbbf24','M12 4L2 9l10 5 10-5zM6 11v5c3 3 9 3 12 0v-5'],files:['#fcd34d','M3 6h6l2 2h10v11H3z'],windows:['#38bdf8','M4 5h7v6H4zM13 5h7v6h-7zM4 13h7v6H4zM13 13h7v6h-7z'],games:['#34d399','M7 8h10c4 0 5 9 2 9-2 0-2-3-4-3H9c-2 0-2 3-4 3-3 0-2-9 2-9zM8 10v3M6.500 11.500h3M16 11.500h.01'],
+ reminders:['#fb923c','M12 13m-7 0a7 7 0 1 0 14 0 7 7 0 1 0-14 0M12 9v4l3 2M5 4L3 6M19 4l2 2'],weather:['#93c5fd','M7 18h10a4 4 0 0 0 0-8 6 6 0 0 0-11-1 4.500 4.500 0 0 0 1 9z'],phone:['#d4d4d8','M7 3h10v18H7zM11 18h2']}
+function glyph(id){
+ const [color,path]=GLYPHS[id]||['#ffb800','M5 5h14v14H5z'],box=document.createElement('span'),ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),p=document.createElementNS(ns,'path')
+ box.className='toolIcon';box.style.setProperty('--tint',color);box.setAttribute('aria-hidden','true');svg.setAttribute('viewBox','0 0 24 24');p.setAttribute('d',path);svg.append(p);box.append(svg);return box
+}
+function openArmory(){
+ mode='armory';panel.classList.add('armory')
+ const title=$('#panelTitle');title.textContent='Tool armory ';add(title,'span','').id='armoryCount'
+ $('#panelNote').textContent='Everything Jarvis can reach — connect an app and it uses it mid-conversation.';$('#closePanel').textContent='✕ close'
+ contents.replaceChildren();armoryWanted=''
+ const form=add(contents,'div');form.className='toolSearch';form.setAttribute('role','search')
+ const field=add(form,'input'),go=add(form,'button','search');field.type='search';field.placeholder='Search for new tools...';field.setAttribute('aria-label','Search for new tools');go.type='button'
+ const look=()=>{armoryWanted=field.value.trim().toLowerCase();renderArmory()}
+ field.oninput=look;field.onkeydown=e=>{if(e.key==='Enter')look()};go.onclick=()=>{look();field.focus()}
+ add(contents,'label','CONNECT DIRECTLY').className='toolLabel'
+ const grid=add(contents,'div');grid.className='toolGrid';grid.id='toolGrid'
+ const more=add(contents,'button','Permissions and chatbots');more.className='toolMore';more.title='Switch single tools and chatbots, and choose what runs without asking';more.onclick=()=>openPanel('plugins')
+ if(!panel.open)panel.showModal()
+ contents.scrollTop=0;renderArmory();send('armoryGet');clearInterval(armoryTimer)
+ // OBS, Telegram and a Google login can change while the panel is open
+ armoryTimer=setInterval(()=>panel.open&&mode==='armory'?send('armoryGet'):clearInterval(armoryTimer),4000)
+}
+function renderArmory(){
+ const grid=$('#toolGrid');if(!grid||!armory)return
+ $('#armoryCount').textContent=armory.connected+' connected'
+ const words=armoryWanted.split(/\s+/).filter(Boolean),rows=armory.rows.filter(r=>words.every(w=>(r.name+' '+r.text+' '+r.words).toLowerCase().includes(w)))
+ const focus=document.activeElement?.dataset?.tool;grid.replaceChildren()
+ for(const r of rows){
+  const card=add(grid,'div');card.className='tool '+r.state;card.dataset.id=r.id;card.append(glyph(r.id))
+  const info=add(card,'div');add(info,'strong',r.name);add(info,'p',r.text)
+  const btn=add(card,'button',{on:'✓ connected',paused:'paused',again:'re-connect',off:'+'}[r.state]);btn.type='button';btn.dataset.tool=r.id;btn.className='pill'
+  const does={on:'Pause ',paused:'Go on with ',again:'Re-connect ',off:'Connect '}[r.state]+r.name;btn.title=does;btn.setAttribute('aria-label',does)
+  btn.onclick=()=>{
+   btn.disabled=true;hints[r.id]=''
+   if(r.state==='on'||r.state==='paused')send('armorySet',{id:r.id,on:r.state==='paused'})
+   else if(r.id==='phone'){panel.close();$('#phoneBtn').click()}
+   else send('armoryConnect',r.id)
+  }
+  if(hints[r.id]&&r.state!=='on'){const p=add(card,'p',hints[r.id]);p.className='toolHint';p.setAttribute('role','status')}
+ }
+ if(!rows.length)add(grid,'p','No tool matches “'+armoryWanted+'”. Jarvis can only connect what is on this list.').className='toolNone'
+ if(focus)grid.querySelector('[data-tool="'+focus+'"]')?.focus({preventScroll:true})
+}
+const hints={}
+panel.addEventListener('close',()=>{panel.classList.remove('armory');$('#closePanel').textContent='Close';clearInterval(armoryTimer)})
+function openPanel(type){
+ panel.classList.remove('armory');$('#closePanel').textContent='Close'
+ mode=type
+ const logs=type==='logs'
+ $('#panelTitle').textContent=logs?'ACTIVITY HISTORY':'PERMISSIONS & CHATBOTS'
+ $('#panelNote').textContent=logs?'Latest 500 local events. Times include approval waits. No messages, URLs or tool arguments are saved here.':'Changes are saved on this PC. Turning a tool off prevents new calls. Turning a chatbot off stops the others from asking it. All of them share one local Ollama model.'
+ contents.replaceChildren()
+ if(!panel.open)panel.showModal()
+ if(logs){journalTab='events';send('events')}else renderPlugins()
+ contents.scrollTop=0
+}
+$('#pluginsBtn').onclick=openArmory
+let planned=[]
+const left=s=>{s=Math.max(0,Math.ceil(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),p=n=>String(n).padStart(2,'0');return (h?h+':'+p(m):m)+':'+p(s%60)}
+function countdown(){
+ $('#timers').textContent=planned.filter(r=>r.kind==='timer').slice(0,3).map(r=>'⏱ '+(r.text||'Timer')+' '+left(r.due-Date.now()/1000)).join('   ')
+}
+setInterval(countdown,500)
+function renderReminders(){
+ contents.replaceChildren()
+ if(!planned.length)add(contents,'p','Nothing planned. Say “Remind me at 6 to call Mom” or “Set a timer for 10 minutes”.')
+ for(const r of planned){
+  const row=add(contents,'div');row.className='card'
+  const info=add(row,'div'),at=new Date(r.due*1000)
+  add(info,'p',r.kind==='timer'?(r.text||'Timer'):r.kind==='alarm'?'Alarm':r.kind==='briefing'?'Morning briefing':r.text)
+  const often=r.repeat==null?'':r.repeat==='daily'?' · every day':r.repeat==='weekdays'?' · every weekday':' · every week'
+  add(info,'small',at.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})+' '+at.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})+often)
+  const button=add(row,'button','Cancel');button.setAttribute('aria-label','Cancel '+(r.text||r.kind))
+  button.onclick=()=>send('reminderDelete',r.id)
+ }
+}
+$('#remindersBtn').onclick=()=>{
+ mode='reminders'
+ $('#panelTitle').textContent='REMINDERS'
+ $('#panelNote').textContent='Timers, alarms and reminders on this PC. They need JARVIS to be running and the PC awake. Missed ones are read out when he starts again.'
+ renderReminders();panel.showModal();send('reminderGet')
+}
+function renderMemory({on,items,learned=[]}){
+ contents.replaceChildren()
+ const bar=add(contents,'div');bar.className='logcontrols'
+ const use=add(bar,'button',on?'Memory · On':'Memory · Off')
+ use.className=on?'on':'';use.setAttribute('aria-pressed',String(on));use.onclick=()=>send('memorySet',!on)
+ if(items.length||learned.length){
+  const wipe=add(bar,'button','Forget everything')
+  wipe.onclick=()=>{if(confirm('Delete everything JARVIS remembers? This cannot be undone.'))send('memoryClear',true)}
+ }
+ if(!items.length&&!learned.length)add(contents,'p','Nothing yet. Say “Remember that my favourite truck is a Scania”, or “Open my notes folder”.')
+ for(const item of [...items].reverse()){
+  const row=add(contents,'div');row.className='card'
+  const info=add(row,'div');add(info,'p',item.text);add(info,'small',item.stamp.slice(0,10))
+  const button=add(row,'button','Delete');button.setAttribute('aria-label','Delete '+item.text)
+  button.onclick=()=>send('memoryDelete',item.id)
+ }
+ for(const [category,title] of [['preferences','How you like it'],['rules','Which files go where'],['workflows','Your own commands'],['folders','Folders he knows'],['files','Files he knows']]){
+  const part=learned.filter(r=>r.category===category).reverse()
+  if(!part.length)continue
+  add(contents,'h3',title)
+  for(const r of part){
+   const row=add(contents,'div');row.className='card'
+   const info=add(row,'div');add(info,'p',category==='preferences'?r.value:r.key);add(info,'small',(category==='preferences'?'':r.value.replaceAll(' | ', ', then ')+' · ')+r.saved.slice(0,10))
+   const button=add(row,'button','Delete');button.setAttribute('aria-label','Delete '+r.key)
+   button.onclick=()=>send('learnedDelete',{category:r.category,key:r.key})
+  }
+ }
+}
+$('#memoryBtn').onclick=()=>{
+ mode='memory'
+ $('#panelTitle').textContent='MEMORY'
+ $('#panelNote').textContent='What you asked JARVIS to remember is encrypted for this Windows user. The folders, files and preferences he learned are in jarvis_memory.json, as plain text. Both stay on this PC. Off keeps the list but stops using it.'
+ contents.replaceChildren();panel.showModal();send('memoryGet')
+}
+function renderPhone(data){
+ contents.replaceChildren()
+ const bar=add(contents,'div');bar.className='logcontrols'
+ if(!data.setup){add(contents,'p','Run Phone-Setup.cmd in the setup folder once. Then start JARVIS again and come back here.');return}
+ const use=add(bar,'button',data.on?'Phone access · On':'Phone access · Off')
+ use.className=data.on?'on':'';use.setAttribute('aria-pressed',String(data.on));use.onclick=()=>send('phoneSet',!data.on)
+ if(data.on){const pair=add(bar,'button','Pair a phone');pair.onclick=()=>send('phonePair')}
+ if(data.code){
+  const box=add(contents,'div');box.className='pair'
+  if(data.picture){const img=add(box,'img');img.alt='Code for the phone camera';img.src='data:image/png;base64,'+data.picture}
+  const info=add(box,'div')
+  add(info,'p','Scan this with the phone camera. The phone must use the same Wi-Fi.')
+  add(info,'p','Or open '+data.address+' on the phone and type:');add(info,'h3',data.code)
+  add(info,'p','The phone warns once that it does not know the certificate. That is expected, because JARVIS made it on this PC. Its fingerprint starts with '+data.mark.match(/../g).join(':')+'. The code works once, for 5 minutes.')
+ }
+ add(contents,'h3','Your phones')
+ if(!data.phones.length)add(contents,'p','None yet.')
+ for(const p of data.phones){
+  const row=add(contents,'div');row.className='card'
+  const info=add(row,'div');add(info,'p',p.name);add(info,'small','Last used '+new Date(p.seen*1000).toLocaleString('en-GB'))
+  const b=add(row,'button','Remove');b.setAttribute('aria-label','Remove '+p.name);b.onclick=()=>send('phoneRemove',p.id)
+ }
+}
+$('#phoneBtn').onclick=()=>{
+ mode='phone'
+ $('#panelTitle').textContent='PHONE'
+ $('#panelNote').textContent='Talk to this same JARVIS from your own phone, only inside your home network and encrypted. Clicking, typing, files, programs and your screen only work at the PC.'
+ contents.replaceChildren();panel.showModal();send('phoneGet')
+}
+$('#logsBtn').onclick=()=>openPanel('logs')
+$('#closePanel').onclick=()=>panel.close()
+$('#testVoice').onclick=()=>send('testVoice')
+$('#gaming').onclick=e=>send('question',e.currentTarget.classList.contains('on')?'turn off gaming mode':'gaming mode')
+window.addEventListener('message',event=>{
+ if(event.source!==window||event.origin!==location.origin||typeof event.data!=='string')return
+ try{
+  const reply=JSON.parse(event.data).jarvisLinkReply
+  if(!reply)return
+  if(reply.state==='ready'){
+   log('Firefox results helper connected')
+   if(reply.site){
+    $('#siteHelp').textContent='Firefox helper ready'
+    $('#siteHelp').classList.add('on')
+    log('Tab control ready. Click Jarvis Tab Control on the website to connect.')
+   }
+  }
+  send('resultReply',reply)
+ }catch{}
+})
+ws.addEventListener('open',()=>window.postMessage('jarvisLinkHello',location.origin))
+
+$('#taskStop').onclick=()=>send('taskStop')
+$('#fish').onclick=e=>{
+ const b=e.currentTarget
+ if(b.classList.contains('on')){send('fishSet',false);return}
+ if(b.dataset.ready!=='true'){
+  alert('Run Ryan-Setup.cmd in the setup folder first. It needs no account. Restart JARVIS afterwards.')
+  return
+ }
+ if(confirm('Send spoken reply text to '+(b.dataset.company||'Fish Audio')+' to turn it into speech? Private answers follow your choice in the setup.'))send('fishSet',true)
+}
+
+$('#siteHelp').onclick=()=>{
+ mode='help'
+ $('#panelTitle').textContent='FIREFOX TAB CONTROL'
+ $('#panelNote').textContent='Use the same Firefox window for JARVIS and your website.'
+ contents.replaceChildren()
+ for(const [title,body] of [
+  ['1. Load the helper','In Firefox, open about:debugging#/runtime/this-firefox. Remove the old Jarvis Google Results helper. Choose Load Temporary Add-on and select jarvis/firefox-helper/manifest.json in the installed folder. Repeat after a Firefox restart.'],
+  ['2. Connect the website','Refresh this HUD. On the HTTPS site, open Firefox Extensions and click Jarvis Tab Control. Allow that site if prompted. ON means connected. Click again to disconnect. Right-click the button to allow all sites, so pages connect by themselves.'],
+  ['3. Speak or type','Try List the menu, Click Shop, Open the clothing category, List products, Click the second product, Find the cheapest product, Scroll down or Go back.'],
+  ['4. Search safely','On Google, say Search for red shoes, Click Wikipedia, or Type red shoes and then Search. Your open Google tab is reused and does not need connecting. On other sites, say Click the search bar and type Nike. Review the text and submit it yourself. Use Logs to diagnose missing or duplicate controls.']
+ ]){
+  add(contents,'h3',title);add(contents,'p',body)
+ }
+ panel.showModal()
+ contents.scrollTop=0
+}
+
+let saveTurns=true,journalRows=[],journalTab='events'
+function logControls(){
+ const area=add(contents,'div')
+ area.className='logcontrols'
+ for(const [type,title] of [['events','Activity'],['turns','Conversations']]){
+  const button=add(area,'button',title)
+  button.classList.toggle('on',type===journalTab)
+  button.onclick=()=>{
+   journalTab=type
+   if(type==='turns')send('journalGet')
+   else send('events')
+  }
+ }
+ const toggle=add(area,'button',saveTurns?'Recording text · On':'Recording text · Off')
+ toggle.id='saveTurns'
+ toggle.onclick=()=>{journalTab='turns';send('journalSet',!saveTurns)}
+}
+function renderTurns(rows){
+ journalRows=rows
+ contents.replaceChildren()
+ logControls()
+ $('#panelNote').textContent='Last 100 commands and replies, encrypted for this Windows user. No microphone audio. Turning off stops new entries.'
+ const tools=add(contents,'div')
+ tools.className='logcontrols'
+ const filter=add(tools,'input')
+ filter.type='search'
+ filter.placeholder='Search words, tools or failures'
+ filter.setAttribute('aria-label','Search conversations')
+ const clear=add(tools,'button','Clear conversations')
+ clear.onclick=()=>{if(confirm('Delete all saved conversation entries? Activity metadata and the current chat will remain.'))send('journalClear',true)}
+ const list=add(contents,'div')
+ function refresh(){
+  list.replaceChildren()
+  const q=filter.value.trim().toLowerCase()
+  for(const item of journalRows){
+   if(![item.command,item.reply,item.source,item.status,...item.trace].join(' ').toLowerCase().includes(q))continue
+   const wrap=add(list,'details')
+   wrap.className='turnRecord'
+   const summary=add(wrap,'summary')
+   add(summary,'small',item.stamp.slice(5,19).replace('T',' ')+' · '+item.source+' · '+item.status+' · '+item.ms+' ms')
+   add(summary,'div',item.command)
+   add(wrap,'p',item.reply||'No reply recorded.')
+   for(const line of item.trace)add(wrap,'code',line)
+  }
+  if(!list.children.length)add(list,'p',q?'No matches.':'No conversations recorded yet.')
+ }
+ filter.oninput=refresh
+ refresh()
+ contents.scrollTop=0
+}

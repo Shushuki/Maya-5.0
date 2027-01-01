@@ -1,0 +1,64 @@
+{
+  "manifest_version": 2,
+  "name": "Maya Tab Control",
+  "description": "Lets Maya, your own assistant on this PC, search, open links and scroll in Firefox when you ask.",
+  "version": "2.13.0",
+  "permissions": [
+    "https://www.google.com/*",
+    "https://www.google.no/*",
+    "https://google.com/*",
+    "https://google.no/*",
+    "activeTab",
+    "menus"
+  ],
+  "background": {
+    "scripts": [
+      "site-background.js",
+      "google-background.js",
+      "dm-background.js",
+      "background.js"
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://127.0.0.1/*"
+      ],
+      "js": [
+        "hud.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.google.com/search*",
+        "https://www.google.no/search*",
+        "https://google.com/search*",
+        "https://google.no/search*"
+      ],
+      "js": [
+        "results.js"
+      ],
+      "run_at": "document_end"
+    }
+  ],
+  "browser_action": {
+    "default_title": "Maya Tab Control \u2014 connect or disconnect this tab"
+  },
+  "optional_permissions": [
+    "https://*/*"
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "{777d2c1c-b248-415c-8ac4-c09e62ae90e2}",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "websiteContent",
+          "browsingActivity",
+          "searchTerms"
+        ]
+      }
+    }
+  }
+}

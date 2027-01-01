@@ -1,0 +1,161 @@
+{
+  "name": "Morning message",
+  "nodes": [
+    {
+      "id": "7c1d2a50-3b1e-4f0a-9a11-000000000001",
+      "position": [
+        0,
+        0
+      ],
+      "name": "Every morning at 8",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 8,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "7c1d2a50-3b1e-4f0a-9a11-000000000002",
+      "position": [
+        220,
+        0
+      ],
+      "name": "Weather",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "parameters": {
+        "url": "https://api.open-meteo.com/v1/forecast?latitude=60.88&longitude=10.94&timezone=Europe%2FOslo&forecast_days=1&wind_speed_unit=ms&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max,sunrise,sunset",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "7c1d2a50-3b1e-4f0a-9a11-000000000003",
+      "position": [
+        440,
+        0
+      ],
+      "name": "Calendar",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "parameters": {
+        "url": "https://calendar.google.com/PASTE-THE-SECRET-ADDRESS-HERE",
+        "options": {
+          "timeout": 30000,
+          "response": {
+            "response": {
+              "responseFormat": "text",
+              "outputPropertyName": "data"
+            }
+          }
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "7c1d2a50-3b1e-4f0a-9a11-000000000004",
+      "position": [
+        660,
+        0
+      ],
+      "name": "Write the message",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Writes the morning message from the weather and the calendar. Runs once for all items.\nconst ZONE = 'Europe/Oslo';\nconst SKY = {0:'clear sky',1:'mostly clear',2:'partly cloudy',3:'cloudy',45:'fog',48:'fog with rime',51:'light drizzle',53:'drizzle',55:'heavy drizzle',\n  56:'freezing drizzle',57:'freezing drizzle',61:'light rain',63:'rain',65:'heavy rain',66:'freezing rain',67:'heavy freezing rain',71:'light snow',73:'snow',\n  75:'heavy snow',77:'snow grains',80:'light rain showers',81:'rain showers',82:'heavy rain showers',85:'light snow showers',86:'heavy snow showers',\n  95:'thunderstorms',96:'thunderstorms with hail',99:'thunderstorms with hail'};\nconst DAYS = ['SU','MO','TU','WE','TH','FR','SA'];\nconst DAY = 86400000;\n\n// ---- calendar: reads the iCal text of Google Calendar, including repeating events ----\nconst num = (y,m,d) => Math.round(Date.UTC(y,m-1,d)/DAY);              // a date as a day number\nconst ymd = n => { const d = new Date(n*DAY); return {y:d.getUTCFullYear(),m:d.getUTCMonth()+1,d:d.getUTCDate(),w:d.getUTCDay()}; };\nconst plain = s => s.replace(/\\\\n/gi,' ').replace(/\\\\([,;\\\\])/g,'$1').trim();\n\nfunction when(p) {\n  const v = p.value.match(/^(\\d{4})(\\d\\d)(\\d\\d)(?:T(\\d\\d)(\\d\\d)(\\d\\d)(Z)?)?$/);\n  if (!v) return null;\n  const day = num(+v[1],+v[2],+v[3]);\n  if (v[4]===undefined) return {day,all:true,zone:ZONE,h:0,i:0,s:0};\n  let zone = v[7] ? 'utc' : (p.params.TZID || ZONE);\n  if (!DateTime.now().setZone(zone).isValid) zone = ZONE;\n  return {day,all:false,zone,h:+v[4],i:+v[5],s:+v[6]};\n}\n// The moment of the event's wall clock time on a day, right across summer and winter time\nconst moment = (t,day) => { const x = ymd(day); return DateTime.fromObject({year:x.y,month:x.m,day:x.d,hour:t.h,minute:t.i,second:t.s},{zone:t.zone}).toMillis(); };\n\nfunction events(text) {\n  const out = []; let e = null, inside = 0;\n  for (const line of text.replace(/\\r?\\n[ \\t]/g,'').split(/\\r?\\n/)) {\n    if (line==='BEGIN:VEVENT') { e = {ex:[]}; inside = 0; continue; }\n    if (!e) continue;\n    if (line==='END:VEVENT') { out.push(e); e = null; continue; }\n    if (line.startsWith('BEGIN:')) { inside++; continue; }\n    if (line.startsWith('END:')) { inside--; continue; }\n    if (inside) continue;\n    const m = line.match(/^([A-Z-]+)((?:;[^=;:]+=(?:\"[^\"]*\"|[^;:]*))*):(.*)$/);\n    if (!m) continue;\n    const params = {};\n    for (const x of m[2].matchAll(/;([^=;:]+)=(\"[^\"]*\"|[^;:]*)/g)) params[x[1]] = x[2].replace(/\"/g,'');\n    if (m[1]==='EXDATE') for (const value of m[3].split(',')) e.ex.push({params,value});\n    else e[m[1]] = {params,value:m[3]};\n  }\n  return out;\n}\n\n// All days of the month of this day that the rule allows, in order\nfunction monthDays(r,first,y,m) {\n  const start = num(y,m,1), length = num(m===12?y+1:y,m===12?1:m+1,1)-start, days = [];\n  for (let i=0;i<length;i++) {\n    const w = DAYS[ymd(start+i).w];\n    if (r.BYMONTHDAY && !r.BYMONTHDAY.some(x => +x>0 ? +x===i+1 : length+ +x===i)) continue;\n    if (r.BYDAY && !r.BYDAY.some(x => {\n      const p = x.match(/^([+-]?\\d+)?([A-Z]{2})$/);\n      if (!p || p[2]!==w) return false;\n      return !p[1] || (+p[1]>0 ? Math.floor(i/7)+1===+p[1] : Math.floor((length-1-i)/7)+1===-p[1]);\n    })) continue;\n    if (!r.BYMONTHDAY && !r.BYDAY && i+1!==first.d) continue;\n    days.push(start+i);\n  }\n  return r.BYSETPOS ? r.BYSETPOS.map(x => days[+x>0 ? x-1 : days.length+ +x]).filter(x => x!==undefined) : days;\n}\n\nfunction fits(r,first,start,day) {\n  const step = +(r.INTERVAL||1), x = ymd(day);\n  if (r.BYMONTH && !r.BYMONTH.includes(String(x.m))) return false;\n  if (r.FREQ==='DAILY') return (day-start)%step===0 && (!r.BYDAY || r.BYDAY.includes(DAYS[x.w])) && (!r.BYMONTHDAY || r.BYMONTHDAY.includes(String(x.d)));\n  if (r.FREQ==='WEEKLY') {\n    const from = DAYS.indexOf(r.WKST||'MO'), week = n => Math.floor((n-((ymd(n).w-from+7)%7))/7);\n    return (week(day)-week(start))%step===0 && (r.BYDAY || [DAYS[first.w]]).includes(DAYS[x.w]);\n  }\n  if (r.FREQ==='MONTHLY') return ((x.y-first.y)*12+x.m-first.m)%step===0 && monthDays(r,first,x.y,x.m).includes(day);\n  if (r.FREQ==='YEARLY') return (x.y-first.y)%step===0 && (r.BYMONTH || x.m===first.m) && monthDays(r,first,x.y,x.m).includes(day);\n  return false;\n}\n\nfunction today(text,now) {\n  const n = now.setZone(ZONE), day = num(n.year,n.month,n.day);\n  const from = moment({zone:ZONE,h:0,i:0,s:0},day), to = moment({zone:ZONE,h:0,i:0,s:0},day+1);\n  const all = events(text), moved = new Set(), found = [];\n  for (const e of all) if (e['RECURRENCE-ID'] && e.UID) { const t = when(e['RECURRENCE-ID']); if (t) moved.add(e.UID.value+'|'+moment(t,t.day)); }\n  for (const e of all) {\n    const t = e.DTSTART && when(e.DTSTART);\n    if (!t || (e.STATUS && e.STATUS.value==='CANCELLED')) continue;\n    const z = e.DTEND && when(e.DTEND);\n    const days = z ? z.day-t.day : 1;                                                        // length of an all-day event\n    const length = t.all || !z ? 0 : moment(z,z.day)-moment(t,t.day);\n    const add = d => {\n      const a = moment(t,d);\n      if (t.all ? d<=day && d+Math.max(days,1)>day : a<to && (a+length>from || a===from))\n        found.push({all:t.all,start:a,end:a+length,name:plain(e.SUMMARY ? e.SUMMARY.value : '') || 'Busy',place:e.LOCATION ? plain(e.LOCATION.value) : ''});\n    };\n    if (!e.RRULE || e['RECURRENCE-ID']) { add(t.day); continue; }\n    const r = {};\n    for (const part of e.RRULE.value.split(';')) { const [k,v] = part.split('='); r[k] = k.startsWith('BY') ? v.split(',') : v; }\n    const first = ymd(t.day), off = new Set(e.ex.map(when).filter(Boolean).map(x => moment(x,x.day)));\n    const until = r.UNTIL ? when({params:{},value:r.UNTIL}) : null;\n    const last = !until ? Infinity : until.all ? until.day : moment(until,until.day);\n    const reach = t.all ? days : Math.ceil(length/DAY)+1;                                     // how far back an event can still be going on\n    let count = 0;\n    for (let d=t.day; d<=day+1; d++) {\n      if (!r.COUNT && d<day-reach) { if (d!==t.day) { d = Math.max(d,day-reach-1); continue; } }   // nothing to count, so go straight to this week\n      if (d!==t.day && !fits(r,first,t.day,d)) continue;\n      if (r.COUNT && ++count>+r.COUNT) break;\n      const a = moment(t,d);\n      if (until && (until.all ? d : a)>last) break;\n      if (off.has(a) || moved.has((e.UID ? e.UID.value : '')+'|'+a)) continue;\n      add(d);\n    }\n  }\n  return found.sort((a,b) => (b.all-a.all) || a.start-b.start).map(x => ({...x,early:x.start<from,late:x.end>=to}));\n}\n\n// ---- the message ----\nconst safe = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');\nconst clock = ms => DateTime.fromMillis(ms,{zone:ZONE}).toFormat('HH:mm');\n\nfunction write(weather,calendar,now) {\n  const n = now.setZone(ZONE), lines = [`<b>Good morning, Sir.</b>`,n.setLocale('en').toFormat('cccc d LLLL'),''];\n  lines.push('<b>Weather in Brumunddal</b>');\n  const d = weather && weather.daily;\n  if (d && d.temperature_2m_max && d.temperature_2m_max[0]!==null) {\n    const sky = SKY[d.weather_code[0]] || 'mixed weather', wet = d.precipitation_sum[0], wind = Math.round(d.wind_speed_10m_max[0]);\n    const low = Math.round(d.temperature_2m_min[0]), high = Math.round(d.temperature_2m_max[0]);\n    lines.push(sky[0].toUpperCase()+sky.slice(1)+', '+(low===high ? `${high}°C` : `${low} to ${high}°C`));\n    lines.push(`${wet>=0.1 ? wet.toFixed(1)+' mm of rain or snow' : 'Dry'}, wind up to ${wind} m/s`);\n    lines.push(`Sun ${d.sunrise[0].slice(11,16)} to ${d.sunset[0].slice(11,16)}`);\n    if (low<=0 && wet>=0.1) lines.push('It can be slippery outside.');\n  } else lines.push('I could not get the weather this time.');\n  lines.push('','<b>Your day</b>');\n  const text = calendar && typeof calendar.data==='string' ? calendar.data : '';\n  if (!text.includes('BEGIN:VCALENDAR')) lines.push('I could not read your calendar this time.');\n  else {\n    const list = today(text,now);\n    if (!list.length) lines.push('Nothing in your calendar today.');\n    for (const e of list.slice(0,20)) {\n      const time = e.all ? 'All day' : e.early && e.late ? 'All day' : e.early ? `Until ${clock(e.end)}` : e.end>e.start && !e.late ? `${clock(e.start)}–${clock(e.end)}` : clock(e.start);\n      lines.push(`${time}  ${safe(e.name.slice(0,120))}${e.place ? ' ('+safe(e.place.slice(0,80))+')' : ''}`);\n    }\n    if (list.length>20) lines.push(`And ${list.length-20} more.`);\n  }\n  return lines.join('\\n');\n}\n\nreturn [{json:{text:write($('Weather').first().json,$('Calendar').first().json,DateTime.now())}}];\n"
+      }
+    },
+    {
+      "id": "7c1d2a50-3b1e-4f0a-9a11-000000000005",
+      "position": [
+        880,
+        0
+      ],
+      "name": "Send on Telegram",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "9183651505",
+        "text": "={{ $json.text }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    }
+  ],
+  "connections": {
+    "Every morning at 8": {
+      "main": [
+        [
+          {
+            "node": "Weather",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Weather": {
+      "main": [
+        [
+          {
+            "node": "Calendar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calendar": {
+      "main": [
+        [
+          {
+            "node": "Write the message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write the message": {
+      "main": [
+        [
+          {
+            "node": "Send on Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Oslo"
+  },
+  "pinData": {}
+}

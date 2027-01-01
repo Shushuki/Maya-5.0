@@ -1,0 +1,48 @@
+RYAN THROUGH MICROSOFT'S OFFICIAL SERVICE (only if edge-tts stops working)
+
+Normally you only need Ryan-Setup.cmd, which needs no account. This is the backup plan.
+
+Ryan (English) and Finn (Norwegian) are Microsoft's voices. They run at Microsoft, not on your PC.
+You need your own key. Names at Microsoft may differ slightly, or be in Norwegian.
+Never send the key or a picture of it to anyone, also not in a chat.
+
+BEFORE YOU START
+   Microsoft asks for a phone number and a bank card to check who you are, also for free use.
+   The tier "Free F0" gives 500,000 characters of speech a month. That is roughly 8 to 10 hours.
+   With F0, speech stops when the free amount is used up. Maya then uses the local voice.
+   A new account starts with a trial of about 30 days. After that Microsoft may ask you to switch
+   to "pay as you go" to keep using it. The F0 resource itself stays free, but read what they show you.
+
+1. MAKE AN ACCOUNT
+   Open https://azure.microsoft.com/free and choose the free start.
+
+2. MAKE THE VOICE SERVICE
+   Open https://portal.azure.com/#create/Microsoft.CognitiveServicesSpeechServices
+   Resource group: Create new, name it jarvis.
+   Region: Norway East. If it is not offered, take Sweden Central.
+   Name: anything free, such as jarvis-voice-robin.
+   Pricing tier: FREE F0. Check this one twice. S0 costs money.
+   Click Review + create, then Create.
+
+3. COPY THE KEY
+   Click Go to resource, then Keys and Endpoint. Copy KEY 1, and note the Location/Region.
+
+4. CONNECT
+   Close Maya. Double-click Ryan-Official-Setup.cmd in your real jarvis folder.
+   Paste the key (it stays invisible) and press Enter. Press Enter for norwayeast,
+   or type your region, such as swedencentral.
+   You hear Ryan and Finn. Then choose if Ryan may read private answers.
+
+5. TRY IT
+   Start Maya: "Hey Maya, tell me something about Norway"
+   "Hey Maya, say that in Norwegian"
+
+LATER
+   The button at the bottom of the page switches between Ryan and the local voice.
+   Run Ryan-Official-Setup.cmd again to change the private choice, or type REMOVE there to delete the key.
+   Another voice: change RYAN_VOICE_EN in .env, for example en-GB-ThomasNeural.
+   Slower or faster: RYAN_RATE in .env, for example +0% or +10%.
+
+IF SOMETHING IS WRONG
+   HTTP 401: the key or the region is wrong. The region must be the one of your resource.
+   HTTP 429: the free amount is used up, or too much was said in one minute.

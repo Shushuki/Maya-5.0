@@ -1,0 +1,41 @@
+#maya5-public {
+  /* The containing box stays transparent outside the panel. */
+  position:fixed; left:50%; top:9vh; z-index:12; pointer-events:none;
+  transform:translateX(-50%); width:38em; max-width:94vw;
+  font:normal min(1.48148vh,2.45vw) 'Segoe UI',Arial,sans-serif;
+  color:#fcfaff; text-align:left; opacity:0; transition:opacity 1.3s ease;
+}
+#maya5-public.visible {opacity:1}
+#maya5-public[hidden] {display:none}
+#maya5-public * {box-sizing:border-box}
+#maya5-public .m5panel {
+  position:relative; display:flex; align-items:center; gap:1.3em;
+  padding:1.55em 2em; min-height:8em; overflow:hidden;
+  border-radius:1.55em; border:1px solid #bfabff65;
+  background:radial-gradient(ellipse at 10% 20%,#37295ae0,transparent 60%),linear-gradient(110deg,#19132efa,#0c091df5);
+  box-shadow:0 .45em 2.25em #05031855,inset 0 1px #fff1;
+}
+#maya5-public .m5badge {
+  flex:none; width:4.6em; height:4.6em; border-radius:50%; display:grid; place-items:center;
+  background:radial-gradient(circle at 42% 38%,#705ca5,#302258 80%);
+  border:1px solid #d5c9ff7a; box-shadow:0 0 2em #997bf538;
+}
+#maya5-public .m5badge svg {width:57%;height:57%;stroke:#f4ecff;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;fill:#decaff1f}
+#maya5-public .m5info {flex:1;min-width:0;position:relative}
+#maya5-public .m5head {display:flex;align-items:center;gap:.85em;color:#d0bcff;font-size:.96em;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+#maya5-public .m5test {background:#dfd2ff;border-radius:.4em;letter-spacing:.06em;color:#281b43;font-size:.86em;padding:.15em .5em}
+#maya5-public .m5title {display:block;font-weight:600;font-size:2em;line-height:1.2;margin-top:.12em;overflow-wrap:anywhere;white-space:normal;unicode-bidi:isolate}
+#maya5-public .m5track {margin-top:.85em;background:#ffffff26;border-radius:1em;overflow:hidden;height:.46em}
+#maya5-public .m5bar {height:100%;background:linear-gradient(90deg,#9880f6,#e8dfff);border-radius:inherit;transition:width 2s ease}
+#maya5-public .m5count {margin-left:auto;letter-spacing:0;color:#eee7ff;font-size:1.1em;font-variant-numeric:tabular-nums}
+#maya5-public .m5wave {position:absolute;right:-12%;bottom:0;width:88%;height:2.2em;animation:m5flow 18s ease-in-out infinite alternate;fill:none;stroke:#b699ff}
+@keyframes m5flow {to {transform:translateX(-9%)}}
+@media (prefers-reduced-motion:reduce) {
+  #maya5-public .m5wave {animation:none}
+  #maya5-public,#maya5-public .m5bar {transition:none}
+}
+#maya5-public .m5head {flex-wrap:wrap}
+#maya5-public .m5count {white-space:nowrap}
+#maya5-public [hidden] {display:none}
+/* a question for chat stands on the left: the card makes room */
+.asking #maya5-public {left:65%}

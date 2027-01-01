@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Maya captions</title>
+<style>
+  html,body{margin:0;height:100%;background:#101018;color:#f4f1ff;font:700 42px/1.25 Segoe UI,sans-serif}
+  main{box-sizing:border-box;min-height:100%;padding:48px 36px 280px;display:flex;flex-direction:column;justify-content:flex-end;gap:18px}
+  .ai{align-self:flex-start;font-size:22px;letter-spacing:.08em;color:#9ad7ff;border:1px solid #9ad7ff;border-radius:999px;padding:6px 14px}
+  .alert{color:#ffd27a;font-size:32px;min-height:40px}
+  .line{max-width:980px}
+</style>
+</head>
+<body>
+<main>
+  <div class="ai">AI co-host</div>
+  <div class="alert" id="alert"></div>
+  <div class="line" id="line">Maya is ready.</div>
+</main>
+<script>
+async function tick(){
+  try{
+    const r=await fetch('/now',{cache:'no-store'});
+    const d=await r.json();
+    document.getElementById('line').textContent=d.line||'';
+    document.getElementById('alert').textContent=d.alert||'';
+  }catch(e){}
+}
+tick();setInterval(tick,500);
+</script>
+</body>
+</html>

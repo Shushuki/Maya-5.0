@@ -1,0 +1,243 @@
+"""Watches the screen until something changes: a game queue that pops, a render that is done, a download that finishes.
+
+Every few seconds a small grey copy of the screen is compared with the one before it. These copies stay in memory and go nowhere.
+The watching runs in the background. A tool that keeps waiting would hold the microphone and every other sentence, also those for the
+seizure log, so the tool returns at once and the alert is spoken later. While the timer of that log runs, nothing here speaks or beeps."""
+import asyncio
+import contextlib
+import ctypes
+import re
+import sys
+import time
+from dataclasses import dataclass,field
+import numpy as np
+import activity
+import agent
+import armory
+import clock
+import eyes
+import phrases
+import presence
+import registry
+import sfx
+from registry import jarvis_tool,schema
+
+EVERY = 2.5              # seconds between two looks
+CELL = 16                # pixels of the screen, both ways, that become one grey dot
+STEP = 14                # how much a dot must change, out of 255
+AREA = 120               # dots that make a change worth telling: about 175 by 175 pixels
+RESTLESS = .35           # above this a dot moves all the time, such as in a video, and is left out
+WARM = 5                 # looks at the start, a second apart, to learn what moves all the time
+AGAIN = .7               # seconds until the second look, so that a flash is no change
+LOST = 20                # looks in a row that fail before it gives up
+USUAL,LONGEST = 1800,14400
+
+# ---- one look ----
+
+@dataclass
+class Look:
+    dots: np.ndarray                                     # the grey copy
+    own: np.ndarray                                      # True where the page of Maya is visible, which always moves
+    front: int = 0                                       # the window in front
+    used: np.ndarray = field(default=None)               # True where the user is working right now, else None
+
+def idle():
+    """Seconds since the last key or mouse movement."""
+    class Info(ctypes.Structure):
+        _fields_ = [('size',ctypes.c_uint),('at',ctypes.c_uint)]
+    info = Info(ctypes.sizeof(Info))
+    if not ctypes.windll.user32.GetLastInputInfo(ctypes.byref(info)):
+        return 99.
+    return ((ctypes.windll.kernel32.GetTickCount()-info.at)&0xFFFFFFFF)/1000
+
+def area(shape,rect,left,top):
+    x,y,w,h = rect[0]-left,rect[1]-top,rect[2],rect[3]
+    rows = slice(max(0,y//CELL),max(0,-(-(y+h)//CELL)))
+    return rows,slice(max(0,x//CELL),max(0,-(-(x+w)//CELL)))
+
+def take():
+    """One look at all screens. Raises OSError when Windows shows none, such as on the lock screen."""
+    from PIL import ImageGrab
+    eyes.aware()
+    with ImageGrab.grab(all_screens=True) as image:
+        dots = np.asarray(image.convert('L').reduce(CELL),np.int16)
+    user = ctypes.windll.user32
+    left,top = user.GetSystemMetrics(76),user.GetSystemMetrics(77)
+    user.GetForegroundWindow.restype = ctypes.c_void_p
+    front = int(user.GetForegroundWindow() or 0)
+    own,used = np.zeros(dots.shape,bool),np.zeros(dots.shape,bool)
+    for w in reversed(eyes.windows()):                   # from the back to the front, so what pops up over a window is not part of it
+        spot = area(dots.shape,w.rect,left,top)
+        own[spot],used[spot] = w.own,w.hwnd==front
+    return Look(dots,own,front,used if idle()<EVERY+.5 else None)
+
+class Eye:
+    """Decides what is a change. No screen and no clock in here, so it can be tested."""
+    def __init__(self):
+        self.last = self.moving = None
+    def see(self,look):
+        """The dots that changed since the last look and usually stay still, as True and False. None when there is nothing to compare."""
+        old,self.last = self.last,look
+        if old is None or old.dots.shape!=look.dots.shape:       # the first look, or another screen was switched on
+            self.moving = np.zeros(look.dots.shape,np.float32)
+            return None
+        changed = (np.abs(look.dots-old.dots)>STEP)&~look.own        # something that comes over her page does count
+        if look.used is not None:
+            if look.front!=old.front:                    # the user went to another window
+                return np.zeros(changed.shape,bool)
+            changed &= ~look.used
+        fresh = changed&~self.around(self.moving>RESTLESS)
+        self.moving = np.where(changed,self.moving+.3*(1-self.moving),self.moving*.95)
+        return fresh
+    @staticmethod
+    def around(spots):
+        """The same spots and a little around them, because the next picture of a video moves somewhere else."""
+        if not spots.any():
+            return spots
+        from PIL import Image,ImageFilter
+        return np.asarray(Image.fromarray(spots.astype(np.uint8)*255).filter(ImageFilter.MaxFilter(7)))>0
+
+# ---- watching ----
+
+_task = None
+_until = 0
+
+def on():
+    return _task is not None and not _task.done()
+
+def session():
+    for name in ('__main__','main'):
+        if found := getattr(sys.modules.get(name),'present',None):
+            return found
+
+async def watch(until):
+    """The sentence for the user when it is over, or '' when nothing has to be said."""
+    eye,count,lost = Eye(),0,0
+    while 'watch_screen_for_change' not in registry.disabled:
+        if time.monotonic()>=until:
+            return 'Nothing changed on your screen in that time, so I stopped watching.'
+        await asyncio.sleep(EVERY if count>=WARM else 1)
+        if presence.timing():
+            eye,count = Eye(),0                          # afterwards it starts from the beginning
+            continue
+        try:
+            before = eye.last
+            look = await asyncio.to_thread(take)
+            fresh = await asyncio.to_thread(eye.see,look)
+            count,lost = count+1 if fresh is not None else 1,0
+            if fresh is None or count<=WARM or fresh.sum()<AREA:
+                continue
+            await asyncio.sleep(AGAIN)
+            now = await asyncio.to_thread(take)
+            if now.dots.shape==before.dots.shape and ((np.abs(now.dots-before.dots)>STEP)&fresh).sum()>=AREA/2:
+                return 'Something changed on your screen.'
+            eye.last = before                            # it was a flash, so its end is no change either
+        except (OSError,ValueError) as exc:
+            lost += 1
+            if lost>=LOST:
+                activity.event('screen watcher','lost / '+type(exc).__name__)
+                return 'I cannot see your screen any more, so I stopped watching it.'
+    return ''
+
+async def alert(text,sound):
+    here = session()
+    until = time.monotonic()+30
+    while here and here.recording and time.monotonic()<until:           # never over the words of the user
+        await asyncio.sleep(.2)
+    if presence.timing() or here and here.recording:
+        if here:
+            await here.emit('log','Screen watcher · '+text)
+        return
+    sfx.play(sound)
+    while here and not here.free() and time.monotonic()<until:
+        await asyncio.sleep(.2)
+    if here and not presence.timing() and not here.recording:
+        await here.announce(text,private=False)
+    elif here:
+        await here.emit('log','Screen watcher · '+text)
+
+async def run(until):
+    global _task
+    try:
+        said = await watch(until)
+        if said:
+            activity.event('screen watcher','change' if said.startswith('Something') else 'over')
+            await alert(said,'done' if said.startswith('Something') else 'ack')
+    except asyncio.CancelledError:
+        raise
+    except Exception as exc:
+        activity.event('screen watcher','failed / '+type(exc).__name__)
+        with contextlib.suppress(Exception):
+            await alert('The screen watcher had a problem and stopped.','error')
+    finally:
+        if _task is asyncio.current_task():
+            _task = None
+
+async def stop():
+    """True when it was on."""
+    global _task
+    old,_task = _task,None
+    if not old or old.done():
+        return False
+    old.cancel()
+    await asyncio.wait({old},timeout=5)
+    return True
+
+@jarvis_tool('watch_screen_for_change','Watch the screen in the background until something clearly changes, such as a game queue that pops, a render that completes or a download that finishes, and then tell the user with a sound. '
+             'Returns at once. timeout_seconds: how long at most, half an hour when the user does not say it.',
+             schema(timeout_seconds=dict(type='integer',minimum=10,maximum=LONGEST)),'low')
+async def watch_screen_for_change(timeout_seconds=USUAL):
+    global _task,_until
+    if presence.timing():
+        return 'Not now, because the timer is running.'
+    try:
+        first = await asyncio.to_thread(take)
+    except OSError:
+        return 'Windows does not let me see the screen right now.'
+    if first.dots.max()<14:
+        return 'Your screen looks completely black to me. A game in full screen can hide itself. Set it to borderless window, and ask me again.'
+    again = await stop()
+    _until = time.monotonic()+timeout_seconds
+    _task = asyncio.create_task(run(_until))
+    activity.event('screen watcher','on')
+    return f"{'I start again and' if again else 'I'} watch your screen for up to {clock.length(timeout_seconds)}. Give me about five seconds to get used to it. I will tell you when something changes."
+
+@jarvis_tool('stop_watching_screen','Stop watching the screen for a change.',schema(),'low')
+async def stop_watching_screen():
+    return 'I stopped watching your screen.' if await stop() else 'I was not watching your screen.'
+
+# ---- sentences ----
+
+SCREEN = r'(?:my |the )?(?:screens?|monitors?|display|desktop screen)'
+CHANGE = r'(?:(?:a|any|some|the next) )?(?:changes?|movement|something (?:to change|new)|anything (?:to change|new)|something changes|anything changes|it changes)'
+LONG = r"(?:,? (?:for|during|up to|for up to|the next|for the next) (?P<{}>(?:\w+ ){{1,6}}?(?:seconds?|minutes?|hours?|half)))?"
+START = re.compile(rf"(?:start |begin |keep )?(?:watch|watching|monitor|monitoring|keep an eye on|keep watch(?:ing)? (?:over|on)) {SCREEN}{LONG.format('a')}(?:,? (?:for|until) {CHANGE}| and (?:tell|alert|warn|notify) me (?:when|if) {CHANGE}(?: happens)?)?{LONG.format('b')}|"
+                   rf"(?:tell|alert|warn|notify|ping) me (?:when|if|as soon as) (?:(?:something|anything) (?:changes|happens|moves|pops up|appears) on {SCREEN}|{SCREEN} changes){LONG.format('c')}|"
+                   rf"let me know (?:when|if|as soon as) (?:(?:something|anything) (?:changes|happens|moves|pops up|appears) on {SCREEN}|{SCREEN} changes){LONG.format('d')}|"
+                   rf"(?:start|turn on|switch on|activate|enable) (?:the |my )?screen (?:watcher|watch|monitoring){LONG.format('e')}",re.I)
+STOP = re.compile(rf"(?:stop|quit|end|cancel) (?:watching|monitoring|keeping an eye on) {SCREEN}(?: for changes?)?|(?:stop|turn off|switch off|deactivate|disable|cancel|end) (?:the |my )?screen (?:watcher|watch|watching|monitoring)",re.I)
+
+def parse(text):
+    """(tool, arguments), else None."""
+    s = phrases.tidy(text)
+    if STOP.fullmatch(s):
+        return 'stop_watching_screen',{}
+    m = START.fullmatch(s)
+    if not m:
+        return None
+    said = next((v for v in m.groupdict().values() if v),None)
+    seconds = clock.duration(said) if said else 0
+    if said and not seconds:
+        return None
+    return 'live_screen_commentary',dict(timeout_seconds=max(10,min(LONGEST,seconds))) if seconds else {}
+
+_direct = agent.direct
+def direct(text):
+    return (parse(text) if len(text)<200 and not registry.away() else None) or _direct(text)
+agent.direct = direct
+
+MINE = ('live_screen_commentary','stop_watching_screen')
+registry.PC_ONLY.update(MINE)
+if 'screen_watcher' not in armory.BY:
+    armory.CARDS += (armory.Card('screen_watcher','Screen Watcher','Tells you when something changes on your screen.',MINE,None,'','game queue render download finished alert monitor'),)
+    armory.BY['screen_watcher'] = armory.CARDS[-1]

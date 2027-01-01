@@ -1,0 +1,3007 @@
+{
+  "kind": "trivia",
+  "title": "Maya chat trivia",
+  "note": "Each question has four answers, one right answer, one explanation sentence, a difficulty, a subject, and the web address of a source that was opened while this list was made.",
+  "questions": [
+    {
+      "id": "t001",
+      "question": "How many legs does a spider have?",
+      "answers": [
+        "Six",
+        "Eight",
+        "Ten",
+        "Four"
+      ],
+      "correct": "Eight",
+      "explanation": "A spider has eight legs.",
+      "difficulty": "easy",
+      "subject": "nature",
+      "source": "https://en.wikipedia.org/wiki/Spider"
+    },
+    {
+      "id": "t002",
+      "question": "How many hearts does an octopus have?",
+      "answers": [
+        "One",
+        "Two",
+        "Three",
+        "Four"
+      ],
+      "correct": "Three",
+      "explanation": "An octopus has three hearts.",
+      "difficulty": "easy",
+      "subject": "nature",
+      "source": "https://en.wikipedia.org/wiki/Octopus"
+    },
+    {
+      "id": "t003",
+      "question": "Which animal is the largest known to have ever existed?",
+      "answers": [
+        "African elephant",
+        "Blue whale",
+        "Giraffe",
+        "Whale shark"
+      ],
+      "correct": "Blue whale",
+      "explanation": "The blue whale is the largest animal known to have ever existed.",
+      "difficulty": "easy",
+      "subject": "nature",
+      "source": "https://en.wikipedia.org/wiki/Blue_whale"
+    },
+    {
+      "id": "t004",
+      "question": "Which animal is the fastest land animal?",
+      "answers": [
+        "Lion",
+        "Horse",
+        "Cheetah",
+        "Greyhound"
+      ],
+      "correct": "Cheetah",
+      "explanation": "The cheetah is the fastest land animal.",
+      "difficulty": "easy",
+      "subject": "nature",
+      "source": "https://en.wikipedia.org/wiki/Cheetah"
+    },
+    {
+      "id": "t005",
+      "question": "Bamboo belongs to which plant family?",
+      "answers": [
+        "The grass family",
+        "The pine family",
+        "The rose family",
+        "The cactus family"
+      ],
+      "correct": "The grass family",
+      "explanation": "Bamboos are members of the grass family.",
+      "difficulty": "medium",
+      "subject": "nature",
+      "source": "https://en.wikipedia.org/wiki/Bamboo"
+    },
+    {
+      "id": "t006",
+      "question": "What sweet food are honey bees known for making?",
+      "answers": [
+        "Maple syrup",
+        "Honey",
+        "Nectar jam",
+        "Cane sugar"
+      ],
+      "correct": "Honey",
+      "explanation": "Honey bees make honey as stored food for the colony.",
+      "difficulty": "easy",
+      "subject": "nature",
+      "source": "https://en.wikipedia.org/wiki/Honey_bee"
+    },
+    {
+      "id": "t007",
+      "question": "What gas do plants release as a byproduct of oxygenic photosynthesis?",
+      "answers": [
+        "Nitrogen",
+        "Oxygen",
+        "Helium",
+        "Hydrogen"
+      ],
+      "correct": "Oxygen",
+      "explanation": "Oxygenic photosynthesis releases oxygen as a byproduct.",
+      "difficulty": "medium",
+      "subject": "nature",
+      "source": "https://en.wikipedia.org/wiki/Photosynthesis"
+    },
+    {
+      "id": "t008",
+      "question": "Penguins are birds that cannot do which of these?",
+      "answers": [
+        "Swim",
+        "Dive",
+        "Fly",
+        "Walk"
+      ],
+      "correct": "Fly",
+      "explanation": "Penguins are flightless sea birds.",
+      "difficulty": "easy",
+      "subject": "nature",
+      "source": "https://en.wikipedia.org/wiki/Penguin"
+    },
+    {
+      "id": "t009",
+      "question": "What are shark skeletons mostly made of?",
+      "answers": [
+        "Solid bone",
+        "Cartilage",
+        "Shell",
+        "Wood"
+      ],
+      "correct": "Cartilage",
+      "explanation": "Sharks have skeletons made of cartilage.",
+      "difficulty": "medium",
+      "subject": "nature",
+      "source": "https://en.wikipedia.org/wiki/Shark"
+    },
+    {
+      "id": "t010",
+      "question": "A dolphin is which kind of animal?",
+      "answers": [
+        "A fish",
+        "A mammal",
+        "A reptile",
+        "An amphibian"
+      ],
+      "correct": "A mammal",
+      "explanation": "A dolphin is an aquatic mammal.",
+      "difficulty": "easy",
+      "subject": "nature",
+      "source": "https://en.wikipedia.org/wiki/Dolphin"
+    },
+    {
+      "id": "t011",
+      "question": "Bats are the only mammals capable of what?",
+      "answers": [
+        "True and sustained flight",
+        "Living without water",
+        "Changing colour",
+        "Breathing underwater"
+      ],
+      "correct": "True and sustained flight",
+      "explanation": "Bats are the only mammals capable of true and sustained flight.",
+      "difficulty": "easy",
+      "subject": "nature",
+      "source": "https://en.wikipedia.org/wiki/Bat"
+    },
+    {
+      "id": "t012",
+      "question": "What do almost all cacti store in thickened, fleshy organs?",
+      "answers": [
+        "Sand",
+        "Water",
+        "Salt",
+        "Air only"
+      ],
+      "correct": "Water",
+      "explanation": "Almost all cacti are succulents adapted to store water.",
+      "difficulty": "easy",
+      "subject": "nature",
+      "source": "https://en.wikipedia.org/wiki/Cactus"
+    },
+    {
+      "id": "t013",
+      "question": "The Venus flytrap is which kind of plant?",
+      "answers": [
+        "A carnivorous plant",
+        "A desert cactus",
+        "A water lily",
+        "A pine tree"
+      ],
+      "correct": "A carnivorous plant",
+      "explanation": "The Venus flytrap is a carnivorous plant.",
+      "difficulty": "easy",
+      "subject": "nature",
+      "source": "https://en.wikipedia.org/wiki/Venus_flytrap"
+    },
+    {
+      "id": "t014",
+      "question": "What leaves make up most of a koala's diet?",
+      "answers": [
+        "Bamboo leaves",
+        "Eucalyptus leaves",
+        "Oak leaves",
+        "Maple leaves"
+      ],
+      "correct": "Eucalyptus leaves",
+      "explanation": "Koalas eat mainly eucalyptus leaves.",
+      "difficulty": "easy",
+      "subject": "nature",
+      "source": "https://en.wikipedia.org/wiki/Koala"
+    },
+    {
+      "id": "t015",
+      "question": "What plant do giant pandas mainly eat?",
+      "answers": [
+        "Eucalyptus",
+        "Bamboo",
+        "Cactus",
+        "Seaweed"
+      ],
+      "correct": "Bamboo",
+      "explanation": "Giant pandas eat bamboo.",
+      "difficulty": "easy",
+      "subject": "nature",
+      "source": "https://en.wikipedia.org/wiki/Giant_panda"
+    },
+    {
+      "id": "t016",
+      "question": "Most owl species hunt mainly at what time?",
+      "answers": [
+        "Noon",
+        "Night",
+        "Dawn only",
+        "Only in winter"
+      ],
+      "correct": "Night",
+      "explanation": "Most owl species are nocturnal.",
+      "difficulty": "easy",
+      "subject": "nature",
+      "source": "https://en.wikipedia.org/wiki/Owl"
+    },
+    {
+      "id": "t017",
+      "question": "A frog is which kind of animal?",
+      "answers": [
+        "A reptile",
+        "An amphibian",
+        "A mammal",
+        "A fish"
+      ],
+      "correct": "An amphibian",
+      "explanation": "A frog is a tailless amphibian.",
+      "difficulty": "easy",
+      "subject": "nature",
+      "source": "https://en.wikipedia.org/wiki/Frog"
+    },
+    {
+      "id": "t018",
+      "question": "What are the individual animals that make up a coral colony called?",
+      "answers": [
+        "Polyps",
+        "Larvae only",
+        "Spores",
+        "Needles"
+      ],
+      "correct": "Polyps",
+      "explanation": "Corals form colonies of many individual polyps.",
+      "difficulty": "medium",
+      "subject": "nature",
+      "source": "https://en.wikipedia.org/wiki/Coral"
+    },
+    {
+      "id": "t019",
+      "question": "Giraffes are the tallest living animals of which kind?",
+      "answers": [
+        "Sea animals",
+        "Terrestrial animals",
+        "Birds",
+        "Insects"
+      ],
+      "correct": "Terrestrial animals",
+      "explanation": "Giraffes are the tallest living terrestrial animals.",
+      "difficulty": "easy",
+      "subject": "nature",
+      "source": "https://en.wikipedia.org/wiki/Giraffe"
+    },
+    {
+      "id": "t020",
+      "question": "The common ostrich is the largest living species of what?",
+      "answers": [
+        "Mammal",
+        "Bird",
+        "Reptile",
+        "Fish"
+      ],
+      "correct": "Bird",
+      "explanation": "The common ostrich is the largest living species of bird.",
+      "difficulty": "easy",
+      "subject": "nature",
+      "source": "https://en.wikipedia.org/wiki/Common_ostrich"
+    },
+    {
+      "id": "t021",
+      "question": "Hummingbirds are known as the smallest mature animals of which group?",
+      "answers": [
+        "Mammals",
+        "Birds",
+        "Lizards",
+        "Frogs"
+      ],
+      "correct": "Birds",
+      "explanation": "Hummingbirds are the smallest mature birds.",
+      "difficulty": "medium",
+      "subject": "nature",
+      "source": "https://en.wikipedia.org/wiki/Hummingbird"
+    },
+    {
+      "id": "t022",
+      "question": "The polar bear is native to which region?",
+      "answers": [
+        "The Arctic",
+        "The Sahara",
+        "The Amazon",
+        "Australia"
+      ],
+      "correct": "The Arctic",
+      "explanation": "The polar bear is native to the Arctic and nearby areas.",
+      "difficulty": "easy",
+      "subject": "nature",
+      "source": "https://en.wikipedia.org/wiki/Polar_bear"
+    },
+    {
+      "id": "t023",
+      "question": "Where do female kangaroos carry their young?",
+      "answers": [
+        "On their backs",
+        "In a pouch",
+        "In a nest",
+        "In their mouths"
+      ],
+      "correct": "In a pouch",
+      "explanation": "Female kangaroos have a pouch for their young.",
+      "difficulty": "easy",
+      "subject": "nature",
+      "source": "https://en.wikipedia.org/wiki/Kangaroo"
+    },
+    {
+      "id": "t024",
+      "question": "The platypus is a mammal that does what unusual thing?",
+      "answers": [
+        "It lays eggs",
+        "It has feathers",
+        "It lives only in trees",
+        "It has no fur"
+      ],
+      "correct": "It lays eggs",
+      "explanation": "The platypus is an egg-laying mammal.",
+      "difficulty": "medium",
+      "subject": "nature",
+      "source": "https://en.wikipedia.org/wiki/Platypus"
+    },
+    {
+      "id": "t025",
+      "question": "Mars is which planet from the Sun?",
+      "answers": [
+        "Second",
+        "Third",
+        "Fourth",
+        "Fifth"
+      ],
+      "correct": "Fourth",
+      "explanation": "Mars is the fourth planet from the Sun.",
+      "difficulty": "easy",
+      "subject": "space",
+      "source": "https://en.wikipedia.org/wiki/Mars"
+    },
+    {
+      "id": "t026",
+      "question": "Which is the largest planet in the Solar System?",
+      "answers": [
+        "Saturn",
+        "Jupiter",
+        "Neptune",
+        "Earth"
+      ],
+      "correct": "Jupiter",
+      "explanation": "Jupiter is the largest planet in the Solar System.",
+      "difficulty": "easy",
+      "subject": "space",
+      "source": "https://en.wikipedia.org/wiki/Jupiter"
+    },
+    {
+      "id": "t027",
+      "question": "Saturn is which planet from the Sun?",
+      "answers": [
+        "Fourth",
+        "Fifth",
+        "Sixth",
+        "Seventh"
+      ],
+      "correct": "Sixth",
+      "explanation": "Saturn is the sixth planet from the Sun.",
+      "difficulty": "easy",
+      "subject": "space",
+      "source": "https://en.wikipedia.org/wiki/Saturn"
+    },
+    {
+      "id": "t028",
+      "question": "Which is the smallest planet in the Solar System?",
+      "answers": [
+        "Mars",
+        "Mercury",
+        "Venus",
+        "Pluto"
+      ],
+      "correct": "Mercury",
+      "explanation": "Mercury is the smallest planet in the Solar System.",
+      "difficulty": "easy",
+      "subject": "space",
+      "source": "https://en.wikipedia.org/wiki/Mercury_%28planet%29"
+    },
+    {
+      "id": "t029",
+      "question": "Earth is which planet from the Sun?",
+      "answers": [
+        "Second",
+        "Third",
+        "Fourth",
+        "First"
+      ],
+      "correct": "Third",
+      "explanation": "Earth is the third planet from the Sun.",
+      "difficulty": "easy",
+      "subject": "space",
+      "source": "https://en.wikipedia.org/wiki/Earth"
+    },
+    {
+      "id": "t030",
+      "question": "The Moon is Earth's only what?",
+      "answers": [
+        "Planet",
+        "Natural satellite",
+        "Star",
+        "Comet"
+      ],
+      "correct": "Natural satellite",
+      "explanation": "The Moon is the only natural satellite of Earth.",
+      "difficulty": "easy",
+      "subject": "space",
+      "source": "https://en.wikipedia.org/wiki/Moon"
+    },
+    {
+      "id": "t031",
+      "question": "The Sun is which kind of object?",
+      "answers": [
+        "A planet",
+        "A star",
+        "A moon",
+        "A comet"
+      ],
+      "correct": "A star",
+      "explanation": "The Sun is the star at the centre of the Solar System.",
+      "difficulty": "easy",
+      "subject": "space",
+      "source": "https://en.wikipedia.org/wiki/Sun"
+    },
+    {
+      "id": "t032",
+      "question": "A light-year is a unit of what?",
+      "answers": [
+        "Time",
+        "Length",
+        "Weight",
+        "Speed"
+      ],
+      "correct": "Length",
+      "explanation": "A light-year is a unit of length used for astronomical distances.",
+      "difficulty": "medium",
+      "subject": "space",
+      "source": "https://en.wikipedia.org/wiki/Light-year"
+    },
+    {
+      "id": "t033",
+      "question": "What is the name of the galaxy that includes our Solar System?",
+      "answers": [
+        "Andromeda",
+        "Milky Way",
+        "Whirlpool",
+        "Sombrero"
+      ],
+      "correct": "Milky Way",
+      "explanation": "The Milky Way is the galaxy that includes the Solar System.",
+      "difficulty": "easy",
+      "subject": "space",
+      "source": "https://en.wikipedia.org/wiki/Milky_Way"
+    },
+    {
+      "id": "t034",
+      "question": "Pluto is classified as what?",
+      "answers": [
+        "A dwarf planet",
+        "A star",
+        "A moon of Neptune",
+        "A comet only"
+      ],
+      "correct": "A dwarf planet",
+      "explanation": "Pluto is a dwarf planet in the Kuiper belt.",
+      "difficulty": "easy",
+      "subject": "space",
+      "source": "https://en.wikipedia.org/wiki/Pluto"
+    },
+    {
+      "id": "t035",
+      "question": "Venus is which planet from the Sun?",
+      "answers": [
+        "First",
+        "Second",
+        "Third",
+        "Fourth"
+      ],
+      "correct": "Second",
+      "explanation": "Venus is the second planet from the Sun.",
+      "difficulty": "easy",
+      "subject": "space",
+      "source": "https://en.wikipedia.org/wiki/Venus"
+    },
+    {
+      "id": "t036",
+      "question": "Neptune is which known planet from the Sun?",
+      "answers": [
+        "Sixth",
+        "Seventh",
+        "Eighth",
+        "Ninth"
+      ],
+      "correct": "Eighth",
+      "explanation": "Neptune is the eighth and farthest known planet orbiting the Sun.",
+      "difficulty": "easy",
+      "subject": "space",
+      "source": "https://en.wikipedia.org/wiki/Neptune"
+    },
+    {
+      "id": "t037",
+      "question": "Tides on Earth are caused mainly by the gravity of the Moon and what else?",
+      "answers": [
+        "Mars",
+        "The Sun",
+        "Jupiter",
+        "Polaris"
+      ],
+      "correct": "The Sun",
+      "explanation": "Tides result mainly from the gravity of the Moon and the Sun.",
+      "difficulty": "medium",
+      "subject": "space",
+      "source": "https://en.wikipedia.org/wiki/Tide"
+    },
+    {
+      "id": "t038",
+      "question": "In which year was the Hubble Space Telescope launched?",
+      "answers": [
+        "1969",
+        "1981",
+        "1990",
+        "2001"
+      ],
+      "correct": "1990",
+      "explanation": "The Hubble Space Telescope was launched in 1990.",
+      "difficulty": "medium",
+      "subject": "space",
+      "source": "https://en.wikipedia.org/wiki/Hubble_Space_Telescope"
+    },
+    {
+      "id": "t039",
+      "question": "Where does the International Space Station orbit?",
+      "answers": [
+        "Around the Moon",
+        "In low Earth orbit",
+        "Around Mars",
+        "Beyond Pluto"
+      ],
+      "correct": "In low Earth orbit",
+      "explanation": "The International Space Station is in low Earth orbit.",
+      "difficulty": "easy",
+      "subject": "space",
+      "source": "https://en.wikipedia.org/wiki/International_Space_Station"
+    },
+    {
+      "id": "t040",
+      "question": "In which year did Apollo 11 first land humans on the Moon?",
+      "answers": [
+        "1961",
+        "1969",
+        "1972",
+        "1981"
+      ],
+      "correct": "1969",
+      "explanation": "Apollo 11 landed humans on the Moon in 1969.",
+      "difficulty": "easy",
+      "subject": "space",
+      "source": "https://en.wikipedia.org/wiki/Apollo_11"
+    },
+    {
+      "id": "t041",
+      "question": "The asteroid belt lies mainly between which two planets?",
+      "answers": [
+        "Earth and Mars",
+        "Mars and Jupiter",
+        "Jupiter and Saturn",
+        "Venus and Earth"
+      ],
+      "correct": "Mars and Jupiter",
+      "explanation": "The asteroid belt spans the space between Mars and Jupiter.",
+      "difficulty": "medium",
+      "subject": "space",
+      "source": "https://en.wikipedia.org/wiki/Asteroid_belt"
+    },
+    {
+      "id": "t042",
+      "question": "A comet is mainly which kind of small Solar System body?",
+      "answers": [
+        "A rocky metal ball",
+        "An icy body",
+        "A tiny star",
+        "A cloud of pure gas only"
+      ],
+      "correct": "An icy body",
+      "explanation": "A comet is an icy small Solar System body.",
+      "difficulty": "easy",
+      "subject": "space",
+      "source": "https://en.wikipedia.org/wiki/Comet"
+    },
+    {
+      "id": "t043",
+      "question": "Uranus is which planet from the Sun?",
+      "answers": [
+        "Fifth",
+        "Sixth",
+        "Seventh",
+        "Eighth"
+      ],
+      "correct": "Seventh",
+      "explanation": "Uranus is the seventh planet from the Sun.",
+      "difficulty": "easy",
+      "subject": "space",
+      "source": "https://en.wikipedia.org/wiki/Uranus"
+    },
+    {
+      "id": "t044",
+      "question": "What is the speed of light in vacuum, in metres per second?",
+      "answers": [
+        "299,792,458",
+        "300,000,000",
+        "150,000,000",
+        "1,000,000"
+      ],
+      "correct": "299,792,458",
+      "explanation": "The speed of light in vacuum is 299,792,458 metres per second.",
+      "difficulty": "hard",
+      "subject": "space",
+      "source": "https://en.wikipedia.org/wiki/Speed_of_light"
+    },
+    {
+      "id": "t045",
+      "question": "A solar eclipse happens when which object passes between Earth and the Sun?",
+      "answers": [
+        "Mars",
+        "The Moon",
+        "Venus",
+        "A comet"
+      ],
+      "correct": "The Moon",
+      "explanation": "A solar eclipse occurs when the Moon passes between Earth and the Sun.",
+      "difficulty": "medium",
+      "subject": "space",
+      "source": "https://en.wikipedia.org/wiki/Solar_eclipse"
+    },
+    {
+      "id": "t046",
+      "question": "A lunar eclipse happens when the Moon moves through what?",
+      "answers": [
+        "Earth's shadow",
+        "The Sun's core",
+        "Mars's rings",
+        "A comet tail"
+      ],
+      "correct": "Earth's shadow",
+      "explanation": "A lunar eclipse occurs when the Moon orbits through Earth's shadow.",
+      "difficulty": "medium",
+      "subject": "space",
+      "source": "https://en.wikipedia.org/wiki/Lunar_eclipse"
+    },
+    {
+      "id": "t047",
+      "question": "A black hole has gravity so strong that what cannot escape?",
+      "answers": [
+        "Only dust",
+        "Not even light",
+        "Only sound",
+        "Only radio waves"
+      ],
+      "correct": "Not even light",
+      "explanation": "Nothing, not even light, can escape a black hole.",
+      "difficulty": "medium",
+      "subject": "space",
+      "source": "https://en.wikipedia.org/wiki/Black_hole"
+    },
+    {
+      "id": "t048",
+      "question": "How many planets are in the Solar System?",
+      "answers": [
+        "Seven",
+        "Eight",
+        "Nine",
+        "Ten"
+      ],
+      "correct": "Eight",
+      "explanation": "The Solar System has eight planets.",
+      "difficulty": "medium",
+      "subject": "space",
+      "source": "https://en.wikipedia.org/wiki/Solar_System"
+    },
+    {
+      "id": "t049",
+      "question": "Botanically, a tomato fruit is which of these?",
+      "answers": [
+        "A berry",
+        "A nut",
+        "A grain",
+        "A root"
+      ],
+      "correct": "A berry",
+      "explanation": "The tomato fruit is an edible berry that is eaten as a vegetable.",
+      "difficulty": "medium",
+      "subject": "food",
+      "source": "https://en.wikipedia.org/wiki/Tomato"
+    },
+    {
+      "id": "t050",
+      "question": "A peanut is which kind of crop?",
+      "answers": [
+        "A true nut from a tree",
+        "A legume",
+        "A citrus fruit",
+        "A grain of wheat"
+      ],
+      "correct": "A legume",
+      "explanation": "The peanut is a legume grown for its edible seeds.",
+      "difficulty": "medium",
+      "subject": "food",
+      "source": "https://en.wikipedia.org/wiki/Peanut"
+    },
+    {
+      "id": "t051",
+      "question": "Sushi is a dish from which country?",
+      "answers": [
+        "China",
+        "Japan",
+        "Korea",
+        "Thailand"
+      ],
+      "correct": "Japan",
+      "explanation": "Sushi is a Japanese dish.",
+      "difficulty": "easy",
+      "subject": "food",
+      "source": "https://en.wikipedia.org/wiki/Sushi"
+    },
+    {
+      "id": "t052",
+      "question": "Pizza is strongly linked with which Italian city?",
+      "answers": [
+        "Milan",
+        "Naples",
+        "Venice",
+        "Turin"
+      ],
+      "correct": "Naples",
+      "explanation": "Pizza is associated with Naples in Italy.",
+      "difficulty": "medium",
+      "subject": "food",
+      "source": "https://en.wikipedia.org/wiki/Pizza"
+    },
+    {
+      "id": "t053",
+      "question": "Chocolate is made from which beans?",
+      "answers": [
+        "Coffee beans",
+        "Cacao beans",
+        "Vanilla beans",
+        "Soy beans"
+      ],
+      "correct": "Cacao beans",
+      "explanation": "Chocolate is made from cacao beans.",
+      "difficulty": "easy",
+      "subject": "food",
+      "source": "https://en.wikipedia.org/wiki/Chocolate"
+    },
+    {
+      "id": "t054",
+      "question": "Bread is a baked food often made from water, flour, and what else?",
+      "answers": [
+        "Only salt",
+        "Yeast",
+        "Only sugar",
+        "Only oil"
+      ],
+      "correct": "Yeast",
+      "explanation": "Bread is often made from water, flour, and yeast.",
+      "difficulty": "easy",
+      "subject": "food",
+      "source": "https://en.wikipedia.org/wiki/Bread"
+    },
+    {
+      "id": "t055",
+      "question": "Cheese is made mainly from what?",
+      "answers": [
+        "Wheat",
+        "Milk",
+        "Rice",
+        "Corn"
+      ],
+      "correct": "Milk",
+      "explanation": "Cheese is a dairy food made from milk.",
+      "difficulty": "easy",
+      "subject": "food",
+      "source": "https://en.wikipedia.org/wiki/Cheese"
+    },
+    {
+      "id": "t056",
+      "question": "Honey is made by which insects?",
+      "answers": [
+        "Ants",
+        "Bees",
+        "Wasps only",
+        "Butterflies"
+      ],
+      "correct": "Bees",
+      "explanation": "Honey is made by bees.",
+      "difficulty": "easy",
+      "subject": "food",
+      "source": "https://en.wikipedia.org/wiki/Honey"
+    },
+    {
+      "id": "t057",
+      "question": "Rice is the staple food of more than what share of the world's population?",
+      "answers": [
+        "One tenth",
+        "One quarter",
+        "Half",
+        "Nine tenths"
+      ],
+      "correct": "Half",
+      "explanation": "Rice is the staple food of over half of the world's population.",
+      "difficulty": "easy",
+      "subject": "food",
+      "source": "https://en.wikipedia.org/wiki/Rice"
+    },
+    {
+      "id": "t058",
+      "question": "Pasta is typically made from dough of wheat flour mixed with water or what?",
+      "answers": [
+        "Only oil",
+        "Eggs",
+        "Only vinegar",
+        "Only honey"
+      ],
+      "correct": "Eggs",
+      "explanation": "Pasta dough is typically wheat flour mixed with water or eggs.",
+      "difficulty": "easy",
+      "subject": "food",
+      "source": "https://en.wikipedia.org/wiki/Pasta"
+    },
+    {
+      "id": "t059",
+      "question": "Olive oil is pressed from which fruit?",
+      "answers": [
+        "Grapes",
+        "Olives",
+        "Lemons",
+        "Apples"
+      ],
+      "correct": "Olives",
+      "explanation": "Olive oil comes from olives.",
+      "difficulty": "easy",
+      "subject": "food",
+      "source": "https://en.wikipedia.org/wiki/Olive_oil"
+    },
+    {
+      "id": "t060",
+      "question": "Maple syrup is made from the sap of which trees?",
+      "answers": [
+        "Oak trees",
+        "Maple trees",
+        "Pine trees",
+        "Olive trees"
+      ],
+      "correct": "Maple trees",
+      "explanation": "Maple syrup is made from the sap of maple trees.",
+      "difficulty": "easy",
+      "subject": "food",
+      "source": "https://en.wikipedia.org/wiki/Maple_syrup"
+    },
+    {
+      "id": "t061",
+      "question": "Vanilla comes from which kind of plant?",
+      "answers": [
+        "A cactus",
+        "An orchid",
+        "A pine",
+        "A fern"
+      ],
+      "correct": "An orchid",
+      "explanation": "Vanilla comes from orchids.",
+      "difficulty": "medium",
+      "subject": "food",
+      "source": "https://en.wikipedia.org/wiki/Vanilla"
+    },
+    {
+      "id": "t062",
+      "question": "Cinnamon is a spice taken from which part of certain trees?",
+      "answers": [
+        "The inner bark",
+        "The roots only",
+        "The flowers only",
+        "The seeds only"
+      ],
+      "correct": "The inner bark",
+      "explanation": "Cinnamon is obtained from the inner bark of Cinnamomum trees.",
+      "difficulty": "easy",
+      "subject": "food",
+      "source": "https://en.wikipedia.org/wiki/Cinnamon"
+    },
+    {
+      "id": "t063",
+      "question": "Saffron is which kind of food product?",
+      "answers": [
+        "A spice",
+        "A grain",
+        "A cheese",
+        "A vinegar"
+      ],
+      "correct": "A spice",
+      "explanation": "Saffron is a spice.",
+      "difficulty": "easy",
+      "subject": "food",
+      "source": "https://en.wikipedia.org/wiki/Saffron"
+    },
+    {
+      "id": "t064",
+      "question": "Wasabi is a plant used in the cooking of which country?",
+      "answers": [
+        "Japan",
+        "Italy",
+        "Mexico",
+        "India"
+      ],
+      "correct": "Japan",
+      "explanation": "Wasabi is used in Japanese cooking.",
+      "difficulty": "easy",
+      "subject": "food",
+      "source": "https://en.wikipedia.org/wiki/Wasabi"
+    },
+    {
+      "id": "t065",
+      "question": "Kimchi is a traditional side dish from which country?",
+      "answers": [
+        "Japan",
+        "Korea",
+        "China",
+        "Vietnam"
+      ],
+      "correct": "Korea",
+      "explanation": "Kimchi is a traditional Korean side dish.",
+      "difficulty": "easy",
+      "subject": "food",
+      "source": "https://en.wikipedia.org/wiki/Kimchi"
+    },
+    {
+      "id": "t066",
+      "question": "Tofu is made from which beans?",
+      "answers": [
+        "Coffee beans",
+        "Soybeans",
+        "Cocoa beans",
+        "Kidney beans only"
+      ],
+      "correct": "Soybeans",
+      "explanation": "Tofu is made from soybeans.",
+      "difficulty": "easy",
+      "subject": "food",
+      "source": "https://en.wikipedia.org/wiki/Tofu"
+    },
+    {
+      "id": "t067",
+      "question": "Yogurt is made by fermenting what?",
+      "answers": [
+        "Wheat",
+        "Milk",
+        "Rice",
+        "Tea"
+      ],
+      "correct": "Milk",
+      "explanation": "Yogurt is made by fermenting milk.",
+      "difficulty": "easy",
+      "subject": "food",
+      "source": "https://en.wikipedia.org/wiki/Yogurt"
+    },
+    {
+      "id": "t068",
+      "question": "Popcorn is made from which grain?",
+      "answers": [
+        "Rice",
+        "Corn",
+        "Wheat",
+        "Barley"
+      ],
+      "correct": "Corn",
+      "explanation": "Popcorn is made from corn.",
+      "difficulty": "easy",
+      "subject": "food",
+      "source": "https://en.wikipedia.org/wiki/Popcorn"
+    },
+    {
+      "id": "t069",
+      "question": "Botanically, a banana is which of these?",
+      "answers": [
+        "A berry",
+        "A nut",
+        "A grain",
+        "A root vegetable"
+      ],
+      "correct": "A berry",
+      "explanation": "A banana is botanically a berry.",
+      "difficulty": "medium",
+      "subject": "food",
+      "source": "https://en.wikipedia.org/wiki/Banana"
+    },
+    {
+      "id": "t070",
+      "question": "Coffee is a drink made from roasted seeds of plants in which genus?",
+      "answers": [
+        "Camellia",
+        "Coffea",
+        "Theobroma",
+        "Oryza"
+      ],
+      "correct": "Coffea",
+      "explanation": "Coffee comes from plants in the genus Coffea.",
+      "difficulty": "easy",
+      "subject": "food",
+      "source": "https://en.wikipedia.org/wiki/Coffee"
+    },
+    {
+      "id": "t071",
+      "question": "Tea is made from the leaves of which plant?",
+      "answers": [
+        "Coffea arabica",
+        "Camellia sinensis",
+        "Theobroma cacao",
+        "Oryza sativa"
+      ],
+      "correct": "Camellia sinensis",
+      "explanation": "Tea comes from Camellia sinensis.",
+      "difficulty": "medium",
+      "subject": "food",
+      "source": "https://en.wikipedia.org/wiki/Tea"
+    },
+    {
+      "id": "t072",
+      "question": "Table salt is mainly which chemical?",
+      "answers": [
+        "Sodium chloride",
+        "Calcium carbonate",
+        "Acetic acid",
+        "Sucrose"
+      ],
+      "correct": "Sodium chloride",
+      "explanation": "Common salt is sodium chloride.",
+      "difficulty": "medium",
+      "subject": "food",
+      "source": "https://en.wikipedia.org/wiki/Salt"
+    },
+    {
+      "id": "t073",
+      "question": "The Great Pyramid of Giza was built for which Egyptian ruler?",
+      "answers": [
+        "Tutankhamun",
+        "Khufu",
+        "Ramesses II",
+        "Cleopatra"
+      ],
+      "correct": "Khufu",
+      "explanation": "The Great Pyramid of Giza was built for Khufu.",
+      "difficulty": "medium",
+      "subject": "history",
+      "source": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza"
+    },
+    {
+      "id": "t074",
+      "question": "Johannes Gutenberg is known for work on which invention?",
+      "answers": [
+        "The steam engine",
+        "The printing press",
+        "The telescope",
+        "The compass"
+      ],
+      "correct": "The printing press",
+      "explanation": "Gutenberg is known for the printing press in Europe.",
+      "difficulty": "medium",
+      "subject": "history",
+      "source": "https://en.wikipedia.org/wiki/Johannes_Gutenberg"
+    },
+    {
+      "id": "t075",
+      "question": "In which year did the Wright brothers make a powered, controlled flight?",
+      "answers": [
+        "1899",
+        "1903",
+        "1914",
+        "1927"
+      ],
+      "correct": "1903",
+      "explanation": "The Wright brothers flew in 1903 near Kitty Hawk.",
+      "difficulty": "medium",
+      "subject": "history",
+      "source": "https://en.wikipedia.org/wiki/Wright_brothers"
+    },
+    {
+      "id": "t076",
+      "question": "In which year did the Titanic sink?",
+      "answers": [
+        "1905",
+        "1912",
+        "1918",
+        "1923"
+      ],
+      "correct": "1912",
+      "explanation": "The Titanic sank in 1912.",
+      "difficulty": "easy",
+      "subject": "history",
+      "source": "https://en.wikipedia.org/wiki/Titanic"
+    },
+    {
+      "id": "t077",
+      "question": "Stonehenge stands in which country?",
+      "answers": [
+        "France",
+        "England",
+        "Ireland",
+        "Spain"
+      ],
+      "correct": "England",
+      "explanation": "Stonehenge is in Wiltshire, England.",
+      "difficulty": "easy",
+      "subject": "history",
+      "source": "https://en.wikipedia.org/wiki/Stonehenge"
+    },
+    {
+      "id": "t078",
+      "question": "The Terracotta Army was made for which first emperor of China?",
+      "answers": [
+        "Qin Shi Huang",
+        "Kublai Khan",
+        "Wu Zetian",
+        "Sun Yat-sen"
+      ],
+      "correct": "Qin Shi Huang",
+      "explanation": "The Terracotta Army depicts the armies of Qin Shi Huang.",
+      "difficulty": "medium",
+      "subject": "history",
+      "source": "https://en.wikipedia.org/wiki/Terracotta_Army"
+    },
+    {
+      "id": "t079",
+      "question": "The Colosseum is a large amphitheatre in which city?",
+      "answers": [
+        "Athens",
+        "Rome",
+        "Paris",
+        "Cairo"
+      ],
+      "correct": "Rome",
+      "explanation": "The Colosseum is in Rome.",
+      "difficulty": "easy",
+      "subject": "history",
+      "source": "https://en.wikipedia.org/wiki/Colosseum"
+    },
+    {
+      "id": "t080",
+      "question": "In which year was Tutankhamun's tomb discovered by excavators led by Howard Carter?",
+      "answers": [
+        "1901",
+        "1911",
+        "1922",
+        "1935"
+      ],
+      "correct": "1922",
+      "explanation": "Tutankhamun's tomb was discovered in 1922.",
+      "difficulty": "medium",
+      "subject": "history",
+      "source": "https://en.wikipedia.org/wiki/Tutankhamun"
+    },
+    {
+      "id": "t081",
+      "question": "The Rosetta Stone helped people read which ancient writing?",
+      "answers": [
+        "Cuneiform only",
+        "Egyptian hieroglyphs",
+        "Maya glyphs only",
+        "Linear A only"
+      ],
+      "correct": "Egyptian hieroglyphs",
+      "explanation": "The Rosetta Stone helped unlock Egyptian hieroglyphs.",
+      "difficulty": "medium",
+      "subject": "history",
+      "source": "https://en.wikipedia.org/wiki/Rosetta_Stone"
+    },
+    {
+      "id": "t082",
+      "question": "The Silk Road was a network of what?",
+      "answers": [
+        "Ocean currents",
+        "Trade routes",
+        "Mountain tunnels",
+        "City walls"
+      ],
+      "correct": "Trade routes",
+      "explanation": "The Silk Road was a network of trade routes.",
+      "difficulty": "medium",
+      "subject": "history",
+      "source": "https://en.wikipedia.org/wiki/Silk_Road"
+    },
+    {
+      "id": "t083",
+      "question": "Pompeii was buried by the eruption of which volcano?",
+      "answers": [
+        "Etna",
+        "Vesuvius",
+        "Stromboli",
+        "Krakatoa"
+      ],
+      "correct": "Vesuvius",
+      "explanation": "Pompeii was buried by Vesuvius.",
+      "difficulty": "medium",
+      "subject": "history",
+      "source": "https://en.wikipedia.org/wiki/Pompeii"
+    },
+    {
+      "id": "t084",
+      "question": "The Great Wall of China was built mainly across which part of China?",
+      "answers": [
+        "Southern coast",
+        "Northern China",
+        "Western islands",
+        "Eastern sea only"
+      ],
+      "correct": "Northern China",
+      "explanation": "The Great Wall stretches across northern China.",
+      "difficulty": "easy",
+      "subject": "history",
+      "source": "https://en.wikipedia.org/wiki/Great_Wall_of_China"
+    },
+    {
+      "id": "t085",
+      "question": "Machu Picchu is an Inca site in which country?",
+      "answers": [
+        "Mexico",
+        "Peru",
+        "Chile",
+        "Bolivia"
+      ],
+      "correct": "Peru",
+      "explanation": "Machu Picchu is in Peru.",
+      "difficulty": "easy",
+      "subject": "history",
+      "source": "https://en.wikipedia.org/wiki/Machu_Picchu"
+    },
+    {
+      "id": "t086",
+      "question": "A magnetic compass needle points toward which direction?",
+      "answers": [
+        "East",
+        "North",
+        "South only",
+        "West"
+      ],
+      "correct": "North",
+      "explanation": "A magnetic compass points toward north.",
+      "difficulty": "easy",
+      "subject": "history",
+      "source": "https://en.wikipedia.org/wiki/Compass"
+    },
+    {
+      "id": "t087",
+      "question": "Paper was first made in which country?",
+      "answers": [
+        "Egypt",
+        "China",
+        "Greece",
+        "Italy"
+      ],
+      "correct": "China",
+      "explanation": "The history of paper begins in China.",
+      "difficulty": "medium",
+      "subject": "history",
+      "source": "https://en.wikipedia.org/wiki/History_of_paper"
+    },
+    {
+      "id": "t088",
+      "question": "The ancient Olympic Games were held at which place in Greece?",
+      "answers": [
+        "Athens",
+        "Olympia",
+        "Sparta",
+        "Delphi"
+      ],
+      "correct": "Olympia",
+      "explanation": "The ancient Olympic Games were held at Olympia.",
+      "difficulty": "medium",
+      "subject": "history",
+      "source": "https://en.wikipedia.org/wiki/Ancient_Olympic_Games"
+    },
+    {
+      "id": "t089",
+      "question": "The Library of Alexandria was in which city?",
+      "answers": [
+        "Rome",
+        "Alexandria",
+        "Athens",
+        "Babylon"
+      ],
+      "correct": "Alexandria",
+      "explanation": "The Library of Alexandria was in Alexandria.",
+      "difficulty": "easy",
+      "subject": "history",
+      "source": "https://en.wikipedia.org/wiki/Library_of_Alexandria"
+    },
+    {
+      "id": "t090",
+      "question": "Vikings came mainly from which region?",
+      "answers": [
+        "Scandinavia",
+        "North Africa",
+        "Japan",
+        "South America"
+      ],
+      "correct": "Scandinavia",
+      "explanation": "Vikings were seafarers from Scandinavia.",
+      "difficulty": "easy",
+      "subject": "history",
+      "source": "https://en.wikipedia.org/wiki/Vikings"
+    },
+    {
+      "id": "t091",
+      "question": "The Renaissance began in which country?",
+      "answers": [
+        "England",
+        "Italy",
+        "Russia",
+        "Sweden"
+      ],
+      "correct": "Italy",
+      "explanation": "The Renaissance began in Italy.",
+      "difficulty": "medium",
+      "subject": "history",
+      "source": "https://en.wikipedia.org/wiki/Renaissance"
+    },
+    {
+      "id": "t092",
+      "question": "The Industrial Revolution began in which country?",
+      "answers": [
+        "France",
+        "Britain",
+        "Spain",
+        "Japan"
+      ],
+      "correct": "Britain",
+      "explanation": "The Industrial Revolution began in Britain.",
+      "difficulty": "medium",
+      "subject": "history",
+      "source": "https://en.wikipedia.org/wiki/Industrial_Revolution"
+    },
+    {
+      "id": "t093",
+      "question": "Who was granted a United States patent in 1876 for a device that produced clear speech sounds?",
+      "answers": [
+        "Thomas Edison",
+        "Alexander Graham Bell",
+        "James Watt",
+        "Guglielmo Marconi"
+      ],
+      "correct": "Alexander Graham Bell",
+      "explanation": "In 1876 Alexander Graham Bell was granted a patent for a speaking telephone.",
+      "difficulty": "medium",
+      "subject": "history",
+      "source": "https://en.wikipedia.org/wiki/Telephone"
+    },
+    {
+      "id": "t094",
+      "question": "A printing press using movable type in Europe is linked with whom?",
+      "answers": [
+        "Johannes Gutenberg",
+        "Isaac Newton",
+        "Marco Polo",
+        "James Watt"
+      ],
+      "correct": "Johannes Gutenberg",
+      "explanation": "The European printing press is linked with Gutenberg.",
+      "difficulty": "medium",
+      "subject": "history",
+      "source": "https://en.wikipedia.org/wiki/Printing_press"
+    },
+    {
+      "id": "t095",
+      "question": "The Parthenon stands in which city?",
+      "answers": [
+        "Rome",
+        "Athens",
+        "Sparta",
+        "Alexandria"
+      ],
+      "correct": "Athens",
+      "explanation": "The Parthenon is in Athens.",
+      "difficulty": "easy",
+      "subject": "history",
+      "source": "https://en.wikipedia.org/wiki/Parthenon"
+    },
+    {
+      "id": "t096",
+      "question": "The moai statues stand on which island?",
+      "answers": [
+        "Madagascar",
+        "Easter Island",
+        "Hawaii",
+        "Iceland"
+      ],
+      "correct": "Easter Island",
+      "explanation": "The moai are on Easter Island.",
+      "difficulty": "easy",
+      "subject": "history",
+      "source": "https://en.wikipedia.org/wiki/Moai"
+    },
+    {
+      "id": "t097",
+      "question": "In which year was the famous film The Wizard of Oz released?",
+      "answers": [
+        "1929",
+        "1939",
+        "1949",
+        "1959"
+      ],
+      "correct": "1939",
+      "explanation": "The Wizard of Oz film was released in 1939.",
+      "difficulty": "easy",
+      "subject": "film",
+      "source": "https://en.wikipedia.org/wiki/The_Wizard_of_Oz"
+    },
+    {
+      "id": "t098",
+      "question": "In which year was the film Casablanca released?",
+      "answers": [
+        "1932",
+        "1942",
+        "1952",
+        "1962"
+      ],
+      "correct": "1942",
+      "explanation": "Casablanca was released in 1942.",
+      "difficulty": "medium",
+      "subject": "film",
+      "source": "https://en.wikipedia.org/wiki/Casablanca_%28film%29"
+    },
+    {
+      "id": "t099",
+      "question": "In which year was the original Star Wars film released?",
+      "answers": [
+        "1967",
+        "1977",
+        "1987",
+        "1997"
+      ],
+      "correct": "1977",
+      "explanation": "Star Wars was released in 1977.",
+      "difficulty": "easy",
+      "subject": "film",
+      "source": "https://en.wikipedia.org/wiki/Star_Wars_%28film%29"
+    },
+    {
+      "id": "t100",
+      "question": "Who directed the 1975 film Jaws?",
+      "answers": [
+        "George Lucas",
+        "Steven Spielberg",
+        "Alfred Hitchcock",
+        "James Cameron"
+      ],
+      "correct": "Steven Spielberg",
+      "explanation": "Jaws was directed by Steven Spielberg.",
+      "difficulty": "easy",
+      "subject": "film",
+      "source": "https://en.wikipedia.org/wiki/Jaws_%28film%29"
+    },
+    {
+      "id": "t101",
+      "question": "Who directed the 1997 film Titanic?",
+      "answers": [
+        "Steven Spielberg",
+        "James Cameron",
+        "Ridley Scott",
+        "Peter Jackson"
+      ],
+      "correct": "James Cameron",
+      "explanation": "The 1997 Titanic film was directed by James Cameron.",
+      "difficulty": "easy",
+      "subject": "film",
+      "source": "https://en.wikipedia.org/wiki/Titanic_%281997_film%29"
+    },
+    {
+      "id": "t102",
+      "question": "Who directed the film Spirited Away?",
+      "answers": [
+        "Hayao Miyazaki",
+        "Isao Takahata",
+        "Akira Kurosawa",
+        "Satoshi Kon"
+      ],
+      "correct": "Hayao Miyazaki",
+      "explanation": "Spirited Away was directed by Hayao Miyazaki.",
+      "difficulty": "medium",
+      "subject": "film",
+      "source": "https://en.wikipedia.org/wiki/Spirited_Away"
+    },
+    {
+      "id": "t103",
+      "question": "In which year was the animated film The Lion King released?",
+      "answers": [
+        "1984",
+        "1994",
+        "2004",
+        "2014"
+      ],
+      "correct": "1994",
+      "explanation": "The Lion King animated film was released in 1994.",
+      "difficulty": "easy",
+      "subject": "film",
+      "source": "https://en.wikipedia.org/wiki/The_Lion_King"
+    },
+    {
+      "id": "t104",
+      "question": "Toy Story is known as the first feature film that was entirely what?",
+      "answers": [
+        "Hand-drawn",
+        "Computer-animated",
+        "Stop-motion",
+        "Silent"
+      ],
+      "correct": "Computer-animated",
+      "explanation": "Toy Story was the first entirely computer-animated feature film.",
+      "difficulty": "medium",
+      "subject": "film",
+      "source": "https://en.wikipedia.org/wiki/Toy_Story"
+    },
+    {
+      "id": "t105",
+      "question": "Who directed the 1941 film Citizen Kane?",
+      "answers": [
+        "Alfred Hitchcock",
+        "Orson Welles",
+        "Charlie Chaplin",
+        "John Ford"
+      ],
+      "correct": "Orson Welles",
+      "explanation": "Citizen Kane was directed by Orson Welles.",
+      "difficulty": "medium",
+      "subject": "film",
+      "source": "https://en.wikipedia.org/wiki/Citizen_Kane"
+    },
+    {
+      "id": "t106",
+      "question": "In which year was E.T. the Extra-Terrestrial released?",
+      "answers": [
+        "1972",
+        "1982",
+        "1992",
+        "2002"
+      ],
+      "correct": "1982",
+      "explanation": "The film E T the Extra-Terrestrial was released in 1982.",
+      "difficulty": "easy",
+      "subject": "film",
+      "source": "https://en.wikipedia.org/wiki/E.T._the_Extra-Terrestrial"
+    },
+    {
+      "id": "t107",
+      "question": "In which year was the original Jurassic Park film released?",
+      "answers": [
+        "1983",
+        "1993",
+        "2003",
+        "2013"
+      ],
+      "correct": "1993",
+      "explanation": "Jurassic Park was released in 1993.",
+      "difficulty": "easy",
+      "subject": "film",
+      "source": "https://en.wikipedia.org/wiki/Jurassic_Park_%28film%29"
+    },
+    {
+      "id": "t108",
+      "question": "In which year was the Disney film Frozen released?",
+      "answers": [
+        "2003",
+        "2013",
+        "2016",
+        "2019"
+      ],
+      "correct": "2013",
+      "explanation": "Frozen was released in 2013.",
+      "difficulty": "easy",
+      "subject": "film",
+      "source": "https://en.wikipedia.org/wiki/Frozen_%282013_film%29"
+    },
+    {
+      "id": "t109",
+      "question": "What is the name of the father clownfish in Finding Nemo?",
+      "answers": [
+        "Marlin",
+        "Bruce",
+        "Gill",
+        "Crush"
+      ],
+      "correct": "Marlin",
+      "explanation": "The father clownfish in Finding Nemo is named Marlin.",
+      "difficulty": "easy",
+      "subject": "film",
+      "source": "https://en.wikipedia.org/wiki/Finding_Nemo"
+    },
+    {
+      "id": "t110",
+      "question": "In which year was the film The Godfather released?",
+      "answers": [
+        "1962",
+        "1972",
+        "1982",
+        "1992"
+      ],
+      "correct": "1972",
+      "explanation": "The Godfather was released in 1972.",
+      "difficulty": "medium",
+      "subject": "film",
+      "source": "https://en.wikipedia.org/wiki/The_Godfather"
+    },
+    {
+      "id": "t111",
+      "question": "Who directed the 1960 film Psycho?",
+      "answers": [
+        "Orson Welles",
+        "Alfred Hitchcock",
+        "Stanley Kubrick",
+        "Billy Wilder"
+      ],
+      "correct": "Alfred Hitchcock",
+      "explanation": "Psycho was directed by Alfred Hitchcock.",
+      "difficulty": "medium",
+      "subject": "film",
+      "source": "https://en.wikipedia.org/wiki/Psycho_%281960_film%29"
+    },
+    {
+      "id": "t112",
+      "question": "The Academy Awards trophies are commonly called what?",
+      "answers": [
+        "Emmys",
+        "Oscars",
+        "Tonys",
+        "Golden Globes"
+      ],
+      "correct": "Oscars",
+      "explanation": "Academy Award trophies are called Oscars.",
+      "difficulty": "easy",
+      "subject": "film",
+      "source": "https://en.wikipedia.org/wiki/Academy_Awards"
+    },
+    {
+      "id": "t113",
+      "question": "Silent films had no synchronized sound for what?",
+      "answers": [
+        "Music in the hall",
+        "Dialogue",
+        "Footsteps of the audience",
+        "The projector motor"
+      ],
+      "correct": "Dialogue",
+      "explanation": "Silent films had no synchronized sound for dialogue.",
+      "difficulty": "medium",
+      "subject": "film",
+      "source": "https://en.wikipedia.org/wiki/Silent_film"
+    },
+    {
+      "id": "t114",
+      "question": "Charlie Chaplin became famous for which screen persona?",
+      "answers": [
+        "The Tramp",
+        "Sherlock Holmes",
+        "James Bond",
+        "Robin Hood"
+      ],
+      "correct": "The Tramp",
+      "explanation": "Chaplin was famous as the Tramp.",
+      "difficulty": "easy",
+      "subject": "film",
+      "source": "https://en.wikipedia.org/wiki/Charlie_Chaplin"
+    },
+    {
+      "id": "t115",
+      "question": "Studio Ghibli was co-founded by which director?",
+      "answers": [
+        "Hayao Miyazaki",
+        "Akira Kurosawa",
+        "John Lasseter",
+        "Walt Disney"
+      ],
+      "correct": "Hayao Miyazaki",
+      "explanation": "Hayao Miyazaki was a founder of Studio Ghibli.",
+      "difficulty": "medium",
+      "subject": "film",
+      "source": "https://en.wikipedia.org/wiki/Studio_Ghibli"
+    },
+    {
+      "id": "t116",
+      "question": "Pixar made which first feature film?",
+      "answers": [
+        "Shrek",
+        "Toy Story",
+        "Finding Nemo",
+        "Cars"
+      ],
+      "correct": "Toy Story",
+      "explanation": "Pixar's first feature film was Toy Story.",
+      "difficulty": "easy",
+      "subject": "film",
+      "source": "https://en.wikipedia.org/wiki/Pixar"
+    },
+    {
+      "id": "t117",
+      "question": "The Cannes Film Festival is held in which country?",
+      "answers": [
+        "Italy",
+        "France",
+        "Spain",
+        "Germany"
+      ],
+      "correct": "France",
+      "explanation": "The Cannes Film Festival is held in France.",
+      "difficulty": "easy",
+      "subject": "film",
+      "source": "https://en.wikipedia.org/wiki/Cannes_Film_Festival"
+    },
+    {
+      "id": "t118",
+      "question": "Hollywood, the film centre, is a neighbourhood of which city?",
+      "answers": [
+        "New York",
+        "Los Angeles",
+        "Chicago",
+        "San Francisco"
+      ],
+      "correct": "Los Angeles",
+      "explanation": "Hollywood is a neighbourhood of Los Angeles.",
+      "difficulty": "easy",
+      "subject": "film",
+      "source": "https://en.wikipedia.org/wiki/Hollywood"
+    },
+    {
+      "id": "t119",
+      "question": "In which year was the film The Sound of Music released?",
+      "answers": [
+        "1955",
+        "1965",
+        "1975",
+        "1985"
+      ],
+      "correct": "1965",
+      "explanation": "The Sound of Music film was released in 1965.",
+      "difficulty": "medium",
+      "subject": "film",
+      "source": "https://en.wikipedia.org/wiki/The_Sound_of_Music_%28film%29"
+    },
+    {
+      "id": "t120",
+      "question": "In which year was the film Mary Poppins released?",
+      "answers": [
+        "1954",
+        "1964",
+        "1974",
+        "1984"
+      ],
+      "correct": "1964",
+      "explanation": "Mary Poppins was released in 1964.",
+      "difficulty": "medium",
+      "subject": "film",
+      "source": "https://en.wikipedia.org/wiki/Mary_Poppins_%28film%29"
+    },
+    {
+      "id": "t121",
+      "question": "How many keys does a modern piano usually have?",
+      "answers": [
+        "66",
+        "76",
+        "88",
+        "100"
+      ],
+      "correct": "88",
+      "explanation": "Most modern pianos have 88 keys.",
+      "difficulty": "easy",
+      "subject": "music",
+      "source": "https://en.wikipedia.org/wiki/Piano"
+    },
+    {
+      "id": "t122",
+      "question": "How many strings does a violin usually have?",
+      "answers": [
+        "Four",
+        "Five",
+        "Six",
+        "Three"
+      ],
+      "correct": "Four",
+      "explanation": "A violin usually has four strings.",
+      "difficulty": "easy",
+      "subject": "music",
+      "source": "https://en.wikipedia.org/wiki/Violin"
+    },
+    {
+      "id": "t123",
+      "question": "A guitar typically has how many strings?",
+      "answers": [
+        "Four",
+        "Six",
+        "Eight",
+        "Ten"
+      ],
+      "correct": "Six",
+      "explanation": "A guitar typically has six strings.",
+      "difficulty": "easy",
+      "subject": "music",
+      "source": "https://en.wikipedia.org/wiki/Guitar"
+    },
+    {
+      "id": "t124",
+      "question": "Ludwig van Beethoven was a composer from which country?",
+      "answers": [
+        "Austria",
+        "Germany",
+        "Italy",
+        "France"
+      ],
+      "correct": "Germany",
+      "explanation": "Beethoven was a German composer.",
+      "difficulty": "easy",
+      "subject": "music",
+      "source": "https://en.wikipedia.org/wiki/Ludwig_van_Beethoven"
+    },
+    {
+      "id": "t125",
+      "question": "Mozart was born in which city?",
+      "answers": [
+        "Vienna",
+        "Salzburg",
+        "Prague",
+        "Munich"
+      ],
+      "correct": "Salzburg",
+      "explanation": "Mozart was born in Salzburg.",
+      "difficulty": "medium",
+      "subject": "music",
+      "source": "https://en.wikipedia.org/wiki/Wolfgang_Amadeus_Mozart"
+    },
+    {
+      "id": "t126",
+      "question": "Jazz originated in which American city?",
+      "answers": [
+        "Chicago",
+        "New Orleans",
+        "New York",
+        "Nashville"
+      ],
+      "correct": "New Orleans",
+      "explanation": "Jazz originated in New Orleans.",
+      "difficulty": "easy",
+      "subject": "music",
+      "source": "https://en.wikipedia.org/wiki/Jazz"
+    },
+    {
+      "id": "t127",
+      "question": "Opera began in which country?",
+      "answers": [
+        "Germany",
+        "Italy",
+        "France",
+        "England"
+      ],
+      "correct": "Italy",
+      "explanation": "Opera originated in Italy.",
+      "difficulty": "medium",
+      "subject": "music",
+      "source": "https://en.wikipedia.org/wiki/Opera"
+    },
+    {
+      "id": "t128",
+      "question": "A drum belongs to which instrument family?",
+      "answers": [
+        "Strings",
+        "Percussion",
+        "Brass",
+        "Woodwind"
+      ],
+      "correct": "Percussion",
+      "explanation": "A drum is a percussion instrument.",
+      "difficulty": "easy",
+      "subject": "music",
+      "source": "https://en.wikipedia.org/wiki/Drum"
+    },
+    {
+      "id": "t129",
+      "question": "A flute belongs to which instrument family?",
+      "answers": [
+        "Brass",
+        "Woodwind",
+        "Strings",
+        "Percussion"
+      ],
+      "correct": "Woodwind",
+      "explanation": "A flute is a woodwind instrument.",
+      "difficulty": "easy",
+      "subject": "music",
+      "source": "https://en.wikipedia.org/wiki/Flute"
+    },
+    {
+      "id": "t130",
+      "question": "A harp is which kind of instrument?",
+      "answers": [
+        "A brass instrument",
+        "A stringed instrument",
+        "A percussion drum",
+        "A woodwind reed"
+      ],
+      "correct": "A stringed instrument",
+      "explanation": "A harp is a stringed musical instrument.",
+      "difficulty": "easy",
+      "subject": "music",
+      "source": "https://en.wikipedia.org/wiki/Harp"
+    },
+    {
+      "id": "t131",
+      "question": "A trumpet is which kind of instrument?",
+      "answers": [
+        "A woodwind",
+        "A brass instrument",
+        "A string instrument",
+        "A keyboard"
+      ],
+      "correct": "A brass instrument",
+      "explanation": "A trumpet is a brass instrument.",
+      "difficulty": "easy",
+      "subject": "music",
+      "source": "https://en.wikipedia.org/wiki/Trumpet"
+    },
+    {
+      "id": "t132",
+      "question": "How many strings does a cello usually have?",
+      "answers": [
+        "Three",
+        "Four",
+        "Five",
+        "Six"
+      ],
+      "correct": "Four",
+      "explanation": "A cello usually has four strings.",
+      "difficulty": "easy",
+      "subject": "music",
+      "source": "https://en.wikipedia.org/wiki/Cello"
+    },
+    {
+      "id": "t133",
+      "question": "Who invented the saxophone?",
+      "answers": [
+        "Adolphe Sax",
+        "Antonio Stradivari",
+        "Leon Theremin",
+        "Theobald Boehm"
+      ],
+      "correct": "Adolphe Sax",
+      "explanation": "Adolphe Sax invented the saxophone.",
+      "difficulty": "medium",
+      "subject": "music",
+      "source": "https://en.wikipedia.org/wiki/Saxophone"
+    },
+    {
+      "id": "t134",
+      "question": "The Beatles came from which English city?",
+      "answers": [
+        "London",
+        "Liverpool",
+        "Manchester",
+        "Birmingham"
+      ],
+      "correct": "Liverpool",
+      "explanation": "The Beatles came from Liverpool.",
+      "difficulty": "easy",
+      "subject": "music",
+      "source": "https://en.wikipedia.org/wiki/The_Beatles"
+    },
+    {
+      "id": "t135",
+      "question": "An octave is named from a Latin word meaning what?",
+      "answers": [
+        "Fifth",
+        "Eighth",
+        "Third",
+        "Twelfth"
+      ],
+      "correct": "Eighth",
+      "explanation": "Octave comes from Latin octavus, meaning eighth.",
+      "difficulty": "medium",
+      "subject": "music",
+      "source": "https://en.wikipedia.org/wiki/Octave"
+    },
+    {
+      "id": "t136",
+      "question": "Musical tempo is often counted in what?",
+      "answers": [
+        "Metres",
+        "Beats per minute",
+        "Litres",
+        "Volts"
+      ],
+      "correct": "Beats per minute",
+      "explanation": "Tempo is often given in beats per minute.",
+      "difficulty": "easy",
+      "subject": "music",
+      "source": "https://en.wikipedia.org/wiki/Tempo"
+    },
+    {
+      "id": "t137",
+      "question": "A choir is a group of people who do what together?",
+      "answers": [
+        "Paint",
+        "Sing",
+        "Dance only",
+        "Cook"
+      ],
+      "correct": "Sing",
+      "explanation": "A choir is a musical ensemble of singers.",
+      "difficulty": "easy",
+      "subject": "music",
+      "source": "https://en.wikipedia.org/wiki/Choir"
+    },
+    {
+      "id": "t138",
+      "question": "Reggae music originated in which country?",
+      "answers": [
+        "Jamaica",
+        "Cuba",
+        "Brazil",
+        "Haiti"
+      ],
+      "correct": "Jamaica",
+      "explanation": "Reggae originated in Jamaica.",
+      "difficulty": "easy",
+      "subject": "music",
+      "source": "https://en.wikipedia.org/wiki/Reggae"
+    },
+    {
+      "id": "t139",
+      "question": "Blues music originated in which part of the United States?",
+      "answers": [
+        "New England",
+        "The Deep South",
+        "The Pacific Northwest",
+        "Alaska"
+      ],
+      "correct": "The Deep South",
+      "explanation": "Blues originated in the Deep South of the United States.",
+      "difficulty": "medium",
+      "subject": "music",
+      "source": "https://en.wikipedia.org/wiki/Blues"
+    },
+    {
+      "id": "t140",
+      "question": "Country music originated in which country?",
+      "answers": [
+        "Canada",
+        "The United States",
+        "Australia",
+        "Ireland"
+      ],
+      "correct": "The United States",
+      "explanation": "Country music originated in the United States.",
+      "difficulty": "easy",
+      "subject": "music",
+      "source": "https://en.wikipedia.org/wiki/Country_music"
+    },
+    {
+      "id": "t141",
+      "question": "A symphony is usually written for which group?",
+      "answers": [
+        "A solo singer",
+        "An orchestra",
+        "A rock trio",
+        "A marching drum only"
+      ],
+      "correct": "An orchestra",
+      "explanation": "A symphony is most often written for orchestra.",
+      "difficulty": "easy",
+      "subject": "music",
+      "source": "https://en.wikipedia.org/wiki/Symphony"
+    },
+    {
+      "id": "t142",
+      "question": "A metronome helps a musician keep what?",
+      "answers": [
+        "Pitch only",
+        "A steady tempo",
+        "Volume only",
+        "Lyrics"
+      ],
+      "correct": "A steady tempo",
+      "explanation": "A metronome clicks at a steady tempo.",
+      "difficulty": "easy",
+      "subject": "music",
+      "source": "https://en.wikipedia.org/wiki/Metronome"
+    },
+    {
+      "id": "t143",
+      "question": "A later kind of phonograph record is often called what?",
+      "answers": [
+        "A cassette",
+        "A vinyl record",
+        "A compact disc",
+        "A wax cylinder only"
+      ],
+      "correct": "A vinyl record",
+      "explanation": "Later phonograph records are often called vinyl records.",
+      "difficulty": "easy",
+      "subject": "music",
+      "source": "https://en.wikipedia.org/wiki/Phonograph_record"
+    },
+    {
+      "id": "t144",
+      "question": "Bagpipes are which kind of instrument?",
+      "answers": [
+        "A string instrument",
+        "A woodwind instrument",
+        "A brass trumpet",
+        "A keyboard"
+      ],
+      "correct": "A woodwind instrument",
+      "explanation": "The bagpipe is a woodwind instrument.",
+      "difficulty": "easy",
+      "subject": "music",
+      "source": "https://en.wikipedia.org/wiki/Bagpipes"
+    },
+    {
+      "id": "t145",
+      "question": "English belongs to which language family branch?",
+      "answers": [
+        "Romance",
+        "West Germanic",
+        "Slavic",
+        "Celtic"
+      ],
+      "correct": "West Germanic",
+      "explanation": "English is a West Germanic language.",
+      "difficulty": "easy",
+      "subject": "language",
+      "source": "https://en.wikipedia.org/wiki/English_language"
+    },
+    {
+      "id": "t146",
+      "question": "Spanish is which kind of language?",
+      "answers": [
+        "A Romance language",
+        "A Germanic language",
+        "A Slavic language",
+        "A Celtic language"
+      ],
+      "correct": "A Romance language",
+      "explanation": "Spanish is a Romance language.",
+      "difficulty": "easy",
+      "subject": "language",
+      "source": "https://en.wikipedia.org/wiki/Spanish_language"
+    },
+    {
+      "id": "t147",
+      "question": "Mandarin is the largest branch of which language group?",
+      "answers": [
+        "Sinitic languages",
+        "Romance languages",
+        "Germanic languages",
+        "Bantu languages"
+      ],
+      "correct": "Sinitic languages",
+      "explanation": "Mandarin is the largest branch of the Sinitic languages.",
+      "difficulty": "medium",
+      "subject": "language",
+      "source": "https://en.wikipedia.org/wiki/Mandarin_Chinese"
+    },
+    {
+      "id": "t148",
+      "question": "Who created Esperanto?",
+      "answers": [
+        "L. L. Zamenhof",
+        "Noah Webster",
+        "Samuel Johnson",
+        "Louis Braille"
+      ],
+      "correct": "L. L. Zamenhof",
+      "explanation": "Esperanto was created by Zamenhof in 1887.",
+      "difficulty": "medium",
+      "subject": "language",
+      "source": "https://en.wikipedia.org/wiki/Esperanto"
+    },
+    {
+      "id": "t149",
+      "question": "Egyptian hieroglyphs were used to write the language of which ancient land?",
+      "answers": [
+        "Rome",
+        "Ancient Egypt",
+        "Greece",
+        "Persia"
+      ],
+      "correct": "Ancient Egypt",
+      "explanation": "Hieroglyphs were the formal writing of Ancient Egypt.",
+      "difficulty": "easy",
+      "subject": "language",
+      "source": "https://en.wikipedia.org/wiki/Egyptian_hieroglyphs"
+    },
+    {
+      "id": "t150",
+      "question": "Braille is which kind of writing system?",
+      "answers": [
+        "A tactile writing system",
+        "A musical notation only",
+        "A colour code",
+        "A number system only"
+      ],
+      "correct": "A tactile writing system",
+      "explanation": "Braille is a tactile writing system.",
+      "difficulty": "easy",
+      "subject": "language",
+      "source": "https://en.wikipedia.org/wiki/Braille"
+    },
+    {
+      "id": "t151",
+      "question": "A palindrome reads the same in which way?",
+      "answers": [
+        "Only forwards",
+        "Backwards as forwards",
+        "Only as numbers",
+        "Only in rhyme"
+      ],
+      "correct": "Backwards as forwards",
+      "explanation": "A palindrome reads the same backwards as forwards.",
+      "difficulty": "easy",
+      "subject": "language",
+      "source": "https://en.wikipedia.org/wiki/Palindrome"
+    },
+    {
+      "id": "t152",
+      "question": "A synonym is a word with what?",
+      "answers": [
+        "The opposite meaning",
+        "A similar meaning",
+        "No meaning",
+        "Only a sound"
+      ],
+      "correct": "A similar meaning",
+      "explanation": "A synonym has a similar or identical meaning.",
+      "difficulty": "easy",
+      "subject": "language",
+      "source": "https://en.wikipedia.org/wiki/Synonym"
+    },
+    {
+      "id": "t153",
+      "question": "An antonym is a word with what?",
+      "answers": [
+        "The same meaning",
+        "The opposite meaning",
+        "No spelling",
+        "Only one letter"
+      ],
+      "correct": "The opposite meaning",
+      "explanation": "An antonym, or opposite, has an opposite meaning.",
+      "difficulty": "easy",
+      "subject": "language",
+      "source": "https://en.wikipedia.org/wiki/Antonym"
+    },
+    {
+      "id": "t154",
+      "question": "Haiku is a short form of poetry from which country?",
+      "answers": [
+        "China",
+        "Japan",
+        "Korea",
+        "India"
+      ],
+      "correct": "Japan",
+      "explanation": "Haiku originated in Japan.",
+      "difficulty": "easy",
+      "subject": "language",
+      "source": "https://en.wikipedia.org/wiki/Haiku"
+    },
+    {
+      "id": "t155",
+      "question": "Latin was first spoken in which area?",
+      "answers": [
+        "Latium near Rome",
+        "Athens",
+        "Alexandria",
+        "Paris"
+      ],
+      "correct": "Latium near Rome",
+      "explanation": "Latin was originally spoken in Latium near Rome.",
+      "difficulty": "easy",
+      "subject": "language",
+      "source": "https://en.wikipedia.org/wiki/Latin"
+    },
+    {
+      "id": "t156",
+      "question": "The Cyrillic script is used to write languages in which broad region?",
+      "answers": [
+        "Eurasia",
+        "Only South America",
+        "Only Australia",
+        "Only Antarctica"
+      ],
+      "correct": "Eurasia",
+      "explanation": "Cyrillic is used for languages across Eurasia.",
+      "difficulty": "easy",
+      "subject": "language",
+      "source": "https://en.wikipedia.org/wiki/Cyrillic_script"
+    },
+    {
+      "id": "t157",
+      "question": "Chinese characters are which kind of writing signs?",
+      "answers": [
+        "Logographs",
+        "Only numbers",
+        "Only musical notes",
+        "Only road signs"
+      ],
+      "correct": "Logographs",
+      "explanation": "Chinese characters are logographs.",
+      "difficulty": "medium",
+      "subject": "language",
+      "source": "https://en.wikipedia.org/wiki/Chinese_characters"
+    },
+    {
+      "id": "t158",
+      "question": "Hangul is the writing system for which language?",
+      "answers": [
+        "Japanese",
+        "Korean",
+        "Chinese",
+        "Vietnamese"
+      ],
+      "correct": "Korean",
+      "explanation": "Hangul is the Korean alphabet.",
+      "difficulty": "easy",
+      "subject": "language",
+      "source": "https://en.wikipedia.org/wiki/Hangul"
+    },
+    {
+      "id": "t159",
+      "question": "Sign languages use which way of conveying meaning?",
+      "answers": [
+        "Only smell",
+        "The visual-manual way",
+        "Only taste",
+        "Only written numbers"
+      ],
+      "correct": "The visual-manual way",
+      "explanation": "Sign languages use the visual-manual modality.",
+      "difficulty": "easy",
+      "subject": "language",
+      "source": "https://en.wikipedia.org/wiki/Sign_language"
+    },
+    {
+      "id": "t160",
+      "question": "Morse code uses short and long signals often called what?",
+      "answers": [
+        "Dots and dashes",
+        "Only colours",
+        "Only flags",
+        "Only numbers"
+      ],
+      "correct": "Dots and dashes",
+      "explanation": "Morse code uses dots and dashes.",
+      "difficulty": "easy",
+      "subject": "language",
+      "source": "https://en.wikipedia.org/wiki/Morse_code"
+    },
+    {
+      "id": "t161",
+      "question": "Homonyms are words that share spelling or what else?",
+      "answers": [
+        "Pronunciation",
+        "Only colour",
+        "Only length",
+        "Only rhyme"
+      ],
+      "correct": "Pronunciation",
+      "explanation": "Homonyms can share spelling or pronunciation.",
+      "difficulty": "medium",
+      "subject": "language",
+      "source": "https://en.wikipedia.org/wiki/Homonym"
+    },
+    {
+      "id": "t162",
+      "question": "A noun is a word that names what?",
+      "answers": [
+        "Only an action",
+        "A person, place, thing, or idea",
+        "Only a colour",
+        "Only a number"
+      ],
+      "correct": "A person, place, thing, or idea",
+      "explanation": "A noun names a person, place, thing, or idea.",
+      "difficulty": "easy",
+      "subject": "language",
+      "source": "https://en.wikipedia.org/wiki/Noun"
+    },
+    {
+      "id": "t163",
+      "question": "A verb often tells what?",
+      "answers": [
+        "A colour",
+        "An action or a state",
+        "A place name only",
+        "A number only"
+      ],
+      "correct": "An action or a state",
+      "explanation": "A verb conveys an action, an occurrence, or a state.",
+      "difficulty": "easy",
+      "subject": "language",
+      "source": "https://en.wikipedia.org/wiki/Verb"
+    },
+    {
+      "id": "t164",
+      "question": "An adjective describes which kind of word?",
+      "answers": [
+        "A verb only",
+        "A noun",
+        "A comma",
+        "A number only"
+      ],
+      "correct": "A noun",
+      "explanation": "An adjective describes a noun.",
+      "difficulty": "easy",
+      "subject": "language",
+      "source": "https://en.wikipedia.org/wiki/Adjective"
+    },
+    {
+      "id": "t165",
+      "question": "The best-known English pangram begins with which words?",
+      "answers": [
+        "Once upon a time",
+        "The quick brown fox",
+        "To be or not",
+        "Call me Ishmael"
+      ],
+      "correct": "The quick brown fox",
+      "explanation": "The best-known English pangram is The quick brown fox jumps over the lazy dog.",
+      "difficulty": "medium",
+      "subject": "language",
+      "source": "https://en.wikipedia.org/wiki/Pangram"
+    },
+    {
+      "id": "t166",
+      "question": "Etymology is the study of what?",
+      "answers": [
+        "Star names",
+        "The origin of words",
+        "Map drawing",
+        "Plant leaves"
+      ],
+      "correct": "The origin of words",
+      "explanation": "Etymology studies the origin and history of words.",
+      "difficulty": "medium",
+      "subject": "language",
+      "source": "https://en.wikipedia.org/wiki/Etymology"
+    },
+    {
+      "id": "t167",
+      "question": "A question mark shows that a sentence is what?",
+      "answers": [
+        "A command",
+        "A question",
+        "A list",
+        "A quotation only"
+      ],
+      "correct": "A question",
+      "explanation": "A question mark indicates a question.",
+      "difficulty": "easy",
+      "subject": "language",
+      "source": "https://en.wikipedia.org/wiki/Question_mark"
+    },
+    {
+      "id": "t168",
+      "question": "A vowel is which kind of speech sound?",
+      "answers": [
+        "A sound with a closed vocal tract",
+        "A sound with little or no closure of the vocal tract",
+        "Only a written letter with no sound",
+        "A drum beat"
+      ],
+      "correct": "A sound with little or no closure of the vocal tract",
+      "explanation": "A vowel is pronounced with minimal closure of the vocal tract.",
+      "difficulty": "easy",
+      "subject": "language",
+      "source": "https://en.wikipedia.org/wiki/Vowel"
+    },
+    {
+      "id": "t169",
+      "question": "Which is the largest ocean on Earth?",
+      "answers": [
+        "Atlantic Ocean",
+        "Pacific Ocean",
+        "Indian Ocean",
+        "Arctic Ocean"
+      ],
+      "correct": "Pacific Ocean",
+      "explanation": "The Pacific Ocean is the largest ocean.",
+      "difficulty": "easy",
+      "subject": "geography",
+      "source": "https://en.wikipedia.org/wiki/Pacific_Ocean"
+    },
+    {
+      "id": "t170",
+      "question": "The Sahara is the largest desert of which kind?",
+      "answers": [
+        "Cold desert",
+        "Hot desert",
+        "Ice sheet",
+        "Rainforest"
+      ],
+      "correct": "Hot desert",
+      "explanation": "The Sahara is the largest hot desert.",
+      "difficulty": "easy",
+      "subject": "geography",
+      "source": "https://en.wikipedia.org/wiki/Sahara"
+    },
+    {
+      "id": "t171",
+      "question": "Mount Everest is the highest mountain above what?",
+      "answers": [
+        "The treeline",
+        "Sea level",
+        "The snow line",
+        "Clouds only"
+      ],
+      "correct": "Sea level",
+      "explanation": "Mount Everest is the highest mountain on Earth above sea level.",
+      "difficulty": "easy",
+      "subject": "geography",
+      "source": "https://en.wikipedia.org/wiki/Mount_Everest"
+    },
+    {
+      "id": "t172",
+      "question": "What is the capital of Australia?",
+      "answers": [
+        "Sydney",
+        "Canberra",
+        "Melbourne",
+        "Perth"
+      ],
+      "correct": "Canberra",
+      "explanation": "Canberra is the capital of Australia.",
+      "difficulty": "easy",
+      "subject": "geography",
+      "source": "https://en.wikipedia.org/wiki/Australia"
+    },
+    {
+      "id": "t173",
+      "question": "The Nile is a major river on which continent?",
+      "answers": [
+        "Asia",
+        "Africa",
+        "Europe",
+        "South America"
+      ],
+      "correct": "Africa",
+      "explanation": "The Nile is a major river in northeast Africa.",
+      "difficulty": "easy",
+      "subject": "geography",
+      "source": "https://en.wikipedia.org/wiki/Nile"
+    },
+    {
+      "id": "t174",
+      "question": "Japan is which kind of country?",
+      "answers": [
+        "A landlocked country",
+        "An island country",
+        "A desert country",
+        "A country with no coast"
+      ],
+      "correct": "An island country",
+      "explanation": "Japan is an island country in East Asia.",
+      "difficulty": "easy",
+      "subject": "geography",
+      "source": "https://en.wikipedia.org/wiki/Japan"
+    },
+    {
+      "id": "t175",
+      "question": "The Dead Sea is which kind of lake?",
+      "answers": [
+        "A freshwater lake",
+        "A salt lake",
+        "A crater lake of ice",
+        "A river"
+      ],
+      "correct": "A salt lake",
+      "explanation": "The Dead Sea is a landlocked salt lake.",
+      "difficulty": "easy",
+      "subject": "geography",
+      "source": "https://en.wikipedia.org/wiki/Dead_Sea"
+    },
+    {
+      "id": "t176",
+      "question": "The Grand Canyon was carved mainly by which river?",
+      "answers": [
+        "Mississippi River",
+        "Colorado River",
+        "Rio Grande",
+        "Missouri River"
+      ],
+      "correct": "Colorado River",
+      "explanation": "The Grand Canyon was carved by the Colorado River.",
+      "difficulty": "easy",
+      "subject": "geography",
+      "source": "https://en.wikipedia.org/wiki/Grand_Canyon"
+    },
+    {
+      "id": "t177",
+      "question": "The Great Barrier Reef lies off the coast of which country?",
+      "answers": [
+        "Indonesia",
+        "Australia",
+        "Fiji",
+        "Japan"
+      ],
+      "correct": "Australia",
+      "explanation": "The Great Barrier Reef is off Queensland, Australia.",
+      "difficulty": "easy",
+      "subject": "geography",
+      "source": "https://en.wikipedia.org/wiki/Great_Barrier_Reef"
+    },
+    {
+      "id": "t178",
+      "question": "Canada is the second-largest country by what?",
+      "answers": [
+        "Population",
+        "Total area",
+        "Number of cities",
+        "Coastline only"
+      ],
+      "correct": "Total area",
+      "explanation": "Canada is the second-largest country by total area.",
+      "difficulty": "medium",
+      "subject": "geography",
+      "source": "https://en.wikipedia.org/wiki/Canada"
+    },
+    {
+      "id": "t179",
+      "question": "The equator divides Earth into which two hemispheres?",
+      "answers": [
+        "Eastern and Western",
+        "Northern and Southern",
+        "Land and sea",
+        "Day and night"
+      ],
+      "correct": "Northern and Southern",
+      "explanation": "The equator divides Earth into the Northern and Southern Hemispheres.",
+      "difficulty": "easy",
+      "subject": "geography",
+      "source": "https://en.wikipedia.org/wiki/Equator"
+    },
+    {
+      "id": "t180",
+      "question": "The prime meridian used by most maps passes through which place?",
+      "answers": [
+        "Paris",
+        "Greenwich",
+        "Rome",
+        "New York"
+      ],
+      "correct": "Greenwich",
+      "explanation": "The usual prime meridian passes through Greenwich.",
+      "difficulty": "medium",
+      "subject": "geography",
+      "source": "https://en.wikipedia.org/wiki/Prime_meridian"
+    },
+    {
+      "id": "t181",
+      "question": "The Mariana Trench is the deepest what on Earth?",
+      "answers": [
+        "Lake",
+        "Oceanic trench",
+        "Canyon on land",
+        "Cave"
+      ],
+      "correct": "Oceanic trench",
+      "explanation": "The Mariana Trench is the deepest oceanic trench on Earth.",
+      "difficulty": "easy",
+      "subject": "geography",
+      "source": "https://en.wikipedia.org/wiki/Mariana_Trench"
+    },
+    {
+      "id": "t182",
+      "question": "The highest peak of the Alps is which mountain?",
+      "answers": [
+        "Mont Blanc",
+        "Matterhorn",
+        "Mount Etna",
+        "Ben Nevis"
+      ],
+      "correct": "Mont Blanc",
+      "explanation": "Mont Blanc is the highest peak of the Alps.",
+      "difficulty": "medium",
+      "subject": "geography",
+      "source": "https://en.wikipedia.org/wiki/Alps"
+    },
+    {
+      "id": "t183",
+      "question": "The Andes are the longest mountain range of which kind?",
+      "answers": [
+        "Island range",
+        "Continental mountain range",
+        "Undersea ridge only",
+        "Desert dune line"
+      ],
+      "correct": "Continental mountain range",
+      "explanation": "The Andes are the longest continental mountain range.",
+      "difficulty": "medium",
+      "subject": "geography",
+      "source": "https://en.wikipedia.org/wiki/Andes"
+    },
+    {
+      "id": "t184",
+      "question": "What is the capital of Iceland?",
+      "answers": [
+        "Oslo",
+        "Reykjavik",
+        "Helsinki",
+        "Copenhagen"
+      ],
+      "correct": "Reykjavik",
+      "explanation": "Reykjavik is the capital of Iceland.",
+      "difficulty": "easy",
+      "subject": "geography",
+      "source": "https://en.wikipedia.org/wiki/Iceland"
+    },
+    {
+      "id": "t185",
+      "question": "Madagascar is the world's fourth-largest what?",
+      "answers": [
+        "Continent",
+        "Island",
+        "Lake",
+        "Desert"
+      ],
+      "correct": "Island",
+      "explanation": "Madagascar is the world's fourth-largest island.",
+      "difficulty": "medium",
+      "subject": "geography",
+      "source": "https://en.wikipedia.org/wiki/Madagascar"
+    },
+    {
+      "id": "t186",
+      "question": "Greenland is the world's largest what?",
+      "answers": [
+        "Continent",
+        "Island",
+        "Lake",
+        "Peninsula"
+      ],
+      "correct": "Island",
+      "explanation": "Greenland is the world's largest island.",
+      "difficulty": "easy",
+      "subject": "geography",
+      "source": "https://en.wikipedia.org/wiki/Greenland"
+    },
+    {
+      "id": "t187",
+      "question": "The Mediterranean Sea lies between Europe, Africa, and which other region?",
+      "answers": [
+        "South America",
+        "Asia",
+        "Australia",
+        "Antarctica"
+      ],
+      "correct": "Asia",
+      "explanation": "The Mediterranean lies between Europe, Africa, and Asia.",
+      "difficulty": "easy",
+      "subject": "geography",
+      "source": "https://en.wikipedia.org/wiki/Mediterranean_Sea"
+    },
+    {
+      "id": "t188",
+      "question": "Tokyo is the capital of which country?",
+      "answers": [
+        "China",
+        "Japan",
+        "South Korea",
+        "Thailand"
+      ],
+      "correct": "Japan",
+      "explanation": "Tokyo is the capital of Japan.",
+      "difficulty": "easy",
+      "subject": "geography",
+      "source": "https://en.wikipedia.org/wiki/Tokyo"
+    },
+    {
+      "id": "t189",
+      "question": "Paris is the capital of which country?",
+      "answers": [
+        "Belgium",
+        "France",
+        "Switzerland",
+        "Spain"
+      ],
+      "correct": "France",
+      "explanation": "Paris is the capital of France.",
+      "difficulty": "easy",
+      "subject": "geography",
+      "source": "https://en.wikipedia.org/wiki/Paris"
+    },
+    {
+      "id": "t190",
+      "question": "Africa is the world's second-largest what?",
+      "answers": [
+        "Ocean",
+        "Continent",
+        "Island",
+        "Desert"
+      ],
+      "correct": "Continent",
+      "explanation": "Africa is the world's second-largest continent.",
+      "difficulty": "easy",
+      "subject": "geography",
+      "source": "https://en.wikipedia.org/wiki/Africa"
+    },
+    {
+      "id": "t191",
+      "question": "Asia is the largest what on Earth?",
+      "answers": [
+        "Ocean",
+        "Continent",
+        "Island",
+        "Lake"
+      ],
+      "correct": "Continent",
+      "explanation": "Asia is the largest continent on Earth.",
+      "difficulty": "easy",
+      "subject": "geography",
+      "source": "https://en.wikipedia.org/wiki/Asia"
+    },
+    {
+      "id": "t192",
+      "question": "The Atlantic Ocean is the second largest of the world's what?",
+      "answers": [
+        "Continents",
+        "Oceans",
+        "Lakes",
+        "Deserts"
+      ],
+      "correct": "Oceans",
+      "explanation": "The Atlantic Ocean is the second largest of the world's five oceans.",
+      "difficulty": "medium",
+      "subject": "geography",
+      "source": "https://en.wikipedia.org/wiki/Atlantic_Ocean"
+    },
+    {
+      "id": "t193",
+      "question": "Wi-Fi is a family of what?",
+      "answers": [
+        "Wired cables only",
+        "Wireless network protocols",
+        "Car engines",
+        "Kitchen tools"
+      ],
+      "correct": "Wireless network protocols",
+      "explanation": "Wi-Fi is a family of wireless network protocols.",
+      "difficulty": "easy",
+      "subject": "technology",
+      "source": "https://en.wikipedia.org/wiki/Wi-Fi"
+    },
+    {
+      "id": "t194",
+      "question": "Bluetooth is used to exchange data over what kind of distances?",
+      "answers": [
+        "Very long",
+        "Short",
+        "Only across oceans",
+        "Only underground"
+      ],
+      "correct": "Short",
+      "explanation": "Bluetooth is a short-range wireless technology.",
+      "difficulty": "easy",
+      "subject": "technology",
+      "source": "https://en.wikipedia.org/wiki/Bluetooth"
+    },
+    {
+      "id": "t195",
+      "question": "In which year was the QR code invented?",
+      "answers": [
+        "1984",
+        "1994",
+        "2004",
+        "2014"
+      ],
+      "correct": "1994",
+      "explanation": "The QR code was invented in 1994.",
+      "difficulty": "medium",
+      "subject": "technology",
+      "source": "https://en.wikipedia.org/wiki/QR_code"
+    },
+    {
+      "id": "t196",
+      "question": "A barcode represents data in a form that machines can do what with?",
+      "answers": [
+        "Eat",
+        "Read",
+        "Drink",
+        "Plant"
+      ],
+      "correct": "Read",
+      "explanation": "A barcode is machine-readable.",
+      "difficulty": "easy",
+      "subject": "technology",
+      "source": "https://en.wikipedia.org/wiki/Barcode"
+    },
+    {
+      "id": "t197",
+      "question": "A binary number usually uses which two symbols?",
+      "answers": [
+        "1 and 2",
+        "0 and 1",
+        "A and B",
+        "8 and 9"
+      ],
+      "correct": "0 and 1",
+      "explanation": "Binary numbers typically use 0 and 1.",
+      "difficulty": "easy",
+      "subject": "technology",
+      "source": "https://en.wikipedia.org/wiki/Binary_number"
+    },
+    {
+      "id": "t198",
+      "question": "QWERTY is a common layout for what?",
+      "answers": [
+        "A piano",
+        "A keyboard",
+        "A clock",
+        "A map"
+      ],
+      "correct": "A keyboard",
+      "explanation": "QWERTY is a keyboard layout.",
+      "difficulty": "easy",
+      "subject": "technology",
+      "source": "https://en.wikipedia.org/wiki/QWERTY"
+    },
+    {
+      "id": "t199",
+      "question": "A pixel is a small part of what?",
+      "answers": [
+        "A song",
+        "A digital picture",
+        "A radio wave",
+        "A book page made of paper only"
+      ],
+      "correct": "A digital picture",
+      "explanation": "A pixel is a picture element.",
+      "difficulty": "medium",
+      "subject": "technology",
+      "source": "https://en.wikipedia.org/wiki/Pixel"
+    },
+    {
+      "id": "t200",
+      "question": "HTML is a kind of what used for web pages?",
+      "answers": [
+        "Cooking recipe",
+        "Markup language",
+        "Musical scale",
+        "Map scale"
+      ],
+      "correct": "Markup language",
+      "explanation": "HTML is a markup language.",
+      "difficulty": "medium",
+      "subject": "technology",
+      "source": "https://en.wikipedia.org/wiki/HTML"
+    }
+  ]
+}

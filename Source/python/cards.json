@@ -1,0 +1,2252 @@
+[
+  {
+    "title": "Toy Story",
+    "year": 1995,
+    "type": "film",
+    "creator": "John Lasseter",
+    "about": "Woody leads a bedroom full of toys. Buzz arrives convinced he is a space ranger. Rivalry leaves both stranded away from Andy.",
+    "discussion": [
+      "Buzz trying to fly",
+      "Woody's jealousy",
+      "Sid's reconstructed toys"
+    ],
+    "criticism": "The humans look stiff beside the toys.",
+    "spoiler": "Buzz and Woody catch up with the moving van.",
+    "source": "https://en.wikipedia.org/wiki/Toy_Story"
+  },
+  {
+    "title": "Toy Story 2",
+    "year": 1999,
+    "type": "film",
+    "creator": "John Lasseter",
+    "about": "A collector steals Woody. He meets the cast of an old television western. Buzz leads the search while Woody weighs a life in a museum.",
+    "discussion": [
+      "Jessie's memories",
+      "the toy repair scene",
+      "the airport chase"
+    ],
+    "criticism": "The airport sequence piles on obstacles.",
+    "spoiler": "Woody chooses to return with Jessie and Bullseye.",
+    "source": "https://en.wikipedia.org/wiki/Toy_Story_2"
+  },
+  {
+    "title": "Finding Nemo",
+    "year": 2003,
+    "type": "film",
+    "creator": "Andrew Stanton",
+    "about": "A diver takes Nemo from the reef. His father Marlin crosses the ocean with Dory. Nemo has his own escape problem in a fish tank.",
+    "discussion": [
+      "the turtle current",
+      "tank initiation",
+      "Marlin's protectiveness"
+    ],
+    "criticism": "The two journeys sometimes interrupt each other's momentum.",
+    "spoiler": "Marlin trusts Nemo to help fish escape a net.",
+    "source": "https://en.wikipedia.org/wiki/Finding_Nemo"
+  },
+  {
+    "title": "Ratatouille",
+    "year": 2007,
+    "type": "film",
+    "creator": "Brad Bird",
+    "about": "Remy wants to cook in Paris. Linguini needs help in a professional kitchen. A hidden partnership lets both try their luck.",
+    "discussion": [
+      "hair as steering controls",
+      "food visualised as colour",
+      "the critic's meal"
+    ],
+    "criticism": "The kitchen conspiracy stretches credibility.",
+    "spoiler": "A vegetable dish reminds Ego of childhood.",
+    "source": "https://en.wikipedia.org/wiki/Ratatouille_(film)"
+  },
+  {
+    "title": "WALL-E",
+    "year": 2008,
+    "type": "film",
+    "creator": "Andrew Stanton",
+    "about": "A small robot compacts rubbish on an abandoned Earth. A visiting probe discovers a plant. His pursuit of her leads to a ship full of humans.",
+    "discussion": [
+      "the opening silence",
+      "robot courtship",
+      "the ship's chairs"
+    ],
+    "criticism": "The crowded ship loses some of the opening's quiet charm.",
+    "spoiler": "The passengers return to Earth.",
+    "source": "https://en.wikipedia.org/wiki/WALL-E"
+  },
+  {
+    "title": "Up",
+    "year": 2009,
+    "type": "film",
+    "creator": "Pete Docter",
+    "about": "Carl ties balloons to his home. Russell accidentally joins his flight to South America. A rare bird complicates their journey to a waterfall.",
+    "discussion": [
+      "the marriage montage",
+      "Dug's collar",
+      "the floating house"
+    ],
+    "criticism": "The late action feels louder than Carl's personal story.",
+    "spoiler": "Carl lets go of the house to help his new friends.",
+    "source": "https://en.wikipedia.org/wiki/Up_(2009_film)"
+  },
+  {
+    "title": "Inside Out",
+    "year": 2015,
+    "type": "film",
+    "creator": "Pete Docter",
+    "about": "Riley moves cities. Her emotions struggle to manage the transition. Joy and Sadness travel through her inner world together.",
+    "discussion": [
+      "colour-coded memories",
+      "Bing Bong",
+      "the control desk"
+    ],
+    "criticism": "The rules of memory take time to explain.",
+    "spoiler": "Joy learns why Riley needs Sadness.",
+    "source": "https://en.wikipedia.org/wiki/Inside_Out_(2015_film)"
+  },
+  {
+    "title": "Coco",
+    "year": 2017,
+    "type": "film",
+    "creator": "Lee Unkrich",
+    "about": "Miguel wants to play music despite a family ban. He enters the world of his ancestors. A musician called Héctor offers help finding a way home.",
+    "discussion": [
+      "the marigold bridge",
+      "family photographs",
+      "Miguel's guitar"
+    ],
+    "criticism": "The chase scenes can crowd the family mystery.",
+    "spoiler": "Héctor is Miguel's ancestor.",
+    "source": "https://en.wikipedia.org/wiki/Coco_(2017_film)"
+  },
+  {
+    "title": "The Incredibles",
+    "year": 2004,
+    "type": "film",
+    "creator": "Brad Bird",
+    "about": "Superheroes must live ordinary lives. Bob secretly takes a dangerous assignment. His family has to work together when it goes wrong.",
+    "discussion": [
+      "Edna's cape rule",
+      "the dinner argument",
+      "Dash running on water"
+    ],
+    "criticism": "The island action leaves less room for domestic comedy.",
+    "spoiler": "The family fights the robot together.",
+    "source": "https://en.wikipedia.org/wiki/The_Incredibles"
+  },
+  {
+    "title": "Monsters, Inc.",
+    "year": 2001,
+    "type": "film",
+    "creator": "Pete Docter",
+    "about": "Monsters collect children's screams as energy. A child slips into their factory. Sulley and Mike try to get her home unnoticed.",
+    "discussion": [
+      "the door warehouse",
+      "Boo's disguise",
+      "workplace rivalry"
+    ],
+    "criticism": "The conspiracy is easier to predict than the jokes.",
+    "spoiler": "Laughter replaces screams as fuel.",
+    "source": "https://en.wikipedia.org/wiki/Monsters,_Inc."
+  },
+  {
+    "title": "Shrek",
+    "year": 2001,
+    "type": "film",
+    "creator": "Andrew Adamson and Vicky Jenson",
+    "about": "An ogre wants his swamp back. He agrees to rescue a princess. A talking donkey tags along.",
+    "discussion": [
+      "the swamp invasion",
+      "Fiona's fighting skills",
+      "Donkey meeting Dragon"
+    ],
+    "criticism": "Some pop references date the jokes.",
+    "spoiler": "Fiona and Shrek marry in the swamp.",
+    "source": "https://en.wikipedia.org/wiki/Shrek"
+  },
+  {
+    "title": "How to Train Your Dragon",
+    "year": 2010,
+    "type": "film",
+    "creator": "Chris Sanders and Dean DeBlois",
+    "about": "Hiccup grows up among dragon hunters. He befriends a dragon he calls Toothless. Flying together challenges what his village believes.",
+    "discussion": [
+      "the tail fin",
+      "the first flight",
+      "dragon training"
+    ],
+    "criticism": "The final battle simplifies a subtle conflict.",
+    "spoiler": "Berk learns to welcome dragons.",
+    "source": "https://en.wikipedia.org/wiki/How_to_Train_Your_Dragon_(2010_film)"
+  },
+  {
+    "title": "Kung Fu Panda",
+    "year": 2008,
+    "type": "film",
+    "creator": "John Stevenson and Mark Osborne",
+    "about": "Po serves noodles and dreams of martial arts. A surprise selection puts him beside his heroes. His teacher must rethink how to train him.",
+    "discussion": [
+      "food as motivation",
+      "the training hall",
+      "the mysterious scroll"
+    ],
+    "criticism": "The five established fighters get uneven attention.",
+    "spoiler": "Po defeats Tai Lung using a move he worked out himself.",
+    "source": "https://en.wikipedia.org/wiki/Kung_Fu_Panda_(film)"
+  },
+  {
+    "title": "Spirited Away",
+    "year": 2001,
+    "type": "film",
+    "creator": "Hayao Miyazaki",
+    "about": "Chihiro wanders into a spirit world. Her parents undergo a strange transformation. She takes a bathhouse job to find a way back.",
+    "discussion": [
+      "the train ride",
+      "No-Face",
+      "the importance of names"
+    ],
+    "criticism": "Some rules of the spirit world stay obscure.",
+    "spoiler": "Chihiro leaves the tunnel with her parents and a keepsake from Zeniba.",
+    "source": "https://en.wikipedia.org/wiki/Spirited_Away"
+  },
+  {
+    "title": "My Neighbor Totoro",
+    "year": 1988,
+    "type": "film",
+    "creator": "Hayao Miyazaki",
+    "about": "Two sisters settle into a rural house. Exploring nearby trees brings encounters with forest spirits. Ordinary waiting becomes a magical adventure.",
+    "discussion": [
+      "the bus stop",
+      "the Catbus",
+      "growing seeds"
+    ],
+    "criticism": "The loose structure offers little urgency early on.",
+    "spoiler": "The sisters are reunited and Totoro keeps watch from a distance.",
+    "source": "https://en.wikipedia.org/wiki/My_Neighbor_Totoro"
+  },
+  {
+    "title": "Kiki's Delivery Service",
+    "year": 1989,
+    "type": "film",
+    "creator": "Hayao Miyazaki",
+    "about": "A young witch leaves home for training. She uses her broom to carry parcels. Independence proves harder than flying.",
+    "discussion": [
+      "the bakery",
+      "Jiji's commentary",
+      "the seaside town"
+    ],
+    "criticism": "The closing emergency feels sudden.",
+    "spoiler": "Kiki resumes her deliveries after finding her confidence again.",
+    "source": "https://en.wikipedia.org/wiki/Kiki's_Delivery_Service"
+  },
+  {
+    "title": "Back to the Future",
+    "year": 1985,
+    "type": "film",
+    "creator": "Robert Zemeckis",
+    "about": "Marty travels to the past in a modified car. He interrupts his parents' first meeting. Repairing their romance becomes essential to his return.",
+    "discussion": [
+      "the clock tower",
+      "the fading photograph",
+      "the guitar performance"
+    ],
+    "criticism": "The time rules invite awkward questions.",
+    "spoiler": "Doc returns to ask Marty and Jennifer for help in the future.",
+    "source": "https://en.wikipedia.org/wiki/Back_to_the_Future"
+  },
+  {
+    "title": "Jurassic Park",
+    "year": 1993,
+    "type": "film",
+    "creator": "Steven Spielberg",
+    "about": "Scientists bring dinosaurs back. Guests tour an island attraction before it opens. A breakdown turns the visit into a struggle to escape.",
+    "discussion": [
+      "the rippling water",
+      "kitchen pursuit",
+      "park automation"
+    ],
+    "criticism": "Several supporting characters feel thin.",
+    "spoiler": "The survivors fly away without endorsing the attraction.",
+    "source": "https://en.wikipedia.org/wiki/Jurassic_Park_(film)"
+  },
+  {
+    "title": "E.T. the Extra-Terrestrial",
+    "year": 1982,
+    "type": "film",
+    "creator": "Steven Spielberg",
+    "about": "A stranded alien befriends a boy. The children hide their visitor from adults. They help him contact home.",
+    "discussion": [
+      "the flying bicycles",
+      "the improvised transmitter",
+      "the Halloween disguise"
+    ],
+    "criticism": "The closing stretch leans heavily on sentiment.",
+    "spoiler": "The alien's departure leaves a rainbow behind.",
+    "source": "https://en.wikipedia.org/wiki/E.T._the_Extra-Terrestrial"
+  },
+  {
+    "title": "Raiders of the Lost Ark",
+    "year": 1981,
+    "type": "film",
+    "creator": "Steven Spielberg",
+    "about": "Indiana Jones searches for a lost artefact. Marion holds a clue to its location. Rival treasure hunters pursue them across continents.",
+    "discussion": [
+      "the rolling boulder",
+      "the map room",
+      "the truck chase"
+    ],
+    "criticism": "The relentless pace gives Marion little breathing room.",
+    "spoiler": "The recovered Ark disappears among countless crates in storage.",
+    "source": "https://en.wikipedia.org/wiki/Raiders_of_the_Lost_Ark"
+  },
+  {
+    "title": "The Truman Show",
+    "year": 1998,
+    "type": "film",
+    "creator": "Peter Weir",
+    "about": "Truman lives in an unusually tidy seaside town. His life is secretly broadcast to an audience. Small mistakes make him question his surroundings.",
+    "discussion": [
+      "the falling light",
+      "product placements",
+      "the sea boundary"
+    ],
+    "criticism": "The logistics of the broadcast strain belief.",
+    "spoiler": "Truman walks out of the set and the broadcast ends.",
+    "source": "https://en.wikipedia.org/wiki/The_Truman_Show"
+  },
+  {
+    "title": "Groundhog Day",
+    "year": 1993,
+    "type": "film",
+    "creator": "Harold Ramis",
+    "about": "A weather reporter covers a small town celebration. He wakes to the same day repeatedly. His experiments gradually change how he treats people.",
+    "discussion": [
+      "the alarm tune",
+      "piano practice",
+      "the unseen loop count"
+    ],
+    "criticism": "The romance carries a lot of the resolution.",
+    "spoiler": "Phil finally wakes up on February 3.",
+    "source": "https://en.wikipedia.org/wiki/Groundhog_Day_(film)"
+  },
+  {
+    "title": "The Princess Bride",
+    "year": 1987,
+    "type": "film",
+    "creator": "Rob Reiner",
+    "about": "A grandfather reads an adventure aloud. A disguised swordsman pursues a kidnapped princess. Rivals with their own goals complicate the rescue.",
+    "discussion": [
+      "the fencing duel",
+      "the battle of wits",
+      "the reading interruptions"
+    ],
+    "criticism": "The framing scenes can break suspense.",
+    "spoiler": "The grandson requests another reading the next day.",
+    "source": "https://en.wikipedia.org/wiki/The_Princess_Bride_(film)"
+  },
+  {
+    "title": "The Iron Giant",
+    "year": 1999,
+    "type": "film",
+    "creator": "Brad Bird",
+    "about": "A boy discovers a huge metal visitor. He tries to hide his friend from investigators. The giant must decide how to use its strength.",
+    "discussion": [
+      "scrapyard art",
+      "the lake splash",
+      "the comic book hero"
+    ],
+    "criticism": "The government pursuer lacks nuance.",
+    "spoiler": "Pieces of the giant begin gathering in Iceland.",
+    "source": "https://en.wikipedia.org/wiki/The_Iron_Giant"
+  },
+  {
+    "title": "The Lego Movie",
+    "year": 2014,
+    "type": "film",
+    "creator": "Phil Lord and Christopher Miller",
+    "about": "Emmet follows instructions for everything. Builders mistake him for a chosen hero. Improvising becomes his biggest challenge.",
+    "discussion": [
+      "brick-built water",
+      "the double-decker couch",
+      "master builders"
+    ],
+    "criticism": "The rapid action can obscure clever details.",
+    "spoiler": "The children gain permission to play and a new invasion begins.",
+    "source": "https://en.wikipedia.org/wiki/The_Lego_Movie"
+  },
+  {
+    "title": "The Grand Budapest Hotel",
+    "year": 2014,
+    "type": "film",
+    "creator": "Wes Anderson",
+    "about": "A lobby boy learns from an exacting concierge. An inheritance pulls them into a dispute. Their friendship anchors a changing hotel.",
+    "discussion": [
+      "the pastry boxes",
+      "symmetrical corridors",
+      "the ski pursuit"
+    ],
+    "criticism": "The layered narration can distance viewers.",
+    "spoiler": "Zero keeps the hotel in memory of Agatha.",
+    "source": "https://en.wikipedia.org/wiki/The_Grand_Budapest_Hotel"
+  },
+  {
+    "title": "Fantastic Mr. Fox",
+    "year": 2009,
+    "type": "film",
+    "creator": "Wes Anderson",
+    "about": "A fox resumes stealing from farms. Three farmers attack his home in retaliation. His neighbours pay for his appetite for risk.",
+    "discussion": [
+      "visible fur movement",
+      "tunnel planning",
+      "the cousin rivalry"
+    ],
+    "criticism": "The dry delivery can mute the danger.",
+    "spoiler": "The animals find a supermarket and celebrate in the aisles.",
+    "source": "https://en.wikipedia.org/wiki/Fantastic_Mr._Fox_(film)"
+  },
+  {
+    "title": "Paddington",
+    "year": 2014,
+    "type": "film",
+    "creator": "Paul King",
+    "about": "A bear from Peru reaches London. The Browns offer temporary shelter. A search for a permanent home attracts a dangerous collector.",
+    "discussion": [
+      "the bathroom mess",
+      "marmalade sandwiches",
+      "the station meeting"
+    ],
+    "criticism": "The collector plot feels broader than the family comedy.",
+    "spoiler": "The Browns offer Paddington a permanent home.",
+    "source": "https://en.wikipedia.org/wiki/Paddington_(film)"
+  },
+  {
+    "title": "The Martian",
+    "year": 2015,
+    "type": "film",
+    "creator": "Ridley Scott",
+    "about": "A stranded astronaut improvises a farm on Mars. He needs contact with Earth. His crew faces a risky rescue decision.",
+    "discussion": [
+      "potato farming",
+      "disco music",
+      "the rover journey"
+    ],
+    "criticism": "The breezy tone sometimes softens the isolation.",
+    "spoiler": "Watney makes it back to Earth.",
+    "source": "https://en.wikipedia.org/wiki/The_Martian_(film)"
+  },
+  {
+    "title": "Interstellar",
+    "year": 2014,
+    "type": "film",
+    "creator": "Christopher Nolan",
+    "about": "A pilot leaves his family to search for a habitable world. His crew travels through a wormhole. Time passes differently for those left behind.",
+    "discussion": [
+      "the water planet",
+      "docking under pressure",
+      "recorded family messages"
+    ],
+    "criticism": "The explanations can interrupt the emotional momentum.",
+    "spoiler": "Cooper sets out to find Brand again.",
+    "source": "https://en.wikipedia.org/wiki/Interstellar_(film)"
+  },
+  {
+    "title": "Friends",
+    "year": 1994,
+    "type": "series",
+    "creator": "David Crane and Marta Kauffman",
+    "about": "Six friends live in New York. Careers and relationships keep changing. Their apartments and a coffee shop hold the group together.",
+    "discussion": [
+      "the apartment swap",
+      "Ross and Rachel",
+      "the sofa move"
+    ],
+    "criticism": "Some jokes about dating feel dated.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Friends"
+  },
+  {
+    "title": "Seinfeld",
+    "year": 1989,
+    "type": "series",
+    "creator": "Larry David and Jerry Seinfeld",
+    "about": "A comedian spends time with three friends in New York. Small breaches of etiquette become elaborate disputes. Separate problems often collide.",
+    "discussion": [
+      "the parking garage",
+      "George's schemes",
+      "Kramer's entrances"
+    ],
+    "criticism": "The deliberate selfishness can wear thin.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Seinfeld"
+  },
+  {
+    "title": "Frasier",
+    "year": 1993,
+    "type": "series",
+    "creator": "David Angell, Peter Casey and David Lee",
+    "about": "Frasier moves back to Seattle. He hosts a radio advice show. Sharing a home with his father tests his own social skills.",
+    "discussion": [
+      "radio callers",
+      "Niles and Daphne",
+      "dinner party disasters"
+    ],
+    "criticism": "Several romances repeat the same misunderstandings.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Frasier"
+  },
+  {
+    "title": "Parks and Recreation",
+    "year": 2009,
+    "type": "series",
+    "creator": "Greg Daniels and Michael Schur",
+    "about": "Leslie works in a small town parks department. Turning a pit into a park becomes a mission. Her colleagues bring very different levels of enthusiasm.",
+    "discussion": [
+      "the pit",
+      "Ron's woodworking",
+      "the harvest festival"
+    ],
+    "criticism": "Early episodes undersell Leslie's competence.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Parks_and_Recreation"
+  },
+  {
+    "title": "The Office",
+    "year": 2005,
+    "type": "series",
+    "creator": "Greg Daniels (US adaptation)",
+    "about": "A camera crew records a paper company's Scranton branch. Michael longs for approval. The staff find ways to survive his meetings.",
+    "discussion": [
+      "desk pranks",
+      "Pam's art",
+      "Michael's awards"
+    ],
+    "criticism": "Long stretches of embarrassment can be uncomfortable.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/The_Office_(American_TV_series)"
+  },
+  {
+    "title": "Brooklyn Nine-Nine",
+    "year": 2013,
+    "type": "series",
+    "creator": "Dan Goor and Michael Schur",
+    "about": "Jake is a talented but impulsive detective. A strict captain takes over his precinct. The squad mixes police work with elaborate competitions.",
+    "discussion": [
+      "Halloween heists",
+      "Holt's deadpan delivery",
+      "Jake and Amy"
+    ],
+    "criticism": "Later heists strain the original premise.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Brooklyn_Nine-Nine"
+  },
+  {
+    "title": "Community",
+    "year": 2009,
+    "type": "series",
+    "creator": "Dan Harmon",
+    "about": "Jeff starts a college study group. Its members become unlikely friends. Campus disputes turn into experiments with television genres.",
+    "discussion": [
+      "paintball battles",
+      "blanket forts",
+      "Abed's film references"
+    ],
+    "criticism": "Some episodes lean on familiarity with other shows.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Community_(TV_series)"
+  },
+  {
+    "title": "The Good Place",
+    "year": 2016,
+    "type": "series",
+    "creator": "Michael Schur",
+    "about": "Eleanor arrives in an afterlife neighbourhood. She suspects an administrative mistake. A new friend teaches her ethics in secret.",
+    "discussion": [
+      "the points system",
+      "frozen yoghurt",
+      "Janet's abilities"
+    ],
+    "criticism": "Explanations occasionally overwhelm the comedy.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/The_Good_Place"
+  },
+  {
+    "title": "Modern Family",
+    "year": 2009,
+    "type": "series",
+    "creator": "Christopher Lloyd and Steven Levitan",
+    "about": "Three households share an extended family. Everyday parenting turns into competing plans. Interviews expose differences between intentions and results.",
+    "discussion": [
+      "Phil's inventions",
+      "family portraits",
+      "Gloria's storytelling"
+    ],
+    "criticism": "Certain family roles become predictable.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Modern_Family"
+  },
+  {
+    "title": "Abbott Elementary",
+    "year": 2021,
+    "type": "series",
+    "creator": "Quinta Brunson",
+    "about": "Teachers work at a Philadelphia school. Resources are tight. Janine's big plans meet the practical experience of her colleagues.",
+    "discussion": [
+      "classroom supplies",
+      "Ava's interruptions",
+      "teacher interviews"
+    ],
+    "criticism": "Some problems resolve unusually quickly.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Abbott_Elementary"
+  },
+  {
+    "title": "Gilmore Girls",
+    "year": 2000,
+    "type": "series",
+    "creator": "Amy Sherman-Palladino",
+    "about": "Lorelai raises Rory in Stars Hollow. School fees bring grandparents back into their routine. Friday dinners become family negotiations.",
+    "discussion": [
+      "rapid dialogue",
+      "Luke's diner",
+      "town meetings"
+    ],
+    "criticism": "Fast references can crowd quieter moments.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Gilmore_Girls"
+  },
+  {
+    "title": "Ted Lasso",
+    "year": 2020,
+    "type": "series",
+    "creator": "Jason Sudeikis, Bill Lawrence, Brendan Hunt and Joe Kelly",
+    "about": "An American coach joins an English football club. He knows little about the sport. Winning trust becomes as important as winning matches.",
+    "discussion": [
+      "the biscuits",
+      "Roy's leadership",
+      "locker room rituals"
+    ],
+    "criticism": "Later side stories dilute the team's focus.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Ted_Lasso"
+  },
+  {
+    "title": "Stranger Things",
+    "year": 2016,
+    "type": "series",
+    "creator": "The Duffer Brothers",
+    "about": "A boy disappears in Hawkins. His friends meet a girl with unusual powers. A nearby laboratory conceals a dangerous connection to another world.",
+    "discussion": [
+      "the Christmas lights",
+      "bicycle chases",
+      "the Upside Down"
+    ],
+    "criticism": "The expanding cast divides attention.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Stranger_Things"
+  },
+  {
+    "title": "Lost",
+    "year": 2004,
+    "type": "series",
+    "creator": "Jeffrey Lieber, J. J. Abrams and Damon Lindelof",
+    "about": "Plane crash survivors organise life on an island. Strange discoveries undermine their assumptions. Flashbacks reveal unexpected connections.",
+    "discussion": [
+      "the hatch",
+      "the smoke monster",
+      "the flashbacks"
+    ],
+    "criticism": "Some mysteries take a long time to reward patience.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Lost_(TV_series)"
+  },
+  {
+    "title": "The Mandalorian",
+    "year": 2019,
+    "type": "series",
+    "creator": "Jon Favreau",
+    "about": "A bounty hunter takes a remote assignment. His target turns out to be a child. Protecting the child changes his travels.",
+    "discussion": [
+      "the helmet rule",
+      "Grogu's curiosity",
+      "the Razor Crest"
+    ],
+    "criticism": "Some side missions delay the central journey.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/The_Mandalorian"
+  },
+  {
+    "title": "Avatar: The Last Airbender",
+    "year": 2005,
+    "type": "series",
+    "creator": "Michael Dante DiMartino and Bryan Konietzko",
+    "about": "Aang wakes after a century away. He must master four elements. Friends guide him through a world divided by war.",
+    "discussion": [
+      "elemental fighting styles",
+      "Zuko's choices",
+      "Appa's travels"
+    ],
+    "criticism": "A few early detours slow the quest.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Avatar:_The_Last_Airbender"
+  },
+  {
+    "title": "Gravity Falls",
+    "year": 2012,
+    "type": "series",
+    "creator": "Alex Hirsch",
+    "about": "Twins spend summer with their great-uncle. His tourist attraction trades in fake mysteries. A journal points to real ones.",
+    "discussion": [
+      "hidden codes",
+      "Mabel's sweaters",
+      "the Mystery Shack"
+    ],
+    "criticism": "The final revelations arrive quickly.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Gravity_Falls"
+  },
+  {
+    "title": "Adventure Time",
+    "year": 2010,
+    "type": "series",
+    "creator": "Pendleton Ward",
+    "about": "Finn explores a strange land with Jake. Jake can stretch into unlikely shapes. Their adventures reveal pieces of a much older world.",
+    "discussion": [
+      "the Candy Kingdom",
+      "Jake's transformations",
+      "the Ice King's past"
+    ],
+    "criticism": "Short episodes can leave interesting ideas unfinished.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Adventure_Time"
+  },
+  {
+    "title": "The Simpsons",
+    "year": 1989,
+    "type": "series",
+    "creator": "Matt Groening",
+    "about": "A family lives in Springfield. School and work draw them into neighbourhood disputes. The town offers a comic view of everyday institutions.",
+    "discussion": [
+      "couch gags",
+      "Bart's pranks",
+      "the power plant"
+    ],
+    "criticism": "Character traits can become exaggerated across seasons.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/The_Simpsons"
+  },
+  {
+    "title": "Futurama",
+    "year": 1999,
+    "type": "series",
+    "creator": "Matt Groening",
+    "about": "A delivery worker wakes in the distant future. He joins an interplanetary delivery firm. His new colleagues include a robot and a one-eyed captain.",
+    "discussion": [
+      "Bender's schemes",
+      "alien deliveries",
+      "Fry's old life"
+    ],
+    "criticism": "Repeated resets can undo character progress.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Futurama"
+  },
+  {
+    "title": "SpongeBob SquarePants",
+    "year": 1999,
+    "type": "series",
+    "creator": "Stephen Hillenburg",
+    "about": "SpongeBob cooks in an underwater restaurant. He loves spending time with Patrick. Their enthusiasm regularly disrupts Squidward's plans.",
+    "discussion": [
+      "jellyfishing",
+      "the secret recipe",
+      "boating school"
+    ],
+    "criticism": "Loud repetition can overpower smaller jokes.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/SpongeBob_SquarePants"
+  },
+  {
+    "title": "Bluey",
+    "year": 2018,
+    "type": "series",
+    "creator": "Joe Brumm",
+    "about": "A puppy invents games with her sister. Their parents often play along. Household routines turn into miniature adventures.",
+    "discussion": [
+      "Bandit's commitment",
+      "the pretend restaurant",
+      "sibling negotiations"
+    ],
+    "criticism": "The parents sometimes seem impossibly available.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Bluey_(2018_TV_series)"
+  },
+  {
+    "title": "Phineas and Ferb",
+    "year": 2007,
+    "type": "series",
+    "creator": "Dan Povenmire and Jeff Marsh",
+    "about": "Two brothers build huge inventions during summer. Their sister tries to expose them. Their pet platypus has a secret occupation.",
+    "discussion": [
+      "backyard engineering",
+      "Perry's double life",
+      "Candace's near misses"
+    ],
+    "criticism": "The daily reset limits lasting consequences.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Phineas_and_Ferb"
+  },
+  {
+    "title": "The Muppet Show",
+    "year": 1976,
+    "type": "series",
+    "creator": "Jim Henson",
+    "about": "Kermit runs a variety theatre. Guests perform alongside a chaotic troupe. Backstage emergencies threaten the programme.",
+    "discussion": [
+      "balcony hecklers",
+      "Miss Piggy's entrances",
+      "Fozzie's jokes"
+    ],
+    "criticism": "Some sketches depend heavily on the guest.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/The_Muppet_Show"
+  },
+  {
+    "title": "Star Trek: The Original Series",
+    "year": 1966,
+    "type": "series",
+    "creator": "Gene Roddenberry",
+    "about": "Kirk commands the Enterprise. The crew explores distant worlds. Unfamiliar societies force difficult decisions.",
+    "discussion": [
+      "Spock's logic",
+      "transporter mishaps",
+      "the captain's dilemmas"
+    ],
+    "criticism": "Some studio planets look very similar.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Star_Trek:_The_Original_Series"
+  },
+  {
+    "title": "Star Trek: The Next Generation",
+    "year": 1987,
+    "type": "series",
+    "creator": "Gene Roddenberry",
+    "about": "Picard leads a later Enterprise. Exploration alternates with diplomacy. Data investigates what makes people human.",
+    "discussion": [
+      "holodeck accidents",
+      "the Borg",
+      "Picard's negotiations"
+    ],
+    "criticism": "Early scripts give some officers little to do.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Star_Trek:_The_Next_Generation"
+  },
+  {
+    "title": "Sherlock",
+    "year": 2010,
+    "type": "series",
+    "creator": "Steven Moffat and Mark Gatiss",
+    "about": "Holmes works in modern London. Watson becomes his flatmate and partner. Technology changes how old mysteries unfold.",
+    "discussion": [
+      "on-screen deductions",
+      "Watson's blog",
+      "Moriarty's games"
+    ],
+    "criticism": "Speed sometimes hides gaps in the reasoning.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Sherlock_(TV_series)"
+  },
+  {
+    "title": "The X-Files",
+    "year": 1993,
+    "type": "series",
+    "creator": "Chris Carter",
+    "about": "Two agents investigate unexplained cases. Mulder favours extraordinary explanations. Scully demands evidence while a wider conspiracy emerges.",
+    "discussion": [
+      "the basement office",
+      "standalone monsters",
+      "the partners' trust"
+    ],
+    "criticism": "The conspiracy becomes hard to track.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/The_X-Files"
+  },
+  {
+    "title": "The Bear",
+    "year": 2022,
+    "type": "series",
+    "creator": "Christopher Storer",
+    "about": "A chef returns to Chicago. His family sandwich shop is struggling. New kitchen routines test old loyalties.",
+    "discussion": [
+      "kitchen calls",
+      "the sandwich menu",
+      "Richie's changing role"
+    ],
+    "criticism": "Overlapping arguments can be exhausting.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/The_Bear_(TV_series)"
+  },
+  {
+    "title": "The Great British Bake Off",
+    "year": 2010,
+    "type": "series",
+    "creator": "Love Productions",
+    "about": "Amateur bakers gather in a tent. Each round tests different techniques. Judges compare everyday bakes with elaborate creations.",
+    "discussion": [
+      "blind judging",
+      "showstopper structures",
+      "the tent temperature"
+    ],
+    "criticism": "Time pressure can overshadow careful craft.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/The_Great_British_Bake_Off"
+  },
+  {
+    "title": "The Hobbit",
+    "year": 1937,
+    "type": "book",
+    "creator": "J. R. R. Tolkien",
+    "about": "Bilbo prefers a quiet home. A wizard and thirteen dwarves recruit him for an expedition. A dragon guards the treasure they seek.",
+    "discussion": [
+      "the unexpected party",
+      "riddles underground",
+      "Bilbo's growing courage"
+    ],
+    "criticism": "The episodic stops can interrupt the main quest.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/The_Hobbit"
+  },
+  {
+    "title": "The Fellowship of the Ring",
+    "year": 1954,
+    "type": "book",
+    "creator": "J. R. R. Tolkien",
+    "about": "Frodo inherits a dangerous ring. He must leave the Shire to protect it. An unlikely company joins the journey towards Mordor.",
+    "discussion": [
+      "the Old Forest",
+      "the council at Rivendell",
+      "the mines of Moria"
+    ],
+    "criticism": "Songs and detours slow the opening.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/The_Fellowship_of_the_Ring"
+  },
+  {
+    "title": "The Two Towers",
+    "year": 1954,
+    "type": "book",
+    "creator": "J. R. R. Tolkien",
+    "about": "The travelling company has split. Some companions enter the conflict in Rohan. Frodo and Sam need help from an unreliable guide.",
+    "discussion": [
+      "the Ents",
+      "Helm's Deep",
+      "Gollum as guide"
+    ],
+    "criticism": "The long separation between storylines tests patience.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/The_Two_Towers"
+  },
+  {
+    "title": "The Return of the King",
+    "year": 1955,
+    "type": "book",
+    "creator": "J. R. R. Tolkien",
+    "about": "Gondor faces a siege. Aragorn approaches a decision about his inheritance. Two hobbits struggle through the last part of their journey.",
+    "discussion": [
+      "the beacons",
+      "the Pelennor Fields",
+      "the long homecoming"
+    ],
+    "criticism": "Several stopping points make the conclusion feel extended.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/The_Return_of_the_King"
+  },
+  {
+    "title": "The Wind in the Willows",
+    "year": 1908,
+    "type": "book",
+    "creator": "Kenneth Grahame",
+    "about": "Mole abandons spring cleaning for the riverbank. Rat introduces him to boating. Their friend Toad repeatedly pursues dangerous enthusiasms.",
+    "discussion": [
+      "river picnics",
+      "Toad's cars",
+      "the Wild Wood"
+    ],
+    "criticism": "The lyrical chapters sit oddly beside slapstick.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/The_Wind_in_the_Willows"
+  },
+  {
+    "title": "Alice's Adventures in Wonderland",
+    "year": 1865,
+    "type": "book",
+    "creator": "Lewis Carroll",
+    "about": "Alice follows a rabbit underground. Changes in size complicate her travels. Conversations expose the absurd rules of a strange court.",
+    "discussion": [
+      "the tea party",
+      "the Cheshire Cat",
+      "croquet equipment"
+    ],
+    "criticism": "The dream logic offers little narrative direction.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Alice's_Adventures_in_Wonderland"
+  },
+  {
+    "title": "Through the Looking-Glass",
+    "year": 1871,
+    "type": "book",
+    "creator": "Lewis Carroll",
+    "about": "Alice steps through a mirror. She crosses a countryside organised like a chessboard. Reaching the far side promises a crown.",
+    "discussion": [
+      "backwards movement",
+      "Humpty Dumpty",
+      "the chess structure"
+    ],
+    "criticism": "Some wordplay needs a second reading.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Through_the_Looking-Glass"
+  },
+  {
+    "title": "The Wonderful Wizard of Oz",
+    "year": 1900,
+    "type": "book",
+    "creator": "L. Frank Baum",
+    "about": "A cyclone carries Dorothy to Oz. She seeks a wizard who might send her home. Three companions hope to obtain qualities they think they lack.",
+    "discussion": [
+      "silver shoes",
+      "the yellow road",
+      "the Emerald City spectacles"
+    ],
+    "criticism": "The extra journeys can feel repetitive.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/The_Wonderful_Wizard_of_Oz"
+  },
+  {
+    "title": "Treasure Island",
+    "year": 1883,
+    "type": "book",
+    "creator": "Robert Louis Stevenson",
+    "about": "Jim finds a map among a sailor's possessions. An expedition sets sail for buried treasure. A charming cook makes trust dangerous.",
+    "discussion": [
+      "the apple barrel",
+      "Long John Silver",
+      "the stockade"
+    ],
+    "criticism": "The change of narrator interrupts Jim's perspective.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Treasure_Island"
+  },
+  {
+    "title": "Around the World in Eighty Days",
+    "year": 1873,
+    "type": "book",
+    "creator": "Jules Verne",
+    "about": "Phileas Fogg wagers he can circle the globe on schedule. His servant accompanies him. Transport failures and a pursuing detective threaten the deadline.",
+    "discussion": [
+      "the wager",
+      "the elephant ride",
+      "the calendar puzzle"
+    ],
+    "criticism": "Many stops feel like brief itinerary entries.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Around_the_World_in_Eighty_Days"
+  },
+  {
+    "title": "Journey to the Center of the Earth",
+    "year": 1864,
+    "type": "book",
+    "creator": "Jules Verne",
+    "about": "A professor decodes a hidden message. His nephew joins an expedition into an Icelandic volcano. A guide leads them through immense underground spaces.",
+    "discussion": [
+      "the cipher",
+      "the underground sea",
+      "the guide's composure"
+    ],
+    "criticism": "Scientific explanations can stall the adventure.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Journey_to_the_Center_of_the_Earth"
+  },
+  {
+    "title": "Twenty Thousand Leagues Under the Seas",
+    "year": 1870,
+    "type": "book",
+    "creator": "Jules Verne",
+    "about": "An expedition investigates a supposed sea monster. Three men end up aboard Captain Nemo's submarine. Exploration comes at the price of freedom.",
+    "discussion": [
+      "the Nautilus",
+      "underwater walks",
+      "Nemo's secrecy"
+    ],
+    "criticism": "Long catalogues of marine life interrupt the drama.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Twenty_Thousand_Leagues_Under_the_Seas"
+  },
+  {
+    "title": "The Time Machine",
+    "year": 1895,
+    "type": "book",
+    "creator": "H. G. Wells",
+    "about": "An inventor claims to have travelled into the future. He describes a society divided between surface and underground. His missing machine complicates his return.",
+    "discussion": [
+      "the dinner conversation",
+      "the Eloi",
+      "the distant future"
+    ],
+    "criticism": "Several characters serve mainly as listeners.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/The_Time_Machine"
+  },
+  {
+    "title": "The War of the Worlds",
+    "year": 1898,
+    "type": "book",
+    "creator": "H. G. Wells",
+    "about": "Cylinders arrive from Mars. Enormous machines overwhelm local defences. A narrator tries to cross a transformed England.",
+    "discussion": [
+      "the first cylinder",
+      "the tripods",
+      "the empty streets"
+    ],
+    "criticism": "Geographical detail can slow the escape.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/The_War_of_the_Worlds"
+  },
+  {
+    "title": "The Invisible Man",
+    "year": 1897,
+    "type": "book",
+    "creator": "H. G. Wells",
+    "about": "A stranger arrives at a village inn wrapped in bandages. His experiments have made him invisible. Concealing himself proves increasingly difficult.",
+    "discussion": [
+      "the innkeeper's questions",
+      "footprints",
+      "the problem of clothing"
+    ],
+    "criticism": "The central explanation arrives in a long account.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/The_Invisible_Man"
+  },
+  {
+    "title": "Pride and Prejudice",
+    "year": 1813,
+    "type": "book",
+    "creator": "Jane Austen",
+    "about": "Elizabeth Bennet meets a reserved wealthy neighbour. First impressions shape their mutual dislike. Family pressures complicate changing opinions.",
+    "discussion": [
+      "the first dance",
+      "the letter",
+      "the visit to Pemberley"
+    ],
+    "criticism": "Some family members approach caricature.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Pride_and_Prejudice"
+  },
+  {
+    "title": "Emma",
+    "year": 1815,
+    "type": "book",
+    "creator": "Jane Austen",
+    "about": "Emma enjoys arranging other people's romances. She takes a younger friend under her wing. Confidence in her own judgement leads to mistakes.",
+    "discussion": [
+      "Harriet's portrait",
+      "the picnic",
+      "misread courtship signals"
+    ],
+    "criticism": "Emma's interference can be frustrating for long stretches.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Emma_(novel)"
+  },
+  {
+    "title": "Persuasion",
+    "year": 1817,
+    "type": "book",
+    "creator": "Jane Austen",
+    "about": "Anne once ended an engagement on advice. Years later the same naval officer returns. Social visits force both to reconsider the past.",
+    "discussion": [
+      "the rejected engagement",
+      "the seaside walk",
+      "the letter"
+    ],
+    "criticism": "The opening family history takes time to establish stakes.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Persuasion_(novel)"
+  },
+  {
+    "title": "Sense and Sensibility",
+    "year": 1811,
+    "type": "book",
+    "creator": "Jane Austen",
+    "about": "Two sisters move to a smaller home. Their responses to romantic disappointment differ. Uncertain finances make promises consequential.",
+    "discussion": [
+      "the cottage",
+      "secret engagements",
+      "Elinor's restraint"
+    ],
+    "criticism": "The final pairings come together quickly.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Sense_and_Sensibility"
+  },
+  {
+    "title": "Jane Eyre",
+    "year": 1847,
+    "type": "book",
+    "creator": "Charlotte Brontë",
+    "about": "Jane grows up with little independence. She becomes a governess at Thornfield. Her attachment to its owner tests her principles.",
+    "discussion": [
+      "the red room",
+      "strange sounds upstairs",
+      "Jane's independence"
+    ],
+    "criticism": "A late coincidence asks a lot of the reader.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Jane_Eyre"
+  },
+  {
+    "title": "Little Women",
+    "year": 1868,
+    "type": "book",
+    "creator": "Louisa May Alcott",
+    "about": "Four sisters grow up in a household with limited means. They put on plays and pursue different ambitions. Jo wants a life built around writing.",
+    "discussion": [
+      "attic performances",
+      "Jo's manuscripts",
+      "Amy's ambitions"
+    ],
+    "criticism": "The moral lessons can feel explicit.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Little_Women"
+  },
+  {
+    "title": "Anne of Green Gables",
+    "year": 1908,
+    "type": "book",
+    "creator": "Lucy Maud Montgomery",
+    "about": "A brother and sister expect to adopt a boy. Anne arrives instead. Her imagination transforms school and home in Avonlea.",
+    "discussion": [
+      "naming landscapes",
+      "the slate incident",
+      "Anne's friendship with Diana"
+    ],
+    "criticism": "Several mishaps follow a familiar rhythm.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Anne_of_Green_Gables"
+  },
+  {
+    "title": "The Secret Garden",
+    "year": 1911,
+    "type": "book",
+    "creator": "Frances Hodgson Burnett",
+    "about": "Mary moves into a large Yorkshire house. She searches for a locked garden. Bringing it back to life becomes a shared project.",
+    "discussion": [
+      "the robin",
+      "the hidden key",
+      "the garden walls"
+    ],
+    "criticism": "The adults can seem unusually absent.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/The_Secret_Garden"
+  },
+  {
+    "title": "Matilda",
+    "year": 1988,
+    "type": "book",
+    "creator": "Roald Dahl",
+    "about": "Matilda teaches herself to read. Her family dismisses her abilities. A kind teacher and a terrifying headmistress give her very different experiences of school.",
+    "discussion": [
+      "library trips",
+      "the chocolate cake",
+      "the chalkboard"
+    ],
+    "criticism": "The villains leave little room for nuance.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Matilda_(novel)"
+  },
+  {
+    "title": "Charlie and the Chocolate Factory",
+    "year": 1964,
+    "type": "book",
+    "creator": "Roald Dahl",
+    "about": "Charlie dreams of visiting a mysterious factory. Golden tickets admit a handful of children. The tour tests their ability to resist temptation.",
+    "discussion": [
+      "the chocolate river",
+      "invented sweets",
+      "the glass lift"
+    ],
+    "criticism": "The children often represent just one flaw.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Charlie_and_the_Chocolate_Factory"
+  },
+  {
+    "title": "The BFG",
+    "year": 1982,
+    "type": "book",
+    "creator": "Roald Dahl",
+    "about": "Sophie meets a giant who collects dreams. Other giants pose a threat. The pair devise a plan involving a royal visitor's dreams.",
+    "discussion": [
+      "invented vocabulary",
+      "dream jars",
+      "the palace breakfast"
+    ],
+    "criticism": "The invented speech can slow reading aloud.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/The_BFG"
+  },
+  {
+    "title": "James and the Giant Peach",
+    "year": 1961,
+    "type": "book",
+    "creator": "Roald Dahl",
+    "about": "James discovers an enormous peach. Inside he meets a group of large insects. Together they travel across the ocean in their unusual vessel.",
+    "discussion": [
+      "the rolling peach",
+      "seagull transport",
+      "the insect crew"
+    ],
+    "criticism": "The escape depends on very convenient luck.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/James_and_the_Giant_Peach"
+  },
+  {
+    "title": "Fantastic Mr Fox",
+    "year": 1970,
+    "type": "book",
+    "creator": "Roald Dahl",
+    "about": "A fox steals food from three farmers. They surround his home. Digging offers his family another way to find supplies.",
+    "discussion": [
+      "the underground feast",
+      "farm machinery",
+      "the ethics of stealing"
+    ],
+    "criticism": "The farmers have little personality beyond their habits.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Fantastic_Mr_Fox"
+  },
+  {
+    "title": "Charlotte's Web",
+    "year": 1952,
+    "type": "book",
+    "creator": "E. B. White",
+    "about": "Fern rescues a small pig. Wilbur makes friends with a spider. Charlotte uses writing to change how people see him.",
+    "discussion": [
+      "barn friendships",
+      "web lettering",
+      "the county fair"
+    ],
+    "criticism": "The quiet farm routines may test impatient readers.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Charlotte's_Web"
+  },
+  {
+    "title": "The Little Prince",
+    "year": 1943,
+    "type": "book",
+    "creator": "Antoine de Saint-Exupéry",
+    "about": "A pilot stranded in a desert meets a traveller from a tiny planet. The visitor describes his rose. His encounters on other worlds question adult priorities.",
+    "discussion": [
+      "the sheep drawing",
+      "the rose",
+      "the fox's friendship"
+    ],
+    "criticism": "Some encounters read more like lessons than conversations.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/The_Little_Prince"
+  },
+  {
+    "title": "Abbey Road",
+    "year": 1969,
+    "type": "album",
+    "creator": "The Beatles",
+    "about": "A group of individual songs leads into a long connected sequence. Guitars share space with keyboards and orchestration. The closing stretch turns fragments into a larger piece.",
+    "discussion": [
+      "the crossing cover",
+      "the side two medley",
+      "the short hidden track"
+    ],
+    "criticism": "The rapid changes leave some ideas barely developed.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Abbey_Road"
+  },
+  {
+    "title": "Revolver",
+    "year": 1966,
+    "type": "album",
+    "creator": "The Beatles",
+    "about": "Pop songs take on unfamiliar textures. Strings replace the usual band on one track. Tape experiments reshape the closing song.",
+    "discussion": [
+      "the line-art cover",
+      "backwards sounds",
+      "the string octet"
+    ],
+    "criticism": "The stylistic jumps can feel abrupt.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Revolver_(Beatles_album)"
+  },
+  {
+    "title": "Sgt. Pepper's Lonely Hearts Club Band",
+    "year": 1967,
+    "type": "album",
+    "creator": "The Beatles",
+    "about": "The group adopts a fictional band identity. Everyday scenes mingle with surreal imagery. A returning theme frames the programme.",
+    "discussion": [
+      "the crowded cover",
+      "the reprise",
+      "the orchestral finale"
+    ],
+    "criticism": "The fictional concert idea largely disappears in the middle.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Sgt._Pepper's_Lonely_Hearts_Club_Band"
+  },
+  {
+    "title": "Rubber Soul",
+    "year": 1965,
+    "type": "album",
+    "creator": "The Beatles",
+    "about": "Folk textures enter the band's pop writing. Several songs examine uncertain relationships. Acoustic instruments sit beside new studio colours.",
+    "discussion": [
+      "the sitar",
+      "the stretched cover photograph",
+      "vocal harmonies"
+    ],
+    "criticism": "The different regional track lists complicate its flow.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Rubber_Soul"
+  },
+  {
+    "title": "The Dark Side of the Moon",
+    "year": 1973,
+    "type": "album",
+    "creator": "Pink Floyd",
+    "about": "Linked tracks examine time and everyday pressures. Recorded sounds blend into rock arrangements. Recurring musical ideas tie the sides together.",
+    "discussion": [
+      "the clock effects",
+      "the prism artwork",
+      "the cash register rhythm"
+    ],
+    "criticism": "The slow transitions ask for uninterrupted listening.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/The_Dark_Side_of_the_Moon"
+  },
+  {
+    "title": "Wish You Were Here",
+    "year": 1975,
+    "type": "album",
+    "creator": "Pink Floyd",
+    "about": "The record explores absence and the machinery of the music business. A long composition opens and closes it. Synthesizers give way to intimate guitar passages.",
+    "discussion": [
+      "the burning handshake cover",
+      "the split suite",
+      "the radio effect"
+    ],
+    "criticism": "The opening builds very slowly.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Wish_You_Were_Here_(Pink_Floyd_album)"
+  },
+  {
+    "title": "Rumours",
+    "year": 1977,
+    "type": "album",
+    "creator": "Fleetwood Mac",
+    "about": "Several singers offer contrasting views of strained relationships. Harmonies smooth over some sharp disagreements. Acoustic picking and electric grooves alternate.",
+    "discussion": [
+      "the shared vocals",
+      "the bass break in The Chain",
+      "the acoustic guitar work"
+    ],
+    "criticism": "Polished production can soften the emotional friction.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Rumours_(album)"
+  },
+  {
+    "title": "A Night at the Opera",
+    "year": 1975,
+    "type": "album",
+    "creator": "Queen",
+    "about": "Heavy guitar music sits beside theatrical pop. Layered voices create enormous changes in scale. Short comic pieces break up elaborate arrangements.",
+    "discussion": [
+      "the operatic vocals",
+      "the long science-fiction track",
+      "the music hall touches"
+    ],
+    "criticism": "The changes of mood can feel disjointed.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/A_Night_at_the_Opera_(Queen_album)"
+  },
+  {
+    "title": "Thriller",
+    "year": 1982,
+    "type": "album",
+    "creator": "Michael Jackson",
+    "about": "Pop and funk meet rock guitar. Dance tracks alternate with quieter songs. The title track stages a miniature horror story.",
+    "discussion": [
+      "the spoken narration",
+      "the Beat It guitar solo",
+      "the duet with Paul McCartney"
+    ],
+    "criticism": "The softer songs can lose momentum beside the singles.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Thriller_(album)"
+  },
+  {
+    "title": "Bad",
+    "year": 1987,
+    "type": "album",
+    "creator": "Michael Jackson",
+    "about": "The album explores public image and romance. Sharp electronic rhythms drive much of it. A gospel choir gives one song a different scale.",
+    "discussion": [
+      "the title track's swagger",
+      "the choir",
+      "the bass in Smooth Criminal"
+    ],
+    "criticism": "Some synthetic sounds date the production.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Bad_(album)"
+  },
+  {
+    "title": "Purple Rain",
+    "year": 1984,
+    "type": "album",
+    "creator": "Prince and the Revolution",
+    "about": "A film soundtrack doubles as a band showcase. Dance grooves collide with rock guitar. The closing performance stretches into a dramatic farewell.",
+    "discussion": [
+      "the title track guitar",
+      "the lack of bass on When Doves Cry",
+      "live recordings"
+    ],
+    "criticism": "The huge finale can overshadow quieter material.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Purple_Rain_(album)"
+  },
+  {
+    "title": "Born in the U.S.A.",
+    "year": 1984,
+    "type": "album",
+    "creator": "Bruce Springsteen",
+    "about": "Working lives and lost opportunities shape these songs. Large drums and keyboards brighten the sound. The title track's delivery contrasts with its story.",
+    "discussion": [
+      "the opening drum sound",
+      "the title track contrast",
+      "the closing hometown portrait"
+    ],
+    "criticism": "The arena sound can bury narrative details.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Born_in_the_U.S.A."
+  },
+  {
+    "title": "Born to Run",
+    "year": 1975,
+    "type": "album",
+    "creator": "Bruce Springsteen",
+    "about": "Young characters search for a way out of familiar streets. Cars and night drives connect their stories. Dense arrangements make the escapes sound enormous.",
+    "discussion": [
+      "the saxophone solos",
+      "the opening piano",
+      "the extended closing story"
+    ],
+    "criticism": "Busy arrangements occasionally crowd the singing.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Born_to_Run"
+  },
+  {
+    "title": "Graceland",
+    "year": 1986,
+    "type": "album",
+    "creator": "Paul Simon",
+    "about": "A singer-songwriter works with musicians from several traditions. South African guitar and vocal styles shape much of the record. Travel and dislocation recur in the writing.",
+    "discussion": [
+      "the accordion opening",
+      "the bass playing",
+      "the vocal ensemble"
+    ],
+    "criticism": "The stylistic detours make the sequencing feel uneven.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Graceland_(album)"
+  },
+  {
+    "title": "Blue",
+    "year": 1971,
+    "type": "album",
+    "creator": "Joni Mitchell",
+    "about": "The songs explore travel and changing relationships. Sparse arrangements put the voice close to the listener. Piano and dulcimer give different scenes distinct textures.",
+    "discussion": [
+      "the dulcimer sound",
+      "the piano on River",
+      "the vocal phrasing"
+    ],
+    "criticism": "The exposed vocals make for an intense continuous listen.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Blue_(Joni_Mitchell_album)"
+  },
+  {
+    "title": "Songs in the Key of Life",
+    "year": 1976,
+    "type": "album",
+    "creator": "Stevie Wonder",
+    "about": "A large collection moves between celebration and social observation. Keyboards and layered voices shape the arrangements. Long grooves balance compact melodies.",
+    "discussion": [
+      "the bonus EP",
+      "the horn writing",
+      "the extended closing tracks"
+    ],
+    "criticism": "The length makes it hard to absorb in one sitting.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Songs_in_the_Key_of_Life"
+  },
+  {
+    "title": "Kind of Blue",
+    "year": 1959,
+    "type": "album",
+    "creator": "Miles Davis",
+    "about": "Jazz improvisers work with spacious harmonic frameworks. Different soloists interpret the same material in turn. The band leaves room around individual phrases.",
+    "discussion": [
+      "the opening bass dialogue",
+      "the contrasting saxophones",
+      "the quiet piano introductions"
+    ],
+    "criticism": "The restrained pace offers few abrupt contrasts.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Kind_of_Blue"
+  },
+  {
+    "title": "Time Out",
+    "year": 1959,
+    "type": "album",
+    "creator": "The Dave Brubeck Quartet",
+    "about": "A jazz quartet experiments with unusual metres. Piano and saxophone carry memorable themes. The rhythm section makes uneven groupings sound natural.",
+    "discussion": [
+      "the five-beat pulse",
+      "the drum solo",
+      "the rhythmic switches"
+    ],
+    "criticism": "Counting the beats can distract from the interplay.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Time_Out_(Dave_Brubeck_Quartet_album)"
+  },
+  {
+    "title": "Discovery",
+    "year": 2001,
+    "type": "album",
+    "creator": "Daft Punk",
+    "about": "Electronic dance music draws on older pop and disco sounds. Treated voices become part of the arrangement. Instrumental passages shift between bright hooks and repetition.",
+    "discussion": [
+      "the processed singing",
+      "the animated film connection",
+      "the guitar-like solos"
+    ],
+    "criticism": "Some loops outstay their welcome.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Discovery_(Daft_Punk_album)"
+  },
+  {
+    "title": "Random Access Memories",
+    "year": 2013,
+    "type": "album",
+    "creator": "Daft Punk",
+    "about": "The duo teams up with live players and guest singers. Disco and studio craftsmanship take centre stage. A spoken account of music making becomes part of a track.",
+    "discussion": [
+      "the Nile Rodgers guitar",
+      "the Moroder narration",
+      "the drum sound"
+    ],
+    "criticism": "The guest features can interrupt the album's flow.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Random_Access_Memories"
+  },
+  {
+    "title": "The Fame",
+    "year": 2008,
+    "type": "album",
+    "creator": "Lady Gaga",
+    "about": "Dance pop provides a setting for songs about celebrity. Fashion and nightlife recur throughout. Synthesizers support a deliberately theatrical vocal persona.",
+    "discussion": [
+      "the camera imagery",
+      "the opening singles",
+      "the club production"
+    ],
+    "criticism": "Some later tracks revisit the same groove.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/The_Fame"
+  },
+  {
+    "title": "1989",
+    "year": 2014,
+    "type": "album",
+    "creator": "Taylor Swift",
+    "about": "The album embraces synthesizer-led pop. City life and changing relationships shape the songs. Layered backing voices add rhythmic detail.",
+    "discussion": [
+      "the New York opener",
+      "the vocal sampling",
+      "the closing ballad"
+    ],
+    "criticism": "The polished surfaces can make different moods sound alike.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/1989_(album)"
+  },
+  {
+    "title": "Folklore",
+    "year": 2020,
+    "type": "album",
+    "creator": "Taylor Swift",
+    "about": "Interconnected stories unfold from different viewpoints. Piano and guitar support a quieter vocal style. Several narrators revisit the same summer.",
+    "discussion": [
+      "the teenage triangle",
+      "the Bon Iver duet",
+      "the fictional narrators"
+    ],
+    "criticism": "The steady mood can blur adjacent tracks.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Folklore_(Taylor_Swift_album)"
+  },
+  {
+    "title": "21",
+    "year": 2011,
+    "type": "album",
+    "creator": "Adele",
+    "about": "The songs trace anger and regret after a relationship ends. Soulful arrangements alternate with spare piano. The closing performance turns towards acceptance.",
+    "discussion": [
+      "the opening percussion",
+      "the piano finale",
+      "the cover of Lovesong"
+    ],
+    "criticism": "Several big choruses compete for the same emotional peak.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/21_(Adele_album)"
+  },
+  {
+    "title": "25",
+    "year": 2015,
+    "type": "album",
+    "creator": "Adele",
+    "about": "A narrator looks back at time and distance. Piano ballads sit beside brighter pop arrangements. A powerful lead voice connects the changing settings.",
+    "discussion": [
+      "the opening piano",
+      "the rhythm of Send My Love",
+      "the quieter guitar songs"
+    ],
+    "criticism": "The largest arrangements sometimes crowd the voice.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/25_(Adele_album)"
+  },
+  {
+    "title": "Back to Black",
+    "year": 2006,
+    "type": "album",
+    "creator": "Amy Winehouse",
+    "about": "Songs about difficult relationships draw on older soul styles. Brass and backing singers frame a distinctive voice. Direct writing contrasts with polished arrangements.",
+    "discussion": [
+      "the retro production",
+      "the horn parts",
+      "the conversational phrasing"
+    ],
+    "criticism": "The consistent vintage sound leaves little stylistic contrast.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Back_to_Black"
+  },
+  {
+    "title": "OK Computer",
+    "year": 1997,
+    "type": "album",
+    "creator": "Radiohead",
+    "about": "Modern routines and isolation shape the songs. Guitars move between delicate patterns and distortion. A synthetic voice interrupts the record with a list of instructions.",
+    "discussion": [
+      "the multipart Paranoid Android",
+      "the spoken interlude",
+      "the closing slow rhythm"
+    ],
+    "criticism": "The relentless unease can become tiring.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/OK_Computer"
+  },
+  {
+    "title": "Kid A",
+    "year": 2000,
+    "type": "album",
+    "creator": "Radiohead",
+    "about": "Electronic textures replace many familiar guitar sounds. The voice is sometimes treated like an instrument. Horns and scattered rhythms interrupt quieter passages.",
+    "discussion": [
+      "the opening keyboards",
+      "the brass on The National Anthem",
+      "the hidden ending"
+    ],
+    "criticism": "Distorted voices make some ideas difficult to follow.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Kid_A"
+  },
+  {
+    "title": "Nevermind",
+    "year": 1991,
+    "type": "album",
+    "creator": "Nirvana",
+    "about": "Quiet verses often give way to distorted choruses. The songs pair frustration with catchy vocal lines. An acoustic performance changes the pace.",
+    "discussion": [
+      "the loud and quiet contrasts",
+      "the opening guitar sound",
+      "the acoustic tracks"
+    ],
+    "criticism": "The clean mix can reduce the roughness of the playing.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Nevermind"
+  },
+  {
+    "title": "The Joshua Tree",
+    "year": 1987,
+    "type": "album",
+    "creator": "U2",
+    "about": "Wide guitar textures evoke open landscapes. Personal longing sits beside stories about places and communities. Rhythmic delays give simple patterns a larger sound.",
+    "discussion": [
+      "the slow opening build",
+      "the desert photographs",
+      "the delayed guitar"
+    ],
+    "criticism": "The best-known tracks are concentrated near the start.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/The_Joshua_Tree"
+  },
+  {
+    "title": "Super Mario Bros.",
+    "year": 1985,
+    "type": "game",
+    "creator": "Nintendo",
+    "about": "Mario runs through the Mushroom Kingdom. He jumps over hazards and collects power-ups. Castles mark progress towards rescuing the princess.",
+    "discussion": [
+      "the opening level",
+      "warp pipes",
+      "the flagpole jump"
+    ],
+    "criticism": "Late mistakes can cost a lot of progress.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Super_Mario_Bros."
+  },
+  {
+    "title": "Super Mario World",
+    "year": 1990,
+    "type": "game",
+    "creator": "Nintendo",
+    "about": "Mario visits Dinosaur Land. Yoshi helps him navigate its levels. Secret exits uncover alternate routes.",
+    "discussion": [
+      "the cape",
+      "Yoshi's abilities",
+      "the star roads"
+    ],
+    "criticism": "Some secret exits are difficult to discover unaided.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Super_Mario_World"
+  },
+  {
+    "title": "Super Mario 64",
+    "year": 1996,
+    "type": "game",
+    "creator": "Nintendo",
+    "about": "Mario enters a castle filled with paintings. Each painting opens a three-dimensional course. Stars unlock more of the castle.",
+    "discussion": [
+      "the courtyard movement",
+      "the slide",
+      "the camera controls"
+    ],
+    "criticism": "Camera angles sometimes obscure precise jumps.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Super_Mario_64"
+  },
+  {
+    "title": "Super Mario Odyssey",
+    "year": 2017,
+    "type": "game",
+    "creator": "Nintendo",
+    "about": "Mario teams up with a living hat. Together they travel between kingdoms. Taking control of creatures changes how they explore.",
+    "discussion": [
+      "city rooftops",
+      "the capture mechanic",
+      "hidden moons"
+    ],
+    "criticism": "Some moons demand very little effort.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Super_Mario_Odyssey"
+  },
+  {
+    "title": "Mario Kart 8",
+    "year": 2014,
+    "type": "game",
+    "creator": "Nintendo",
+    "about": "Drivers race on tracks that twist onto walls. Items disrupt the running order. Anti-gravity sections reward contact between racers.",
+    "discussion": [
+      "upside-down routes",
+      "the blue shell",
+      "the original battle mode"
+    ],
+    "criticism": "An item can undo a carefully driven lap.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Mario_Kart_8"
+  },
+  {
+    "title": "The Legend of Zelda",
+    "year": 1986,
+    "type": "game",
+    "creator": "Nintendo",
+    "about": "Link searches a dangerous wilderness. Dungeons hide pieces of a powerful relic. New tools open routes towards rescuing Zelda.",
+    "discussion": [
+      "unmarked entrances",
+      "the overworld map",
+      "the second quest"
+    ],
+    "criticism": "Several clues are extremely vague.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/The_Legend_of_Zelda_(video_game)"
+  },
+  {
+    "title": "The Legend of Zelda: Ocarina of Time",
+    "year": 1998,
+    "type": "game",
+    "creator": "Nintendo",
+    "about": "Link crosses Hyrule to prevent a takeover. A magical instrument opens paths. His journey spans two stages of his life.",
+    "discussion": [
+      "the Water Temple",
+      "target locking",
+      "horseback travel"
+    ],
+    "criticism": "Frequent equipment changes slow some puzzles.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/The_Legend_of_Zelda:_Ocarina_of_Time"
+  },
+  {
+    "title": "The Legend of Zelda: Breath of the Wild",
+    "year": 2017,
+    "type": "game",
+    "creator": "Nintendo",
+    "about": "Link awakens after a long absence. A damaged kingdom lies open to exploration. Climbing and gliding let players choose their approach.",
+    "discussion": [
+      "weapon durability",
+      "shrine puzzles",
+      "weather during climbs"
+    ],
+    "criticism": "Similar shrine interiors reduce visual variety.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/The_Legend_of_Zelda:_Breath_of_the_Wild"
+  },
+  {
+    "title": "The Legend of Zelda: Tears of the Kingdom",
+    "year": 2023,
+    "type": "game",
+    "creator": "Nintendo",
+    "about": "Link searches for Zelda after a disaster. Islands appear above Hyrule. New powers let players assemble machines and combine objects.",
+    "discussion": [
+      "homemade vehicles",
+      "the Depths",
+      "reversing motion"
+    ],
+    "criticism": "Repeated construction can interrupt exploration.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/The_Legend_of_Zelda:_Tears_of_the_Kingdom"
+  },
+  {
+    "title": "Animal Crossing: New Horizons",
+    "year": 2020,
+    "type": "game",
+    "creator": "Nintendo",
+    "about": "Players move to a small island. Daily tasks gradually expand the settlement. Decorating and inviting residents shape its character.",
+    "discussion": [
+      "turnip prices",
+      "terraforming",
+      "museum collections"
+    ],
+    "criticism": "Real-time waiting restricts progress in short bursts.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Animal_Crossing:_New_Horizons"
+  },
+  {
+    "title": "Minecraft",
+    "year": 2011,
+    "type": "game",
+    "creator": "Mojang Studios",
+    "about": "Players explore a world built from blocks. Survival involves gathering supplies and crafting tools. Creative mode opens construction without those limits.",
+    "discussion": [
+      "redstone contraptions",
+      "the first night",
+      "building at huge scale"
+    ],
+    "criticism": "New players can struggle to find direction.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Minecraft"
+  },
+  {
+    "title": "Stardew Valley",
+    "year": 2016,
+    "type": "game",
+    "creator": "Eric Barone",
+    "about": "A newcomer inherits a neglected farm. Seasons shape planting and harvesting. Town relationships compete with mining and fishing for time.",
+    "discussion": [
+      "festival routines",
+      "the community centre",
+      "fishing controls"
+    ],
+    "criticism": "The short days can make relaxation feel scheduled.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Stardew_Valley"
+  },
+  {
+    "title": "Terraria",
+    "year": 2011,
+    "type": "game",
+    "creator": "Re-Logic",
+    "about": "Players explore a destructible two-dimensional world. Materials become equipment and homes. Defeating powerful enemies changes the challenges ahead.",
+    "discussion": [
+      "underground biomes",
+      "boss arenas",
+      "town housing"
+    ],
+    "criticism": "Progression can be difficult to infer.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Terraria"
+  },
+  {
+    "title": "Portal",
+    "year": 2007,
+    "type": "game",
+    "creator": "Valve",
+    "about": "A test subject wakes in a laboratory. Linked openings make impossible routes possible. A computer comments on the increasingly strange experiments.",
+    "discussion": [
+      "momentum puzzles",
+      "the companion cube",
+      "the laboratory voice"
+    ],
+    "criticism": "The main puzzle sequence ends quickly.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Portal_(video_game)"
+  },
+  {
+    "title": "Portal 2",
+    "year": 2011,
+    "type": "game",
+    "creator": "Valve",
+    "about": "Chell returns to a deteriorating facility. A talking core offers help escaping. Old testing areas reveal new ways to cross obstacles.",
+    "discussion": [
+      "repulsion gel",
+      "Wheatley's guidance",
+      "the cooperative campaign"
+    ],
+    "criticism": "Long travel sections separate some puzzles.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Portal_2"
+  },
+  {
+    "title": "Half-Life",
+    "year": 1998,
+    "type": "game",
+    "creator": "Valve",
+    "about": "Gordon Freeman takes part in a failed experiment. Strange creatures enter the research complex. Escape requires navigating machinery and hostile forces.",
+    "discussion": [
+      "the tram opening",
+      "the crowbar",
+      "environmental storytelling"
+    ],
+    "criticism": "Late jumping sequences demand awkward precision.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Half-Life_(video_game)"
+  },
+  {
+    "title": "Half-Life 2",
+    "year": 2004,
+    "type": "game",
+    "creator": "Valve",
+    "about": "Freeman arrives in a controlled city. Resistance members guide him through occupied territory. A gravity gun turns scenery into a tool.",
+    "discussion": [
+      "Ravenholm",
+      "the airboat",
+      "the physics puzzles"
+    ],
+    "criticism": "Vehicle sections can feel long.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Half-Life_2"
+  },
+  {
+    "title": "Live for Speed",
+    "year": 2002,
+    "type": "game",
+    "creator": "Scawen Roberts and Eric Bailey",
+    "about": "Drivers practise car control on virtual circuits. Setups influence the balance through corners. Online races and timed laps offer different tests of consistency.",
+    "discussion": [
+      "drifting technique",
+      "steering feedback",
+      "hotlap competition"
+    ],
+    "criticism": "The focus on simulation offers little structured career progression.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Live_for_Speed"
+  },
+  {
+    "title": "Pac-Man",
+    "year": 1980,
+    "type": "game",
+    "creator": "Namco",
+    "about": "A yellow character clears dots from a maze. Four ghosts pursue him. Power pellets temporarily reverse the chase.",
+    "discussion": [
+      "ghost behaviour",
+      "tunnel escapes",
+      "fruit bonuses"
+    ],
+    "criticism": "Repeated layouts can favour memorisation.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Pac-Man"
+  },
+  {
+    "title": "Donkey Kong",
+    "year": 1981,
+    "type": "game",
+    "creator": "Nintendo",
+    "about": "A climber pursues a giant ape. Barrels and machinery block the route. Timing jumps matters more than speed alone.",
+    "discussion": [
+      "sloping girders",
+      "the hammer",
+      "rivets"
+    ],
+    "criticism": "Early mistakes are punished harshly.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Donkey_Kong_(arcade_game)"
+  },
+  {
+    "title": "Sonic the Hedgehog",
+    "year": 1991,
+    "type": "game",
+    "creator": "Sonic Team",
+    "about": "Sonic races through colourful zones. Rings protect him from mistakes. A scientist traps animals inside machines.",
+    "discussion": [
+      "Green Hill loops",
+      "underwater countdowns",
+      "special stages"
+    ],
+    "criticism": "Slower platforming can clash with the promise of speed.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Sonic_the_Hedgehog_(1991_video_game)"
+  },
+  {
+    "title": "Hollow Knight",
+    "year": 2017,
+    "type": "game",
+    "creator": "Team Cherry",
+    "about": "A small traveller descends into a ruined insect kingdom. New abilities open passages between regions. Exploration uncovers fragments of its history.",
+    "discussion": [
+      "the map seller",
+      "bench placement",
+      "charm combinations"
+    ],
+    "criticism": "Long returns to difficult fights can frustrate.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Hollow_Knight"
+  },
+  {
+    "title": "Celeste",
+    "year": 2018,
+    "type": "game",
+    "creator": "Maddy Makes Games",
+    "about": "Madeline attempts to climb a mountain. Each room tests a small set of movements. Dashes and wall climbing connect difficult jumps.",
+    "discussion": [
+      "strawberry routes",
+      "instant restarts",
+      "assist options"
+    ],
+    "criticism": "Optional stages require unusually exact timing.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Celeste_(video_game)"
+  },
+  {
+    "title": "Journey",
+    "year": 2012,
+    "type": "game",
+    "creator": "Thatgamecompany",
+    "about": "A robed traveller crosses sand towards a mountain. A scarf enables short flights. An anonymous companion may join along the way.",
+    "discussion": [
+      "sand sliding",
+      "wordless cooperation",
+      "the scarf"
+    ],
+    "criticism": "The short route leaves little room for exploration.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Journey_(2012_video_game)"
+  },
+  {
+    "title": "Outer Wilds",
+    "year": 2019,
+    "type": "game",
+    "creator": "Mobius Digital",
+    "about": "A new astronaut explores a miniature solar system. A time loop resets the planets. Knowledge of an earlier civilisation survives each return.",
+    "discussion": [
+      "the changing planets",
+      "the ship log",
+      "the loop timer"
+    ],
+    "criticism": "A reset can interrupt a promising discovery.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Outer_Wilds"
+  },
+  {
+    "title": "Rocket League",
+    "year": 2015,
+    "type": "game",
+    "creator": "Psyonix",
+    "about": "Cars compete to score with an oversized ball. Boost enables aerial moves. Team positioning matters as much as hitting hard.",
+    "discussion": [
+      "aerial goals",
+      "wall rebounds",
+      "overtime"
+    ],
+    "criticism": "The skill gap can make early matches uneven.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Rocket_League"
+  },
+  {
+    "title": "Euro Truck Simulator 2",
+    "year": 2012,
+    "type": "game",
+    "creator": "SCS Software",
+    "about": "Drivers haul cargo between European cities. Earnings fund trucks and garages. A growing fleet turns driving jobs into a transport business.",
+    "discussion": [
+      "reversing trailers",
+      "cross-border scenery",
+      "truck customisation"
+    ],
+    "criticism": "The compressed road network shortens familiar routes.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Euro_Truck_Simulator_2"
+  },
+  {
+    "title": "American Truck Simulator",
+    "year": 2016,
+    "type": "game",
+    "creator": "SCS Software",
+    "about": "Drivers take freight across parts of the United States. Jobs require planning routes and manoeuvring long trailers. Earnings can build a haulage company.",
+    "discussion": [
+      "long-nose trucks",
+      "weigh stations",
+      "desert highways"
+    ],
+    "criticism": "Repeated delivery tasks can become predictable.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/American_Truck_Simulator"
+  },
+  {
+    "title": "Forza Horizon 5",
+    "year": 2021,
+    "type": "game",
+    "creator": "Playground Games",
+    "about": "A driving festival spreads across a version of Mexico. Players switch between road and off-road events. Exploration reveals stunts and new activities.",
+    "discussion": [
+      "volcano routes",
+      "weather events",
+      "car tuning"
+    ],
+    "criticism": "Frequent rewards can make individual cars feel less special.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Forza_Horizon_5"
+  },
+  {
+    "title": "Gran Turismo 7",
+    "year": 2022,
+    "type": "game",
+    "creator": "Polyphony Digital",
+    "about": "Players collect cars and compete on circuits. Café assignments introduce groups of vehicles. Licence tests isolate particular driving skills.",
+    "discussion": [
+      "the used car selection",
+      "licence challenges",
+      "dynamic weather"
+    ],
+    "criticism": "Saving for expensive cars can require repeated races.",
+    "spoiler": null,
+    "source": "https://en.wikipedia.org/wiki/Gran_Turismo_7"
+  }
+]

@@ -1,0 +1,607 @@
+{
+  "kind": "riddles",
+  "title": "Guess what it is",
+  "note": "Maya reads the hints from hard to easy. The answer stays hidden until the round ends. Hints are plain text.",
+  "riddles": [
+    {
+      "id": "r001",
+      "answer": "octopus",
+      "subject": "nature",
+      "hints": [
+        "I have three hearts and my blood is blue.",
+        "I can change colour and squeeze through a small gap.",
+        "I am a sea animal with eight arms."
+      ]
+    },
+    {
+      "id": "r002",
+      "answer": "piano",
+      "subject": "music",
+      "hints": [
+        "I usually have 88 keys, black and white.",
+        "People sit at me and press keys with their fingers.",
+        "I am a large keyboard instrument."
+      ]
+    },
+    {
+      "id": "r003",
+      "answer": "Saturn",
+      "subject": "space",
+      "hints": [
+        "I am the sixth planet from the Sun.",
+        "I am a gas giant famous for a wide ring system.",
+        "I am the planet that looks as if it wears a hoop."
+      ]
+    },
+    {
+      "id": "r004",
+      "answer": "honey",
+      "subject": "food",
+      "hints": [
+        "Bees make me from flower nectar.",
+        "I am sweet, thick, and golden.",
+        "People spread me on toast."
+      ]
+    },
+    {
+      "id": "r005",
+      "answer": "compass",
+      "subject": "history",
+      "hints": [
+        "A magnetic needle in me points toward north.",
+        "Travellers used me long before phones had maps.",
+        "I am a small tool that shows direction."
+      ]
+    },
+    {
+      "id": "r006",
+      "answer": "the Moon",
+      "subject": "space",
+      "hints": [
+        "I pull on Earth's oceans and help make tides.",
+        "I shine with light that comes from the Sun.",
+        "I am the round object you often see in the night sky."
+      ]
+    },
+    {
+      "id": "r007",
+      "answer": "penguin",
+      "subject": "nature",
+      "hints": [
+        "I am a bird, but I cannot fly.",
+        "I waddle on land and swim well in cold seas.",
+        "I wear a black-and-white coat and live near ice."
+      ]
+    },
+    {
+      "id": "r008",
+      "answer": "pizza",
+      "subject": "food",
+      "hints": [
+        "I often have a round crust, tomato, and cheese.",
+        "I am baked in a hot oven and cut into slices.",
+        "I am a popular Italian dish that people share."
+      ]
+    },
+    {
+      "id": "r009",
+      "answer": "guitar",
+      "subject": "music",
+      "hints": [
+        "I usually have six strings.",
+        "You strum or pluck me to make chords.",
+        "I am a common string instrument in bands."
+      ]
+    },
+    {
+      "id": "r010",
+      "answer": "volcano",
+      "subject": "geography",
+      "hints": [
+        "Melted rock can rise through me from deep underground.",
+        "I am a mountain that can pour out lava and ash.",
+        "I am the mountain that can erupt."
+      ]
+    },
+    {
+      "id": "r011",
+      "answer": "library",
+      "subject": "language",
+      "hints": [
+        "People can borrow stories from me and bring them back.",
+        "I keep shelves of books in a quiet building.",
+        "I am a place where you go to read and borrow books."
+      ]
+    },
+    {
+      "id": "r012",
+      "answer": "camera",
+      "subject": "film",
+      "hints": [
+        "I catch light and turn a moment into a picture.",
+        "Films and photos both need me.",
+        "I am the tool that takes photographs."
+      ]
+    },
+    {
+      "id": "r013",
+      "answer": "Sahara",
+      "subject": "geography",
+      "hints": [
+        "I cover a huge part of northern Africa.",
+        "I am the largest hot desert on Earth.",
+        "I am the famous desert of sand and dunes in Africa."
+      ]
+    },
+    {
+      "id": "r014",
+      "answer": "violin",
+      "subject": "music",
+      "hints": [
+        "I have four strings and a bow.",
+        "Players hold me under the chin.",
+        "I am a small string instrument used in orchestras."
+      ]
+    },
+    {
+      "id": "r015",
+      "answer": "cactus",
+      "subject": "nature",
+      "hints": [
+        "I store water in a thick stem.",
+        "I often have spines and live in dry places.",
+        "I am a desert plant that can look prickly."
+      ]
+    },
+    {
+      "id": "r016",
+      "answer": "sushi",
+      "subject": "food",
+      "hints": [
+        "I am often made with vinegared rice.",
+        "Some kinds of me are rolled in seaweed.",
+        "I am a Japanese dish that people eat with chopsticks."
+      ]
+    },
+    {
+      "id": "r017",
+      "answer": "Mount Everest",
+      "subject": "geography",
+      "hints": [
+        "I stand in the Himalayas on the Nepal and China side.",
+        "I am the highest mountain above sea level.",
+        "I am the tallest mountain in the world."
+      ]
+    },
+    {
+      "id": "r018",
+      "answer": "alphabet",
+      "subject": "language",
+      "hints": [
+        "English uses 26 of my letters.",
+        "Children often sing my letters in order.",
+        "I am the set of letters used to write a language."
+      ]
+    },
+    {
+      "id": "r019",
+      "answer": "lighthouse",
+      "subject": "geography",
+      "hints": [
+        "My bright lamp warns ships away from rocks.",
+        "I stand on a coast or a small island.",
+        "I am a tall tower by the sea with a flashing light."
+      ]
+    },
+    {
+      "id": "r020",
+      "answer": "butterfly",
+      "subject": "nature",
+      "hints": [
+        "I start life as a caterpillar.",
+        "I have two pairs of colourful wings.",
+        "I am an insect that visits flowers and can fly."
+      ]
+    },
+    {
+      "id": "r021",
+      "answer": "chocolate",
+      "subject": "food",
+      "hints": [
+        "I am made from roasted cacao beans.",
+        "I can be a bar, a drink, or a cake flavour.",
+        "I am a sweet brown treat."
+      ]
+    },
+    {
+      "id": "r022",
+      "answer": "telescope",
+      "subject": "space",
+      "hints": [
+        "I make faraway lights look closer.",
+        "People use me to look at planets and stars.",
+        "I am a tube you look through to see the night sky."
+      ]
+    },
+    {
+      "id": "r023",
+      "answer": "Great Wall of China",
+      "subject": "history",
+      "hints": [
+        "Builders joined many older walls to make me.",
+        "I stretch across hills in northern China.",
+        "I am the famous long wall that people visit in China."
+      ]
+    },
+    {
+      "id": "r024",
+      "answer": "dolphin",
+      "subject": "nature",
+      "hints": [
+        "I breathe air, even though I live in water.",
+        "I am a clever mammal that swims in pods.",
+        "I am a smiling-looking sea animal that jumps in waves."
+      ]
+    },
+    {
+      "id": "r025",
+      "answer": "popcorn",
+      "subject": "food",
+      "hints": [
+        "Heat makes my kernels burst and puff up.",
+        "People often eat me at the cinema.",
+        "I am the fluffy snack made from corn."
+      ]
+    },
+    {
+      "id": "r026",
+      "answer": "drums",
+      "subject": "music",
+      "hints": [
+        "You hit me to keep a beat.",
+        "I am a percussion instrument, often in a kit.",
+        "I am the loud instrument a drummer plays."
+      ]
+    },
+    {
+      "id": "r027",
+      "answer": "rainbow",
+      "subject": "nature",
+      "hints": [
+        "I appear when sunlight meets raindrops.",
+        "I show bands of colour across the sky.",
+        "I am the colourful arch you see after rain."
+      ]
+    },
+    {
+      "id": "r028",
+      "answer": "glacier",
+      "subject": "geography",
+      "hints": [
+        "I am a slow river of ice.",
+        "I form where snow packs down over many years.",
+        "I am a huge sheet of ice that moves downhill."
+      ]
+    },
+    {
+      "id": "r029",
+      "answer": "haiku",
+      "subject": "language",
+      "hints": [
+        "A classic form of me has three short lines.",
+        "Those lines often follow a 5-7-5 syllable pattern.",
+        "I am a tiny Japanese poem."
+      ]
+    },
+    {
+      "id": "r030",
+      "answer": "Oscar statue",
+      "subject": "film",
+      "hints": [
+        "My nickname comes from a film award ceremony.",
+        "I am a small gold figure holding a sword.",
+        "I am the trophy people call an Oscar."
+      ]
+    },
+    {
+      "id": "r031",
+      "answer": "bamboo",
+      "subject": "nature",
+      "hints": [
+        "Giant pandas eat a lot of me.",
+        "I am a fast-growing grass with a hollow stem.",
+        "I am the tall green plant pandas chew."
+      ]
+    },
+    {
+      "id": "r032",
+      "answer": "maple syrup",
+      "subject": "food",
+      "hints": [
+        "I am boiled down from tree sap.",
+        "People pour me on pancakes.",
+        "I am the sweet Canadian-style topping from maple trees."
+      ]
+    },
+    {
+      "id": "r033",
+      "answer": "International Space Station",
+      "subject": "space",
+      "hints": [
+        "Crews live on me while I circle Earth.",
+        "I am a large laboratory in orbit.",
+        "I am the space station that astronauts visit above Earth."
+      ]
+    },
+    {
+      "id": "r034",
+      "answer": "Braille",
+      "subject": "language",
+      "hints": [
+        "Raised dots stand for letters in me.",
+        "People read me with their fingertips.",
+        "I am the writing system of raised dots."
+      ]
+    },
+    {
+      "id": "r035",
+      "answer": "kangaroo",
+      "subject": "nature",
+      "hints": [
+        "A mother carries her young in a pouch.",
+        "I hop on strong back legs and live in Australia.",
+        "I am the hopping animal with a pouch."
+      ]
+    },
+    {
+      "id": "r036",
+      "answer": "Stonehenge",
+      "subject": "history",
+      "hints": [
+        "My huge stones stand in a circle in England.",
+        "People still debate exactly how I was built.",
+        "I am the famous stone circle on Salisbury Plain."
+      ]
+    },
+    {
+      "id": "r037",
+      "answer": "flute",
+      "subject": "music",
+      "hints": [
+        "You blow across a hole, not into a reed.",
+        "I am a woodwind instrument, often silver.",
+        "I am the thin pipe you play by blowing sideways."
+      ]
+    },
+    {
+      "id": "r038",
+      "answer": "Pacific Ocean",
+      "subject": "geography",
+      "hints": [
+        "I stretch between Asia, Australia, and the Americas.",
+        "I am the largest ocean on Earth.",
+        "I am the biggest ocean, named for being peaceful."
+      ]
+    },
+    {
+      "id": "r039",
+      "answer": "chameleon",
+      "subject": "nature",
+      "hints": [
+        "My eyes can look in two directions at once.",
+        "I can change colour, and my tongue is very long.",
+        "I am the lizard famous for changing colour."
+      ]
+    },
+    {
+      "id": "r040",
+      "answer": "bread",
+      "subject": "food",
+      "hints": [
+        "Yeast can make my dough rise.",
+        "I am baked from flour and water.",
+        "I am the loaf people slice for sandwiches."
+      ]
+    },
+    {
+      "id": "r041",
+      "answer": "comet",
+      "subject": "space",
+      "hints": [
+        "I am a ball of ice and dust that grows a tail near the Sun.",
+        "Some of us return on a long orbit.",
+        "I am the icy visitor that can show a bright tail in the sky."
+      ]
+    },
+    {
+      "id": "r042",
+      "answer": "Rosetta Stone",
+      "subject": "history",
+      "hints": [
+        "My text is carved in three scripts.",
+        "I helped people read ancient Egyptian writing.",
+        "I am the famous stone that unlocked hieroglyphs."
+      ]
+    },
+    {
+      "id": "r043",
+      "answer": "owl",
+      "subject": "nature",
+      "hints": [
+        "I can turn my head a long way around.",
+        "I hunt at night and have large eyes.",
+        "I am the night bird that says whoo."
+      ]
+    },
+    {
+      "id": "r044",
+      "answer": "cheese",
+      "subject": "food",
+      "hints": [
+        "I am made by thickening milk.",
+        "I can be soft, hard, mild, or sharp.",
+        "I am the dairy food that goes on pizza and crackers."
+      ]
+    },
+    {
+      "id": "r045",
+      "answer": "Hubble Space Telescope",
+      "subject": "space",
+      "hints": [
+        "I orbit Earth and take pictures of distant galaxies.",
+        "Astronauts repaired me in space more than once.",
+        "I am the famous space telescope named Hubble."
+      ]
+    },
+    {
+      "id": "r046",
+      "answer": "palindrome",
+      "subject": "language",
+      "hints": [
+        "The word level is an example of me.",
+        "I read the same forwards and backwards.",
+        "I am a word or sentence that stays the same when reversed."
+      ]
+    },
+    {
+      "id": "r047",
+      "answer": "Great Barrier Reef",
+      "subject": "geography",
+      "hints": [
+        "I lie off the north-east coast of Australia.",
+        "I am the largest coral reef system in the world.",
+        "I am the huge coral reef near Australia."
+      ]
+    },
+    {
+      "id": "r048",
+      "answer": "saxophone",
+      "subject": "music",
+      "hints": [
+        "Adolphe Sax invented me in the 1840s.",
+        "I am a brass-bodied woodwind with a reed.",
+        "I am the curved jazz horn with a reed."
+      ]
+    },
+    {
+      "id": "r049",
+      "answer": "platypus",
+      "subject": "nature",
+      "hints": [
+        "I am a mammal, yet I lay eggs.",
+        "I have a bill like a duck and live in Australia.",
+        "I am the egg-laying mammal with a duck-like bill."
+      ]
+    },
+    {
+      "id": "r050",
+      "answer": "croissant",
+      "subject": "food",
+      "hints": [
+        "My dough is folded with butter into many layers.",
+        "I am a crescent-shaped pastry.",
+        "I am the flaky French breakfast pastry shaped like a moon."
+      ]
+    },
+    {
+      "id": "r051",
+      "answer": "Milky Way",
+      "subject": "space",
+      "hints": [
+        "Our Sun is one star among billions in me.",
+        "On a dark night I can look like a pale band of light.",
+        "I am the galaxy that holds our solar system."
+      ]
+    },
+    {
+      "id": "r052",
+      "answer": "Colosseum",
+      "subject": "history",
+      "hints": [
+        "I am a huge stone amphitheatre in Rome.",
+        "Crowds once filled my seats for public shows.",
+        "I am the famous oval arena in Rome."
+      ]
+    },
+    {
+      "id": "r053",
+      "answer": "seahorse",
+      "subject": "nature",
+      "hints": [
+        "The male, not the female, carries the eggs.",
+        "I swim upright and hold on with my tail.",
+        "I am the tiny fish shaped like a horse head."
+      ]
+    },
+    {
+      "id": "r054",
+      "answer": "tea",
+      "subject": "food",
+      "hints": [
+        "I am made by pouring hot water over dried leaves.",
+        "People drink me hot or cold around the world.",
+        "I am the popular drink made from tea leaves."
+      ]
+    },
+    {
+      "id": "r055",
+      "answer": "Morse code",
+      "subject": "language",
+      "hints": [
+        "I spell letters with short and long signals.",
+        "A famous distress call in me is three short, three long, three short.",
+        "I am the code of dots and dashes."
+      ]
+    },
+    {
+      "id": "r056",
+      "answer": "Dead Sea",
+      "subject": "geography",
+      "hints": [
+        "I sit so low that I am a famous low point on land.",
+        "My water is so salty that people float easily.",
+        "I am the very salty lake where people float with ease."
+      ]
+    },
+    {
+      "id": "r057",
+      "answer": "harp",
+      "subject": "music",
+      "hints": [
+        "I have many strings stretched on a tall frame.",
+        "Players pluck me with both hands.",
+        "I am the large standing instrument with a triangle of strings."
+      ]
+    },
+    {
+      "id": "r058",
+      "answer": "sunflower",
+      "subject": "nature",
+      "hints": [
+        "Young heads of me can turn to follow the Sun.",
+        "My seeds are a popular snack.",
+        "I am the tall yellow flower that looks like a sun."
+      ]
+    },
+    {
+      "id": "r059",
+      "answer": "ice cream",
+      "subject": "food",
+      "hints": [
+        "I must stay frozen or I melt.",
+        "I am a sweet frozen dessert, often served in a cone.",
+        "I am the cold sweet scoop people eat on a hot day."
+      ]
+    },
+    {
+      "id": "r060",
+      "answer": "echo",
+      "subject": "nature",
+      "hints": [
+        "I happen when a sound bounces back to the listener.",
+        "Canyons and empty halls can make me easy to hear.",
+        "I am the sound that comes back to you after you shout."
+      ]
+    }
+  ]
+}
