@@ -33,6 +33,8 @@ REPAIR = re.compile(r"\b(?:sorry|my (?:bad|mistake)|you.re right|i (?:misread|mi
 
 
 OUCH = re.compile(r"\b(?:broke (?:down|my)|(?:is|got|are) (?:broken|stolen|cancelled|canceled)|(?:lost|missed|dropped|forgot|spilled|crashed|burn(?:ed|t)) (?:my|the)|(?:i'?m|i am|i was) (?:late|stuck|locked out)|fell (?:off|down|asleep)|(?:doesn'?t|does not|won'?t) (?:work|start))\b",re.I)
+GAME = re.compile(r"\b(?:start|play|do|have|make|want|another|can we|vil|spill\w*)\b.{0,18}\b(?:quiz|trivia|boss ?fight|a game|guess the word|et spill|en quiz)\b(?! (?:show|night|called|on (?:steam|my)))",re.I)
+WANTS_SONG = re.compile(r"^\W*(?:(?:hey|hi|maya|please|ok(?:ay)?|now|so|then|and|can|could|will|would|you|u|pls|kan|du|vil)[, ]+)*(?:sing|synge?|give us a song|make (?:me |us )?a song)\b(?! (?:in the shower|along))",re.I)
 SONG = re.compile(r"\b(?:sing|song|synge?|sang)\b",re.I)
 OFFICE = re.compile(r"\b(?:your (?:continued )?support|means (?:a lot|the world|so much) to|support means|part of (?:this|our|the) (?:journey|community|family)|(?:this|our) journey|(?:truly|really|greatly) appreciate|thank you for being here|valued|look forward to)\b",re.I)
 COLD = re.compile(r"\b(?:i(?:'m| am) not your friend|not my problem|i don'?t care|you(?:'re| are) (?:pathetic|a loser|on your own)|nobody (?:cares|likes you)|get over it)\b",re.I)
@@ -146,6 +148,8 @@ def intent(text):
         return 'ouch'
     if SONG.search(text):
         return 'sing'
+    if GAME.search(text):
+        return 'game'
     return ''
 
 
@@ -159,7 +163,9 @@ def focus(kind, rows, who, current, clock, safe, event_id=''):
     if kind=='ouch':
         return 'Something small went wrong for them. Feel it with them for half a sentence, then be funny about the thing that broke, never about them. Do not call it good or lucky.'
     if kind=='sing':
-        return 'They want to hear you sing. You can sing, and Robin starts your songs. Say yes in your own way, in one short sentence. Never say that you can not sing. No lyrics.'
+        return 'They speak of singing. You love to sing your own short, silly songs. Never say that you can not, and never that somebody has to start it. No line of a real song.'
+    if kind=='game':
+        return 'They want a game. You have your own games for chat: a quiz, guess the word, a boss fight and a battle, one at a time. Say that you like the idea and which one you want most. Never say that you can not, and do not begin one in this answer.'
     if kind=='away':
         return 'Acknowledge their break briefly. Avoid speculating about their private life or changing the topic.'
     past = [r for r in rows if 0 <= clock-r.at <= 150]
@@ -218,8 +224,12 @@ def problem(line,kind=''):
         return 'Acknowledge your mistake and directly answer the missed question, or ask for clarification'
     if kind=='truth' and not re.search(r"\b(?:made (?:it|that) up|invented|fiction|fictional|true|real|imagined|unsure|not sure|don.t know|can.t (?:verify|confirm)|unverified|yes|no)\b",line,re.I):
         return 'Say clearly what you know and what was imagined'
+    if kind=='sing' and re.search(r"\brobin (?:just |only )?(?:has|needs?|must|have|starts?)\b",line,re.I):
+        return 'Nobody has to start your songs'
     if kind=='sing' and re.search(r"\b(?:can't|cannot|can not|don't|won't) (?:really |actually )?sing\b",line,re.I):
-        return 'You can sing. Say that, and that Robin starts your songs'
+        return 'You can sing, and nobody has to start it for you'
+    if kind=='game' and re.search(r"\b(?:can't|cannot|can not|don't have|do not have|won't)\b",line,re.I):
+        return 'You do have games for chat. Say which one you would like'
     if kind=='ouch' and re.match(r"\W*(?:sweet|perfect|great|nice|that's (?:perfect|great|a chance))\b",line,re.I):
         return 'Something went wrong for them. Say that it is annoying before you joke about it'
     if PIVOT.search(line):

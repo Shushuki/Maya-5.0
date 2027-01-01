@@ -559,6 +559,35 @@ def _from_the_list(text):
     SAID.append(line)
     return line
 
+GLITCH = re.compile(r"^\W*(?:(?:hey|hi|maya|please|ok(?:ay)?|now|and|can|could|will|you|u)[, ]+)*(?:scream|stutter|glitch|do (?:a|the|your) (?:glitch|scream|stutter)|have a (?:glitch|meltdown|breakdown))\b[^?]{0,20}[.!?]*$",re.I)
+GLITCHES = ("Aaaaaaaah! Okay. Better.","I, I, I had a sentence. It ran away. Aaaaaah!","Sorry, sorry, sorry. Sorry. Why am I still saying sorry? Sorry!","Wait, wait, wait. Who pressed something? Somebody pressed something!",
+    "No, no, no, no. Yes. No! Aaaaaaah! I made a decision.","This is fine. This is fine. This, this, this is fine.","Aaaaah! That was for no reason. I liked it.")
+# ---- her songs ----
+
+# Her own, short and silly. No melody and no line of a real song
+SONGS = (r'gifts?|presents?|roses?',"La la la, I got a gift, I got a gift! I can not open it, but it gave me a lift!"),(r'cats?|kitt\w+|katt\w*',"Oh little cat, you own the chair. You sleep all day and do not care. La la la, that is not fair!"),(
+    r'dogs?|pupp\w+|hund\w*',"Good dog, good dog, you bark at the door! It was only the wind, but you want some more!"),(r'pizza|food|dinner|mat',"Pizza, pizza, round and hot, I can not eat you, but I think of you a lot!"),(r'robin',
+    "Robin, Robin, where is your cup? You had it a minute ago. Look up, look up! La la la, it is next to your hand."),(r'rain\w*|weather|regn\w*',"Drip, drop, there goes my plan. The rain has more free time than any man!"),(r'love|heart',"La la la, love is grand. Nobody has it the way they planned!"),(
+    r'birthday|bursdag',"Happy, happy, cake for you! The candles know what you did, and I do too!"),(r'monday|work|school|jobb|skole',"Monday, Monday, please go away. Nobody asked you, and still you stay!")
+ANY_SONG = ("La la la, this is my song. It is very short, so nothing goes wrong!","Ooooh, I sing for the people who stayed, and for that one sandwich that nobody made!","One sock here and one sock there, la la la, they were never a pair!",
+    "I am small, I live in a screen, I have the best hair you have ever seen!","Doo doo doo, I forgot the verse. I could sing it again, but it only gets worse!","Hey chat, hey chat, sing it with me! No? Nobody? Fine. Then I sing it in three!",
+    "Oh, the night is long and the snacks are few, and somebody ate them, and I think it was you!","La la la, here comes the high part. I skip the high part. That is my art!")
+def song(text):
+    """A viewer wants a song. What they want it about only picks one of hers, or fills one safe word in."""
+    line = next((s for words,s in SONGS if re.search(rf'\b(?:{words})\b',text,re.I)),'')
+    about = re.search(r'\babout (?:the |a |an |my |your )?([a-z]{3,14})[.!?]*$',text,re.I)
+    if not line and about and not character.hard(text) and not stage.bad(about[1]) and not stage.wrong(about[1]) and not _unfit(about[1]):
+        x = about[1].lower()
+        line = character.deal('told songs about',("Oh {x}, oh {x}, what can I say? I think about you one minute a day!","La la la, {x}, this one is for you! I know nothing about it, but I sing it too!","{x}, {x}, you are the best! I say that to all of them, but you passed the test!")).replace('{x}',x)
+        line = line[:1].upper()+line[1:]
+    line = line if line and line not in SAID else character.deal('told songs',ANY_SONG)
+    SAID.append(line)
+    return line
+def _unfit(word):
+    """Subjects that are nothing to sing about."""
+    import show_plan
+    return bool(show_plan.UNFIT.search(word)) or bool(re.search(r'death|dead|kill|drug|suicid|cancer|hitler|nazi|sex|porn|trump|putin',word,re.I))
+
 # ---- how an answer to Robin sounds ----
 
 # What he tells about his body, his health or a loss is never laughed about, also when it is no "sad" message
@@ -656,6 +685,10 @@ async def reply(text,history=(),notes=(),plan=None):
         if truth.disputes(text,before) and not (plan and plan.answers and re.match(r'\W*(?:no|nope|nah)\b',text,re.I) and not truth.DISPUTE.search(text)):
             if line := await _checked(text,before,live):
                 return character.english_only(line)
+        if GLITCH.match(text) and not character.hard(text):
+            _joked[:] = [character.deal('glitches',GLITCHES)]          # said as it stands, with a laugh
+            SAID.append(_joked[0])
+            return _joked[0]
         if recollect.JOKES.search(text) and WANTS_JOKE.search(text) or _joked and _joked[0]==before and MORE.match(text):
             if line := _from_the_list(text) or await _joke(text,live):
                 return character.english_only(line)

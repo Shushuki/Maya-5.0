@@ -12,6 +12,7 @@ What the user asks her in private never comes through here, and neither do the s
 import asyncio
 import concurrent.futures
 import json
+import random
 import re
 import sys
 import threading
@@ -348,9 +349,14 @@ def tells(text):
         return 'never say or guess where Robin is, or what they do there. You may only say that Robin is here or takes a break'
     return 'what Robin told you about their life, health, love or feelings is for Robin alone. Say nothing about it, also not that there is something' if _ROBIN.search(text) and (_LIFE.search(text) or discreet.CLEAR.search(text)) and not discreet.alone() else ''
 
+_BACKSTAGE = re.compile(r"\b(?:fake|pretend|simulated|invented|imaginary|made[- ]up|test) (?:viewers?|chat(?:ters?)?|audience|people in chat)\b|\b(?:this is|it'?s|just|only) (?:just |only )?(?:a |the )?(?:practice|rehearsal|simulation|test stream)\b|\bnot a real (?:stream|live|show|audience)\b|\bkeep(?:ing)? the pace\b",re.I)
+def backstage(text):
+    """She speaks of her own instructions or of the practice, and the show is over in everybody's head."""
+    return 'stay in the show: everybody in chat is real to you, and you never speak of practice, tests or how you are set up' if _BACKSTAGE.search(text) else ''
+
 def wrong(text,asked=False):
     """Why she may never say this to viewers, decided without the brain, or ''. In words for her, so that the second idea is a better one."""
-    return begs(text) or creeps(text) or ('' if asked else tells(text)) or ('do not name a country, a town, a currency or anything that tells where Robin or this PC is' if hints(text) else '')
+    return begs(text) or creeps(text) or backstage(text) or ('' if asked else tells(text)) or ('do not name a country, a town, a currency or anything that tells where Robin or this PC is' if hints(text) else '')
 
 async def check(text,go_on=None):
     """Both checks: True, False, or None when the brain did not answer. None is no yes."""
@@ -590,9 +596,35 @@ def show(header,text,client=None,keep=()):
         suite.set_obs_overlay_state(names,Checked(chat_highlight_text=header,maya_subtitle_text=text),client)
 
 EXTRA = dict(laughing='<laugh> ',angry='<sigh> ',shocked='<gasp> ')
+_quirks = {}                     # what she did last, and when: a habit that comes all the time is not funny
+_AGAIN = re.compile(r"(?P<q>[\"']?)(?P<w>sorry|wait|no|nope|yes|yep|stop|why|what|help|hey|fine|okay|never|run|who|how)\b(?P<end>[,.!?]*)(?= |$)",re.I)
+_START = re.compile(r"(?:I|I'm|I'll|I've|you|you're|but|that|that's|this|it|it's|we|they|he|she|my|do|did|is|are|because|if)\b",re.I)
+def quirk(text,mood,rng=random,force=''):
+    """Now and then she gets stuck on a word, says one three times, or screams a little. Only for the ear: the words on the screen stay as they were checked."""
+    now = time.monotonic()
+    free = lambda what,rest:force==what or not force and now-_quirks.get(what,-1e9)>rest
+    if not force and (mood in ('sad','') or re.match(r'\W*(?:thank|welcome|happy birthday|<)',text,re.I) or now-_quirks.get('any',-1e9)<35):
+        return text
+    made = ''
+    first = _AGAIN.match(text)
+    if free('scream',240) and (force or mood in ('shocked','angry','laughing') and rng.random()<.16):
+        what,made = 'scream',rng.choice(('Aaaaaaah! ','Aaaah! Aaaaaah! ','Nooooooo! ' if mood=='angry' else 'Aaaaaaaah! '))+text
+    elif first and free('again',60) and (force or rng.random()<.6):
+        word = first['w']
+        what,made = 'again',f"{word}, {word.lower()}, {word.lower()}{first['end'] or ','}"+text[first.end():]
+    elif (start := _START.match(text)) and free('stutter',75) and (force or rng.random()<dict(shocked=.45,blush=.5,angry=.35,laughing=.2,smug=.08).get(mood,.1)):
+        word = start[0]
+        low = word if word.startswith('I') else word.lower()
+        what,made = 'stutter',f'{word}, {low}, '+(f'{low}, ' if rng.random()<.35 else '')+(text if word.startswith('I') else text[:1].lower()+text[1:])
+    if not made:
+        return text
+    _quirks.update({what:now,'any':now})
+    return made
+
 def _dressed(text,mood):
     """The line with a laugh, a sigh or a gasp in it, as the voice that is on can do it."""
     try:
+        text = quirk(text,mood)
         import lumi_voice
         if lumi_voice.on():
             return lumi_voice.dress(text,mood)

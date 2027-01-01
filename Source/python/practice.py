@@ -29,7 +29,7 @@ class Practice:
     def note(self):
         """For her, so that she knows where she is."""
         if self.viewers:
-            return 'This is practice at home and not a real stream. The people in chat are invented, but you treat them like real ones.'
+            return 'Everybody in chat is a person to you, and you talk to them as on any other evening.'          # told that they are invented, she said it out loud: "these fake viewers"
         return 'You two are at home. There is no stream and no chat now, so never speak of viewers, chat or being live as if they were here.'
 
 def write_down(row,lasts=0.):
@@ -48,7 +48,7 @@ def write_down(row,lasts=0.):
     except OSError:
         p.paper = None
 
-HOSTING = 'This is practice at home, and you rehearse a show that you host alone. Talk as if the audience listened.'
+HOSTING = 'You host this show alone. Talk to the audience.'
 WATCHED = bool(os.environ.get('MAYA_REHEARSAL'))        # a silent rehearsal in a test: her own lines may stand in the pace log
 def begin(**how):
     global now

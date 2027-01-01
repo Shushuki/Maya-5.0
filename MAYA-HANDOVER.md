@@ -57,3 +57,10 @@ Known and older: 4 errors in test_live_show on Linux (no Windows calls, no real 
 - `maya-brain:14b` and Lumi Spark do fit together on Robin's card (17:38).
 - `banter.felt()` gives an answer to Robin a mood, `main._speak_maya_anime_async` puts the sign in for the voice only. Nothing about health, loss or sadness gets a laugh.
 - Three of four jokes come from `banter.TOLD` (44), for Robin and for viewers. A joke about something is always made by the brain.
+
+## Gemma 4, songs and glitches (1 January 2027, 18:30)
+
+- Robin tries Gemma 4 with Lumi Spark: cheekier and closer to the subject, about 1.2 s slower than `maya-brain:14b`.
+- She is no longer told that practice viewers are invented, and `stage.backstage()` refuses such a line.
+- `banter.song()`: a viewer who asks for a song gets a short one of her own at once. `maya_dialogue.GAME`: she never says that she has no games.
+- `stage.quirk()`: now and then a stutter, a word three times, or a small scream. Only in the voice, never with a sad mood or a thank you, at most every 35 s. `banter.GLITCHES` on wish ("scream", "do a glitch").
