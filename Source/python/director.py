@@ -14,6 +14,7 @@ from collections import deque
 import character
 import chronicle
 import live_care
+import maya_dialogue
 import conversation
 import engine
 import flow
@@ -173,14 +174,16 @@ class Lineup:
         if event.kind=='chat' and engine.three() and self._together(event):
             return True
         if event.kind=='chat':
-            if str(getattr(event,'uid','')).startswith('tt:') and not event.owner:
+            if not event.owner and (str(getattr(event,'uid','')).startswith('tt:') or practice.now and practice.now.viewers):
                 # Two short follow-ups may follow a greeting. Limit even mentions.
-                identity = event.uid if event.uid!='tt:' else who
+                identity = getattr(event,'uid','') or who
+                if identity=='tt:':
+                    identity = who
                 recent = [(t,s) for t,s in self.bursts.get(identity,()) if now-t<8]
                 key = event.text.casefold().strip(' !.?')
                 if any(key==s for _,s in recent) or len(recent)>=3:
                     return False
-                if recent and not live_care.intent(event.text) and 'maya' not in key and now-recent[-1][0]<2:
+                if recent and not (live_care.intent(event.text) or maya_dialogue.intent(event.text)) and 'maya' not in key and now-recent[-1][0]<2:
                     return False
                 if len(self.bursts)>=1000 and identity not in self.bursts:
                     self.bursts.pop(next(iter(self.bursts)))
@@ -258,7 +261,10 @@ class Lineup:
             points += 90 if character.hard(row.text) and not row.reply else 0         # nobody waits behind a joke with this
             had = sum(u==row.user.lower() and time.monotonic()-at<480 for at,u in self.turns)
             points += 15 if not had else -12*min(3,had)
-        intent = live_care.intent(low) if str(getattr(row,'uid','')).startswith('tt:') else ''
+        audience = str(getattr(row,'uid','')).startswith('tt:') or bool(practice.now and practice.now.viewers)
+        intent = live_care.intent(low) if audience else ''
+        if audience and row.kind=='chat' and maya_dialogue.intent(low)=='repair' and not self.aside(row):
+            points += 65
         if intent:
             points += 30 if intent=='question' and '?' not in low else 20 if intent=='wish' else 0
         else:
@@ -455,6 +461,10 @@ def on_tiktok():
     page = stage.find('maya_tiktok_host')
     return bool(page and page.ROOM)
 
+def audience_show():
+    return bool(practice.now and practice.now.viewers) or on_tiktok()
+
+
 async def think(*args,**kwargs):
     if stage.showing()=='tiktok':
         return await live_care.bounded(_think(*args,**kwargs),55,'Reply timed out')
@@ -517,7 +527,7 @@ async def _think(task,solo=False,about='',who='',others=(),go_on=None,plan=None,
     notes += plan.notes
     if three and not warm_:
         notes += brain.before(who,about,True,plan.sad or character.hard(about))
-    if now:
+    if now and not (three and who and audience_show() and maya_dialogue.intent(about)):
         notes.append(f'You just finished saying: {flow.quote(now)} That thought is over. Now you turn to {stage.name(who)}, so do not go on with it.' if three and who else f'Right now you are saying: {flow.quote(now)} What you write comes after it, so it must not say that again.')
     known += ' '+plan.known
     if three and who:            # they get an own answer. A brain that reads them here answers them instead of this one
@@ -573,6 +583,21 @@ async def _think(task,solo=False,about='',who='',others=(),go_on=None,plan=None,
     if conversational:
         just_back = bool(hosting.last and hosting.last[0].how=='away' and not hosting.away() and time.monotonic()-hosting.last[1]<60)
         notes.append(natural.guidance(bool(who),bool(who and plan.free and not plan.answers),just_back,hosting.away(),not who and not own))
+    focus = kind = ''
+    public = (three and audience_show() and not (warm or story.now or plan.sad or plan.recall
+              or character.hard(about) or conversation.about_hard() or conversation.voting()))
+    if public and event and event.kind=='chat' and who and by!='Robin' and not (event.look or event.found):
+        kind = maya_dialogue.intent(about)
+        focus = maya_dialogue.focus(kind,list(conversation.lines),stage.name(who),about,time.monotonic(),
+            lambda text:not character.hard(text) and not stage.bad(text),getattr(event,'id',''))
+        if practice.now and not kind and not str(getattr(event,'uid','')).startswith('tt:'):
+            focus += ' '+live_care.guidance(about)
+        if kind in ('why','choice') and now and not stage.bad(now):
+            focus += ' Your current spoken line for context: '+flow.quote(now)
+        if kind in ('why','repair','choice'):
+            size = 'reply'
+    elif public and not event and not who and hosting.away():
+        focus = 'Follow the premise. Commit to a choice and show what happens next. Do not announce that you are hosting.'
     posing = three and who!='Robin' and hosting.poser([*((r.who,r.text) for r in list(conversation.lines)[-5:]),(who,about)])
     if posing:
         notes.append(hosting.POSER)
@@ -594,9 +619,11 @@ async def _think(task,solo=False,about='',who='',others=(),go_on=None,plan=None,
             way,how = 'kind' if plan.sad else 'recall',plan.how
         elif plan.how and way not in ('kind','warm'):
             way,how = '',plan.how
+        if kind and way not in ('kind','warm','recall'):
+            way,how = 'answer',''
         ask = [*notes]
         if fault:
-            ask.append(f'Your first idea was no good: {fault}. Think of something completely different.')
+            ask.append(f'Your first idea was no good: {fault}. '+('Try a better answer on this same subject.' if focus else 'Think of something completely different.'))
         if how:
             ask.append('This time: '+how)
         if three:
@@ -613,6 +640,8 @@ async def _think(task,solo=False,about='',who='',others=(),go_on=None,plan=None,
                 ask.append(f'Your line is the answer to these words of {stage.name(who)}, and one can hear that: {flow.quote(about[:200])}')
             if who=='Robin' and ranking.asked(about):
                 ask.append(ranking.note(about))
+        if focus:
+            ask.append(maya_dialogue.VOICE+' '+focus)
         line,face,gesture,*rest = await _once([*rows,dict(role='user',content=task+character.aside_note(*unclear,*ask))],about,go_on,**(dict(tokens=240) if size in ('thought','story') else {}),**(dict(own=own) if own and three else {}))
         after = rest[0] if rest else {}
         if not line:
@@ -632,6 +661,8 @@ async def _think(task,solo=False,about='',who='',others=(),go_on=None,plan=None,
                 continue
         plan.task = task
         line,wrong = plan.fix(line)
+        if focus and line and not wrong:
+            wrong = maya_dialogue.problem(line,kind)
         if three and not wrong and not who and host:
             wrong = hosting.wrong(line,host.wrote_lately()) or hosting.lonely(line,[r.text for r in conversation.lines if r.who=='Maya'][-14:]) or hosting.stuck(line,[r.text for r in conversation.lines][-4:]) or hosting.invented(line,' '.join(t.text for t in list(conversation.turns) if t.who=='Robin'))
         if posing and not wrong:
@@ -694,6 +725,8 @@ async def _think(task,solo=False,about='',who='',others=(),go_on=None,plan=None,
         line,face,bad = recollect.comfort(about),'sad',0.
     if bad>=.8 and way!='kind' or bad>1:
         line = ''                # better nothing than the same joke again
+    if kind=='repair' and not line and not posing and not plan.sad and not go_on:
+        line,face,gesture,after = 'I missed your point. Which part should I go back to?', 'thinking','',{}
     if three and not who and bad>=(.7 if hosting.away() and host and host.flow.dry>=2 else .6):          # after two that came to nothing, a line that is only a little like another one is better than silence
         line = ''                # nobody asked, so nobody misses it
     if three and not line and not who:
@@ -1023,8 +1056,8 @@ class Host:
         self.ended = time.monotonic()
     @staticmethod
     def direct(row):
-        if (row.kind=='chat' and str(getattr(row,'uid','')).startswith('tt:')
-                and not Lineup.aside(row) and live_care.intent(row.text)):
+        if (row.kind=='chat' and (str(getattr(row,'uid','')).startswith('tt:') or practice.now and practice.now.viewers)
+                and not Lineup.aside(row) and (live_care.intent(row.text) or maya_dialogue.intent(row.text))):
             return True
         return row.kind!='chat' or row.owner or not Lineup.aside(row) and bool(re.search(r'\bmaya\b|\?|^!',row.text,re.I)) or bool(conversation._is_answer(stage.name(row.user),row.text,row.at))
     def may(self):
@@ -1054,7 +1087,7 @@ class Host:
             return
         self.paused = self.ended         # once per pause
         way = self.flow.pick(look)
-        if way=='change' and on_tiktok() and hosting.away() and not conversation.about_hard():
+        if way=='change' and audience_show() and hosting.away() and not conversation.about_hard():
             way = live_care.follow_up(way,look,self.flow.beats)
         if way not in ('wait','back'):               # back takes something out of what is open, and that must not get lost
             self.early = way,self._work(self.fresh_idea(way)),engine.changed
@@ -1111,7 +1144,7 @@ class Host:
         size = 'reply' if last else persona.size('go_on',mood.now)
         seed = self.left[0] if self.left else getattr(self.flow,'seed','')
         task_ = flow.go_on(self.text,how,self.who if self.flow.beats<2 else '',self.wrote,silent,**(dict(seed=seed) if seed else {}))
-        if on_tiktok() and hosting.away() and not conversation.about_hard():
+        if audience_show() and hosting.away() and not conversation.about_hard():
             task_ += (' Pay off the setup with one concrete consequence or a twist. End the bit.' if last else
                       ' Stay with the same situation. Show the consequence of your choice in one specific scene. Do not summarize.')
         plan = conversation.Plan('',self.text)
@@ -1251,7 +1284,7 @@ class Host:
             elif hasattr(conversation.plan,'refused'):
                 conversation.plan.refused(item)
             return None,None
-        solo_live = on_tiktok() and hosting.away() and not conversation.about_hard()
+        solo_live = audience_show() and hosting.away() and not conversation.about_hard()
         if solo_live:
             card = await asyncio.to_thread(character.deal,'tiktok solo',live_care.PREMISES)
         else:
@@ -1282,7 +1315,7 @@ async def step(host):
         host.drop()
     what = host.flow.choose(look)
     # Give a fresh premise a second beat before discarding it. Never delay an answer.
-    if what=='change' and not host.early and on_tiktok() and hosting.away() and not conversation.about_hard():
+    if what=='change' and not host.early and audience_show() and hosting.away() and not conversation.about_hard():
         what = live_care.follow_up(what,look,host.flow.beats)
     early = None
     if host.early and what not in ('wait','listen','react','reply') and not look.due:

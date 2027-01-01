@@ -15,6 +15,7 @@ from unittest.mock import Mock, patch
 ROOT = Path(__file__).resolve().parents[1]/'Source'
 sys.path.insert(0,str(ROOT/'python'))
 import live_care as care
+import maya_dialogue
 import tiktok_feed as feed
 
 
@@ -35,7 +36,7 @@ def row(text, uid='tt:7'):
 
 class Chat(unittest.TestCase):
     def setUp(self):
-        self.env = dict(live_care=care,time=time,re=re,json=json,deque=deque,
+        self.env = dict(live_care=care,maya_dialogue=maya_dialogue,practice=NS(now=None),time=time,re=re,json=json,deque=deque,
             welcome=lambda e: True,brain=NS(_safe=lambda f:None),
             stage=NS(bad=lambda t:False,name=str),character=NS(hard=lambda t:False),
             events=Mock(),engine=NS(three=lambda:True),EVENTS={},LOW={'hi'},
@@ -50,6 +51,27 @@ class Chat(unittest.TestCase):
         self.assertGreater(self.q.score(self.q.rows[1]),self.q.score(self.q.rows[0]))
         self.q.clear()
         self.assertTrue(self.q._add(row('hi')))
+
+    def test_practice_followup(self):
+        self.env['practice'].now=NS(viewers=True)
+        first=row('ok but why though','simulated')
+        correction=row('That is not what I asked','simulated')
+        self.assertTrue(self.q._add(first))
+        self.assertTrue(self.q._add(correction))
+        self.assertFalse(self.q._add(correction))
+        self.assertGreater(self.q.score(correction),self.q.score(first))
+        direct=isolated('python/director.py','direct',self.env,'Host')
+        self.assertTrue(direct(correction))
+
+    def test_solo_scope(self):
+        self.env['on_tiktok']=lambda:False
+        show=isolated('python/director.py','audience_show',self.env)
+        self.assertFalse(show())
+        self.env['practice'].now=NS(viewers=True)
+        self.assertTrue(show())
+        self.env['practice'].now=None
+        self.env['on_tiktok']=lambda:True
+        self.assertTrue(show())
 
     def test_twitch_limit(self):
         self.assertTrue(self.q._add(row('hi','7')))
