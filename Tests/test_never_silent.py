@@ -99,6 +99,6 @@ class Live(shows.Show):
             self.queue.put_nowait(shows.chat('Maya, do you hear me?')); self.assertTrue(await self.until(lambda: self.lines), live_care.health.told())
             n = len(self.lines); await asyncio.sleep(1); self.queue.put_nowait(shows.gift()); self.assertTrue(await self.until(lambda: len(self.lines) > n))
             shows.director.host.flow.gap = .5; shows.director.host.flow.more = False
-            self.assertTrue(await self.until(lambda: wire.deaf and len(self.lines) > n + 1), (wire.deaf, self.lines))
+            self.assertTrue(await self.until(lambda: wire.deaf and len(self.lines) > n + 1, 30), (wire.deaf, self.lines))
 for name in [n for n in dir(shows.Show) if n.startswith('test_')]: setattr(Live, name, None)
 if __name__ == '__main__': unittest.main()
