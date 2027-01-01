@@ -572,7 +572,12 @@ async def say(line,mood='',gesture='',header='',said='',titles=False,client=None
     rank = events.kind.get() or ('question' if asked else 'viewer' if must or to not in ('chat','') else 'plan')
     async with _mouth().turn(rank):
         born = speech_gate.epoch
-        kv = await asyncio.to_thread(small.her_voice)
+        if showing()=='tiktok':
+            import live_care
+            live_care.health.set('Preparing voice')
+            kv = await live_care.bounded(asyncio.to_thread(small.her_voice),30,'Voice load timed out')
+        else:
+            kv = await asyncio.to_thread(small.her_voice)
         _whom = to
         second = asyncio.ensure_future(check(shown,ASKED if asked else None)) if not own else None
         if second:
@@ -602,6 +607,9 @@ async def say(line,mood='',gesture='',header='',said='',titles=False,client=None
             made = await asyncio.wait_for(asyncio.to_thread(kv.sound,said),SOUND)
         except asyncio.TimeoutError as exc:
             problem('voice',exc)
+            if showing()=='tiktok':
+                import live_care
+                live_care.health.issue('Voice synthesis timed out')
             return 'late'
         if made is None:
             return 'nothing'
@@ -639,7 +647,18 @@ async def say(line,mood='',gesture='',header='',said='',titles=False,client=None
         try:
             words = speech_gate.line.set(dict(text=shown,public=True))
             try:
-                heard = await asyncio.to_thread(speech_gate.play,samples,rate,born)
+                if showing()=='tiktok':
+                    import live_care
+                    live_care.health.set('Speaking')
+                    try:
+                        heard = await live_care.bounded(asyncio.to_thread(speech_gate.play,samples,rate,born),
+                                                       len(samples)/rate+10,'Playback timed out')
+                    except asyncio.TimeoutError:
+                        if born==speech_gate.epoch:
+                            speech_gate.stop()
+                        heard = False
+                else:
+                    heard = await asyncio.to_thread(speech_gate.play,samples,rate,born)
             finally:
                 speech_gate.line.reset(words)
         finally:

@@ -13,6 +13,7 @@ import time
 from collections import deque
 import character
 import chronicle
+import live_care
 import conversation
 import engine
 import flow
@@ -132,12 +133,14 @@ class Lineup:
     """Who waits for her."""
     def __init__(self):
         self.rows,self.last,self.seen,self.forgot = [],'',{},set()       # forgot: who asked to be forgotten, nothing about them is written down in this show
+        self.bursts = {}
         self.held = None         # Maya 3 is thinking about this one already, while she says something else
         self.room,self.turns = viewers.Room(),deque(maxlen=60)         # the mood of the room, and (when, who) had an answer
     def __len__(self):
         return len(self.rows)
     def clear(self):
         self.rows.clear()
+        self.bursts.clear()
         self.held = None
     def add(self,event):
         """Put it in the line. False when it is not for her."""
@@ -170,7 +173,19 @@ class Lineup:
         if event.kind=='chat' and engine.three() and self._together(event):
             return True
         if event.kind=='chat':
-            if now-self.seen.get(who,-1e9)<6 and not event.owner and 'maya' not in event.text.lower():
+            if str(getattr(event,'uid','')).startswith('tt:') and not event.owner:
+                # Two short follow-ups may follow a greeting. Limit even mentions.
+                identity = event.uid if event.uid!='tt:' else who
+                recent = [(t,s) for t,s in self.bursts.get(identity,()) if now-t<8]
+                key = event.text.casefold().strip(' !.?')
+                if any(key==s for _,s in recent) or len(recent)>=3:
+                    return False
+                if recent and not live_care.intent(event.text) and 'maya' not in key and now-recent[-1][0]<2:
+                    return False
+                if len(self.bursts)>=1000 and identity not in self.bursts:
+                    self.bursts.pop(next(iter(self.bursts)))
+                self.bursts[identity] = recent + [(now,key)]
+            elif now-self.seen.get(who,-1e9)<6 and not event.owner and 'maya' not in event.text.lower():
                 return False     # one person can't fill the whole line
             self.seen[who] = now
             if len(self.seen)>500:
@@ -191,7 +206,7 @@ class Lineup:
         """Maya 3: a "lol" or a row of emotes is the mood of the room and nothing to answer, and the same question from many is one question."""
         text = event.text
         answer = conversation._is_answer(stage.name(event.user),text,event.at)
-        kind = '' if answer or event.first or re.search(r'\bmaya\b',text,re.I) else viewers.noise(text,event.emotes)
+        kind = '' if (str(getattr(event,'uid','')).startswith('tt:') and live_care.intent(text)) or answer or event.first or re.search(r'\bmaya\b',text,re.I) else viewers.noise(text,event.emotes)
         if kind:
             if (many := self.room.heard(event.user,kind)):
                 self.rows.append(task(f'Several people in chat are {viewers.SAYS[many]} at the same moment. React to all of them in one short sentence. Name nobody, and say no number.'))
@@ -243,7 +258,11 @@ class Lineup:
             points += 90 if character.hard(row.text) and not row.reply else 0         # nobody waits behind a joke with this
             had = sum(u==row.user.lower() and time.monotonic()-at<480 for at,u in self.turns)
             points += 15 if not had else -12*min(3,had)
-        points -= 40 if low.strip(' !.?') in LOW or len(low.split())<=1 and low.strip(' !.?') not in ('what','why','how','who','when','where') and not low.startswith('!') else 0
+        intent = live_care.intent(low) if str(getattr(row,'uid','')).startswith('tt:') else ''
+        if intent:
+            points += 30 if intent=='question' and '?' not in low else 20 if intent=='wish' else 0
+        else:
+            points -= 40 if low.strip(' !.?') in LOW or len(low.split())<=1 and low.strip(' !.?') not in ('what','why','how','who','when','where') and not low.startswith('!') else 0
         return points-(45 if row.user.lower()==self.last and len(self.rows)>1 else 0)
     @staticmethod
     def aside(row):
@@ -355,7 +374,9 @@ def told(event):
     if event.kind=='task':
         return text+broke        # from the program itself, not from a viewer
     note = ' (their first message ever here)' if event.first else ' (this is Robin)' if event.owner else ''
-    if event.first and not event.owner:
+    if event.kind=='chat' and str(getattr(event,'uid','')).startswith('tt:') and not character.hard(text):
+        note += ' ('+live_care.guidance(text)+' No stock welcome or computer jokes. Never invent a prior exchange.)'
+    elif event.first and not event.owner:
         note = ' (they came in later. Welcome them in a few words, then answer what they wrote)'
     if not note and event.kind=='chat' and not character.hard(text) and not stage.bad(text):
         note = brain._safe(lambda:studio.visitor(event),'')
@@ -434,7 +455,13 @@ def on_tiktok():
     page = stage.find('maya_tiktok_host')
     return bool(page and page.ROOM)
 
-async def think(task,solo=False,about='',who='',others=(),go_on=None,plan=None,by='',event=None,now='',size='',own=''):
+async def think(*args,**kwargs):
+    if stage.showing()=='tiktok':
+        return await live_care.bounded(_think(*args,**kwargs),55,'Reply timed out')
+    return await _think(*args,**kwargs)
+
+
+async def _think(task,solo=False,about='',who='',others=(),go_on=None,plan=None,by='',event=None,now='',size='',own=''):
     """dict(mood, gesture, line, move) for something that happened, or line '' when nothing came of it.
     The character never changes and stands first, so the brain keeps it ready. What is different each time stands in the last message.
     plan: what conversation.py knows for this answer, made here when it is not given. by: the name in the conversation, when it is not who.
@@ -996,6 +1023,9 @@ class Host:
         self.ended = time.monotonic()
     @staticmethod
     def direct(row):
+        if (row.kind=='chat' and str(getattr(row,'uid','')).startswith('tt:')
+                and not Lineup.aside(row) and live_care.intent(row.text)):
+            return True
         return row.kind!='chat' or row.owner or not Lineup.aside(row) and bool(re.search(r'\bmaya\b|\?|^!',row.text,re.I)) or bool(conversation._is_answer(stage.name(row.user),row.text,row.at))
     def may(self):
         """May she start something by herself? Not while Robin talks or something of the program is in the way."""
@@ -1024,6 +1054,8 @@ class Host:
             return
         self.paused = self.ended         # once per pause
         way = self.flow.pick(look)
+        if way=='change' and on_tiktok() and hosting.away() and not conversation.about_hard():
+            way = live_care.follow_up(way,look,self.flow.beats)
         if way not in ('wait','back'):               # back takes something out of what is open, and that must not get lost
             self.early = way,self._work(self.fresh_idea(way)),engine.changed
     async def fresh_idea(self,what,due=False):
@@ -1079,6 +1111,9 @@ class Host:
         size = 'reply' if last else persona.size('go_on',mood.now)
         seed = self.left[0] if self.left else getattr(self.flow,'seed','')
         task_ = flow.go_on(self.text,how,self.who if self.flow.beats<2 else '',self.wrote,silent,**(dict(seed=seed) if seed else {}))
+        if on_tiktok() and hosting.away() and not conversation.about_hard():
+            task_ += (' Pay off the setup with one concrete consequence or a twist. End the bit.' if last else
+                      ' Stay with the same situation. Show the consequence of your choice in one specific scene. Do not summarize.')
         plan = conversation.Plan('',self.text)
         plan.free = False
         plan.topic += ' '+self.text+' '+self.wrote
@@ -1216,9 +1251,16 @@ class Host:
             elif hasattr(conversation.plan,'refused'):
                 conversation.plan.refused(item)
             return None,None
-        card = await asyncio.to_thread(character.deal,*(('robin',character.ROBIN) if conversation.pair else ('idle',character.ALONE) if hosting.away() and not self.wrote_lately() else ('idle',character.IDLE)))
+        solo_live = on_tiktok() and hosting.away() and not conversation.about_hard()
+        if solo_live:
+            card = await asyncio.to_thread(character.deal,'tiktok solo',live_care.PREMISES)
+        else:
+            card = await asyncio.to_thread(character.deal,*(('robin',character.ROBIN) if conversation.pair else ('idle',character.ALONE) if hosting.away() and not self.wrote_lately() else ('idle',character.IDLE)))
         bridge = natural.enabled() and not conversation.pair and topic and not conversation.about_hard() and not (hosting.last and time.monotonic()-hosting.last[1]<60)
         task_ = flow.change(card,told=told_ if bridge else '',pair=conversation.pair)
+        if solo_live:
+            task_ = (card + ' Lead with your decision or the first concrete detail. Keep it short and leave room for a reply. '
+                     'No invented viewers, votes, personal memories or random topic switches.')
         own = dict(own='thought') if hosting.away() else {}
         out = await think(task_,self.solo,card,go_on=go_on,**own)
         if out['line'] and flow.middle(out['line']):
@@ -1239,6 +1281,9 @@ async def step(host):
     if host.early and (host.early[2]!=engine.changed or not hosting.away()):
         host.drop()
     what = host.flow.choose(look)
+    # Give a fresh premise a second beat before discarding it. Never delay an answer.
+    if what=='change' and not host.early and on_tiktok() and hosting.away() and not conversation.about_hard():
+        what = live_care.follow_up(what,look,host.flow.beats)
     early = None
     if host.early and what not in ('wait','listen','react','reply') and not look.due:
         early,host.early = host.early,None

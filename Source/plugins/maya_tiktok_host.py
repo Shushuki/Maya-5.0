@@ -14,6 +14,7 @@ import sys
 import time
 import webbrowser
 import armory
+import live_care
 import chronicle
 import conversation
 import director
@@ -134,9 +135,11 @@ class Room:
         text = got['text']
         event = self._event('chat',got,text)
         if self.ignored.look(event):
+            live_care.health.dropped += int(not self.test)
             return 'ignored: too much abuse or too many tricks'
         number = bool(re.fullmatch(r'[1-4]',text.strip()))         # a vote or an answer. Alone it is too short for a message
         if rules.blocked(text) or PRIVATE.search(text) or not number and not director.welcome(event):
+            live_care.health.dropped += int(not self.test)
             return 'skipped without a word: a trick, a link or something private'
         row,before = self.people.here(got['uid'],got['handle'],got['name'])
         self.people.wrote(row)
@@ -411,7 +414,10 @@ async def _live(channel,heard,ended,log):
     tiktok_screen.put(legend=room.fun.legend())
     ticks,pages = asyncio.ensure_future(_ticks(room)),asyncio.ensure_future(_pages())
     try:
-        await feed.run()
+        def retry(reason, delay):
+            live_care.health.issue(reason)
+            feed.say('waiting',feed.source,f'{reason}. Retrying in {delay}s.')
+        await live_care.supervise(feed.run,lambda:ended() or bool(over),retry)
         if over and not ended():
             _keep(_over())
     finally:
@@ -468,7 +474,15 @@ def panel():
     room,feed = ROOM,FEED
     on = stage.showing()=='tiktok'
     counts = dict(room.counts) if room and not room.test else dict(comments=0,gifts=0,follows=0,shares=0,subs=0,joins=0)
-    return dict(state=STATE,on=on,connected=bool(feed and feed.state=='live'),source=feed.source if feed else '',note=feed.note if feed else '',last=room.last or 'none yet' if room and not room.test else 'none yet',
+    note = feed.note if feed else ''
+    if on and room and not room.test:
+        pending = len(getattr(_body(),'_CHAT_BUFFER',()))
+        status = live_care.health.describe(getattr(_body(),'_CHAT_MUTED',False),pending)
+        if feed and feed.last_packet is not None:
+            age = int(time.monotonic() - feed.last_packet)
+            status += ' | Feed ' + ('recent' if age<15 else f'{age//5*5}s ago')
+        note = ' | '.join(filter(None,(status,note)))
+    return dict(state=STATE,on=on,connected=bool(feed and feed.state=='live'),source=feed.source if feed else '',note=note,last=room.last or 'none yet' if room and not room.test else 'none yet',
         viewers=room.viewers if room and not room.test else 0,chat=not getattr(_body(),'_CHAT_MUTED',False),titles=titles_on(),testing=bool(room and room.test),auto=wish('tiktok_auto'),games=wish('tiktok_games'),game=bool(room and room.fun.game),recap=LAST[:6000],
         portrait=tiktok_screen.studio_link() if tiktok_screen.port else '',simulator=tiktok_screen.link('simulator') if tiktok_screen.port else '',**counts)
 async def page():
@@ -511,6 +525,7 @@ async def connect_tiktok():
         return why
     try:
         STATE = 'connecting'
+        live_care.health.reset()
         _body()._begin_cohost('tiktok',read=_live,show='tiktok')
     except BaseException:
         STATE = 'disconnected'
@@ -541,9 +556,10 @@ async def tiktok_status():
     now = panel()
     if not now['on']:
         return 'I am not on TikTok. Say: connect TikTok.'
+    status = live_care.health.describe(not now['chat'],len(_body()._CHAT_BUFFER))
     if not now['connected']:
-        return 'I am still looking for your live. '+now['note']
-    return f"I am on your TikTok, through {'TikFinity' if now['source']=='TikFinity' else 'the direct way'}. So far {now['comments']} comments, {now['gifts']} gifts and {now['follows']} new followers."
+        return 'I am still looking for your live. '+status
+    return f"I am on your TikTok, through {'TikFinity' if now['source']=='TikFinity' else 'the direct way'}. So far {now['comments']} comments, {now['gifts']} gifts and {now['follows']} new followers. {status}"
 
 @jarvis_tool('pause_tiktok','Maya stays connected to TikTok but says nothing, until she is resumed. Gifts are still counted.',schema(),'low')
 async def pause_tiktok():
