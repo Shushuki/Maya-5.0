@@ -28,8 +28,8 @@ class Cheek(unittest.TestCase):
         for _ in range(200):
             plan.now_ = None; item = plan.next([], 100.); seen[item.segment] += 1; plan.done.append(item.segment)
         self.assertGreater(seen['confession'], 20); self.assertGreater(seen['roast'], 8)
-        plan = show_plan.Plan(segments={'confession': cheek.CONFESSION}, rng=random.Random(1)); plan.segments = {'confession': cheek.CONFESSION}
-        a = plan.next([], 1.); a.said('I drooled.', 2.); b = plan.next([], 3.); self.assertIn('I drooled.', b.task); self.assertTrue(cheek.alone(a.task) and cheek.alone(b.task)); b.said('Twice.', 4.); self.assertNotEqual(plan.next([], 5.).about, a.about)
+        plan = show_plan.Plan(segments={'confession': cheek.SEGMENTS['confession']}, rng=random.Random(1)); plan.segments = {'confession': cheek.SEGMENTS['confession']}
+        a = plan.next([], 1.); a.said('I drooled.', 2.); b = plan.next([], 3.); self.assertIn('I drooled.', b.task); self.assertTrue(cheek.alone(a.task) and cheek.alone(b.task)); b.said('Twice.', 4.); c = plan.next([], 5.); self.assertIn('worse', c.task); c.said('Three.', 6.); self.assertNotEqual(plan.next([], 7.).about, a.about)
     def test_examples_are_hers(self):
         for _, _, _, line in persona.SOUND: self.assertFalse(stage.bad(line) or stage.wrong(line), line)
 if __name__ == '__main__': unittest.main()

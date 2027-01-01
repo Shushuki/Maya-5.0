@@ -50,7 +50,7 @@ class Practice(unittest.IsolatedAsyncioTestCase):
         plan = show_plan.Plan(segments=show_plan.SEGMENTS_3, rng=random.Random(2)); seen = set()
         for _ in range(60):
             plan.now_ = None; item = plan.next([], 100.); seen.add(item.segment); plan.done.append(item.segment)
-        self.assertLessEqual(seen, {'bit', 'confession', 'roast', 'story', 'ranking', 'chatting', 'unpopular', 'mystery'}); self.assertIn('bit', seen)
+        self.assertLessEqual(seen, {'bit', 'confession', 'roast', 'plot', 'announcement', 'thought', 'story', 'ranking', 'chatting', 'unpopular', 'mystery'}); self.assertIn('bit', seen)
     def test_what_she_never_had(self):
         for line in ("I once got a doughnut with a sticky note. I still have it.", 'I keep the note in a jar with my favorite things.', 'I saw a pigeon pick up a crumb, then drop it to see if it would roll.'): self.assertTrue(maya_dialogue.lived(line), line)
         for line in ('Imagine I once got a doughnut with a note.', 'Pigeons remember faces. They are running a list.', 'I think the best seat is at the window.'): self.assertFalse(maya_dialogue.lived(line), line)

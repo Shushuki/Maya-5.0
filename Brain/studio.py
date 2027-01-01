@@ -5,7 +5,8 @@ from difflib import SequenceMatcher
 import Brain
 from Brain import memory
 
-PRESETS = {'Calm':(15,20,35),'Balanced':(50,50,50),'Playful':(75,70,65)}
+from Brain import personality
+OLD = {'Calm':(15,20,35),'Balanced':(50,50,50),'Playful':(75,70,65)}
 CONTROLS = ('sarcasm','initiative','delivery')
 OPTIONS = ('natural','director','interests','humour','mood','character','recognition','review','markers','scoreboard')
 recent = deque(maxlen=8)
@@ -48,8 +49,10 @@ def panel(change=None):
         if type(change)!=dict or len(change)!=1:
             raise ValueError('Invalid control')
         key,value = next(iter(change.items()))
-        if key=='preset' and isinstance(value,str) and value in PRESETS:
-            for k,v in zip(CONTROLS,PRESETS[value]):
+        if key=='preset' and isinstance(value,str) and value in personality.PRESETS:
+            personality.choose(value)
+        elif key=='preset' and isinstance(value,str) and value in OLD:
+            for k,v in zip(CONTROLS,OLD[value]):
                 Brain.set_slider(k,v)
         elif key in OPTIONS and type(value)==bool:
             Brain.switch(key,value)
@@ -64,7 +67,7 @@ def panel(change=None):
         else:
             raise ValueError('Unknown setting')
     return dict(options={k:Brain.on(k) for k in OPTIONS},levels={k:Brain.slider(k) for k in CONTROLS},
-                marks=list(marks),skipped=skipped,presets=list(PRESETS))
+                marks=list(marks),skipped=skipped,presets=list(personality.PRESETS),preset=personality.preset(),traits=personality.traits())
 
 def speed():
     return round(.95+(Brain.slider('delivery')-50)*.003,3)

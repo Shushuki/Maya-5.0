@@ -12,6 +12,7 @@ What the user asks her in private never comes through here, and neither do the s
 import asyncio
 import concurrent.futures
 import contextlib
+import contextvars
 import json
 import random
 import re
@@ -194,13 +195,14 @@ def called():
     sess = session()
     return bool(sess and not sess.free() and not _forgotten(sess,time.monotonic()))
 
+style = contextvars.ContextVar('style',default={})      # more settings for one answer, from Brain/personality.py: how freely the brain may choose its words
 async def ask(messages,form=None,temperature=.9,tokens=120,seconds=25,go_on=lambda:not called(),deep=False):
     """One call to the local brain, without tools. It gives way at once when the user says something to her. deep: think first, which is slower."""
     name,extra = model()
     import live_care
     live_care.sign()
     body = dict(model=name,messages=messages,stream=False,think=deep,keep_alive='2m' if team.gaming else '30m',
-        options=dict(num_ctx=CONTEXT,temperature=temperature,num_predict=tokens,**extra),**(dict(format=form) if form else {}))
+        options=dict(num_ctx=CONTEXT,temperature=temperature,num_predict=tokens,**style.get(),**extra),**(dict(format=form) if form else {}))
     async def post():
         async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=seconds)) as client:
             async with client.post(URL.rstrip('/')+'/api/chat',json=body,allow_redirects=False) as r:

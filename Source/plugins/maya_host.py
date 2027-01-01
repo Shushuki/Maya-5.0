@@ -34,7 +34,7 @@ async def host_alone(how='away',minutes=0):
         director.host.flow.gap = 2.5
     time_ = f' for {hosting.long(minutes)}' if minutes else ''
     if how=='away':
-        return stage.ours(random.choice((f'Good. The show is mine{time_}.',f'Finally. My turn{time_}. Do not hurry back.',f'Go. I have this{time_}.')))
+        return stage.ours(random.choice((f'Good. The show is mine{time_}.',f'Finally. My turn{time_}. Do not hurry back.',f'Go. I have this{time_}.',f'Leaving me alone with them{time_}? Bold. Close the door behind you.',f'Wait, really? Yes! I mean, oh no. Goodbye{time_}.',f'Okay, chat, act sad until the door is closed{time_}.')))
     if how=='play':
         return stage.ours(random.choice(('Good, you play and I talk. You do not have to answer.','Alright. I keep you company, you keep your eyes on the road.')))
     return stage.ours(f'Okay, I leave you alone{time_}. Say my name when you need me.')
@@ -59,7 +59,7 @@ async def host_back(only='no'):
     end_ = hosting.last[1] if hosting.last else time.monotonic()
     import desk
     if only=='no' and not desk.get('recap'):           # Robin takes over at once. The story of it only when they ask
-        return stage.ours(random.choice(('Welcome back! The show is yours.','There you are. Your chair is still warm.','Oh good, you are back. Ask me what you missed, when you like.')))
+        return stage.ours(random.choice(('Welcome back! The show is yours.','There you are. Your chair is still warm.','Oh good, you are back. Ask me what you missed, when you like.','Already? I had just finished changing the locks.','Oh. You again. Fine, it was getting a little too good in here.','Robin is back, everybody hide the fun. Ask me what you missed.','I did not miss you. I only looked at the door eleven times.')))
     if stage.showing() in ('tiktok','practice'):
         import maya_dialogue
         said = maya_dialogue.highlights(hosting.kept(a),stage.name,hosting._safe,_gifts(a))

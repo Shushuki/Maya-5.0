@@ -86,3 +86,16 @@ Known and older: 4 errors in test_live_show on Linux (no Windows calls, no real 
 - Robin: she must insult people when it fits and confess silly things a lot. `cheek.py` has the ways (insult, backhand, sorry, confess, drag), the directions, and two segments for when she talks alone: confession and roast.
 - `truth.silly()` and `truth._joke()`: an impossible story about her own body or day is a joke and passes. Still refused: that she opened, read, heard, sent or changed something, and anything about what Robin, viewers or files did.
 - Unchanged: word list, looks, weight, health, family, money, Robin's private life, kindness for somebody with a hard time. Somebody who writes for the first time gets no harsh insult.
+
+## The personality request (1 January 2027, 19:17 to 20:00)
+
+Done:
+- `Brain/personality.py`: 23 traits and six presets (Stream is the usual one, Normal, Chaotic, Savage, Wholesome, Serious). They move how often each way of answering and each thing of her own comes, and the temperature a little. Kept in the prefs. Only Robin: whole sentences to her, or the buttons on the settings page. The voice slider is never moved.
+- `cheek.py`: more ways (innocent, scheme, deadpan, beat, absurd, stubborn, drama, comeback), five things she does alone (confession in three steps, roast, plot with a vote, announcement, thought), what a message calls for (roast me, an attack, hurt, a secret), `polite()` against customer service talk, `no_quiz()` against a question behind every line.
+- Somebody who says that it hurt gets a plain sorry, and no insults for three hours, or until they ask for a roast.
+- `director.perform`: a line in two beats is said in two parts with a pause. When somebody stops her, the second part is dropped.
+- Settings for the brain by kind of answer and by model, in `personality.style()`. The size of the context stays 12288.
+- `Logs/maya_choices.log`: way, mood, preset, tries and why a try was refused. No word of a viewer and none of hers stands in it.
+- `Test Her Personality.bat`: 17 viewer situations, 8 of Robin, all five solo bits and 14 messages with the old answer beside the new one, with the real brain. Add a preset or a brain as an argument.
+What was in the way of jokes before: the rule "what you make up, you make up openly", `truth.invented` and `lived` against every confession, plain answers chosen more often than funny ones, and a note that sent every follow-up to a plain answer.
+Not done, or not known yet: nothing was judged with the real brain here, because it only runs on Robin's PC. First run the personality test and read it. The numbers in PROFILES and OFTEN are a first guess from that.

@@ -777,6 +777,9 @@ async def reply(text,history=(),notes=(),plan=None):
         rows += [dict(role='user',content=said),dict(role='assistant',content=json.dumps(dict(line=line),ensure_ascii=False))]
     head = 1 if talk else len(SOUND)*2+1
     notes = list(notes)
+    from Brain import personality
+    if what!='sad' and (extra := personality.note()):
+        notes.append(extra)
     if kept and not ROAST.search(text):
         notes.append('A few minutes ago Robin asked: '+' / '.join(kept)+'. Keep to it, without a word about it.')
     kept_short = alone and engine.three() and what!='sad' and persona.short(text)

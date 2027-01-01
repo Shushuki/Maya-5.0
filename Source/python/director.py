@@ -411,12 +411,17 @@ def told(event):
             return f'{who}{note} writes: {json.dumps(text,ensure_ascii=False)}{extra_after} '+(f'{many[0]} writes the same. ' if len(many)==1 else f'{many[0]} and {"several" if len(many)>4 else len(many)-1} more write the same. ')+'Answer them all at once.'
     return f'{who}{note} writes: {json.dumps(text,ensure_ascii=False)}{extra_after}'
 
-async def _once(rows,about,go_on,tokens=170,own='',quick=False):
+async def _once(rows,about,go_on,tokens=170,own='',quick=False,sort='talk'):
     """quick: an answer to a viewer. What she would say after it is not asked for, which saves about a third of the time."""
     three = engine.three()
     form = FORM if quick else FORM_3 if three else FORM
-    heat = .8 if stage.model()[0].startswith('qwen3:8b') else .95          # the small one writes nonsense when it may be too free: "600 is the number of seconds in a minute"
-    raw = await stage.ask(rows,points.shape(form,own) if own else form,heat,tokens+(50 if three and not quick else 0)+(110 if own else 0),**(dict(go_on=go_on) if go_on else {}))
+    from Brain import personality
+    heat,more = personality.style(sort,stage.model()[0])          # the small one writes nonsense when it may be too free: "600 is the number of seconds in a minute"
+    kept = stage.style.set(more)
+    try:
+        raw = await stage.ask(rows,points.shape(form,own) if own else form,heat,tokens+(50 if three and not quick else 0)+(110 if own else 0),**(dict(go_on=go_on) if go_on else {}))
+    finally:
+        stage.style.reset(kept)
     after = {}
     try:
         out = json.loads(raw)
@@ -635,11 +640,22 @@ async def _think(task,solo=False,about='',who='',others=(),go_on=None,plan=None,
     if posing:
         notes.append(hosting.POSER)
     since = time.monotonic()
+    from Brain import personality
+    if three and not plan.sad and not warm and (extra := personality.note()):
+        notes.append(extra)
+    if kind=='hurt':
+        cheek.spare(who)
+    elif kind=='roastme':
+        cheek.forgive(who)
+    usual,faults,tried = size,[],0
     for attempt in range(TRIES):
+        tried += 1
+        if fault:
+            faults.append(fault)
         turn = (lambda text:_tone(text,who)) if three and not character.hard(about) and not plan.sad else character.move
         way,how = ('warm',warm) if warm else turn(about) if who else ('','')
         for _ in range(60):      # another one, when this does not fit here
-            if not (way=='machine' and three and who and not truth.GEAR.search(about) and random.random()<.75 or way in ('ask','curious') and not plan.free or way in LOOSE and plan.belongs or way in CREEPY and shy):
+            if not (way=='machine' and three and who and not truth.GEAR.search(about) and random.random()<.75 or way in ('ask','curious') and not plan.free or way in LOOSE and plan.belongs or way in CREEPY and shy or way in (*cheek.HARSH,'tease','deadpan') and cheek.spared(who)):
                 break
             way,how = turn(about)
         if conversational and not plan.how and who and way not in ('kind','warm') and (plan.answers or plan.belongs) and not (way in cheek.NAMES and random.random()<.6):
@@ -654,8 +670,13 @@ async def _think(task,solo=False,about='',who='',others=(),go_on=None,plan=None,
             way,how = '',plan.how
         if kind and way not in ('kind','warm','recall') and not (kind in ('pick','choice','follow','why') and way in cheek.NAMES):
             way,how = 'answer',''
-        if way in cheek.NAMES:
+        if kind in cheek.ANSWERS and way not in ('kind','warm','recall'):
+            way,how = cheek.ANSWERS[kind],''
+        elif way in cheek.NAMES:
             how = cheek.how(way,how)
+        size = 'reaction' if way=='deadpan' else usual
+        sort = ('serious' if way in ('kind','gentle','recall') or plan.sad or character.hard(about) else 'fact' if kind=='truth' or who and truth.wants(about) or re.search(r'\d',about) and '?' in about else
+            'story' if size=='story' else 'comedy' if way in cheek.NAMES or bit or kind=='joke' else 'banter' if way in ('tease','literal','offended','deal','robin','proud','expert','jealous','further','against') else 'talk')
         ask = [*notes]
         if fault:
             ask.append(f'Your first idea was no good: {fault}. '+('Try a better answer on this same subject.' if focus else 'Think of something completely different.'))
@@ -676,15 +697,15 @@ async def _think(task,solo=False,about='',who='',others=(),go_on=None,plan=None,
             if who=='Robin' and ranking.asked(about):
                 ask.append(ranking.note(about))
         if focus:
-            ask.append(maya_dialogue.VOICE+' '+focus)
-        line,face,gesture,*rest = await _once([*rows,dict(role='user',content=task+character.aside_note(*unclear,*ask))],about,go_on,**(dict(tokens=240) if size in ('thought','story') else {}),**(dict(own=own) if own and three else {}),**(dict(quick=True) if focus and who and size in ('reply','reaction','brief','short') else {}))
+            ask.append(maya_dialogue.VOICE+' '+(focus.replace(' Aim for 8 to 22 words. Stop after the answer or punchline.','') if way in ('deadpan','beat') else focus))
+        line,face,gesture,*rest = await _once([*rows,dict(role='user',content=task+character.aside_note(*unclear,*ask))],about,go_on,**(dict(tokens=240) if size in ('thought','story') else {}),**(dict(own=own) if own and three else {}),sort=sort,**(dict(quick=True) if focus and who and size in ('reply','reaction','brief','short') else {}))
         after = rest[0] if rest else {}
         if not line:
             continue
         if three:
             mine = [r.text for r in conversation.lines if r.who=='Maya'][-8:]+([now] if now else [])
             if conversational:
-                issue = '' if way in cheek.NAMES else natural.retry(line,about,mine,not who and (hosting.away() or just_back),Brain.on('review'))
+                issue = '' if way in cheek.NAMES or kind=='hurt' else natural.retry(line,about,mine,not who and (hosting.away() or just_back),Brain.on('review'))
                 if issue and (not who or attempt+1<TRIES):
                     fault=issue
                     continue
@@ -692,6 +713,8 @@ async def _think(task,solo=False,about='',who='',others=(),go_on=None,plan=None,
             line = persona.lighter(persona.said_before(cut,mine),mine[-5:])
             if who and not plan.sad and not plan.recall and not character.hard(about):
                 line = persona.pet(line,[r.text for r in conversation.lines if r.who=='Maya'][-30:],about+' '+task)
+            if who and not plan.sad and kind!='repair':
+                line = cheek.no_quiz(line,mine)
             if not line:
                 continue
         plan.task = task
@@ -707,6 +730,8 @@ async def _think(task,solo=False,about='',who='',others=(),go_on=None,plan=None,
             wrong = 'somebody has a hard time, and that was cold. Be kind: you are here, and they can stay'
         if posing and not wrong:
             wrong = hosting.believed(line)
+        if three and not wrong and not plan.sad and kind!='hurt' and not character.hard(about):
+            wrong = cheek.polite(line)
         if three and not wrong and maya_dialogue.OFFICE.search(line):
             wrong = 'that sounds like a letter from a company. Say it like a friend, about exactly this person'
         if three and not wrong and conversation.rounds and 'trivia' not in task:
@@ -787,6 +812,8 @@ async def _think(task,solo=False,about='',who='',others=(),go_on=None,plan=None,
     if three:
         face = maya_dialogue.feel(line,now_.face(face),way,kind,bool(plan.sad or who and character.hard(about)))
     line = character.english_only(line)
+    if three:
+        await asyncio.to_thread(cheek.note,'to Robin' if who=='Robin' else 'to a viewer' if who else 'alone',kind,way,now_.strong() if hasattr(now_,'strong') else '',personality.preset(),tried,faults+([why] if why and not line else []),line,time.monotonic()-since)
     return dict(mood=face if face in stage.MOODS else 'happy',gesture=gesture if gesture in stage.GESTURES else '',line=line,move=way,**(dict(after=after,bad=round(bad,2)) if three else {}))
 
 try:
@@ -923,7 +950,16 @@ async def perform(event,solo=False,lineup=None,client=None,titles=True,keeps=(),
         header = '' if event.kind=='task' else f'@{stage.name(event.user)}: {event.text}' if event.kind=='chat' else f'{event.kind.upper()} // {stage.name(event.user.split(",")[0])}'
         more = dict(began=lambda seconds:began(out['line'])) if began else {}
         say = lambda answer:stage.say(out['line'],out['mood'],out['gesture'],header,titles=titles,client=client,keep=keeps,must=must,answer=answer,own=bool(out['line']) and (getattr(event,'own',False) or out['line']==getattr(event,'plain','')),label=label,to=event.user.split(',')[0] if event.kind!='task' else 'chat',about=event.text if event.kind!='task' else '',**more)
-        end = await say(False)
+        beats = cheek.two_beats(out['line']) if out.get('move')=='beat' and not must else None
+        if beats and await stage.allowed(out['line']) if beats and stage.live() else beats:          # "Yes." A short pause. "Don't make this weird."
+            end = await stage.say(beats[0],out['mood'],out['gesture'],header,titles=titles,client=client,keep=keeps,own=False,answer=False,label=label,to=event.user.split(',')[0],about=event.text,**more)
+            if end=='said':
+                born = speech_gate.epoch
+                await asyncio.sleep(random.uniform(.35,.8))         # making the sound of the second one is a part of the pause
+                if born!=speech_gate.epoch or await stage.say(beats[1],out['mood'],'',titles=titles,client=client,keep=keeps,own=False,answer=False,label=label,to=event.user.split(',')[0],about=event.text)!='said':
+                    out['line'] = beats[0]           # somebody stopped her, so the punchline is gone and she does not think that she told it
+        else:
+            end = await say(False)
         if end=='filtered':      # one more chance: "Filtered." is a poor answer to somebody who had a bad day
             again = dict(out,line=research.plain(*event.found)) if event.found else await think(told(event)+' (Your first idea was not fit for a stream. Say something harmless, in your own voice.)',solo,event.text,event=event)
             if again['line']:

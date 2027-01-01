@@ -309,7 +309,7 @@ class Plan:
             needs = self.segments[name][1]
             # A ranking without its first place is a joke without an end, so it is told like a story.
         # It ends when it is told to the end, or when nobody cares: at once when it needs chat, else after two steps in a row without anybody
-            if step<len(steps) and (alive or name in ('story','ranking','bit','confession','roast') or not needs and self.cold<1 or step==len(steps)-1 and not self.cold):
+            if step<len(steps) and (alive or name in ('story','ranking','bit',*cheek.SEGMENTS) or not needs and self.cold<1 or step==len(steps)-1 and not self.cold):
                 self.cold = 0 if alive else self.cold+1
                 return self._item(name,subject,step,last,turns,at)
             self._close()
@@ -344,23 +344,25 @@ class Plan:
         ready = [k for k in self.segments if self.left.get(k) and k not in self.skip and (people or not self.segments[k][1]) and (k!='goal' or self.count>=2)]
         ready = [k for k in ready if k not in self.done] or ready
         if not people and 'bit' in self.segments:            # nobody writes: only what lives without an answer. "Name a snack", and then she rated her own
-            ready = [k for k in ready if k in ('bit','confession','roast','story','ranking','chatting','unpopular','mystery')] or ready
+            ready = [k for k in ready if k in ('bit',*cheek.SEGMENTS,'story','ranking','chatting','unpopular','mystery')] or ready
         if not ready:
             return None
-        name = self.rng.choices(ready,[self.segments[k][0] for k in ready])[0]
+        from Brain import personality
+        mine = personality.traits()
+        name = self.rng.choices(ready,[self.segments[k][0]*personality.factor(k,mine) for k in ready])[0]
         self.subject_at = now
         return self._item(name,self.left[name][0],0,'',(),now)
     def _item(self,name,subject,step,last,turns,at):
         quote = json.dumps(last,ensure_ascii=False)+('' if last.endswith(('.','!','?')) else '.') if last else ''
         steps = self.segments[name][2]
-        task = steps[step].format(s=subject,last=quote,votes=self._votes(turns,at,**(dict(nobody='Choose the worse one of the two yourself, without a word about votes or about who answered. ') if name=='bit' else {})) if '{votes}' in steps[step] else '')
+        task = steps[step].format(s=subject,last=quote,votes=self._votes(turns,at,**(dict(nobody='Choose the worse one of the two yourself, without a word about votes or about who answered. ') if name in ('bit','plot') else {})) if '{votes}' in steps[step] else '')
         def said(line='',now=0.):
             if step==0:
                 if subject in self.left[name]:
                     self.left[name].remove(subject)
                 self.used.append(subject)
                 self.count += 1
-            before = last if name in ('story','bit') and last else ''
+            before = last if name in ('story','bit','plot') and last else ''
             self.now_ = [name,subject,step+1,(before+' '+line).strip()[-420:],now]
             if step+1>=len(steps):
                 self._close()

@@ -1172,8 +1172,8 @@ function boot(){
   }
   const option=(k,title,sub)=>row(title,sub,h('button.sw',{type:'button',role:'switch','aria-label':title,'aria-checked':String(d.options[k]),onclick:()=>studioSend({[k]:!d.options[k]})},h('i')))
   clear(studioBox).append(
-   card('Personality & speech',{sub:'Presets change these three sliders. They never start a stream.'},
-    row('Preset','',h('div.seg',d.presets.map(p=>btn(p,{class:'small',on:()=>studioSend({preset:p})})))),
+   card('Personality & speech',{sub:'A preset changes how cheeky, chaotic or kind she is, and how often she begins something. Her voice stays the same.'},
+    row('Preset','',h('div.seg',d.presets.map(p=>btn(p,{class:p===d.preset?'small main':'small',on:()=>studioSend({preset:p})})))),
     level('sarcasm','Teasing','Dry humour and sarcasm'),level('initiative','Initiative','How often Maya starts a topic'),
     level('delivery','Kokoro pace','Slower to faster · 50 is the original speed. Lumi uses its own voice.'),
     option('natural','Natural conversation','Conversational recaps, smoother handoffs and follow-up questions'),

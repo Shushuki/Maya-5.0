@@ -2,6 +2,7 @@
 import json
 import random
 import re
+import cheek
 
 CORRECTION = re.compile(r"\b(?:that(?:'s| is| was)? (?:not|never) what i (?:asked|meant)|you (?:misunderstood|missed my (?:point|question))|you didn'?t answer|i meant|det var ikke det jeg (?:spurte|mente)|du misforsto)\b",re.I)
 WHY = re.compile(r"(?:(?:ok(?:ay)?|yeah|wait|but|and|men|ja)[, ]+)*(?:why|how come|hvorfor)(?: though| da)?[?!., ]*",re.I)
@@ -40,7 +41,7 @@ OFFICE = re.compile(r"\b(?:your (?:continued )?support|means (?:a lot|the world|
 COLD = re.compile(r"\b(?:i(?:'m| am) not your friend|not my problem|i don'?t care|you(?:'re| are) (?:pathetic|a loser|on your own)|nobody (?:cares|likes you)|get over it)\b",re.I)
 
 
-_WAYS = dict(tease='smug',proud='smug',against='smug',deal='smug',expert='smug',point='smug',literal='smug',offended='angry',jealous='blush',honest='blush',further='laughing',warm='happy',joke='laughing',insult='smug',backhand='smug',sorry='smug',confess='laughing',drag='laughing')
+_WAYS = dict(tease='smug',proud='smug',against='smug',deal='smug',expert='smug',point='smug',literal='smug',offended='angry',jealous='blush',honest='blush',further='laughing',warm='happy',joke='laughing',insult='smug',backhand='smug',sorry='smug',confess='laughing',drag='laughing',comeback='smug',innocent='happy',scheme='smug',beat='smug',stubborn='smug',drama='shocked',absurd='happy')
 def feel(line,face,way='',kind='',sad=False,rng=random):
     """The mood that fits what she says. A brain that fills in a form calls more than half of its lines thinking, and then her voice and her face are the same all evening."""
     if sad or face=='sad':
@@ -132,6 +133,8 @@ def intent(text):
         return 'truth'
     if WIN.search(text) and '?' not in text and not re.search(r"\bi won(?:'t|t)\b",text,re.I) and not re.search(r"\b(?:but|except|men|if|wish|bet|lottery|gambling|fight|war|lost|hvis)\b",text,re.I):
         return 'win'
+    if got := cheek.calls(text):
+        return got
     if WHY.fullmatch(text):
         return 'why'
     if AWAY.match(text):
@@ -158,6 +161,8 @@ def focus(kind, rows, who, current, clock, safe, event_id=''):
     if not kind:
         return ('Answer this viewer first. Use one or two short sentences. If you tease, tease the situation, '
                 'never the viewer. No moral or obligatory question. Never assume what they like.')
+    if kind in cheek.FOCUS:
+        return cheek.FOCUS[kind]
     if kind=='win':
         return 'Celebrate immediately with genuine excitement. Mention their achievement and give them the spotlight. No lecture.'
     if kind=='ouch':
@@ -233,6 +238,10 @@ def problem(line,kind=''):
         return 'You do have games for chat. Say which one you would like'
     if kind=='ouch' and re.match(r"\W*(?:sweet|perfect|great|nice|that's (?:perfect|great|a chance))\b",line,re.I):
         return 'Something went wrong for them. Say that it is annoying before you joke about it'
+    if kind=='hurt' and not re.search(r"\b(?:sorry|my bad|too far|apologi[sz]e)\b",line,re.I):
+        return 'You hurt them. Say sorry plainly, without a joke'
+    if kind!='hurt' and (found := cheek.polite(line)):
+        return found
     if PIVOT.search(line):
         return 'Drop the generalization and answer the actual viewer'
     if kind=='choice' and re.match(r"(?:(?:alright|okay|sure|ok)[, ]+)?(?:i'll go with that|it'?s a start|sounds good)[.! ]",line,re.I):

@@ -178,11 +178,12 @@ def tone(text='',mood=None,used=(),rng=random):
     if text.rstrip().endswith('?') or character.ASKS.match(text.strip()):
         extra.update(answer=2.2,opinion=2.,offended=.4,jealous=.3,point=.2,honest=.4)
     if len(text.split())<3:      # a hello has no detail to get stuck on
-        extra.update(literal=.1,detail=0.,point=0.,against=.2,expert=0.,further=0.,think=.2)
+        extra.update(deadpan=.5,scheme=.4,stubborn=.2,beat=.6,drama=.5,literal=.1,detail=0.,point=0.,against=.2,expert=0.,further=0.,think=.2)
     ways = mood.ways() if hasattr(mood,'ways') else {}
-    from Brain import humour, notes
+    from Brain import humour, notes, personality
+    mine = personality.traits()
     feedback = notes._safe(humour.weights,{})
-    rows = [(n,h,feedback.get(n,1.)*weight[s]*max(0.,extra.get(n,1.))*ways.get(n,1.)*cheek.OFTEN.get(n,1.)) for n,h,s in TONES if n not in used]
+    rows = [(n,h,feedback.get(n,1.)*weight[s]*max(0.,extra.get(n,1.))*ways.get(n,1.)*cheek.OFTEN.get(n,1.)*personality.factor(n,mine)) for n,h,s in TONES if n not in used]
     name,how,_ = rng.choices(rows,[w for *_,w in rows])[0]
     return name,how
 
