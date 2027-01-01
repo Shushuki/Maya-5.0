@@ -66,3 +66,9 @@ Known and older: 4 errors in test_live_show on Linux (no Windows calls, no real 
 - `stage.quirk()`: now and then a stutter, a word three times, or a small scream. Only in the voice, never with a sad mood or a thank you, at most every 35 s. `banter.GLITCHES` on wish ("scream", "do a glitch").
 
 - `lumi_voice.act()` (18:35): coughs, a cleared throat, groans, sniffs and "shh" come by themselves where her own words ask for it (`ACTS`), also in the middle of a sentence. Robin's wish: no viewer can make her do it. Only Robin can type "scream" or "do a glitch", to hear how it sounds.
+
+## After the practice of 18:31
+
+- `banter.SONGS` had been used twice, so private answers after a wish fell back to the slow way ("banter / AttributeError" in the events). Now `HER_SONGS`, and `test_practice_1831` looks for doubled names.
+- `points.one_place()`: a ranking tells one place at a time.
+- `Logs/maya_pace.log` now says how long the voice took, which mood and which sounds.

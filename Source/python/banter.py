@@ -566,7 +566,7 @@ GLITCHES = ("Aaaaaaaah! Okay. Better.","I, I, I had a sentence. It ran away. Aaa
 # ---- her songs ----
 
 # Her own, short and silly. No melody and no line of a real song
-SONGS = (r'gifts?|presents?|roses?',"La la la, I got a gift, I got a gift! I can not open it, but it gave me a lift!"),(r'cats?|kitt\w+|katt\w*',"Oh little cat, you own the chair. You sleep all day and do not care. La la la, that is not fair!"),(
+HER_SONGS = (r'gifts?|presents?|roses?',"La la la, I got a gift, I got a gift! I can not open it, but it gave me a lift!"),(r'cats?|kitt\w+|katt\w*',"Oh little cat, you own the chair. You sleep all day and do not care. La la la, that is not fair!"),(
     r'dogs?|pupp\w+|hund\w*',"Good dog, good dog, you bark at the door! It was only the wind, but you want some more!"),(r'pizza|food|dinner|mat',"Pizza, pizza, round and hot, I can not eat you, but I think of you a lot!"),(r'robin',
     "Robin, Robin, where is your cup? You had it a minute ago. Look up, look up! La la la, it is next to your hand."),(r'rain\w*|weather|regn\w*',"Drip, drop, there goes my plan. The rain has more free time than any man!"),(r'love|heart',"La la la, love is grand. Nobody has it the way they planned!"),(
     r'birthday|bursdag',"Happy, happy, cake for you! The candles know what you did, and I do too!"),(r'monday|work|school|jobb|skole',"Monday, Monday, please go away. Nobody asked you, and still you stay!")
@@ -575,7 +575,7 @@ ANY_SONG = ("La la la, this is my song. It is very short, so nothing goes wrong!
     "Oh, the night is long and the snacks are few, and somebody ate them, and I think it was you!","La la la, here comes the high part. I skip the high part. That is my art!")
 def song(text):
     """A viewer wants a song. What they want it about only picks one of hers, or fills one safe word in."""
-    line = next((s for words,s in SONGS if re.search(rf'\b(?:{words})\b',text,re.I)),'')
+    line = next((s for words,s in HER_SONGS if re.search(rf'\b(?:{words})\b',text,re.I)),'')
     about = re.search(r'\babout (?:the |a |an |my |your )?([a-z]{3,14})[.!?]*$',text,re.I)
     if not line and about and not character.hard(text) and not stage.bad(about[1]) and not stage.wrong(about[1]) and not _unfit(about[1]):
         x = about[1].lower()

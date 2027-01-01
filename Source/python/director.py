@@ -1340,6 +1340,8 @@ class Host:
                 out = await think(task,self.solo,about,go_on=go_on,size='story' if getattr(item,'segment','')=='story' else 'brief' if getattr(item,'segment','')=='bit' and 'end of the bit' in task else 'thought',**(dict(own=own) if own else {}))
                 if own=='ranking':
                     self.places = (out.get('after') or {}).pop('left',[])
+                if getattr(item,'segment','')=='ranking' and out['line']:
+                    out['line'] = points.one_place(out['line'],item.task)
                 if getattr(item,'segment','')=='ranking' and 'Begin ' in task and out['line'] and not re.search(r'\b(?:ranking|rank|top (?:3|three))\b',out['line'],re.I) and about.lower() not in out['line'].lower():
                     out['line'] = 'My ranking of ' + about.rstrip('.') + '. ' + out['line']
                 if out['line'] and not turn_ and getattr(item,'segment','') and flow.middle(out['line']) and not (conversation.rounds and conversation.rounds.running()):

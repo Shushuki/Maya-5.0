@@ -69,6 +69,25 @@ def entry(task,left):
     text = re.sub(r'^\W*(?:in )?(?:the )?(?:first|second|1st|2nd)(?: place)?(?: (?:is|goes to|are))?\W*','',left[n],flags=re.I).strip()
     text = re.sub(r'\s*\(([^()]*)\)',r', \1',text)          # nobody can hear brackets
     return f'{word.capitalize()}: {text}' if len(text.split())>1 else ''
+_ORDER = ((3,r'third|number three|no\.? ?3|3rd|worst'),(2,r'second|number two|no\.? ?2|2nd'),(1,r'first|number one|no\.? ?1|1st|winner'))
+def one_place(line,task):
+    """Only the place that this step is about. She told the first place at once, and then asked chat to guess it."""
+    if re.match(r'Begin an? (?:official )?ranking',task):
+        now = 3
+    else:
+        word,_ = _which(task)
+        now = dict(zip(('second place','first place'),(2,1))).get(word,0)
+    if not now:
+        return line
+    keep,held = [],0                     # held: the place that the sentences are about
+    for part in re.split(r'(?<=[.!?]) +',line):
+        named = next((n for n,words in _ORDER if re.search(rf'(?:\b(?:in|at|on|the|my|take) |^|\b)(?:{words})\b(?: (?:place|spot|one))?',part,re.I) and re.search(rf'(?:{words})(?: (?:place|spot))?(?: (?:is|goes|are|belongs)\b|[:,])|^\W*(?:in |the |my )?(?:{words})\b',part,re.I)),0)
+        if named and not part.rstrip().endswith('?'):
+            held = named
+        if held in (0,now) or part.rstrip().endswith('?'):
+            keep.append(part)
+    return ' '.join(keep) if any(not p.rstrip().endswith('?') for p in keep) else line
+
 def place(task,left):
     """The task for the next step of a ranking, with the entry that she decided at the beginning."""
     word,n = _which(task)

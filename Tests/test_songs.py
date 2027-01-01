@@ -12,7 +12,7 @@ class Show(unittest.IsolatedAsyncioTestCase):
         for text in ('sing a song about gifts', 'sing for me', 'can you sing?', 'kan du synge en sang', 'maya please sing'): self.assertTrue(d.WANTS_SONG.search(text), text)
         for text in ('I sing in a choir', 'what song is this', 'my sister can sing', 'this song is great'): self.assertFalse(d.WANTS_SONG.search(text), text)
     def test_songs_may_be_sung(self):
-        for line in [*(s for _, s in banter.SONGS), *banter.ANY_SONG]: self.assertFalse(stage.bad(line) or stage.wrong(line), line)
+        for line in [*(s for _, s in banter.HER_SONGS), *banter.ANY_SONG]: self.assertFalse(stage.bad(line) or stage.wrong(line), line)
         banter.SAID.clear(); self.assertIn('gift', banter.song('sing a song about gifts')); self.assertIn('spoons', banter.song('sing about spoons').lower())
         for word in ('trump', 'cancer', 'war'): self.assertNotIn(word, banter.song('sing about ' + word).lower())
         got = [banter.song('sing for me') for _ in range(8)]; self.assertGreaterEqual(len(set(got)), 5); self.assertTrue(all(a != b for a, b in zip(got, got[1:])))

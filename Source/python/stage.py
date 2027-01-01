@@ -11,6 +11,7 @@ What the user asks her in private never comes through here, and neither do the s
 """
 import asyncio
 import concurrent.futures
+import contextlib
 import json
 import random
 import re
@@ -662,6 +663,7 @@ async def say(line,mood='',gesture='',header='',said='',titles=False,client=None
             kv = await live_care.bounded(asyncio.to_thread(small.her_voice),30,'Voice load timed out')
         else:
             kv = await asyncio.to_thread(small.her_voice)
+        asked_at = time.monotonic()
         feel = dict(feel=mood) if mood in getattr(kv,'FEEL',()) else {}          # the sound follows the face
         _whom = to
         second = asyncio.ensure_future(check(shown,ASKED if asked else None)) if not own else None
@@ -698,6 +700,10 @@ async def say(line,mood='',gesture='',header='',said='',titles=False,client=None
             return 'late'
         if made is None:
             return 'nothing'
+        with contextlib.suppress(Exception):     # only times and signs, to see later what was slow and which sounds came
+            import pace
+            signs = ' '.join(re.findall(r'<\w+>',said))
+            pace.note(f'voice ready after {time.monotonic()-asked_at:.1f} s, {len(made[0])/made[1]:.1f} s long, {mood or "plain"}'+(f' {signs}' if signs else '')+(' with a stutter, a repeat or a scream' if re.sub(r'\W+',' ',TAG.sub(' ',re.sub(r'<\w+>',' ',said))).split()!=re.sub(r'\W+',' ',shown).split() else ''))
         if born!=speech_gate.epoch or hushed() or busy(asked) not in ('','talk'):
             return 'stopped'
         samples,rate = made
