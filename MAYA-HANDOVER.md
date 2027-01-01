@@ -51,3 +51,9 @@ Known and older: 4 errors in test_live_show on Linux (no Windows calls, no real 
 - The chosen voice is kept in `Data/state/voice_choice.json`. After a start her brain loads first, then Lumi Spark comes back by itself. No room or a game: the normal voice stays. Saying "switch to your normal voice" ends it.
 - `Get The Small Funny Brain.bat` downloads qwen3:14b as Q3_K_M (7.3 instead of 9 GB) and names it `maya-brain:14b`. Not yet tried on the PC: how good it is, and if it fits together with Lumi Spark (3.5 GB free needed).
 - qwen3:8b gets a lower temperature (.8) on stage, because it wrote nonsense.
+
+## Laughs and better jokes in the normal chat (1 January 2027, 17:45)
+
+- `maya-brain:14b` and Lumi Spark do fit together on Robin's card (17:38).
+- `banter.felt()` gives an answer to Robin a mood, `main._speak_maya_anime_async` puts the sign in for the voice only. Nothing about health, loss or sadness gets a laugh.
+- Three of four jokes come from `banter.TOLD` (44), for Robin and for viewers. A joke about something is always made by the brain.

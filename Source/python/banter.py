@@ -531,8 +531,14 @@ async def _joke(text,live):
         return _joked[0]
     return ''
 
-# Old and new ones, short and about things that everybody knows. Half of the jokes for viewers come from here, each one once before any comes again, because a small brain finds a really good one only now and then
-TOLD = ("My neighbour bought a silent alarm clock. Nobody knows when.","I asked the elevator how work is. It has its ups and downs, but mostly people press its buttons.","The plumber said it is a small leak. We are discussing it on the roof now.",
+# Old and new ones, short and about things that everybody knows. Most of the jokes come from here, each one once before any comes again, because a small brain finds a really good one only now and then
+TOLD = ("Our neighbour has a robot vacuum and a dog. Only one of them cleans, and it is the dog.","My friend bought a book about how to stop wasting money. He has two copies.","The doctor told him to run more. He changed doctors. Quite fast, actually.",
+    "She has a plant that needs no light, no water and no love. It is plastic, and it still looks disappointed.","I like people who say: no offence. Now I know that something good is coming.","He parked between two lines. Different car parks, but still.",
+    "The weather app said no rain. The weather has not read the app.","My cousin is on a diet where he only eats what fits in one hand. He has learned to stack.","A snail was robbed by a turtle. The police asked what happened. He said: it all went so fast.",
+    "They say the early bird gets the worm. Nobody asks the worm why he was up.","I told a secret to a parrot once. That was my first broadcast.","The towel in the bathroom says guests. No guest has been brave enough.",
+    "He said he cooks with wine. Later he also added food.","The fitness watch congratulated her for standing up. They are both doing their best.","My neighbour plays the trumpet. We all agreed that he is very good at stopping.",
+    "Somebody brought a salad to the barbecue. We are still looking for who did it.",
+    "My neighbour bought a silent alarm clock. Nobody knows when.","I asked the elevator how work is. It has its ups and downs, but mostly people press its buttons.","The plumber said it is a small leak. We are discussing it on the roof now.",
     "My friend started yoga to relax. Now she is stressed in three new positions.","The bakery has a sign: fresh bread every day. I like how nobody asks about yesterday's.","He said he would be there in five minutes. That was a lovely summer.",
     "I have a friend who is very good at parking. Everybody else on the street is not so sure.","The recipe says: cook until golden brown. We have passed golden.","My grandfather does not trust the self checkout. He waves at it, so there are no hard feelings.",
     "There are two kinds of people: those who finish what they start.","The diet starts tomorrow. Tomorrow has not said anything about it.","Somebody stole my friend's calendar. He got twelve months.",
@@ -541,14 +547,49 @@ TOLD = ("My neighbour bought a silent alarm clock. Nobody knows when.","I asked 
     "They opened a restaurant on the moon. Good food, but no atmosphere.","The printer works fine, as long as nobody needs anything.","He bought a boat. Now he has two places where he does not fix things.",
     "My friend talks in his sleep. He is much better informed than when he is awake.","The cat knocked over a vase and looked at the dog. The dog apologised.","The meeting could have been a letter. The letter could have been a nap.",
     "She told the map to shut up and turned left. They live there now.","The snowman had one job, and it got warm.","A parrot learned the sound of the microwave. The family has gained four kilos.","The tent was for four people. It did not say that they had to like each other.")
+def _from_the_list(text):
+    """Three of four jokes are ready ones, for Robin and for viewers. '' when he wants one about something, or when the brain may try."""
+    if re.search(r'\babout\b',text,re.I) or random.random()>=.75:
+        return ''
+    free = [j for j in TOLD if not uses(j,banned())]
+    if not free:
+        return ''
+    line = character.deal('told jokes',free)
+    _joked[:] = [line]
+    SAID.append(line)
+    return line
+
+# ---- how an answer to Robin sounds ----
+
+# What he tells about his body, his health or a loss is never laughed about, also when it is no "sad" message
+_CAREFUL = re.compile(r"\b(?:hurts?|pain|sick|ill|ache|aches|headache|fever|tired|exhausted|seizures?|epilep\w*|doctor|hospital|medic\w*|pills?|dead|died|dies|death|funeral|cancer|scared|afraid|panic|anxi\w*|stress\w*|broke up|break ?up|miss (?:her|him|them)|sorry)\b",re.I)
+_moods = {}                      # her words -> (when, mood)
+def _flat(line):
+    return ' '.join(re.findall(r'\w+',str(line or '').lower()))
+def felt(line,asked='',sad=False):
+    """Agent.py tells how she means the answer to this message. Only talk gets a mood: a fact, a reminder or the weather is said as before."""
+    import maya_dialogue
+    careful = _CAREFUL.search(asked) or _CAREFUL.search(line) and line not in _joked or character.SAD.search(asked)
+    if sad or careful:
+        mood = ''                # her plain voice is kind enough, a sigh would sound annoyed
+    elif line in _joked:
+        mood = 'laughing'
+    elif re.search(r'\b(?:ha){2,}h?\b|\blol\b|\blmao\b',asked,re.I):
+        mood = 'laughing'
+    else:
+        mood = maya_dialogue.feel(line,'')
+    for old in [k for k,(at,_) in _moods.items() if time.monotonic()-at>120]:
+        _moods.pop(old,None)
+    _moods[_flat(line)] = time.monotonic(),mood
+    return mood
+def mood_of(line):
+    return _moods.get(_flat(line),(0,''))[1]
+
 async def joke(text):
     """The same for a viewer. Their words only say what it is about, and a name or a link in them is left out."""
     about = re.search(r"\babout ([a-z][a-z ]{2,30}?)[.!?]*$",text,re.I)
     about = about[1] if about and not stage.bad(about[1]) and not stage.wrong(about[1]) else ''
-    if not about and random.random()<.5:
-        line = character.deal('told jokes',TOLD)
-        _joked[:] = [line]
-        SAID.append(line)
+    if not about and (line := _from_the_list(text)):
         return line
     return character.english_only(await _joke(f'Tell me a joke about {about}.' if about else 'Tell me a joke.',True))
 
@@ -616,7 +657,7 @@ async def reply(text,history=(),notes=(),plan=None):
             if line := await _checked(text,before,live):
                 return character.english_only(line)
         if recollect.JOKES.search(text) and WANTS_JOKE.search(text) or _joked and _joked[0]==before and MORE.match(text):
-            if line := await _joke(text,live):
+            if line := _from_the_list(text) or await _joke(text,live):
                 return character.english_only(line)
         size = truth.wants(text)
         if size and persona.short(text) and size[0]!=size[1]:

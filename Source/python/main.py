@@ -153,7 +153,7 @@ def _maya_speech_worker():
                     except Exception:
                         pass
                     speech_gate.about(secret=how['private'],public=not how['private'])      # what is not private went through the check for viewers
-                    kv._synth_and_play(text, 'maya_anime', 1.0, False, born=born)
+                    kv._synth_and_play(how['said'], 'maya_anime', 1.0, False, born=born)
                     if born==speech_gate.epoch and stage.live() and not how['private'] and not how['own']:
                         director.told_robin(text)      # viewers heard it too, so it belongs to the conversation
                     continue
@@ -183,13 +183,15 @@ def _speak_maya_anime_async(text: str, fallback_fn, private=False, own=False, on
         _MAYA_WORKER_STARTED = True
         _th_mod.Thread(target=_maya_speech_worker, daemon=True).start()
     born = speech_gate.epoch
+    mood = '' if own or only else banter.mood_of(text)
+    said = stage._dressed(text,mood) if mood else text                # the laugh is only for her voice: nobody sees the sign
     good = stage.ahead(text,lambda:born==speech_gate.epoch) if not own and not private and stage.live() else None      # it begins now, so it costs little time
-    _MAYA_SPEAK_Q.put((text, fallback_fn, born, dict(private=private,own=own,only=only,good=good)))
+    _MAYA_SPEAK_Q.put((text, fallback_fn, born, dict(private=private,own=own,only=only,good=good,said=said)))
     if only:
         return
     try:
         # Make this sentence while the one before it is still being spoken, so she does not fall silent in between.
-        _sys_mod.modules["_maya_kv_direct"].prepare(text, born)
+        _sys_mod.modules["_maya_kv_direct"].prepare(said, born)
     except (KeyError, AttributeError):
         pass              # her voice is not loaded yet: the worker makes the sentence itself
 

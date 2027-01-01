@@ -979,6 +979,7 @@ async def _answer(question, history, emit, speak, approve, local_speaker=None, m
         if full:
             await emit('start','')
             await emit('token',full)
+            banter.felt(full,question,bool(_grave or _told or plan and (plan.sad or plan.recall)))
             voice(full)
             brain.after('Robin',question,full,stage.live(),bool(_grave or _known or sum_))
             history.extend([dict(role='user',content=question),dict(role='assistant',content=full)])

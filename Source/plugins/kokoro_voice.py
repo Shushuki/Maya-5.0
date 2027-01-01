@@ -321,6 +321,10 @@ def _sound(key):
                 raise
             continue
 
+def _bare(text):
+    """Her words without the signs for the voice."""
+    return re.sub(r"<\w+>\s*", "", str(text or "")).strip()
+
 def _play_lumi(text, sfx, born):
     """Piece by piece: the next ones are made while she says the first."""
     parts, said = lumi_voice.pieces(text), False
@@ -335,7 +339,7 @@ def _play_lumi(text, sfx, born):
             _prepare(_key(later, lumi=True), born)
         if made is None:
             continue
-        speech_gate.about(text=part)
+        speech_gate.about(text=_bare(part))
         if not speech_gate.play(*made, born):
             return "Stopped, or the sound is off."
         said = True
@@ -350,7 +354,7 @@ def _synth_and_play(text: str, voice: str = "maya_anime", speed: float = 1.0, sa
         for later in parts[n + 1:n + 3]:
             _prepare(_key(later), born)
         made = sound(part, sfx if not n else "")
-        speech_gate.about(text=part)
+        speech_gate.about(text=_bare(part))
         if born != speech_gate.epoch or made and not speech_gate.play(made[0][:-int(made[1] * 0.05)], made[1], born):          # a breath, and no full stop
             return "Stopped, or the sound is off."
     text, sfx = parts[-1] if parts else text, sfx if len(parts) < 2 else ""
@@ -361,7 +365,7 @@ def _synth_and_play(text: str, voice: str = "maya_anime", speed: float = 1.0, sa
 
     if not save_only:
         # Straight from memory: what she says is not kept as a file.
-        speech_gate.about(text=text)
+        speech_gate.about(text=_bare(text))
         return "Maya Anime spoke." if speech_gate.play(samples, sr, born) else "Stopped, or the sound is off."
 
     import soundfile as sf
