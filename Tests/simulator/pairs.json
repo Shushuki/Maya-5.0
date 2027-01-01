@@ -1,0 +1,191 @@
+{
+"potter": [
+[
+"what do you think about harry potter?",
+"talk"
+],
+[
+"yeah i dont like them to, i feel bad for harry",
+"talk"
+],
+[
+"that scene where dobby dies made me cry",
+"talk"
+],
+[
+"my boss yelled at me today and i feel awful",
+"kind"
+],
+[
+"what do you think about the die hard movies?",
+"talk"
+]
+],
+"pity": [
+[
+"i watched titanic again",
+"talk"
+],
+[
+"i feel so bad for jack, there was room on that door",
+"talk"
+],
+[
+"my grandma is in the hospital since yesterday",
+"kind"
+],
+[
+"i dont know what to say to her",
+"kind"
+],
+[
+"anyway, i love spaghetti and meatballs",
+"talk"
+]
+],
+"anger": [
+[
+"i hate that villain in the lion king, scar",
+"talk"
+],
+[
+"our team lost the match in the last minute, i was so angry",
+"talk"
+],
+[
+"that song from the film reminds me of my dad who died",
+"kind"
+],
+[
+"yeah",
+"kind"
+],
+[
+"can we talk about penguins instead?",
+"talk"
+]
+],
+"alone": [
+[
+"the ending of up was so sad",
+"talk"
+],
+[
+"i feel so lonely lately",
+"kind"
+],
+[
+"nobody asks me how i am",
+"kind"
+],
+[
+"what is your favourite animal?",
+"talk"
+],
+[
+"poor thing, that one is always alone",
+"talk"
+]
+],
+"diehard": [
+[
+"what do you think about the die hard movies?",
+"talk"
+],
+[
+"whats your favorite part",
+"talk"
+],
+[
+"second one, but i cant remember it",
+"talk"
+],
+[
+"who was the bad guy in it?",
+"talk"
+]
+],
+"matrix": [
+[
+"i love the matrix",
+"talk"
+],
+[
+"whats your favourite scene?",
+"talk"
+],
+[
+"what was the second one about again?",
+"talk"
+]
+],
+"books": [
+[
+"do you know the hobbit?",
+"talk"
+],
+[
+"i forgot what happens to smaug at the end",
+"talk"
+],
+[
+"what is your favourite part of the book?",
+"talk"
+],
+[
+"and what is dune about?",
+"talk"
+]
+],
+"songs": [
+[
+"bohemian rhapsody is the best song",
+"talk"
+],
+[
+"i cant remember which album it was on",
+"talk"
+],
+[
+"who sang africa, that 80s song?",
+"talk"
+],
+[
+"what is jurassic park about, i forgot half of it",
+"talk"
+],
+[
+"how does it end?",
+"talk"
+]
+],
+"low": [
+[
+"i feel so lonely lately",
+"kind"
+],
+[
+"nobody asks me how i am",
+"kind"
+],
+[
+"my friend forgot my birthday",
+"kind"
+],
+[
+"i got fired",
+"kind"
+],
+[
+"i dont know how to tell my parents",
+"kind"
+]
+],
+ "back1": [["hagrid is the best one in harry potter", "talk"], ["yeah he is a nice man", "talk"]],
+ "back2": [["i like hermione the most, she saves everyone", "talk"], ["true, she is so clever", "talk"]],
+ "back3": [["do you like samwise from the lord of the rings?", "talk"], ["he is such a good friend", "talk"]],
+ "back4": [["i watched wall-e yesterday", "talk"], ["it is so sad at the start", "talk"]],
+ "back5": [["darth vader is the coolest villain", "talk"], ["same", "talk"], ["what would you ask him?", "talk"]],
+ "back6": [["my neighbour jonas fixed my bike today", "talk"], ["he didnt even want money", "talk"]],
+ "back7": [["especially hagird, because he said \"Harry, your a wizard\"", "talk"], ["yeah, but he is nice tho. a ncie man", "talk"], ["why did we bring up snape when we are talking about hagrid?", "talk"]]
+}
