@@ -549,6 +549,11 @@ def _line():
         out.append(dict(id=id(row),who=_name(row) or 'Maya',text=str(row.text or row.note or '')[:200],kind=row.kind,waits=round(now-row.at),
             rank='thanks' if direct else 'first' if getattr(row,'urgent',0)>=200 else 'for her' if director.Host.direct(row) else 'chat'))
     return out
+def _quiet():
+    """Why she says nothing, and what was repaired by itself."""
+    import live_care,window
+    told = live_care.health.told() if stage.showing() else {}
+    return dict(told,window=bool(getattr(window.page,'deaf',False)),model=stage.model()[0])
 def page():
     import conversation,hosting,window
     sess,studio,body = _session(),_obs(),_body()
@@ -566,7 +571,7 @@ def page():
         says=window.now.number and speech_gate.now and speech_gate_text() or '',next=_coming(),drafts=[dict(id=k,text=v['text'],to=v['to'],left=max(0,round(v['until']-time.monotonic()))) for k,v in drafts.items()],
         line=_line(),trail=[dict(r,ago=round(time.time()-r['at'])) for r in list(trail)[-25:]][::-1],robinsaid=[dict(r,ago=round(time.time()-r['at'])) for r in last_words][::-1],talk=[dict(who=w,text=t) for w,t in talk],
         clock=clock.told(),counts=dict(counts),silence=round(clock.silence),pc={k:stats[k] for k in ('cpu','ram','ram_total','gpu','vram','vram_total','temp') if stats.get(k) is not None},
-        set={k:v for k,v in choices().items()},keys=dict(on=board.on,taken=sorted({*board.taken,*board.clash}),clash=dict(board.clash),talk=talk_keys()),faces=FACES,can=dict(finish=not (sess and sess.voice.better())))
+        quiet=_quiet(),set={k:v for k,v in choices().items()},keys=dict(on=board.on,taken=sorted({*board.taken,*board.clash}),clash=dict(board.clash),talk=talk_keys()),faces=FACES,can=dict(finish=not (sess and sess.voice.better())))
 _text = ''
 def speech_gate_text():
     return _text

@@ -1,0 +1,47 @@
+# Maya 5.0: handover, 1 January 2027 (evening)
+
+Base: branch `codex/maya-tiktok-recovery`, commit c727fbd, which was exactly what was installed. This work is on `claude/maya-entertaining`. Nothing was merged into main.
+
+## Done
+
+**She never falls silent any more (the cause was found)**
+- `window.Wire.send` waited for the window without a limit. A hidden window reads nothing, its buffer is full after about 270 packets, and then `stage.status`, and with it the whole show, waited for ever. Maya Studio sends two packets a second, so it took about two minutes. Shown with a real socket, and `Tests/test_never_silent.py` runs a whole show against a window that reads nothing. The old code hangs in it.
+- Both freezes in the logs of the first live (13:59:30 and 14:20:05) fit: no call to the brain came after them, and the program itself still answered. The log has no stack, so this is the best explanation and no proof. The guard below writes down the place, should it ever happen somewhere else.
+- `live_care.guarded`: a turn without any sign of work for 50 seconds is ended, the file and line where it hung go to the page and the activity list, the message goes back into the line once, and the show goes on.
+- Work for Robin that runs longer than 90 seconds does not silence a show. Never over Robin, sound, or a question that needs a yes.
+- Maya Studio, "Right now": why she is quiet, the last repairs, which brain is on.
+- Mute, pause, stop, emergency stop, private talk and an ended live are never overridden.
+
+**TikTok**
+- Old messages that TikTok sends again after a new connection are skipped, also after a restart (`Data/state/tiktok_seen.json`, numbers only).
+- A viewer may ask for a quiz, battle, word game or boss fight. Only these, one at a time, not when TikTok games are off.
+- Bare numbers that nobody asked for get no answer. What she looks up for herself waits behind viewers, and on TikTok she starts no search of her own.
+
+**Her character** (`persona.py`, `director.py`, `show_plan.py`, `banter.py`)
+- New WHO and new examples: shorter, concrete, stops after the punchline, celebrates wins, corrects herself. `persona.punch` takes off an empty wise sentence at the end. `persona.MIST` asks for another try.
+- Two sets of advice stood in the same prompt. An answer to a viewer gets one now, and a shorter form (no "what next"), so it is faster.
+- "Tell me a joke" makes four and takes the best one.
+- `BIT`: one situation in five connected steps with a choice for chat, 40 situations. It goes on without viewers and never says that nobody voted.
+- "What did I miss": the words of the viewers themselves, the gifts of the break, and who still waits.
+
+**Voice and face**
+- The mood changed only her face. Now pace, tone, loudness and a pause before a short punchline follow it, in the same voice (`kokoro_voice.FEEL`).
+- VTube Studio: only inputs that the model knows are sent (one unknown name made it drop all of them), also the combined voice inputs that many models use for the mouth. Soft changes of expression, natural blinking, and a connection that hangs is made again.
+
+**Practice**: pretend viewers write like the real ones: short, sudden, Norwegian, wishes, two messages in a row.
+
+## Not done, or not known
+
+- No brain could be run where this was made. Humour, speed and the choice of the model are NOT measured. `Test Her Brain.bat` does that on Robin's PC: 50 messages and 15 steps alone for each brain, report in `Data/brain-test/`. Read it first, then change the prompt.
+- Her voice and the avatar were tested with stand-ins. Somebody has to listen and look.
+- Orpheus and Lumi were not touched. No stress test over hours. Discord voice is not built.
+- `maya_dialogue.py` still has English word lists for wins, food and topics.
+
+## Tests
+
+`Tests/` here needs the folder layout of the program and runs on Windows with the program's Python: `python -m unittest Tests.test_never_silent`. The full set is in `Maya\Tests`.
+Known and older: 4 errors in test_live_show on Linux (no Windows calls, no real aiohttp).
+
+## Back to before
+
+`Maya\Backups\2027-01-01-before-entertaining`, "Undo this update.bat". Close Maya first.

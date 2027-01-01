@@ -39,6 +39,10 @@ async def host_alone(how='away',minutes=0):
         return stage.ours(random.choice(('Good, you play and I talk. You do not have to answer.','Alright. I keep you company, you keep your eyes on the road.')))
     return stage.ours(f'Okay, I leave you alone{time_}. Say my name when you need me.')
 
+def _gifts(a):
+    page = stage.find('maya_tiktok_host')
+    return page.given_since(getattr(a,'wall',0)) if page and hasattr(page,'given_since') else ()
+
 @jarvis_tool('host_back','Robin is back and takes the show over again. Maya tells what happened meanwhile.',schema(only=choice('yes','no')),'low')
 async def host_back(only='no'):
     """only: Robin just asks what they missed."""
@@ -58,7 +62,7 @@ async def host_back(only='no'):
         return stage.ours(random.choice(('Welcome back! The show is yours.','There you are. Your chair is still warm.','Oh good, you are back. Ask me what you missed, when you like.')))
     if stage.showing() in ('tiktok','practice'):
         import maya_dialogue
-        said = maya_dialogue.highlights(hosting.kept(a),stage.name,hosting._safe)
+        said = maya_dialogue.highlights(hosting.kept(a),stage.name,hosting._safe,_gifts(a))
         a.told = True
         return ('Welcome back! ' if only=='no' else '')+said
     rows = [r for r in hosting.kept(a) if r.who!='Robin'] or [r for r in list(conversation.turns) if a.since<=r.at<=end_ and r.who!='Robin']

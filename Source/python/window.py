@@ -144,20 +144,51 @@ class Classic:
             packet = dict(packet,data=clock(data))
         elif hidden() and (kind=='partial' or kind=='log' and 'health' in str(data).lower()):
             packet = dict(packet,data='')
-        await self.ws.send_json(packet)
+        with contextlib.suppress(asyncio.TimeoutError):
+            await asyncio.wait_for(self.ws.send_json(packet),3)
 
 class Wire:
     """Takes the place of the socket in Session."""
+    PATIENCE = 2.                              # seconds. A window that is hidden or busy reads nothing, and her show must not wait for it
+    REST = 3.                                  # then nothing is sent for a while, and one packet tries whether it reads again
     def __init__(self,ws):
         self.ws,self.last,self.steps,self.cards = ws,None,None,{}
         self.lock = asyncio.Lock()
+        self.deaf,self.again,self.lost,self.kept = False,0.,0,{}
     @property
     def closed(self):
         return self.ws.closed
     async def send(self,kind,data=None):
-        async with self.lock:
-            if not self.ws.closed:
-                await self.ws.send_json(dict(kind=kind,data=data))
+        """Never waits longer than PATIENCE. On 1 January 2027 the window stopped reading twice during a live, each send() waited for ever, and with it her whole show."""
+        if self.deaf and kind in ('tracker','care','approval','guard','mic','output','mode'):
+            self.kept[kind] = data             # these tell how something is, so the last one is sent again as soon as the window reads
+        if self.deaf and (time.monotonic()<self.again or kind in ('desk','performance','tiktok')):
+            self.lost += 1
+            return
+        async def go():
+            async with self.lock:
+                if not self.ws.closed:
+                    await self.ws.send_json(dict(kind=kind,data=data))
+        try:
+            await asyncio.wait_for(go(),.3 if self.deaf else self.PATIENCE)
+        except asyncio.TimeoutError:
+            self.lost += 1
+            self.again = time.monotonic()+self.REST
+            if not self.deaf:
+                self.deaf = True
+                if kind in ('tracker','care','approval','guard','mic','output','mode'):
+                    self.kept[kind] = data
+                _note('the window does not read, so she goes on without it')
+            return
+        if self.deaf:
+            self.deaf = False
+            _note(f'the window reads again, {self.lost} packets were left out')
+            self.lost = 0
+            _loose(('state',now.state()))
+            kept,self.kept = self.kept,{}
+            for row in kept.items():
+                if row[0]!=kind:
+                    _loose(row)
     async def hello(self,user,mic,sound):
         now.mode,now.mood = mode(),mood()
         import places
@@ -236,10 +267,14 @@ def _personal(text):
     except Exception:
         return True                            # better one line too many behind a click
 
+def _note(what):
+    with contextlib.suppress(Exception):
+        import activity
+        activity.event('window',what)
+
 async def _all(kind,data):
-    for ws in [*watchers]:
-        with contextlib.suppress(Exception):
-            await ws.send_json(dict(kind=kind,data=data))
+    if watchers:
+        await _to_viewers(kind,data)
     if page:
         with contextlib.suppress(Exception):
             await page.send(kind,data)
@@ -305,10 +340,17 @@ def _viewers(line):
         line = dict(id=now.number,on=False)
     asyncio.run_coroutine_threadsafe(_to_viewers('subtitle',line),_loop)
 
+_slow = {}
 async def _to_viewers(kind,data):
-    for ws in [*watchers]:
+    async def one(ws):
         with contextlib.suppress(Exception):
             await asyncio.wait_for(ws.send_json(dict(kind=kind,data=data)),2)
+    for ws in [w for w in watchers if _slow.get(id(w),0)<time.monotonic()]:
+        began = time.monotonic()
+        await one(ws)
+        if time.monotonic()-began>1.9:         # a picture in OBS that reads nothing. It gets another chance later
+            _slow.clear()
+            _slow[id(ws)] = time.monotonic()+20
 
 def card(event,test=False):
     """Who raided, subscribed or gave something, for a few seconds in the picture in OBS. Not in practice, and nothing while Robin wants privacy."""

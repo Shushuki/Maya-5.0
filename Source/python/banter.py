@@ -531,6 +531,11 @@ async def _joke(text,live):
         return _joked[0]
     return ''
 
+async def joke(text):
+    """The same for a viewer. Their words only say what it is about, and a name or a link in them is left out."""
+    about = re.search(r"\babout ([a-z][a-z ]{2,30}?)[.!?]*$",text,re.I)
+    return character.english_only(await _joke('Tell me a joke about '+about[1]+'.' if about and not stage.bad(about[1]) and not stage.wrong(about[1]) else 'Tell me a joke.',True))
+
 LIVE = 'You are live on stream now: Robin talks to you, and viewers listen and write in chat.'
 BACK = re.compile(r"\b(?:he|him|his|she|her|they|them|it|that|this)(?:'s|'re|'d|'ll|s)?\b",re.I)
 AGREES = re.compile(r"(?:(?:yeah|yes|yep|yup|true|same|right|exactly|agreed?|totally|for sure|i know|me too|so true|fair)\b[ ,.!]*)+(?:to me|here|enough|i guess|haha|lol)?[ .!]*",re.I)

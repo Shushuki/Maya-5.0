@@ -54,11 +54,13 @@ class Moments(unittest.TestCase):
         rows=[row('A','I burned the garlic. again'),row('','That steak is charcoal.'),
               row('B','omg I finally beat that boss'),row('Robin','coffee'),row('Z','private pizza')]
         recap=d.highlights(rows,str,lambda s:'private' not in s)
-        self.assertEqual(recap,'A said they burned the garlic. B said they beat a boss.')
+        self.assertEqual(recap,'A said “I burned the garlic. again”. B said “omg I finally beat that boss”.')
         self.assertNotIn('steak',recap)
 
     def test_unknown(self):
-        self.assertNotIn('made it up',d.highlights([row('A','made it up')],str,bool))
+        self.assertEqual(d.highlights([row('A','made it up')],str,bool),'A said “made it up”.')        # their own words, and nothing about them
+        self.assertIn('Gifts: 8 Roses from B.',d.highlights([row('B','hi')],str,bool,[('B','8 Roses')]))
+        self.assertIn('B still waits',d.highlights([row('','x'),row('B','can you sing')],str,bool))
         self.assertIn('no viewer messages',d.highlights([row('','My solo topic')],str,bool))
         self.assertNotIn('beat a boss',d.highlights([row('A','I did not beat that boss')],str,bool))
 
@@ -82,10 +84,10 @@ class Command(unittest.IsolatedAsyncioTestCase):
                 src=ROOT/'plugins/maya_host.py'
                 fn=next(n for n in ast.parse(src.read_bytes()).body if getattr(n,'name','')=='host_back')
                 fn.decorator_list=[]
-                scope=dict(hosting=h,stage=NS(showing=lambda:'practice',name=str),story=NS(now=None))
+                scope=dict(_gifts=lambda a:(),hosting=h,stage=NS(showing=lambda:'practice',name=str),story=NS(now=None))
                 exec(compile(ast.Module(body=[fn],type_ignores=[]),str(src),'exec'),scope)
                 for _ in range(2):
-                    self.assertEqual(await scope['host_back']('yes'),'A said they burned the garlic.')
+                    self.assertEqual(await scope['host_back']('yes'),'A said “I burned the garlic.”')
 
 
 if __name__=='__main__':

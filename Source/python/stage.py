@@ -190,11 +190,13 @@ def model():
 def called():
     """Is the user busy with her at this moment?"""
     sess = session()
-    return bool(sess and not sess.free())
+    return bool(sess and not sess.free() and not _forgotten(sess,time.monotonic()))
 
 async def ask(messages,form=None,temperature=.9,tokens=120,seconds=25,go_on=lambda:not called(),deep=False):
     """One call to the local brain, without tools. It gives way at once when the user says something to her. deep: think first, which is slower."""
     name,extra = model()
+    import live_care
+    live_care.sign()
     body = dict(model=name,messages=messages,stream=False,think=deep,keep_alive='2m' if team.gaming else '30m',
         options=dict(num_ctx=CONTEXT,temperature=temperature,num_predict=tokens,**extra),**(dict(format=form) if form else {}))
     async def post():
@@ -221,6 +223,7 @@ async def ask(messages,form=None,temperature=.9,tokens=120,seconds=25,go_on=lamb
             rescue.came()
         return said
     finally:
+        live_care.sign()
         job.cancel()             # Ollama stops too when nobody listens any more
 
 # ---- what may be said ----
@@ -473,6 +476,38 @@ def command(text):
 
 # ---- when ----
 
+LONGEST_WAIT = 90                # seconds that one piece of work for Robin may keep her quiet on a show
+_work = None                     # (the task, since when)
+def _forgotten(sess,now):
+    """Something that Robin asked for runs for a very long time. Viewers wait, so she talks on beside it. Never over Robin, over sound or over a question that needs a yes."""
+    global _work
+    task = getattr(sess,'task',None)
+    if not task or task.done():
+        _work = None
+        return False
+    if not _work or _work[0] is not task:
+        _work = task,now
+    gate = getattr(sess,'gate',None)
+    return bool(_show and now-_work[1]>LONGEST_WAIT and not (getattr(sess,'busy',False) or gate and gate.pending or sess.voice.playing or sess.recording))
+def because(why):
+    """What keeps her quiet, in words for Robin. Nothing of what was said."""
+    if why=='paused':
+        return 'You paused her. Press Go on.'
+    if why=='sound off':
+        return 'Her voice is off. Press Maya is muted.'
+    if why=='stopped':
+        return 'She was told to stop. She goes on after a minute.'
+    if why=='held':
+        return 'She waits for your answer to a question, or a timer or a recording is running.'
+    if why=='busy':
+        sess = session()
+        if not sess:
+            return 'Something else is running.'
+        gate = getattr(sess,'gate',None)
+        return ('She waits for your yes or no.' if gate and gate.pending else 'She is recording.' if sess.recording else 'Another voice is still talking.' if sess.voice.playing
+            else 'She works on something you asked for.' if getattr(sess,'task',None) and not sess.task.done() else 'You are talking to her.')
+    return ''
+
 _quiet_since = None
 def busy(asked=False):
     """Why she can't start now, or ''. asked: the user's own command is at work, and it is what makes her speak."""
@@ -493,7 +528,7 @@ def busy(asked=False):
     sess = session()
     if not sess:
         return ''
-    if not asked and not sess.free() or asked and (sess.voice.playing or sess.recording):
+    if not asked and not sess.free() and not _forgotten(sess,now) or asked and (sess.voice.playing or sess.recording):
         return 'busy'
     if not sess.voice.output:
         return 'sound off'
@@ -507,8 +542,10 @@ def busy(asked=False):
 
 async def gap(seconds,must=False,asked=False):
     """Wait for a pause in which she can speak. When it is important, she may talk over the user in the end, but never over a command."""
+    import live_care
     end = time.monotonic()+seconds
     while why := busy(asked):
+        live_care.sign()
         if not asked and _show and _show.ending:
             return False         # the show is over, only the goodbye is still said
         if time.monotonic()>end and not (must and why=='talk'):
@@ -578,10 +615,11 @@ async def say(line,mood='',gesture='',header='',said='',titles=False,client=None
             kv = await live_care.bounded(asyncio.to_thread(small.her_voice),30,'Voice load timed out')
         else:
             kv = await asyncio.to_thread(small.her_voice)
+        feel = dict(feel=mood) if mood in getattr(kv,'FEEL',()) else {}          # the sound follows the face
         _whom = to
         second = asyncio.ensure_future(check(shown,ASKED if asked else None)) if not own else None
         if second:
-            kv.prepare(said,born)                # both at once, so the check costs no time
+            kv.prepare(said,born,**feel)                # both at once, so the check costs no time
             try:
                 good = await second
             except Interrupted:
@@ -604,7 +642,7 @@ async def say(line,mood='',gesture='',header='',said='',titles=False,client=None
             import delivery as rules
             kv.deliver(rules.fit(delivery) or rules.of(mood,gesture))
         try:
-            made = await asyncio.wait_for(asyncio.to_thread(kv.sound,said),SOUND)
+            made = await asyncio.wait_for(asyncio.to_thread(lambda:kv.sound(said,**feel)),SOUND)
         except asyncio.TimeoutError as exc:
             problem('voice',exc)
             if showing()=='tiktok':

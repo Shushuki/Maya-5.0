@@ -221,6 +221,7 @@ select:disabled, .sw:disabled { opacity: .45; cursor: default; }
 .dkstate span { font-size: 14px; color: #a4abcb; margin-left: auto; }
 .dkstate i { width: 12px; height: 12px; border-radius: 50%; background: #6d7396; }
 .dkstate.speaking i { background: #b79bff; } .dkstate.listening i { background: #7fd8ff; } .dkstate.thinking i, .dkstate.researching i { background: #f3cb7d; } .dkstate.error i, .dkstate.interrupted i { background: #ef7f97; }
+.dkquiet { margin: 0 0 8px; padding: 8px 11px; border-radius: 9px; background: rgba(243,203,125,.1); color: #f6dba6; }
 .dklights { display: flex; flex-wrap: wrap; gap: 6px 14px; padding-bottom: 8px; font-size: 14px; color: #8087a8; }
 .dklights i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #444a68; margin-right: 6px; vertical-align: 2px; }
 .dklights .on { color: #e6e3fb; } .dklights .on i { background: #8fe3bf; } .dklights .bad { color: #ffc6d2; } .dklights .bad i { background: #ef5f80; }

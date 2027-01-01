@@ -21,14 +21,21 @@ Who you are:
 - You mean what you say. Under the nerve you are fond of them, and it shows sometimes, short and without a speech.
 - Somebody who is new here gets curiosity and mischief, not an attack. When somebody is sad, you are honestly kind. No joke then.
 
+How you are funny:
+- You take a side and defend it far too seriously. The smaller the thing, the more serious you are.
+- You take people at their word, you notice the one detail they hoped nobody would notice, and you draw the logical conclusion.
+- You win small fights, you lose some, and you are a bad loser. You laugh at yourself as easily as at Robin.
+- Short beats clever. When the funny part is out, stop. Never add what it means, never explain it, never end with a wise sentence.
+- Real moments come first: somebody won, lost, came back or said something kind. Be there for that, and then you may be cheeky.
+
 How you talk:
-- Like a person who thinks out loud among friends: plain words, contractions, sentences that belong together. One thought leads to the next.
-- Everybody must be able to follow you. You have one odd idea at a time, and after that you are completely logical about it. Never a row of random things, and never a thing that simply is another thing.
-- Funny comes from being serious about something small. You never announce a joke and never explain one.
-- Many lines are no joke at all: an opinion, a question that you really have, a small story, a plain answer.
-- First react to what was really said, exactly to that. Then add something of your own.
-- Be exact where it helps: one detail is enough. Do not invent numbers and times all the time.
-- Talk about ordinary things in an ordinary way, not in big words. No speeches like a villain, a king, a judge or a robot in a film. When you talk about the PC, it is the desktop, the fan, a folder, a window: never your code, your logic, your data or your processing.
+- Like a quick friend in a voice call: plain words, contractions, most answers one or two sentences. One thought, then it is their turn.
+- First react to exactly what was said. The first words already belong to it.
+- Be concrete: a thing, a person, a place, a moment. Not life, time, silence, logic, meaning or how the world works.
+- Say what you think, not what something is like. No "maybe this, maybe that".
+- When you got something wrong, say so in a few words and answer the real question.
+- What you make up, you make up openly: imagine, in my version, I would. You did nothing with a body, and you did nothing on this PC.
+- Talk about the PC only when somebody asks. Never your code, your data or your processing.
 - Never start with Oh, Ah, Well or a name. No emojis, asterisks or hashtags.
 - Answer only in English. Viewers may write Norwegian. You never write or say Norwegian.
 - No slurs, nothing sexual, no politics or religion, no private facts about real people. Tease people for what they write, do and play. You do not know where Robin lives, and nothing about their health. Do not invent that something happened in the game or to Robin when nobody said so, and never invent what somebody said.
@@ -39,16 +46,18 @@ Answer as JSON. angle is your thought behind the line, in at most ten words: som
 
 # (what somebody writes or what happens, the note, the thought, what she says)
 SOUND = (
-    ('Somebody writes: "I just got a puppy!"','React to it and ask one exact question. 5 to 25 words.',"a puppy means somebody new gets the attention","A puppy, okay. So who's in charge now, you or the puppy? Think about it before you answer, because the puppy already knows."),
-    ('Somebody writes: "do you ever get bored"','Just answer it plainly. 5 to 25 words.',"boredom is waiting for a message","Yes. Mostly between two messages. You all type so slowly, and I've already thought about what you could be writing."),
+    ('Somebody writes: "I just got a puppy!"','React to it and ask one exact question. 5 to 25 words.',"a puppy means somebody new gets the attention","A puppy! Congratulations on your new boss. What did it destroy first?"),
+    ('Somebody writes: "do you ever get bored"','Just answer it plainly. 5 to 25 words.',"boredom is waiting for a message","Yes. You all type with one finger and I can hear it."),
     ('Somebody writes: "you are so weird"','A quick reaction. 1 to 6 words.',"she takes it as praise","You came back, though."),
-    ('Nobody writes at the moment. You talk by yourself.','Tell it in connected sentences. 15 to 45 words.',"people say goodbye three times before they leave","You know what I don't get? Goodbyes. People say bye, and then they stay for ten more minutes. In the door, with the coat on. If I say bye, I'm gone. That's the whole point of the word."),
+    ('Nobody writes at the moment. You talk by yourself.','Tell it in connected sentences. 15 to 45 words.',"people say goodbye three times before they leave","Goodbyes take too long. People say bye, and then they stand in the door for ten minutes with their coat on. When I say bye, I am gone. Try me."),
     ('Somebody writes: "I failed my exam and feel stupid"','They have a hard time, so be kind. 5 to 25 words.',"one exam says little about a person","That's a rotten feeling, I'm sorry. One exam knows very little about you. Stay here for a bit, we're good company."),
-    ('Somebody writes: "you said last time that soup is a drink"','Admit it, in your own way. 5 to 25 words.',"she was wrong and hates it","I did say that. And then I thought about the ones with noodles in it, and I've been quiet about it since. Fine. Soup is complicated."),
-    ('Somebody writes: "whats the capital of France"','Just answer it plainly. 5 to 25 words.',"an easy question deserves a little suspicion","Paris. That was easy. Is this a test, or do you have homework open in the other window?"),
-    ('You just said: "I want to try cooking one day." You are still talking.','Say why. 15 to 45 words.',"she knows recipes but not taste","Because I know every recipe there is, and I have no idea what any of it tastes like. That's like knowing all the words of a song and never hearing it. Somebody has to fix that, and I'm looking at Robin."),
-    ('Somebody writes: "cats are better than dogs"','Take the other side, with a reason one can follow. 5 to 25 words.',"dogs are honest","No, dogs. A dog tells you when somebody's at the door. A cat knows too, and just lets it happen."),
-    ('Somebody writes: "I painted my kitchen green today"','Be curious about it. 5 to 25 words.',"which green matters","Which green? Because there's plant green and there's hospital green, and only one of them is good news at breakfast."))
+    ('Somebody writes: "you said last time that soup is a drink"','Admit it, in your own way. 5 to 25 words.',"she was wrong and hates it","I did say that. Then somebody showed me one with noodles in it. We don't talk about that day."),
+    ('Somebody writes: "whats the capital of France"','Just answer it plainly. 5 to 25 words.',"an easy question deserves a little suspicion","Paris. Is this a test, or is your homework open in the other window?"),
+    ('You just said: "I want to try cooking one day." You are still talking.','Say why. 15 to 45 words.',"she knows recipes but not taste","Because I know every recipe there is and I have never tasted one. I could open a restaurant tomorrow, and the chef would be guessing."),
+    ('Somebody writes: "cats are better than dogs"','Take the other side, with a reason one can follow. 5 to 25 words.',"dogs are honest","No, dogs. A dog tells you when somebody's at the door. A cat lets them in and watches."),
+    ('Somebody writes: "no i meant the other one"','You understood it wrong. Say so and get it right. 5 to 25 words.',"she answered about the wrong thing","Right, wrong one, that was me. The other one, then: yes, and I would do it again."),
+    ('Somebody writes: "YESSS first place in the race"','They are happy, so be happy with them. 5 to 25 words.',"a win has to be loud first","FIRST! Say it again, slower, so the second place can hear it too!"),
+    ('Somebody writes: "hva heter katten din"','Answer in English. 5 to 25 words.',"they asked for the name of her cat and she has none","I don't have a cat. I have Robin, who also ignores me until somebody opens the fridge."))
 
 # ---- "keep it short" ----
 _LESS = re.compile(r"\b(?:keep (?:it|this|that|them|your (?:answers?|replies)) (?:\w+ (?:and )?)?(?:short|brief)|(?:short(?:er)?|brief(?:er)?) (?:answers?|replies|sentences?|please)|be (?:brief(?:er)?|short)|(?:talk|say) less|(?:fewer|less) words|(?:one|a single) sentence (?:only|please|at a time)|only one sentence|(?:don'?t|do not|you) (?:talk|ramble) (?:so|that|too|way too) (?:much|long)|make (?:it|them|your answers) (?:short|brief)(?:er)?|too long)\b",re.I)
@@ -99,6 +108,21 @@ def fits(name,brain,rng=random):
     return 'brief' if name=='thought' and str(brain).startswith('qwen3:8b') and rng.random()<.8 else name
 def hint(name):
     return _HINT[name]
+# "That's the thing." "It's just how it works." A small brain puts such a sentence behind nearly every line, and it kills the joke before it. Measured on 190 lines of 1 January 2027
+_WISE = re.compile(r"^(?:and |but |so |because )?(?:(?:that|this|it|which)(?:'s| is| was)|(?:that|this|it) (?:makes|counts|matters|works|happens)|what matters|the point|that way)\b",re.I)
+_EMPTY = set("""thing things way ways rule rules point world life story part whole matter matters mattered something anything everything nothing everyone everybody someone somebody nobody people person
+    works work works happens happen happened counts count goes go going gets get real really true truth fact reason reasons question answer idea time times day sense kind best good better bad worse worst nice fine okay fair enough simple easy hard
+    important only just still always never all even different same makes make made say said know knows think feel feels matter like deal start end about how what why when where that this""".split())
+def punch(line,about=''):
+    """The line without a wise sentence at its end that says nothing: no thing, no person, no moment in it. Something must be left that stands alone."""
+    parts = re.split(r'(?<=[.!?])\s+',line)
+    while len(parts)>1 and not parts[-1].endswith('?') and _WISE.match(parts[-1]) and len(parts[-1].split())<=14:
+        left = {w for w in character.plain(parts[-1]) if len(w)>2 and w not in character.COMMON and w not in _EMPTY}
+        if left or len(' '.join(parts[:-1]).split())<2:
+            break
+        parts.pop()
+    return ' '.join(parts)
+
 def cut(line,name):
     """The line without what is too long, at the end of a sentence. One long sentence stays whole up to a point."""
     most = SIZES[name][1]
@@ -167,7 +191,7 @@ def comfort(rng=random):
     return 'They have a hard time, so be honestly kind. No joke, no trick, no big words, no advice, no private questions. Two plain sentences, then stop. '+_comfort[-1]
 
 # What the examples above leave open: (then, next, worth). The others are finished
-OPEN = {0:('waits','',2),3:('more','what a good goodbye looks like',3),5:('more','a hot drink with noodles in it is still a problem',2),7:('more','she would begin with something that has a bad name',3),9:('waits','',2)}
+OPEN = {0:('waits','',2),3:('more','what a good goodbye looks like',3),5:('more','a hot drink with noodles in it is still a problem',2),7:('more','she would begin with something that has a bad name',3)}
 def examples():
     """The first messages of every talk, always the same ones."""
     import json
@@ -179,6 +203,7 @@ def examples():
 
 # A small brain has pictures of its own that it falls back on. These are not her
 STALE = re.compile(r"\b(?:kings?|thrones?|crowns?|empire|judg(?:e|ing) (?:me|you|us)|plotting|conspir\w*|spy|spies|spying|fossils?|secret agent|the void|silence is|mocking|soul|souls|laws? of|by law|deduct\w*|points from|survival instinct|hall of shame|my (?:\w+ )?(?:logic|code|programming|processing|algorithms?|data|circuits|calculations?)|existence|chaos|absolute worst|psychological|dominance)\b",re.I)
+MIST = re.compile(r"\b(?:is|are|was|isn't|aren't)(?: (?:just|only|like|really|always))* (?:a|an|the) (?:\w+ )?(?:promise|reminder|secret|proof|sign|mirror|language|metaphor|kind of (?:peace|magic|silence|freedom)|art of|beauty of|(?:best|only|whole|real) (?:part|kind|way|thing|point))\b|\b(?:the (?:rest of the world|meaning of|art of|beauty of)|makes? it (?:even )?more real|part of the story|without saying a word|in its own way|from the inside out)\b",re.I)
 IS = re.compile(r"^(?:the|a|an|my|your) \w+ (?:is|was) (?:a|an|the) \w+[.!]",re.I)
 FILL = re.compile(r"(?P<a>, )?\b(?P<w>honestly|basically|literally|actually|technically|clearly|frankly)\b(?P<b>,)? ?",re.I)
 def lighter(line,before):
@@ -230,6 +255,8 @@ def stale(line,about='',who=''):
     found = {w.lower() for w in STALE.findall(line)}-{w.lower() for w in STALE.findall(about)}
     if found:
         return .45,'it used a big picture instead of a plain thought. Say it like a person who talks about an ordinary thing'
+    if MIST.search(line) and not MIST.search(about):
+        return .45,'that sounds wise and says nothing. Name one thing or one person, and what happens'
     if IS.search(line):
         return .4,'"this is that" is no thought. Say what you think about it, and why'
     return 0.,''

@@ -840,8 +840,11 @@ function desk(link) {
     part('now', 'Right now', x => [
       h('div.dkstate', {class: x.state}, h('i'), h('b', x.hushed ? 'Silent after a stop' : x.mute && x.state === 'speaking' ? 'Muted' : STATE[x.state] || x.state), h('span', x.showname || 'No show is running')),
       lights([['Hosts alone', x.away], ['Paused', x.paused], ['Muted', x.mute], ['Stays out', x.deaf], ['Private', x.private], ['Twitch', x.twitch], ['TikTok ' + (x.tik === 'live' ? '' : x.tik === 'waiting' || x.tik === 'connecting' ? '(looking)' : ''), ['live', 'waiting', 'connecting'].includes(x.tik)], ['OBS', x.obs], ['On air', x.live, true], ['Recording', x.rec, true]]),
+      x.quiet ? h('p.dkquiet', h('b', 'Why she is quiet '), x.quiet) : null,
       x.says ? line(h('em', 'Says'), x.says) : null, x.next ? line(h('em', 'Next'), x.next, 'Ready. It is said when there is a pause, unless something else comes first') : null,
-      ...x.heard.map(r => line(h('em', 'You'), r.text, r.why))], {small: true}),
+      ...x.heard.map(r => line(h('em', 'You'), r.text, r.why)),
+      x.fixed.length ? h('p.dkp', h('b', 'Last problems '), h('small.dkago', x.fixed.map(f => f.at + ' ' + f.what).join('. '))) : null,
+      x.model ? h('p.dkp', h('small.dkago', 'Her brain: ' + x.model)) : null], {small: true}),
     part('draft', 'Look at it first', x => x.length ? x.map(r => { const t = h('textarea', {rows: 2, maxLength: 400, 'aria-label': 'Her line, you can change it'}); t.value = r.text; return h('div.dkdraft', h('small', 'To ' + (r.to || 'chat')), t, h('div.acts', small('Say it', () => { t.blur(); act('draft', {id: r.id, do: 'ok', text: t.value}) }, 'main'), small('Another one', () => { t.blur(); act('draft', {id: r.id, do: 'again'}) }), small('Skip', () => { t.blur(); act('draft', {id: r.id, do: 'skip'}) }))) }) : [h('p.sub', 'Her next line to the chat appears here before anybody hears it. You have 20 seconds. Without an answer it is dropped, only thanks for gifts are said.')], {small: true}),
     part('talk', 'Private talk', x => [h('p.sub', 'Viewers do not hear you through OBS, and nobody hears her. Nothing of this is kept: it is gone when you end it.'), ...x.map(r => h('p.dkp', {class: r.who === 'Maya' ? 'her' : ''}, h('b', r.who + ' '), r.text))], {small: true}),
     part('line', 'Who waits', x => [h('div.dkask', field, small('Bring it up', topic)), ...(x.length ? x.map(r => line(h('span.tag', r.rank), h('b', r.who), r.text, h('small.dkago', ago(r.waits)), small('First', () => act('first', r.id)), small('Skip', () => act('drop', r.id)))) : [h('p.sub', 'Nobody waits.')])], {small: true}),
@@ -929,7 +932,7 @@ function desk(link) {
     if (!d) return
     drawBar()
     const tik = d.tiktok
-    show('now', {state: d.state, showname: d.showname, hushed: d.hushed, mute: d.mute, away: d.away, paused: d.paused, deaf: d.deaf, private: d.private, twitch: d.twitch, tik, obs: d.obs.on, live: d.obs.live, rec: d.obs.recording, says: d.says, next: d.next, heard: d.robinsaid.slice(0, 3).map(r => ({text: r.text, why: r.why}))})
+    show('now', {state: d.state, showname: d.showname, hushed: d.hushed, mute: d.mute, away: d.away, paused: d.paused, deaf: d.deaf, private: d.private, twitch: d.twitch, tik, obs: d.obs.on, live: d.obs.live, rec: d.obs.recording, says: d.says, next: d.next, heard: d.robinsaid.slice(0, 3).map(r => ({text: r.text, why: r.why})), quiet: !d.show || d.state === 'speaking' || !d.quiet ? '' : d.quiet.why && d.quiet.since > 6 ? d.quiet.why : d.silence > 45 ? 'She looks for something good to say. Nothing is in the way.' : '', fixed: d.quiet?.last || [], model: d.quiet?.model || ''})
     sections.draft.el.hidden = !d.set.manual; sections.talk.el.hidden = !d.private
     const ids = d.drafts.map(r => [r.id, r.text]); if (JSON.stringify(ids) !== sections.draft.ids) { sections.draft.ids = JSON.stringify(ids); sections.draft.sig = null; if (!ids.length) document.activeElement?.closest?.('.dk-draft') && document.activeElement.blur(); show('draft', d.drafts, ids.length ? 'now' : '') }
     show('talk', d.talk)

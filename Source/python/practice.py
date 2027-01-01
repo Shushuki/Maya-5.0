@@ -72,11 +72,11 @@ PEOPLE = {
     'Kettlebee':('shy, new, friendly, a bit tired after work',("hi, first time here","long day at work, I just listen","I am cooking pasta, wish me luck","my cat fell off the couch and pretended it was on purpose","I never know what to say in chat","that made me smile, thank you","I burned the garlic. again","I am on the bus and trying not to laugh")),
 }
 PASSING = ('lol','haha','true','same','no way','LUL','hmm','ok that is fair')
-AGAIN = ("wait, tell us more about that","is that true or did you just make it up","I disagree but I like how you said it","ok but what happened then","that is so specific haha","I was thinking the same thing yesterday")
+AGAIN = ("wait, tell us more about that","is that true or did you just make it up","I disagree but I like how you said it","ok but what happened then","haha what","I was thinking the same thing yesterday")
 ASIDE = dict(yes_no=("yes","no","maybe a little","definitely not"),other=("good question, I have to think","for me it is the weekend","anything with cheese","I would say the second one","honestly no idea"))
 YES_NO = re.compile(r"\b(?:do|does|did|are|is|was|were|can|could|will|would|have|has|should) (?:you|we|it|he|she|they|that|this|any|anyone|chat)\b",re.I)
 
-FIRST,GAP,QUIET = (8,20),(14,50),(75,150)       # seconds: until the first one, between two, and a pause in which nobody writes
+FIRST,GAP,QUIET = (8,20),(10,40),(75,150)       # seconds: until the first one, between two, and a pause in which nobody writes
 WRITTEN = 50                                     # seconds between two lines that her own brain writes for them, and only while she speaks
 
 class Crowd:

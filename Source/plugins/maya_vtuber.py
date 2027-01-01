@@ -145,6 +145,44 @@ async def _vts_auth(ws) -> bool:
     token = await ask_token()
     return bool(token) and await use(token)
 
+# Many models move the mouth with one of these and not with MouthOpen. Then the connection was fine and the mouth stayed shut. What the model does not know is never sent
+_VOICE_TOO = {"VoiceVolumePlusMouthOpen": "MouthOpen", "VoiceVolume": "MouthOpen", "VoiceFrequencyPlusMouthSmile": "MouthSmile"}
+_VTS = {"connected": False, "model": "", "missing": [], "error": ""}      # for Robin, see vts_status
+
+async def _vts_ask(ws, kind: str, data: dict = None) -> dict:
+    await ws.send(json.dumps({"apiName":"VTubeStudioPublicAPI","apiVersion":"1.0","requestID":kind[:20],"messageType":kind,"data":data or {}}))
+    return json.loads(await asyncio.wait_for(ws.recv(), 4))
+
+async def _vts_known(ws) -> set:
+    """The inputs that VTube Studio really has, its own ones and those of other programs. Empty when it does not tell, and then everything is tried."""
+    try:
+        data = (await _vts_ask(ws, "InputParameterListRequest")).get("data", {})
+        _VTS["model"] = str(data.get("modelName", ""))[:60] if data.get("modelLoaded") else ""
+        return {p.get("name") for part in ("defaultParameters", "customParameters") for p in data.get(part) or []} - {None}
+    except (ValueError, TypeError, AttributeError, asyncio.TimeoutError):
+        return set()
+
+def _fitting(pvals: list, known: set) -> list:
+    """Only what this VTube Studio knows. One unknown name, and it throws away all of them."""
+    values = {p["id"]: p["value"] for p in pvals}
+    rows = pvals + [{"id": name, "value": values[like]} for name, like in _VOICE_TOO.items() if name in known and like in values]
+    return [p for p in rows if not known or p["id"] in known]
+
+class _Face:
+    """Her expression glides from one to the next, and she blinks like somebody alive: not every 3.6 seconds."""
+    def __init__(self):
+        self.at, self.blink = {}, time.monotonic() + 2.0
+    def glide(self, preset: dict, dt: float) -> dict:
+        full = {k: preset.get(k, 0.0) for k in ("FaceAngleX", "FaceAngleY", "FaceAngleZ", "MouthSmile", "Brows", "FaceAngry", "MouthOpen")}
+        full["EyeOpen"] = preset.get("EyeOpen", 1.0)
+        share = min(1.0, dt * 7.0)               # about a third of a second
+        self.at = {k: self.at.get(k, v) + (v - self.at.get(k, v)) * share for k, v in full.items()}
+        return {**preset, **self.at}
+    def eyes(self, now: float) -> float:
+        if now >= self.blink + 0.15:
+            self.blink = now + (0.25 if random.random() < 0.12 else random.uniform(1.8, 6.5))      # now and then twice
+        return 0.0 if self.blink <= now < self.blink + 0.13 else 1.0
+
 async def _animator_loop():
     import websockets
     next_shift, idle_mood = 0.0, "happy"
@@ -157,16 +195,22 @@ async def _animator_loop():
                 if not await _vts_auth(ws):
                     await asyncio.sleep(3.0)
                     continue
+                known = await _vts_known(ws)
+                _VTS.update(connected=True, error="", missing=sorted({"MouthOpen", "MouthSmile", "EyeOpenLeft"} - known) if known else [])
+                face, last, looked = _Face(), time.monotonic(), time.monotonic()
                 t0 = time.monotonic()
                 while True:
                     now = time.monotonic()
+                    if now - looked > 30 and stage.mouth(now) is None:        # another model may have been loaded meanwhile
+                        known, looked = await _vts_known(ws) or known, now
                     t = now - t0
                     level = stage.mouth(now)          # her real voice at this moment, or None when it is silent
                     speaking = level is not None or _other_voice()
                     if now >= _MOOD_UNTIL and now >= next_shift:
                         idle_mood = random.choice(["happy", "happy", "smug", "thinking", "blush"])
-                        next_shift = now + random.uniform(4.0, 8.0)
+                        next_shift = now + random.uniform(9.0, 20.0)
                     preset = MOOD_PRESETS.get(_TARGET_MOOD if now < _MOOD_UNTIL else idle_mood, MOOD_PRESETS["happy"])
+                    preset, last = face.glide(preset, now - last), now
                     en = 1.75 if speaking else 1.0
                     sx = math.sin(t * 1.8) * 11.0 * en + preset.get("FaceAngleX", 0.0)
                     ny = (math.sin(t * 6.5) * 6.5 if speaking else math.cos(t * 1.3) * 5.0) + preset.get("FaceAngleY", 0.0)
@@ -190,7 +234,7 @@ async def _animator_loop():
                             pz = 6.0
                     ex = preset.get("EyeX", math.sin(t * 1.1) * 0.45 + math.sin(t * 3.7) * 0.15)
                     ey = preset.get("EyeY", math.cos(t * 0.8) * 0.25)
-                    eo = preset.get("EyeOpen", 1.0) * (0.0 if 3.42 < (t % 3.6) < 3.56 else 1.0)
+                    eo = preset.get("EyeOpen", 1.0) * face.eyes(now)
                     if level is not None:
                         mo = level
                     elif speaking:
@@ -207,10 +251,19 @@ async def _animator_loop():
                         {"id":"MouthOpen","value":round(mo,2)},{"id":"Brows","value":preset.get("Brows",0.5)},
                         {"id":"FaceAngry","value":preset.get("FaceAngry",0.0)}
                     ]
-                    await ws.send(json.dumps({"apiName":"VTubeStudioPublicAPI","apiVersion":"1.0","requestID":"a","messageType":"InjectParameterDataRequest","data":{"faceFound":True,"mode":"set","parameterValues":pvals}}))
-                    await ws.recv()
+                    await ws.send(json.dumps({"apiName":"VTubeStudioPublicAPI","apiVersion":"1.0","requestID":"a","messageType":"InjectParameterDataRequest","data":{"faceFound":True,"mode":"set","parameterValues":_fitting(pvals, known)}}))
+                    told = await asyncio.wait_for(ws.recv(), 4)           # a VTube Studio that hangs is left and connected again
+                    if '"APIError"' in told:
+                        why = str(json.loads(told).get("data", {}).get("message", ""))[:160]
+                        known = known or {p["id"] for p in pvals}
+                        bad = next((p["id"] for p in pvals if p["id"] in why), "")
+                        known.discard(bad)
+                        if why != _VTS["error"]:
+                            _VTS["error"] = why
+                            stage.problem("avatar", RuntimeError(why))
                     await asyncio.sleep(1.0 / 30.0)
         except Exception:
+            _VTS["connected"] = False
             await asyncio.sleep(2.0)
 
 def _start_bg():
@@ -369,6 +422,7 @@ async def _cohost(ch: str, read=None):
                     if host and not live:
                         host.listen_in()             # what comes after her answer to Robin is prepared while she says it
                     why = 'paused' if _CHAT_MUTED else 'stopped' if live and stage.hushed() else stage.busy()
+                    live_care.health.quiet(stage.because(why) if why not in ('', 'talk') else '')
                     if why not in ('', 'talk'):
                         if live:
                             live_care.health.set(why.capitalize())
@@ -376,7 +430,7 @@ async def _cohost(ch: str, read=None):
                     host = host or director.Host(_CHAT_BUFFER, robin=True, titles=False if practice.now or stage.showing() == "tiktok" else None, room=lambda: _get_crowd_profile()["cooldown"]).begin(DATA / "show_subjects.json")
                     if live:
                         live_care.health.set('Answering' if _CHAT_BUFFER else 'Preparing a turn')
-                    out = await director.step(host)
+                    out = await live_care.guarded(director.step(host))
                     if live:
                         if out and out[0] != 'said':
                             live_care.health.issue('Response '+str(out[0]) if out[0] in ('late','filtered','stopped','nothing') else 'No speech')
@@ -384,7 +438,7 @@ async def _cohost(ch: str, read=None):
                     if out:
                         _log(f"MAYA [{out[0]}]: {out[1]}")
                 except Exception as exc:
-                    if live and host:
+                    if (live or isinstance(exc,live_care.Stuck)) and host:
                         host.drop()
                         host.flow.failed()
                         host.ended = time.monotonic()
@@ -392,9 +446,9 @@ async def _cohost(ch: str, read=None):
                             live_care.health.issue('Turn error ' + type(exc).__name__)
                         live_care.health.set('Retrying next turn')
                     _log(f"No line: {exc!r}")
-                    await asyncio.sleep(5.0)
-                if director.stream_memory.due() and not _CHAT_BUFFER:
-                    await director.end_stream()
+                    await asyncio.sleep(1.0 if isinstance(exc,live_care.Stuck) else 5.0)
+                if director.stream_memory.due() and not _CHAT_BUFFER and not _CHAT_BUFFER.held:
+                    await asyncio.wait([asyncio.ensure_future(director.end_stream())],timeout=20)       # writing memories is never worth a long silence
                 continue
             if _CHAT_MUTED or not _CHAT_BUFFER or stage.busy() not in ("", "talk"):
                 continue

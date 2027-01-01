@@ -81,7 +81,10 @@ class Mood:
     def save(self):
         from Brain import memory
         self.saved = self.at
-        memory.state('mood',dict(values={k:round(v,3) for k,v in self.values.items()},at=self.at))
+        try:
+            memory.state('mood',dict(values={k:round(v,3) for k,v in self.values.items()},at=self.at))
+        except Exception:           # a full or locked file never costs her an answer
+            pass
     def heard(self,text,now=None):
         """Somebody wrote or said this, and everybody may know it."""
         self.felt(kind(text),now)

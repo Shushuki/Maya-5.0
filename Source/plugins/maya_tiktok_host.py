@@ -35,6 +35,7 @@ import viewers
 from registry import STRING,choice,jarvis_tool,schema
 
 FILE = places.STATE/'tiktok_people.json'
+SEEN = places.STATE/'tiktok_seen.json'        # the numbers of the last messages, no words and no names
 SETTINGS = places.STATE/'tiktok_settings.json'      # what a gift makes her do, and the number of the live
 RECAPS = places.DATA/'TikTok recaps'
 STATE = 'disconnected'           # other files ask for this word: disconnected, ended, or something else while it runs
@@ -67,6 +68,33 @@ WHERE = re.compile(r"\b(?:where(?:'s| is| are| did| has)? (?:robin|he|she|they)\
 GIVEN = re.compile(r"\b(?:wh(?:at|ich)|how many|list|check|remember|tell me|do you know)\b.{0,40}\b(?:gifts?|roses?|i(?:'ve| have)? (?:gave|given|gifted|sent|send|gift))\b.{0,40}\b(?:i|i'?ve|my|me|so far|total)\b|\b(?:what|which|how many|check).{0,30}\bi(?:'?ve| have| did)? ?(?:gave|give|given|gifted|sent|send|gift)\b|\b(?:what|which) gifts? (?:have|did|do) i\b|\bhv(?:a|ilke|or mange)\b.{0,30}\b(?:har )?jeg (?:har )?(?:gitt|sendt|gav|ga)\b",re.I)
 THEIRS = ('That is for Robin to tell, and not for me. Ask me something about me instead.','I do not talk about that. Robin decides what you hear.','No. Friends keep things to themselves, and I am very good at it.')
 
+class Seen:
+    """Which messages were read already. After every new connection TikTok sends the last ones once more, and on 1 January 2027 she answered them all again.
+    Kept is a short number made from each message, never a word or a name. Without a number of TikTok it is made from who and what, and then it counts for a short time only."""
+    MOST,AGAIN = 500,4*3600
+    def __init__(self,path=None):
+        self.path,self.rows,self.dirty,self.joined = path,{},False,time.time()
+        try:
+            self.rows = {str(k):float(v) for k,v in json.loads(path.read_text('utf-8')).items()} if path else {}
+        except (OSError,ValueError,AttributeError,TypeError):
+            pass
+    def connected(self):
+        self.joined = time.time()
+    def before(self,got):
+        import hashlib
+        words = '|'.join(str(got.get(k) or '') for k in ('kind','uid','handle','text'))
+        key = hashlib.sha256((got['id'] or words).encode()).hexdigest()[:16]
+        now,at = time.time(),self.rows.get(key)
+        again = at is not None and now-at<self.AGAIN and (bool(got['id']) or now-self.joined<20)       # somebody may really write the same twice
+        self.rows[key],self.dirty = now,True
+        if len(self.rows)>self.MOST:
+            self.rows = dict(sorted(self.rows.items(),key=lambda r:r[1])[-self.MOST*3//4:])
+        return again
+    def save(self):
+        if self.path and self.dirty:
+            tiktok_people.atomic(self.path,json.dumps(self.rows))
+            self.dirty = False
+
 class Room:
     """The viewers of one live. Everything that TikTok sends goes through take()."""
     def __init__(self,people,heard,test=False,settings=None):
@@ -86,6 +114,7 @@ class Room:
         self.said_no = -1e9
         self.last,self.number,self.turn = '',0,random.randrange(9)
         self.old = {}                    # follows that were thanked already
+        self.seen = Seen(None if test else SEEN)
     # ---- the games and the goal ----
     def _tell(self,line,urgent=0,mood=''):
         """A finished sentence. It goes through the checks of the show like every other one."""
@@ -123,6 +152,8 @@ class Room:
             return 'end'
         if got['handle'].casefold() in self.muted or got['name'].casefold() in self.muted:
             return 'muted'
+        if kind!='gift' and self.seen.before(got):        # gifts are told apart by their combo, see tiktok_people.gave
+            return 'an old message that TikTok sent again'
         return getattr(self,'_'+kind)(got)
     def _event(self,kind,got,text=''):
         self.number += 1
@@ -150,6 +181,10 @@ class Room:
         if number:
             self.heard(event)
             return 'a vote'
+        if re.fullmatch(r'[\d\s.,+-]{1,14}',text.strip()) and not conversation._is_answer(stage.name(event.user),text,event.at):
+            return 'only a number, and nobody asked for one'
+        if self._wants_game(text):
+            return 'starts one of her games'
         if told := self._birthday(row,event,text):
             return told
         if GIVEN.search(text) and not event.owner:
@@ -169,6 +204,18 @@ class Room:
         event.known = self._known(row,before,text)
         self.heard(event)
         return 'chat'
+    GAME = re.compile(r"\b(?:start|play|do|have|make|want|another|new|vil|spill|start[ea]?)\b.{0,18}\b(?P<w>quiz|trivia|game|spill|battle|boss ?fight|guess (?:the |a )?word)\b|^(?P<only>quiz|trivia|boss fight)(?: please| time)?[!?. ]*$",re.I)
+    def _wants_game(self,text):
+        """A viewer asks for one of the games that she invented. Only these, only one at a time, and never while Robin switched them off."""
+        found = self.GAME.search(text)
+        if not found or not wish('tiktok_games') or self.fun.running() or not self._may() or time.monotonic()-getattr(self,'asked_game',-1e9)<90:
+            return False
+        word = (found['w'] or found['only'] or '').lower()
+        kind = 'quiz' if word in ('quiz','trivia') else 'boss' if 'boss' in word else 'word' if 'word' in word else 'battle' if word=='battle' else self.fun.deal('round',('battle','quiz','word','boss'))
+        if not self.fun.start(kind):
+            return False
+        self.asked_game = time.monotonic()
+        return True
     def _known(self,row,before,text):
         """What she knows about this person, for her and never as a command."""
         out,key = [],self.people.key_of(row)
@@ -361,6 +408,22 @@ class Room:
             tiktok_screen.card(kind='title',name=name,text=title)
             self._tell(self.fun.deal('title',('Attention, everybody! {name} is so active here that I have to do this. From today on you are: {title}!','A small ceremony, please! {name}, I hereby make you {title}! Wear it with pride!','{name}, kneel down! No, sit, that is more comfortable. You are now {title}!','I have news! {name} just earned a title: {title}! Well deserved!')).replace('{name}',name).replace('{title}',title),20)
 
+def given_since(at):
+    """[(name, what they gave)] since this moment, the biggest first. From the list, never from what she said."""
+    people = ROOM.people if ROOM and not ROOM.test else None
+    if not people:
+        return []
+    out = []
+    for r in people.rows.values():
+        mine,worth = {},0
+        for g in r['gifts']:
+            if g['t']>=at:
+                mine[g['g']] = mine.get(g['g'],0)+g['n']
+                worth += max(1,g['c'])*g['n']
+        if mine:
+            out.append((worth,r['name'],' and '.join(tiktok_people.many(g,n) for g,n in list(mine.items())[:2])))
+    return [(name,what) for _,name,what in sorted(out,reverse=True)]
+
 def wish(name):
     """A switch of Robin. Everything of TikTok is on until Robin says something else."""
     import activity
@@ -383,6 +446,7 @@ async def _ticks(room):
             if time.monotonic()-saved>30:
                 saved = time.monotonic()
                 await asyncio.to_thread(room.people.save)
+                await asyncio.to_thread(room.seen.save)
         except Exception as exc:
             stage.problem('tiktok',exc)
 
@@ -405,6 +469,8 @@ async def _live(channel,heard,ended,log):
             over.append(True)
     def told():
         global STATE
+        if FEED and FEED.state=='live' and STATE!='live':
+            room.seen.connected()
         STATE = FEED.state if FEED and FEED.state!='off' else STATE
         log(f'TIKTOK {STATE} {FEED.source if FEED else ""} {FEED.note if FEED else ""}'.strip())
         _keep(page())
@@ -430,6 +496,7 @@ async def _live(channel,heard,ended,log):
             ROOM = None
         try:
             people.save()
+            room.seen.save()
             kept['at'] = time.time()
             _write_settings(kept)
             _recap(room,started)

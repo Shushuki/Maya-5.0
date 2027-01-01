@@ -202,30 +202,53 @@ TOPICS = (
 TOPIC_PATTERNS = [(re.compile(r'\b(?:'+words+r')\b',re.I),label) for words,label in TOPICS]
 
 
-def highlights(rows, clean, safe):
-    """Pick up to three different speakers, in time order, from this break only."""
-    speakers, facts = {}, {}
+NORSE = re.compile(r"[æøåäöÆØÅÄÖ]|\b(?:jeg|ikke|hva|hvem|hvor|hvorfor|hvordan|takk|hei|det|du|og|er|på|har|til|som|med|skal)\b",re.I)
+HELLO = re.compile(r"\W*(?:hi+|hey+|hello+|yo|hei+|hallo|heisann|ok(?:ay)?|lol|yes|no|thanks?|thank you|ty|nice|cool|wow|haha\w*|\d+|happy new year|godt nytt ?år)(?:[, ]+maya)?\W*",re.I)
+
+
+def quotable(text):
+    """Short, English and about something, so that her voice can say it and Robin knows what was meant."""
+    words = text.split()
+    return 2<=len(words)<=16 and not HELLO.fullmatch(text) and not NORSE.search(text) and not re.search(r'https?:|www\.|[<>{}\[\]@#]',text)
+
+
+def highlights(rows, clean, safe, gifts=()):
+    """What Robin missed: who was there, in their own words, what they gave, and who still waits for an answer. Only what really stands in the record."""
+    speakers, best, last = {}, {}, None
     for i,r in enumerate(rows):
-        if not r.who or r.who in ('Robin','Maya') or not safe(r.text):
+        text = ' '.join(str(r.text).split())
+        if not r.who:
+            last = None                      # she said something after it, so nobody waits any more
+            continue
+        if r.who in ('Robin','Maya') or not safe(text):
             continue
         name = clean(r.who) or 'A viewer'
         speakers.setdefault(name,None)
-        if name in facts:
-            continue
-        topic = next((label for rx,label in TOPIC_PATTERNS if rx.search(r.text)),None)
-        if not topic:
-            continue
-        if topic=='a boss' and intent(r.text)=='win' and re.fullmatch(
-                r"(?:omg |yes |yay )?i (?:finally |just )?beat (?:that |the |a )?boss[!. ]*",r.text.strip(),re.I):
-            fact = 'said they beat a boss'
-        elif topic=='garlic' and re.fullmatch(r'i burn(?:ed|t) (?:my |the )?garlic[.!, ]*(?:again[.! ]*)?',r.text.strip(),re.I):
-            fact = 'said they burned the garlic'
+        asks = text.endswith('?') or bool(re.match(r"(?:what|who|how|why|when|where|which|can|could|do|does|did|are|is|will|would)(?:'s|s)?\b",text,re.I))
+        last = (name,text) if asks else None
+        kind = intent(text)
+        topic = next((label for rx,label in TOPIC_PATTERNS if rx.search(text)),None)
+        if quotable(text):
+            score = 3 if kind=='win' else 2 if asks else 1
+            fact = name+(' asked me' if asks else ' said')+f' “{text}”'+('' if text[-1] in '.!?' else '.')
+        elif topic:
+            score,fact = 0,f'{name} talked about {topic}.'
         else:
-            fact = 'mentioned '+topic
-        facts[name] = (i,name+' '+fact+'.')
-    selected = sorted(facts.values())[-3:]
-    if selected:
-        return ' '.join(line for _,line in selected)
-    if speakers:
-        return 'I saw messages from '+', '.join(list(speakers)[:3])+'. I don’t have a clear topic to report.'
-    return 'I have no viewer messages I can safely recap from that break.'
+            continue
+        if name not in best or score>best[name][0]:
+            best[name] = score,i,fact
+    out = []
+    chosen = sorted(sorted(best.values(),key=lambda r:-r[0])[:3],key=lambda r:r[1])
+    others = len(speakers)-len(chosen)
+    if chosen:
+        out += [fact for *_,fact in chosen]
+        if others>0:
+            out.append(f'{others} more said hello or something short.' if others>1 else 'One more said something short.')
+    elif speakers:
+        out.append('I saw messages from '+', '.join(list(speakers)[:3])+', but nothing that I can tell a story about.')
+    gifts = [(clean(n) or 'somebody',what) for n,what in gifts][:3]
+    if gifts:
+        out.append('Gifts: '+', '.join(f'{what} from {name}' for name,what in gifts)+'.')
+    if last and chosen:
+        out.append(f'{last[0]} still waits for an answer.')
+    return ' '.join(out) if out else 'I have no viewer messages from that break. It was me, and I was excellent.'

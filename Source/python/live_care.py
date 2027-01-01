@@ -62,10 +62,21 @@ class Health:
         self.since = time.monotonic()
         self.history = deque(maxlen=5)
         self.dropped = 0
+        self.why,self.why_at,self.freed = '',0.,0
 
     def set(self, phase):
         if self.phase != phase:
             self.phase, self.since = phase, time.monotonic()
+
+    def quiet(self, why):
+        """Why she says nothing at this moment, for the page that only Robin sees. Empty: nothing is in the way."""
+        if why!=self.why:
+            self.why,self.why_at = why,time.monotonic()
+
+    def told(self):
+        """(the reason in words, seconds) when something has kept her quiet for a while."""
+        return dict(why=self.why,since=round(time.monotonic()-self.why_at) if self.why else 0,phase=self.phase,
+                    last=[dict(at=at,what=what) for _,what,at in list(self.history)[-3:]][::-1],freed=self.freed)
 
     def issue(self, label):
         if self.history and self.history[-1][1] == label and time.monotonic()-self.history[-1][0] < 10:
@@ -87,6 +98,56 @@ class Health:
 
 
 health = Health()
+
+
+class Stuck(RuntimeError):
+    """A turn of hers waited for something that never came."""
+
+
+STUCK = 50                       # seconds without any sign of work inside one turn. The brain gets 25, the voice speaks all the time
+_sign = [0.]
+
+
+def sign():
+    """Something moves: the brain was asked, it answered, she speaks, or she waits for a pause on purpose."""
+    _sign[0] = time.monotonic()
+
+
+def where(job):
+    """File, line and function in which a task waits. Never what it works on."""
+    row,out = job.get_coro(),''
+    for _ in range(40):
+        frame = getattr(row,'cr_frame',None) or getattr(row,'gi_frame',None) or getattr(row,'ag_frame',None)
+        if frame is None:
+            break
+        name = re.split(r'[\\/]',frame.f_code.co_filename)[-1]
+        if name not in ('tasks.py','locks.py','queues.py','futures.py','threads.py'):
+            out = f'{name}:{frame.f_lineno} {frame.f_code.co_name}'
+        row = getattr(row,'cr_await',None) or getattr(row,'gi_yieldfrom',None) or getattr(row,'ag_await',None)
+    return out or 'unknown'
+
+
+async def guarded(work, limit=None, check=1.):
+    """One turn of the show. When nothing moves in it any more, only this turn is ended, and it is written down where it hung."""
+    import speech_gate
+    job = asyncio.ensure_future(work)
+    sign()
+    try:
+        while not job.done():
+            await asyncio.wait([job],timeout=check)
+            if speech_gate.now:
+                sign()
+            if not job.done() and time.monotonic()-_sign[0] > (limit or STUCK):
+                place = where(job)
+                job.cancel()
+                await asyncio.wait([job],timeout=3)
+                health.freed += 1
+                health.issue('Freed a stuck turn at '+place)
+                raise Stuck(place)
+        return job.result()
+    finally:
+        if not job.done():
+            job.cancel()
 
 
 async def supervise(run, ended, report, sleep=asyncio.sleep):

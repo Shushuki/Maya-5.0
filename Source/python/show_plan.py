@@ -76,8 +76,25 @@ UNFIT = re.compile(r"\b(?:polit\w*|elect\w+|president\w*|minister\w*|government\
     r"games?|gaming|driv\w+|racing|crash\w*|beamng|minecraft|warcraft|fortnite)\b",re.I)
 COMMON = set('the a an and or of to in on at for with that this it is are was be who why how what when where which people someone something thing things your you my her his their our its by from into about than too very just only always never every one two not no as if so'.split())
 
+# A bit: one small situation that she plays to its end, with a choice for chat in the middle. Each subject has somebody who wants something and a reason why it goes wrong
+BITS = ["you are the referee in a fight between two neighbours about one parking space","you open a hotel for people who cannot decide, and the first guest stands at the desk","you have to return something to a shop, and it is clearly used",
+    "a final boss wants a day off, and you are the boss of the boss","you run the lost and found of a whole city, and somebody asks for something that cannot be lost","the last slice of pizza, four friends, and you are the judge",
+    "you may add one rule to every board game in the world","a robot vacuum asks you for a better job","you are the voice of a navigation app and the driver never listens","somebody brings a goose to a job interview, and the goose does better",
+    "you have to plan a birthday for somebody who hates surprises","two chefs want the same kitchen, and one of them only makes toast","you are the coach of the worst team in the league, ten minutes before the match","an elevator gets stuck, and one of the six people starts to sing",
+    "you sell umbrellas and it has not rained for a year","the group chat planned a holiday, and nobody booked anything","you are the npc who gives the first quest, and the player skips everything you say","a museum hires you as a guide, and you have never seen the paintings",
+    "someone asks you to keep a secret in front of the whole chat","you get one superpower, but it only works on Tuesdays","a phone with one percent battery and three people who need it","you have to fire somebody who is very nice and very bad at the job",
+    "you are stuck in a tutorial that does not end","the waiter brought the wrong food and it looks better than yours","you write the excuses for people who come late, and today a pilot calls","a cat and a printer share one office","you have to explain the internet to a pirate",
+    "you are the only judge in a contest for the worst singer","a taxi driver who only drives to places that he likes","someone wants to trade half a sandwich for your best game","you are the weather, and everybody complains about you","you find a button that says do not press, and ten people are watching",
+    "you have to give a speech at the wedding of two people who you mixed up","the queue at the bakery, and somebody lets six friends in","a ghost that is bad at scaring people asks for lessons","you are in charge of the music on a road trip and everybody hates it",
+    "a teacher takes your phone, and then it starts to talk","you open a gym for people who do not want to move","Robin lets you order dinner for one evening","a villain wants to work from home"]
+BIT = (12,False,("Play a bit. The situation: {s}. You are in the middle of it. Say in your first words where you are, then what you do, as if it were the only sensible thing. One concrete detail. No question yet.",
+    "The bit goes on. The situation: {s}. So far you told: {last} Now it goes wrong, because of exactly what you did. Somebody in it answers you back. One or two sentences.",
+    "The bit goes on. The situation: {s}. So far you told: {last} Now you need chat. Give them two ways out, both with a catch. Tell them to type 1 for the first or 2 for the second.",
+    "The bit goes on. The situation: {s}. So far you told: {last} {votes}Do what was chosen, in one concrete scene. It has a price, and you pay it or Robin does.",
+    "The end of the bit. The situation: {s}. So far you told: {last} The last sentence of it: something from the beginning comes back and is funny now. At most 20 words, then stop. No lesson."))
+
 # Maya 3 tells a story in one piece. In four pieces a small brain forgot what it was about
-SEGMENTS_3 = dict(SEGMENTS,
+SEGMENTS_3 = dict(SEGMENTS,bit=BIT,
     chatting=(5,False,("Start a subject by yourself: {s}. Say what you think about it and why, so that people want to say something back.",
         "Stay with {s}. You said: {last} Now ask chat one short, exact question about it that everybody can answer.")),
     ranking=(2,False,("Begin a ranking about this: {s}. Say which one is in third place, and why.",
@@ -207,6 +224,8 @@ class Plan:
         self.rng,self.segments = rng,segs
         base = subjects or {k:rng.sample(v,len(v)) for k,v in BUILT_IN.items()}
         self.left = {k:list(v) for k,v in base.items()}
+        if 'bit' in self.segments and 'bit' not in self.left:
+            self.left['bit'] = rng.sample(BITS,len(BITS))
         for k,v in extra.items():
             self.left.setdefault(k,[])
             for s in v:
@@ -249,11 +268,11 @@ class Plan:
         return f'Your goal for tonight: {self.goal}. '
     def _viewers(self,turns,since):
         return [t for t in turns if t.who and t.at>since]
-    def _votes(self,turns,since):
+    def _votes(self,turns,since,nobody='Nobody voted, and that says a lot. '):
         """Counted here, so she never makes up a result. Everybody counts once, with the last vote."""
         votes = {t.who.lower():t.text.strip(' .!') for t in turns if t.who and t.at>=since and t.text.strip(' .!') in ('1','2')}
         n = Counter(votes.values())
-        return f'The votes: {n["1"]} for 1 and {n["2"]} for 2. ' if votes else 'Nobody voted, and that says a lot. '
+        return f'The votes: {n["1"]} for 1 and {n["2"]} for 2. ' if votes else nobody
     def next(self,turns,now):
         """The next Item, or None when there is nothing left."""
         self.began = now if self.began is None else self.began
@@ -286,7 +305,7 @@ class Plan:
             needs = self.segments[name][1]
             # A ranking without its first place is a joke without an end, so it is told like a story.
         # It ends when it is told to the end, or when nobody cares: at once when it needs chat, else after two steps in a row without anybody
-            if step<len(steps) and (alive or name in ('story','ranking') or not needs and self.cold<1 or step==len(steps)-1 and not self.cold):
+            if step<len(steps) and (alive or name in ('story','ranking','bit') or not needs and self.cold<1 or step==len(steps)-1 and not self.cold):
                 self.cold = 0 if alive else self.cold+1
                 return self._item(name,subject,step,last,turns,at)
             self._close()
@@ -328,14 +347,14 @@ class Plan:
     def _item(self,name,subject,step,last,turns,at):
         quote = json.dumps(last,ensure_ascii=False)+('' if last.endswith(('.','!','?')) else '.') if last else ''
         steps = self.segments[name][2]
-        task = steps[step].format(s=subject,last=quote,votes=self._votes(turns,at) if '{votes}' in steps[step] else '')
+        task = steps[step].format(s=subject,last=quote,votes=self._votes(turns,at,**(dict(nobody='Choose the worse one of the two yourself, without a word about votes or about who answered. ') if name=='bit' else {})) if '{votes}' in steps[step] else '')
         def said(line='',now=0.):
             if step==0:
                 if subject in self.left[name]:
                     self.left[name].remove(subject)
                 self.used.append(subject)
                 self.count += 1
-            before = last if name=='story' and last else ''
+            before = last if name in ('story','bit') and last else ''
             self.now_ = [name,subject,step+1,(before+' '+line).strip()[-420:],now]
             if step+1>=len(steps):
                 self._close()

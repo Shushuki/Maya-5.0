@@ -249,6 +249,8 @@ class Lineup:
         if row.kind in EVENTS and row.kind!='redeem':
             return EVENTS[row.kind]-(row.at-time.monotonic())/KEEP       # the oldest first
         low = row.text.lower()
+        if row.kind=='task' and getattr(row,'found',None) and not row.user and any(r.kind=='chat' and not self.aside(r) for r in self.rows):
+            return -50               # what she looked up for herself waits behind everybody who wrote
         points = EVENTS.get(row.kind,0)+getattr(row,'urgent',0)-(time.monotonic()-row.at)/4        # urgent: a round on TikTok, chat waits for it
         points += 50 if re.search(r'\bmaya\b',low) else 0
         points += 45 if low.startswith(('!askmaya','!roastme','!rate')) else 0
@@ -408,10 +410,11 @@ def told(event):
             return f'{who}{note} writes: {json.dumps(text,ensure_ascii=False)}{extra_after} '+(f'{many[0]} writes the same. ' if len(many)==1 else f'{many[0]} and {"several" if len(many)>4 else len(many)-1} more write the same. ')+'Answer them all at once.'
     return f'{who}{note} writes: {json.dumps(text,ensure_ascii=False)}{extra_after}'
 
-async def _once(rows,about,go_on,tokens=170,own=''):
+async def _once(rows,about,go_on,tokens=170,own='',quick=False):
+    """quick: an answer to a viewer. What she would say after it is not asked for, which saves about a third of the time."""
     three = engine.three()
-    form = FORM_3 if three else FORM
-    raw = await stage.ask(rows,points.shape(form,own) if own else form,.95,tokens+(50 if three else 0)+(110 if own else 0),**(dict(go_on=go_on) if go_on else {}))
+    form = FORM if quick else FORM_3 if three else FORM
+    raw = await stage.ask(rows,points.shape(form,own) if own else form,.95,tokens+(50 if three and not quick else 0)+(110 if own else 0),**(dict(go_on=go_on) if go_on else {}))
     after = {}
     try:
         out = json.loads(raw)
@@ -590,6 +593,7 @@ async def _think(task,solo=False,about='',who='',others=(),go_on=None,plan=None,
         just_back = bool(hosting.last and hosting.last[0].how=='away' and not hosting.away() and time.monotonic()-hosting.last[1]<60)
         notes.append(natural.guidance(bool(who),bool(who and plan.free and not plan.answers),just_back,hosting.away(),not who and not own))
     focus = kind = evidence = ''
+    general = len(notes)-1 if conversational else None
     public = (three and audience_show() and not (warm or story.now or plan.sad or plan.recall
               or character.hard(about) or conversation.about_hard() or conversation.voting()))
     if public and event and event.kind=='chat' and who and by!='Robin' and not (event.look or event.found):
@@ -617,6 +621,8 @@ async def _think(task,solo=False,about='',who='',others=(),go_on=None,plan=None,
                  'Let a detail from earlier pay off. No abstract lesson or announcement about hosting.')
         if own=='thought' and size!='story':
             size = 'brief'
+    if focus and who and general is not None:     # the same advice stood there twice, in other words. A small brain then follows neither
+        notes.pop(general)
     posing = three and who!='Robin' and hosting.poser([*((r.who,r.text) for r in list(conversation.lines)[-5:]),(who,about)])
     if posing:
         notes.append(hosting.POSER)
@@ -661,7 +667,7 @@ async def _think(task,solo=False,about='',who='',others=(),go_on=None,plan=None,
                 ask.append(ranking.note(about))
         if focus:
             ask.append(maya_dialogue.VOICE+' '+focus)
-        line,face,gesture,*rest = await _once([*rows,dict(role='user',content=task+character.aside_note(*unclear,*ask))],about,go_on,**(dict(tokens=240) if size in ('thought','story') else {}),**(dict(own=own) if own and three else {}))
+        line,face,gesture,*rest = await _once([*rows,dict(role='user',content=task+character.aside_note(*unclear,*ask))],about,go_on,**(dict(tokens=240) if size in ('thought','story') else {}),**(dict(own=own) if own and three else {}),**(dict(quick=True) if focus and who and size in ('reply','reaction','brief','short') else {}))
         after = rest[0] if rest else {}
         if not line:
             continue
@@ -672,7 +678,7 @@ async def _think(task,solo=False,about='',who='',others=(),go_on=None,plan=None,
                 if issue and (not who or attempt+1<TRIES):
                     fault=issue
                     continue
-            cut = line if ranking.asked(about) else persona.cut(line,size)
+            cut = line if ranking.asked(about) else persona.punch(persona.cut(line,size),about)
             line = persona.lighter(persona.said_before(cut,mine),mine[-5:])
             if who and not plan.sad and not plan.recall and not character.hard(about):
                 line = persona.pet(line,[r.text for r in conversation.lines if r.who=='Maya'][-30:],about+' '+task)
@@ -798,7 +804,7 @@ async def to_robin(text,plan):
         plan.notes.append(f'Robin was away for {hosting.long(a.gone())} and is here again. Notice that in a few words first, then answer.')
     if audience_show() and hosting.session() and hosting.MISSED.fullmatch(hosting._said(text).strip(' .!?, ')):
         hosting.keep()
-        out = dict(line=maya_dialogue.highlights(hosting.kept(),stage.name,hosting._safe),
+        out = dict(line=maya_dialogue.highlights(hosting.kept(),stage.name,hosting._safe,getattr(stage.find('maya_tiktok_host'),'given_since',lambda at:())(getattr(hosting.session(),'wall',0))),
                    mood='happy',gesture='nod',move='recap',after={},bad=0.)
         if host:
             host.robins = text,out
@@ -860,11 +866,22 @@ def named(event,line):
         return line
     return (f'{who} brings {event.amount} people. ' if event.kind=='raid' and event.amount>1 else f'{who} raids us. ' if event.kind=='raid' else f'Thank you, {who}. ')+line
 
+async def _asked_for(event):
+    """A viewer wants a joke and gets one: four ideas, and the best of them, like Robin gets it. None for everything else."""
+    if not (engine.three() and audience_show() and event.kind=='chat' and not event.owner and not (event.look or event.found) and maya_dialogue.intent(event.text)=='joke') or character.hard(event.text):
+        return None
+    import banter
+    try:
+        line = await live_care.bounded(banter.joke(event.text),25,'Joke timed out')
+    except (asyncio.TimeoutError,stage.Interrupted):
+        return None
+    return dict(line=line,mood='laughing',gesture='',move='joke',after={},bad=0.) if line else None
+
 async def perform(event,solo=False,lineup=None,client=None,titles=True,keeps=(),test=False,label='Twitch',ready=None,began=None):
     """Think about one event, say it, and remember it. Returns (what happened, the line). ready: what think() gave for it already. began: see stage.say."""
     must = event.kind in EVENTS and event.kind!='redeem'
     if must and mood.now:
-        mood.now.event(event.kind)
+        brain._safe(lambda:mood.now.event(event.kind))
     try:
         if event.kind=='task' and event.note:        # words of the program
             ready = dict(line=event.note,mood=getattr(event,'mood','') or 'happy',gesture='nod',move='')
@@ -874,7 +891,7 @@ async def perform(event,solo=False,lineup=None,client=None,titles=True,keeps=(),
             event.shout = ''
         if (known := getattr(event,'known_gift',None)) and (shout or random.random()<.6):        # ready at once, and better than most of what a small brain says to a gift
             ready = dict(line=event.plain,mood='happy',gesture='bounce',move='')
-        out = ready or await think(told(event),solo,event.text,event.user if event.kind!='task' else '',lineup.others() if lineup and not must else (),by='Robin' if event.owner else '',event=event)
+        out = ready or await _asked_for(event) or await think(told(event),solo,event.text,event.user if event.kind!='task' else '',lineup.others() if lineup and not must else (),by='Robin' if event.owner else '',event=event)
         if not out['line'] and event.kind=='chat':
             out = await think(told(event)+' (Your first idea was empty. Answer what they wrote, in one short sentence.)',solo,event.text,event.user,event=event)
         if not out['line'] and must:
@@ -984,7 +1001,7 @@ class Host:
             pass
         if plan:
             before,goals = show_plan.past(file) if file else ([],[])
-            left = {k:random.sample(new,len(new)) for k,v in show_plan.BUILT_IN.items() if (new := [s for s in v if s not in before])}
+            left = {k:random.sample(new,len(new)) for k,v in dict(show_plan.BUILT_IN,bit=show_plan.BITS).items() if (new := [s for s in v if s not in before])}
             games = stage.find('maya_games_and_highlights')
             def point(who):
                 if practice.now:                 # the points of practice are gone when it ends
@@ -1032,7 +1049,7 @@ class Host:
         heavy = conversation.about_hard()       # one kind answer, and then she does not dig in it
         return flow.Look(pair=pair,nobody=hosting.away() and not self.wrote_lately(),typing=pair and self.robin_now(),event=event,due=bool(rounds and rounds.due(list(conversation.turns),now)),waiting=len(fresh),direct=any(self.direct(r) for r in fresh),
             silent=now-self.ended,quiet=now-spoke,crowd=sum(now-t<60 for t in wrote),asked=bool(open_ and not open_['answered'] and now-open_['at']<45 and said and conversation.asks(said.text)),
-            topic=bool(conversation.thread()) and not heavy,parked=bool(conversation.parked()),item=bool((conversation.plan or conversation.jokes or conversation.rounds) and not (rounds and rounds.running()) and now>self.item_dry),running=bool(conversation.plan and getattr(conversation.plan,'running',bool)()),look=bool(conversation.thread()) and not heavy and not self.tale and self.may_look())
+            topic=bool(conversation.thread()) and not heavy,parked=bool(conversation.parked()),item=bool((conversation.plan or conversation.jokes or conversation.rounds) and not (rounds and rounds.running()) and now>self.item_dry),running=bool(conversation.plan and getattr(conversation.plan,'running',bool)()),look=bool(conversation.thread()) and not heavy and not self.tale and not on_tiktok() and self.may_look())
     def pair(self,now,rows=()):
         """Is it a talk between Robin and her? True when no viewer wrote for some minutes."""
         import show_plan
@@ -1195,6 +1212,8 @@ class Host:
         return dict(out,move='on '+name)
     async def _reply(self,event,now):
         self.curious(event)
+        if got := await _asked_for(event):
+            return got
         return await think(told(event),self.solo,event.text,event.user,self.lineup.others(),by='Robin' if event.owner else '',event=event,now=now)
     async def ready(self,kind,event=None):
         """What was prepared for this, or None."""
@@ -1304,7 +1323,7 @@ class Host:
                 own = '' if not hosting.away() and not conversation.pair or conversation.rounds and conversation.rounds.running() else 'ranking' if 'Begin a ranking' in task else 'thought' if 'Start a subject by yourself' in task else ''
                 if 'Begin a ranking' in task or 'Begin an official ranking' in task:
                     task += ' First say what you are ranking out loud, then give the first entry.'
-                out = await think(task,self.solo,about,go_on=go_on,size='story' if getattr(item,'segment','')=='story' else 'thought',**(dict(own=own) if own else {}))
+                out = await think(task,self.solo,about,go_on=go_on,size='story' if getattr(item,'segment','')=='story' else 'brief' if getattr(item,'segment','')=='bit' and 'end of the bit' in task else 'thought',**(dict(own=own) if own else {}))
                 if own=='ranking':
                     self.places = (out.get('after') or {}).pop('left',[])
                 if getattr(item,'segment','')=='ranking' and 'Begin ' in task and out['line'] and not re.search(r'\b(?:ranking|rank|top (?:3|three))\b',out['line'],re.I) and about.lower() not in out['line'].lower():
@@ -1341,6 +1360,18 @@ class Host:
             again = await think(task_+flow.NAME_IT,self.solo,card,go_on=go_on,**own)
             out = again if again['line'] else out
         return out,None
+
+def _once_more(lineup,event,what):
+    """An error or a turn that hung is no reason to forget somebody: this message goes back into the line, once."""
+    async def go(*args,**kwargs):
+        try:
+            return await what(*args,**kwargs)
+        except (Exception,asyncio.CancelledError):
+            if not getattr(event,'again',False):
+                event.again = True
+                lineup.rows.insert(0,event)
+            raise
+    return go
 
 async def step(host):
     """Maya 3 decides once, and does it. Returns (what happened, the line, the event or None), or None when she says nothing now."""
@@ -1394,7 +1425,7 @@ async def step(host):
             pace.note('what she looked up is no subject any more')
             return None
         host.flow.more = False
-        end,line = await perform(event,host.solo,host.lineup,host.client,titles=stage.live() if host.titles is None else host.titles,label=host.label,ready=ready,began=host.began(what,stage.name(event.user) if event.kind=='chat' else '',event.text))
+        end,line = await _once_more(host.lineup,event,perform)(event,host.solo,host.lineup,host.client,titles=stage.live() if host.titles is None else host.titles,label=host.label,ready=ready,began=host.began(what,stage.name(event.user) if event.kind=='chat' else '',event.text))
         host.ended = time.monotonic()
         if event.found:
             research.note('told' if end=='said' else 'not told','' if end=='said' else end)
@@ -1468,7 +1499,7 @@ async def step(host):
             host.flow.failed(what,'only filler')
             return None
         host.flow.out = out.get('after') or {}
-    host.made_up = bool(getattr(item,'segment','')=='story' or line and hosting._IMAGINED.search(line[:40]))
+    host.made_up = bool(getattr(item,'segment','') in ('story','bit') or line and hosting._IMAGINED.search(line[:40]))
     host.fresh = list((out.get('after') or {}).get('left',()))[:points.BEATS]
     if what in ('start','change'):
         conversation.drop()                  # a new subject begins

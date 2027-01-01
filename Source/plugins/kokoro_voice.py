@@ -14,6 +14,8 @@ OUT_DIR = Path.home() / "Music" / "Maya_Voices"
 # How she sounds: a mix of Kokoro voices, and how many semitones higher. Before 28 December 2026: af_sky .55 and jf_alpha .45, 3 semitones.
 VOICE = (("zf_xiaobei", 0.6), ("jf_alpha", 0.4))
 PITCH = 1.5
+# The same voice in another mood: (pace, semitones, loudness, seconds of silence before a short last sentence). Before 1 January 2027 the mood changed her face and not one sound
+FEEL = dict(happy=(1.03, .1, 1., 0.), laughing=(1.06, .3, 1., .12), smug=(.95, -.1, .96, .3), shocked=(1.1, .5, 1., 0.), angry=(1.05, -.1, 1., .1), blush=(.94, .15, .82, .1), thinking=(.94, -.15, .92, .22), sad=(.88, -.35, .8, .25))
 _KOKORO = None
 _LAST_LAUGH_TS = 0.0
 _MAKER = ThreadPoolExecutor(1)      # makes the sentences that still wait, one after another
@@ -45,9 +47,9 @@ def _pitch_shift(wav, semitones: float = 3.0):
     return np.interp(idx, np.arange(len(wav)), wav).astype(np.float32)
 
 def _may_laugh():
-    """At most once in 25 seconds, whichever voice it is."""
+    """At most once in 90 seconds: a laugh in every other line sounds like a recording. Whichever voice it is."""
     global _LAST_LAUGH_TS
-    if time.time() - _LAST_LAUGH_TS < 25.0:
+    if time.time() - _LAST_LAUGH_TS < 90.0:
         return False
     _LAST_LAUGH_TS = time.time()
     return True
@@ -92,10 +94,19 @@ def _pieces(text, most=240, first=110):
         text = text[cuts[-1]:].strip()
     return out + [text] if text else out
 
+def _parts(text, pause):
+    """(the setup, the punchline) when the last sentence is short and deserves a breath before it, else (all of it, '')."""
+    parts = re.split(r"(?<=[.!?]) +", text)
+    if pause < .05 or len(parts) < 2 or len(parts[-1].split()) > 9 or len(" ".join(parts[:-1]).split()) < 4:
+        return text, ""
+    return " ".join(parts[:-1]), parts[-1]
+
 def _make(text: str, sfx: str):
     """One sentence as sound, or None when there is nothing to say."""
     import numpy as np
     text = _no_brackets(text)
+    sfx, _, feel = (sfx or "").partition("~")
+    pace, lift, loud, pause = FEEL.get(feel, (1., 0., 1., 0.))
     sfx_prefix = "" if re.search(r"<(?:laugh|chuckle|giggle|sigh|gasp|cough)>", text or "", re.I) else {
         "laugh": "<laugh> ", "sigh": "<sigh> ", "gasp": "<gasp> ", "cough": "<cough> "
     }.get((sfx or "").lower(), "")
@@ -109,12 +120,17 @@ def _make(text: str, sfx: str):
     voice_obj = sum(share * kokoro.get_voice_style(n) for n, share in mix) / sum(share for _, share in mix)
 
     from Brain import studio
-    wav, sr = kokoro.create(spoken, voice=voice_obj, speed=studio.speed(), lang="en-us")
-    wav = _pitch_shift(wav, PITCH)
+    speed = min(1.5, max(.6, studio.speed() * pace))
+    setup, end = _parts(spoken, pause)
+    wav, sr = kokoro.create(setup, voice=voice_obj, speed=speed, lang="en-us")
+    if end:
+        last, sr = kokoro.create(end, voice=voice_obj, speed=speed, lang="en-us")
+        wav = np.concatenate([wav, np.zeros(int(sr * pause), dtype=np.float32), last])
+    wav = _pitch_shift(wav, PITCH + lift)
 
     samples = np.concatenate([wav, np.zeros(int(sr * 0.20), dtype=np.float32)])
     peak = float(np.max(np.abs(samples))) or 1.0
-    samples = (samples / peak) * 0.85
+    samples = (samples / peak) * 0.85 * loud
     return samples, sr
 
 class Take(tuple):
@@ -174,12 +190,14 @@ def _key(text, sfx="", lumi=False):
 def _made(key):
     return _make_lumi(*key[:2]) if len(key) > 2 else _make(*key)
 
-def prepare(text: str, born=None):
+def prepare(text: str, born=None, feel: str = ""):
     """Start making a sentence that is still waiting, so there is no silence before it."""
     if _lumi():
         for part in lumi_voice.pieces(text):
             _prepare(_key(part, lumi=True), born)
     else:
+        if feel in FEEL:
+            return _prepare(_key(text, "~" + feel), born)        # stage.say asks for the whole line in one piece
         for part in _pieces(text)[:2]:
             _prepare(_key(part), born)
 
@@ -193,13 +211,13 @@ def _prepare(key, born):
         if _usable(key) is None:
             _keep(key, _MAKER.submit(ahead))
 
-def sound(text: str, sfx: str = ""):
+def sound(text: str, sfx: str = "", feel: str = ""):
     """(samples, rate) of a sentence that is needed now, or None. The PC and the phone share one recording, so a laugh is
     in both. It never waits behind sentences that are only being prepared."""
     global _STYLE
     style, _STYLE = _STYLE, None
     if not _lumi():
-        return _sound(_key(text, sfx))
+        return _sound(_key(text, sfx + ("~" + feel if feel in FEEL else "")))
     import numpy as np
     out = []
     try:
