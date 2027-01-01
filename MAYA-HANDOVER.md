@@ -78,3 +78,5 @@ Known and older: 4 errors in test_live_show on Linux (no Windows calls, no real 
 - What Robin or a viewer said can be the reason for a cough too (`lumi_voice._CAUGHT`): smoke, drama, "be honest", "did you eat my cake".
 - `banter.OPINION`: "what is the biggest tragedy in a kitchen" is a question for her and not for the tools (it took 13 s).
 - Answers on the slower ways get the mood `plain`: coughs are possible, chance laughs are not. Facts without "you" or "I" stay as they were.
+
+- `lumi_voice._level()` (19:00): with a cough in the line its peak set the volume, and her words became very soft. Lines with sounds are now levelled by the words.

@@ -215,14 +215,15 @@ def _make_lumi(text: str, sfx: str):
         return None
     try:
         raw = lumi_voice.make(words)
-        take = Take((lumi_voice.finish(raw, style), lumi_voice.RATE))
+        sounds = bool(re.search(r"\[(?:cough|laugh|chuckle|gasp|sigh|clear throat|groan|sniff|shush)\]", words)) or bool(re.search(r"\bA+h\b|\bNo{3,}", words, re.I))
+        take = Take((lumi_voice.finish(raw, style, sounds), lumi_voice.RATE))
     except speech_gate.Dropped:
         _LAST_LAUGH_TS = before
         raise
     except Exception:
         _LAST_LAUGH_TS = before          # nobody heard that laugh
         return _make(text, sfx)
-    take.raw, take.style = raw, style
+    take.raw, take.style, take.sounds = raw, style, sounds
     return take
 
 def _lumi():
@@ -287,7 +288,7 @@ def sound(text: str, sfx: str = "", feel: str = ""):
         for n, part in enumerate(lumi_voice.pieces(text)):
             made = _sound(_key(part, sfx if not n else "", True))
             if made and style is not None and isinstance(made, Take) and made.style != style:
-                made = lumi_voice.finish(made.raw, style), made[1]
+                made = lumi_voice.finish(made.raw, style, getattr(made, "sounds", False)), made[1]
             out += [made[0]] if made else []
     except speech_gate.Dropped:
         return np.zeros(2400, dtype=np.float32), lumi_voice.RATE       # stopped: whoever asked looks at the epoch and plays nothing

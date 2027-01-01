@@ -276,10 +276,37 @@ def make(words):
             misses = 0
     return x
 
-def finish(x,style=''):
-    """The tone of Lumi Spark, with the same peak as her normal voice (it still sounds about 3 dB softer), and with the silence at the end that speech_gate counts on."""
+def _level(y):
+    """Her words as loud after a cough or a laugh as before it. The sound itself is turned down to a little above the words."""
+    import numpy as np
+    from scipy.ndimage import gaussian_filter1d as smooth
+    hop = RATE//100
+    n = len(y)//hop
+    if n<30:
+        return y
+    rms = np.sqrt(np.mean(y[:n*hop].reshape(n,hop)**2,axis=1))
+    there = (rms>.05*np.percentile(rms,95)).astype(float)
+    if there.sum()<20:
+        return y
+    weight = smooth(there,22)+1e-6
+    local = np.sqrt(smooth(rms**2*there,22)/weight)+1e-9            # how loud it is around each moment, without the pauses
+    goal = np.median(local[there>0])
+    gain = smooth(np.clip((goal/local)**.85,.3,3.5),8)
+    return y*np.interp(np.arange(len(y)),np.arange(n)*hop+hop/2,gain)
+
+def finish(x,style='',sounds=False):
+    """The tone of Lumi Spark, with the same peak as her normal voice (it still sounds about 3 dB softer), and with the silence at the end that speech_gate counts on.
+    sounds: there is a cough or a laugh in it. Then the loudest moment says nothing about the words."""
     import numpy as np
     y = spark(x,style)
+    if sounds:
+        y = _level(y)
+        size = np.abs(y)
+        peak = float(np.percentile(size[size>.02*size.max()],99.2)) if size.max()>0 else 1.
+        y = y/(peak or 1.)*.72
+        over = np.abs(y)>.7                      # the few highest tops are bent and not cut
+        y[over] = np.sign(y[over])*(.7+.15*np.tanh((np.abs(y[over])-.7)/.15))
+        return np.concatenate([y,np.zeros(int(RATE*.2))]).astype('float32')
     peak = float(np.max(np.abs(y))) or 1.
     return np.concatenate([y/peak*.85,np.zeros(int(RATE*.2))]).astype('float32')
 
