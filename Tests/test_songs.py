@@ -53,6 +53,7 @@ class Quirks(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(act('You burned the garlic. Again, really, again.', Yes()), 'You burned the garlic. <cough> <cough> Again, <cough> really, again.'); self.assertEqual(act('This is a tragedy.', One()), 'This is a <cough> tragedy.')
         self.assertEqual(act('The verdict is in. Spring loses.', One()), '<throat> The verdict is in. Spring loses.'); self.assertEqual(v.tagged('<throat> Hello.')[0], '[clear throat] Hello.')
         for line, mood in (('It is a tragedy, I know.', 'sad'), ('Thank you for the rose, it is a disaster.', 'happy')): self.assertNotRegex(act(line, Yes(), mood), 'cough')
+        self.assertRegex(act('The smoke alarm is honest. I respect that.', One(), 'laughing'), 'cough.*<laugh>$')
         self.assertEqual(act('I like this. Here is the verdict.', One()), 'I like this. <throat> Here is the verdict.')
         v._sounds.clear(); rng = Yes(); out = [v.dress('I definitely did not eat the cake.', 'smug', rng) for _ in range(6)]; self.assertEqual(sum('cough' in o for o in out), 1)
         for line in ('I definitely did not eat it.', 'You burned the garlic. Again, really, again.', 'Goodbye, little sock. I miss you.'):

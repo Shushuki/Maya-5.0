@@ -421,7 +421,7 @@ def dress(text,mood='',rng=None):
     del _sounds[:-12]
     acted = act(text,mood,rng)
     if acted!=text:
-        return acted
+        return f'{acted} <laugh>' if mood=='laughing' and not any(now-at<22 and which=='laugh' for at,which in _sounds) and not _sounds.append((now,'laugh')) else acted          # a joke keeps its laugh
     one = len(re.split(r'(?<=[.!?]) +',text))==1
     for sign,often,place in DRESS.get(mood,()):
         if rng.random()>=often or any(now-at<(22 if which==sign else 7) for at,which in _sounds):
