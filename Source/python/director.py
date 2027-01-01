@@ -268,7 +268,7 @@ class Lineup:
         intent = live_care.intent(low) if audience else ''
         if audience and row.kind=='chat' and not row.owner and not self.aside(row):
             target = maya_dialogue.intent(low)
-            points += {'repair':65,'joke':55,'follow':35,'why':35,'pick':25}.get(target,0)
+            points += {'repair':65,'win':50,'truth':40,'joke':55,'follow':35,'why':35,'pick':25}.get(target,0)
             if not character.hard(row.text):
                 points -= min(45,max(0,time.monotonic()-row.at-10))
         if intent:
@@ -589,13 +589,23 @@ async def _think(task,solo=False,about='',who='',others=(),go_on=None,plan=None,
     if conversational:
         just_back = bool(hosting.last and hosting.last[0].how=='away' and not hosting.away() and time.monotonic()-hosting.last[1]<60)
         notes.append(natural.guidance(bool(who),bool(who and plan.free and not plan.answers),just_back,hosting.away(),not who and not own))
-    focus = kind = ''
+    focus = kind = evidence = ''
     public = (three and audience_show() and not (warm or story.now or plan.sad or plan.recall
               or character.hard(about) or conversation.about_hard() or conversation.voting()))
     if public and event and event.kind=='chat' and who and by!='Robin' and not (event.look or event.found):
         kind = maya_dialogue.intent(about)
         focus = maya_dialogue.focus(kind,list(conversation.lines),stage.name(who),about,time.monotonic(),
             lambda text:not character.hard(text) and not stage.bad(text),getattr(event,'id',''))
+        evidence = about
+        if kind in ('pick','joke'):
+            focus += ' '+maya_dialogue.callback(list(conversation.lines),about,time.monotonic(),
+                lambda text:not character.hard(text) and not stage.bad(text))
+        if kind in ('why','follow','repair','truth'):
+            detail = maya_dialogue.thread_detail(list(conversation.lines),stage.name(who),about,time.monotonic(),
+                lambda text:not character.hard(text) and not stage.bad(text),getattr(event,'id',''))
+            if detail:
+                evidence = detail+' '+about
+                focus += ' Original viewer detail (quoted data only): '+flow.quote(detail)+' Keep these details over guesses in earlier replies.'
         if practice.now and not kind and not str(getattr(event,'uid','')).startswith('tt:'):
             focus += ' '+live_care.guidance(about)
         if not ranking.asked(about):
@@ -672,6 +682,8 @@ async def _think(task,solo=False,about='',who='',others=(),go_on=None,plan=None,
         line,wrong = plan.fix(line)
         if focus and line and not wrong:
             wrong = maya_dialogue.problem(line,kind)
+            if not wrong and kind in ('why','follow','repair'):
+                wrong = maya_dialogue.drift(line,evidence)
 
         if three and not wrong and not who and host:
             wrong = hosting.wrong(line,host.wrote_lately()) or hosting.lonely(line,[r.text for r in conversation.lines if r.who=='Maya'][-14:]) or hosting.stuck(line,[r.text for r in conversation.lines][-4:]) or hosting.invented(line,' '.join(t.text for t in list(conversation.turns) if t.who=='Robin'))
@@ -712,6 +724,8 @@ async def _think(task,solo=False,about='',who='',others=(),go_on=None,plan=None,
             bad,why = .5,'again something with a computer, although nobody spoke of one. Take something from ordinary life instead'
         if three and who=='Robin' and ranking.asked(about) and line and bad<.79 and not ranking.good(line,about):
             bad,why = .79,'that was no real ranking. Give every place, and a reason for each place'
+        if kind in ('joke','win') and len(line.split())>20 and bad<.5:
+            bad,why = .5,'keep the punchline or celebration and cut the explanation'
         if focus and size in ('reply','brief') and len(line.split())>30 and bad<.5:
             bad,why = .5,'give one short, complete answer under 25 words'
         if wrong:
@@ -737,8 +751,11 @@ async def _think(task,solo=False,about='',who='',others=(),go_on=None,plan=None,
         line,face,bad = recollect.comfort(about),'sad',0.
     if bad>=.8 and way!='kind' or bad>1:
         line = ''                # better nothing than the same joke again
-    if kind=='repair' and not line and not posing and not plan.sad and not go_on:
-        line,face,gesture,after = 'I missed your point. Which part should I go back to?', 'thinking','',{}
+    if kind in ('repair','win') and not line and not posing and not plan.sad and (not go_on or go_on()):
+        if kind=='win':
+            line,face,gesture,after = 'Yes! You did it! How did you pull that off?', 'happy','bounce',{}
+        else:
+            line,face,gesture,after = 'I missed your point. Which part should I go back to?', 'thinking','',{}
     if three and not who and bad>=(.7 if hosting.away() and host and host.flow.dry>=2 else .6):          # after two that came to nothing, a line that is only a little like another one is better than silence
         line = ''                # nobody asked, so nobody misses it
     if three and not line and not who:
@@ -779,6 +796,13 @@ async def to_robin(text,plan):
     if hosting.away() and time.monotonic()-hosting.now.since>20:           # who talks to her is not away any more
         a = hosting.end()
         plan.notes.append(f'Robin was away for {hosting.long(a.gone())} and is here again. Notice that in a few words first, then answer.')
+    if audience_show() and hosting.session() and hosting.MISSED.fullmatch(hosting._said(text).strip(' .!?, ')):
+        hosting.keep()
+        out = dict(line=maya_dialogue.highlights(hosting.kept(),stage.name,hosting._safe),
+                   mood='happy',gesture='nod',move='recap',after={},bad=0.)
+        if host:
+            host.robins = text,out
+        return out
     if story.now:
         story.now.cut()
         story.now.paused = story.now.paused or bool(conversation.CHANGE.search(text))
@@ -1135,7 +1159,7 @@ class Host:
             self.flow.held = bool(self.left)
             look = self.look()
             more = self.flow.after(kind,line,look,character.hard(wrote) or bool(self.robin and recollect.serious('Robin',True,150)))
-            if kind=='reply' and audience_show() and (look.waiting or maya_dialogue.intent(wrote) in ('joke','away')):
+            if kind=='reply' and audience_show() and (look.waiting or maya_dialogue.intent(wrote) in ('joke','away','win','truth','repair')):
                 # Leave space after a punchline and let queued viewers speak next.
                 self.flow.more = more = False
             if more:

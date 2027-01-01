@@ -56,6 +56,11 @@ async def host_back(only='no'):
     import desk
     if only=='no' and not desk.get('recap'):           # Robin takes over at once. The story of it only when they ask
         return stage.ours(random.choice(('Welcome back! The show is yours.','There you are. Your chair is still warm.','Oh good, you are back. Ask me what you missed, when you like.')))
+    if stage.showing() in ('tiktok','practice'):
+        import maya_dialogue
+        said = maya_dialogue.highlights(hosting.kept(a),stage.name,hosting._safe)
+        a.told = True
+        return ('Welcome back! ' if only=='no' else '')+said
     rows = [r for r in hosting.kept(a) if r.who!='Robin'] or [r for r in list(conversation.turns) if a.since<=r.at<=end_ and r.who!='Robin']
     if a.told and only=='yes':
         # Use the original interval only. Never quote a viewer or a later remark.

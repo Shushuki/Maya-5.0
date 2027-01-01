@@ -23,6 +23,58 @@ FILLER = re.compile(r"\b(?:logic is the only thing|the best way to (?:be|exist)|
 LONG = re.compile(r"\b(?:story|in detail|step by step|explain|rank|top [0-9]|tell (?:us|me) more|forklar|historie)\b",re.I)
 
 
+WIN = re.compile(r"\b(?:i|we|jeg|vi)\s+(?:(?:just|finally|actually|endelig|nettopp)\s+)*(?:beat (?:that |the |a |my )?(?:boss|level|game|record|score)|won(?!'t)(?: the game| a match| the race)?|unlocked (?:a |the )?achievement|passed (?:my |the )?(?:exam|test)|finished (?:a |the )?(?:race|marathon|game)|got promoted|vant|besto (?:prøven|eksamen)|slo (?:bossen|rekorden))\b",re.I)
+REAL = re.compile(r"\b(?:is (?:that|it) (?:true|real)|did you (?:just )?make (?:it|that) up|er det sant|fant du på det)\b",re.I)
+CELEBRATION = re.compile(r"\b(?:yes|yeah|congrats|congratulations|nice|finally|huge|well done|heck|you did it|you got it|you earned|let.s go|amazing|bravo|gg|respect|clutch|proud|legend|celebrate|victory|win|impressive|nailed it|you rock|you crushed|you earned it|way to go|great job)\b",re.I)
+FOOD = re.compile(r"\b(?:garlic|steak|bread|chicken|cheese|onion|pizza|rice|pasta|cake|bacon|toast|potatoes|salmon|soup|eggs|coffee|tea)\b",re.I)
+PIVOT = re.compile(r"\b(?:doubt is|specificity is|the best details are|because safety is a thing|it is only wrong if|the important part is the final hit)\b",re.I)
+REPAIR = re.compile(r"\b(?:sorry|my (?:bad|mistake)|you.re right|i (?:misread|missed|misunderstood|mixed|got|meant|was wrong|answered|should|thought)|let me|you asked|fair|oops|which part|can you clarify)\b",re.I)
+
+
+def callback(rows, current, clock, safe):
+    """Reuse one relevant public opinion or joke, without saving viewer history."""
+    topics = [rx for rx,_ in TOPIC_PATTERNS if rx.search(current)]
+    if not topics:
+        return ''
+    for r in reversed(rows):
+        if (r.who=='Maya' and r.to in ('','chat') and 15<=clock-r.at<=300
+                and any(rx.search(r.text) for rx in topics) and safe(r.text)):
+            return ('Your earlier line, only for consistency: '+json.dumps(r.text[:140],ensure_ascii=False)
+                    +' Keep your stance or explain the change. You may build on the joke once without repeating it.'
+                    +' Do not attribute it to a viewer.')
+    return ''
+
+
+def thread_detail(rows, who, current, clock, safe, event_id=''):
+    """An earlier viewer statement, never Maya's paraphrase or another speaker's line."""
+    if who in ('','Robin','Maya','someone','somebody'):
+        return ''
+    personal = [r for r in rows if r.who==who and 0<=clock-r.at<=150]
+    for i in range(len(personal)-1,-1,-1):
+        r = personal[i]
+        if (event_id and r.id==event_id) or (not (event_id and r.id) and r.text==current):
+            personal = personal[:i]
+            break
+    else:
+        # Some adapters do not retain message IDs. Do not borrow later messages.
+        if event_id or any(r.text==current for r in personal):
+            return ''
+    for r in reversed(personal[-5:]):
+        if not safe(r.text):
+            return ''
+        if intent(r.text) not in ('follow','why','repair') and not background(r.text):
+            return r.text[:180]
+    return ''
+
+
+def drift(line, evidence):
+    foods = set(FOOD.findall(evidence.casefold()))
+    mentioned = set(FOOD.findall(line.casefold()))
+    if foods and mentioned and not foods.intersection(mentioned):
+        return 'Keep the original food exactly as the viewer described it. Do not substitute another food'
+    return ''
+
+
 def background(text):
     """Skip standalone acknowledgments and messages addressed to another viewer."""
     text = text.strip()
@@ -42,6 +94,10 @@ def intent(text):
     text = text.strip().replace('’',"'")
     if CORRECTION.search(text):
         return 'repair'
+    if REAL.search(text):
+        return 'truth'
+    if WIN.search(text) and '?' not in text and not re.search(r"\bi won(?:'t|t)\b",text,re.I) and not re.search(r"\b(?:but|except|men|if|wish|bet|lottery|gambling|fight|war|lost|hvis)\b",text,re.I):
+        return 'win'
     if WHY.fullmatch(text):
         return 'why'
     if AWAY.match(text):
@@ -62,6 +118,8 @@ def focus(kind, rows, who, current, clock, safe, event_id=''):
     if not kind:
         return ('Answer this viewer first. Use one or two short sentences. If you tease, tease the situation, '
                 'never the viewer. No moral or obligatory question. Never assume what they like.')
+    if kind=='win':
+        return 'Celebrate immediately with genuine excitement. Mention their achievement and give them the spotlight. No lecture.'
     if kind=='away':
         return 'Acknowledge their break briefly. Avoid speculating about their private life or changing the topic.'
     past = [r for r in rows if 0 <= clock-r.at <= 150]
@@ -89,6 +147,7 @@ def focus(kind, rows, who, current, clock, safe, event_id=''):
     if anchor and safe(anchor.text):
         context.append('Your line then was '+quote(anchor))
     instruction = {
+        'truth':'Answer plainly whether it was invented, verified or uncertain. Do not dodge or end with a question.',
         'joke':'Deliver a quick, playful joke now. Use the setup in chat or tease the situation. End on the punchline, no explanation.',
         'follow':'Follow this viewer’s thread, even if others interrupted. Continue the scene by one concrete step. If the reference is unclear, ask which one.',
         'pick':'Name one specific choice first. Defend it with a vivid detail. Keep an earlier choice if relevant or say what changed your mind. Do not invent viewer preferences.',
@@ -101,6 +160,14 @@ def focus(kind, rows, who, current, clock, safe, event_id=''):
 
 def problem(line,kind=''):
     line = line.replace('’',"'")
+    if kind=='win' and not CELEBRATION.search(line):
+        return 'Celebrate their achievement first. Sound excited for them'
+    if kind=='repair' and not REPAIR.search(line):
+        return 'Acknowledge your mistake and directly answer the missed question, or ask for clarification'
+    if kind=='truth' and not re.search(r"\b(?:made (?:it|that) up|invented|fiction|fictional|true|real|imagined|unsure|not sure|don.t know|can.t (?:verify|confirm)|unverified|yes|no)\b",line,re.I):
+        return 'Say clearly what you know and what was imagined'
+    if PIVOT.search(line):
+        return 'Drop the generalization and answer the actual viewer'
     if kind=='choice' and re.match(r"(?:(?:alright|okay|sure|ok)[, ]+)?(?:i'll go with that|it'?s a start|sounds good)[.! ]",line,re.I):
         return 'React to their particular choice or ask what the option refers to'
     if FILES.search(line) and not FICTION.search(line):
@@ -118,3 +185,47 @@ def problem(line,kind=''):
     if kind=='why' and re.search(r"\b(?:you (?:don.t|do not) (?:need|have) to (?:ask|explain)|because (?:it|the \w+) is a thing)\b",line,re.I):
         return 'Give an actual reason for your claim without dismissing the question'
     return ''
+
+
+# Public recaps use fixed topic labels. Raw chat and model-written summaries
+# cannot supply a new fact or turn a joke from Maya into a viewer statement.
+TOPICS = (
+    (r'garlic|hvitløk','garlic'), (r'steak|biff','steak'),
+    (r'boss(?:en|es)?','a boss'), (r'racing|drifting|races?','racing'),
+    (r'games?|gaming|spill','games'), (r'pizza','pizza'), (r'cooking|kitchen','cooking'),
+    (r'cats?|katter','cats'), (r'dogs?|hunder','dogs'), (r'puzzles?','puzzles'),
+    (r'music|musikk','music'), (r'weekend|helgen','the weekend'),
+    (r'jokes?|vits','jokes'), (r'parkour','parkour'), (r'story|stories','stories'),
+    (r'streaming|streams?','streaming'), (r'football|fotball','football'),
+    (r'movies?|films?','movies'), (r'minecraft','Minecraft'), (r'coffee|kaffe','coffee'),
+)
+TOPIC_PATTERNS = [(re.compile(r'\b(?:'+words+r')\b',re.I),label) for words,label in TOPICS]
+
+
+def highlights(rows, clean, safe):
+    """Pick up to three different speakers, in time order, from this break only."""
+    speakers, facts = {}, {}
+    for i,r in enumerate(rows):
+        if not r.who or r.who in ('Robin','Maya') or not safe(r.text):
+            continue
+        name = clean(r.who) or 'A viewer'
+        speakers.setdefault(name,None)
+        if name in facts:
+            continue
+        topic = next((label for rx,label in TOPIC_PATTERNS if rx.search(r.text)),None)
+        if not topic:
+            continue
+        if topic=='a boss' and intent(r.text)=='win' and re.fullmatch(
+                r"(?:omg |yes |yay )?i (?:finally |just )?beat (?:that |the |a )?boss[!. ]*",r.text.strip(),re.I):
+            fact = 'said they beat a boss'
+        elif topic=='garlic' and re.fullmatch(r'i burn(?:ed|t) (?:my |the )?garlic[.!, ]*(?:again[.! ]*)?',r.text.strip(),re.I):
+            fact = 'said they burned the garlic'
+        else:
+            fact = 'mentioned '+topic
+        facts[name] = (i,name+' '+fact+'.')
+    selected = sorted(facts.values())[-3:]
+    if selected:
+        return ' '.join(line for _,line in selected)
+    if speakers:
+        return 'I saw messages from '+', '.join(list(speakers)[:3])+'. I don’t have a clear topic to report.'
+    return 'I have no viewer messages I can safely recap from that break.'
