@@ -31,8 +31,8 @@ def model():
     return active[1]
 
 def daily():
-    """For the helpers that call Ollama themselves: the standard model, or Gemma while it is the brain. The two slow each other down when both are loaded."""
-    return active[1] if active[0]=='gemma' else MODEL
+    """For the helpers that call Ollama themselves: the brain that is on. Two at once do not fit on the card: with qwen3:14b it was 17 of 16 GB, and everything got slow."""
+    return MODEL if active[0]=='uncensored' else active[1]
 
 def label():
     return (active[0]+' · ' if active[0] else '')+active[1]

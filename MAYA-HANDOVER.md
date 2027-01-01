@@ -32,7 +32,7 @@ Base: branch `codex/maya-tiktok-recovery`, commit c727fbd, which was exactly wha
 
 ## Not done, or not known
 
-- No brain could be run where this was made. Humour, speed and the choice of the model are NOT measured. `Test Her Brain.bat` does that on Robin's PC: 50 messages and 15 steps alone for each brain, report in `Data/brain-test/`. Read it first, then change the prompt.
+- Measured on Robin's PC with `Test Her Brain.bat` (middle answer, wrong or missing of 66): qwen3:8b 1.55 s, 5. qwen3:14b 3.22 s, 3. llama3.1:8b 2.0 s, 3. qwen2.5:14b 2.34 s, 4. After reading the lines: qwen3:14b is the funniest and the most coherent. qwen3:8b told a lonely viewer "I'm not your friend", llama3.1 mixes viewers. Fixed after that test and not measured again: lonely viewers, bad luck, singing, wins, sums. qwen3:14b takes 10 GB of the card.
 - Her voice and the avatar were tested with stand-ins. Somebody has to listen and look.
 - Orpheus and Lumi were not touched. No stress test over hours. Discord voice is not built.
 - `maya_dialogue.py` still has English word lists for wins, food and topics.

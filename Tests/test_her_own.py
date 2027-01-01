@@ -19,6 +19,23 @@ class Words(unittest.TestCase):
             self.assertEqual(persona.punch(line), line); self.assertFalse(persona.MIST.search(line), line); self.assertFalse(stage.wrong(line), line); self.assertLessEqual(len(line.split()), 45)
         self.assertTrue(all(n < len(persona.SOUND) for n in persona.OPEN)); self.assertLess(sum(len(r[3].split()) for r in persona.SOUND) / len(persona.SOUND), 20)
 
+class Real(unittest.TestCase):
+    """What her brains got wrong in the test on Robin's PC, 1 January 2027."""
+    def test_somebody_is_alone(self):
+        import character
+        for text in ('I feel really alone today', 'I just moved to a new city and know nobody', "I don't have any friends"): self.assertTrue(character.hard(text), text)
+        for text in ('leave me alone', 'I am alone in thinking that pineapple is good', 'home alone is a great movie', 'nobody knows the answer lol'): self.assertFalse(character.hard(text), text)
+        self.assertTrue(maya_dialogue.COLD.search("I'm here, but I'm not your friend."))
+    def test_kinds(self):
+        for text, kind in (('I passed my driving test today!!', 'win'), ('I got the job', 'win'), ('my car broke down on the way to work', 'ouch'), ('I missed my bus and it is raining', 'ouch'), ('kan du synge en sang', 'sing'), ('sing for me', 'sing'), ('hi maya', ''), ('tell me a joke', 'joke')): self.assertEqual(maya_dialogue.intent(text), kind, text)
+        self.assertTrue(maya_dialogue.problem("I can't sing, but I can hum.", 'sing')); self.assertFalse(maya_dialogue.problem('I can, and Robin picks the song.', 'sing'))
+        self.assertTrue(maya_dialogue.problem("Sweet! You get to take the scenic route.", 'ouch')); self.assertFalse(maya_dialogue.problem('Ugh. That car chose violence.', 'ouch'))
+    def test_numbers_are_said(self):
+        self.assertEqual(stage.tidy('100 * 6 is 600.'), '100 times 6 is 600.')
+    def test_helpers_use_the_brain_that_is_on(self):
+        import brains
+        with patch.object(brains, 'active', ('', 'qwen3:14b')): self.assertEqual(brains.daily(), 'qwen3:14b')
+
 class Bit(unittest.TestCase):
     def test_one_situation_to_its_end_without_anybody(self):
         plan = show_plan.Plan(segments={'bit': show_plan.BIT, 'chatting': (0, False, ('x',))}, rng=random.Random(1)); plan.segments = {'bit': show_plan.BIT}

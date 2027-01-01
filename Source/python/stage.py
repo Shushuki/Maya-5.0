@@ -456,6 +456,7 @@ def tidy(text):
     """The words of the model as they can be said: no signs, at most three sentences, or six for Maya 3."""
     text = re.sub(r'^(?:\s*\[[a-zA-Z_]+\])+','',str(text or ''))
     text = re.sub(r'<(?!(?:laugh|chuckle|giggle|sigh|gasp|cough)>)[^>]*>',' ',text)
+    text = re.sub(r'(?<=\d)\s*[*\u00d7]\s*(?=\d)',' times ',text)
     text = text.replace('\u2019',"'").replace('\u2014',', ').replace('\u2013',', ')
     text = ' '.join(re.sub(r"[^\w\s.,!?'\":;\-()/&%+$<>]|_",' ',text).split()).strip(' "')
     text = re.sub(r'\s+([.,!?;:])',r'\1',text)

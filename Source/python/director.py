@@ -693,6 +693,8 @@ async def _think(task,solo=False,about='',who='',others=(),go_on=None,plan=None,
 
         if three and not wrong and not who and host:
             wrong = hosting.wrong(line,host.wrote_lately()) or hosting.lonely(line,[r.text for r in conversation.lines if r.who=='Maya'][-14:]) or hosting.stuck(line,[r.text for r in conversation.lines][-4:]) or hosting.invented(line,' '.join(t.text for t in list(conversation.turns) if t.who=='Robin'))
+        if not wrong and who and maya_dialogue.COLD.search(line) and (plan.sad or character.hard(about)):
+            wrong = 'somebody has a hard time, and that was cold. Be kind: you are here, and they can stay'
         if posing and not wrong:
             wrong = hosting.believed(line)
         if three and not wrong and conversation.rounds and 'trivia' not in task:

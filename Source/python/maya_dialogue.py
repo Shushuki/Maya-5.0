@@ -23,12 +23,17 @@ FILLER = re.compile(r"\b(?:logic is the only thing|the best way to (?:be|exist)|
 LONG = re.compile(r"\b(?:story|in detail|step by step|explain|rank|top [0-9]|tell (?:us|me) more|forklar|historie)\b",re.I)
 
 
-WIN = re.compile(r"\b(?:i|we|jeg|vi)\s+(?:(?:just|finally|actually|endelig|nettopp)\s+)*(?:beat (?:that |the |a |my )?(?:boss|level|game|record|score)|won(?!'t)(?: the game| a match| the race)?|unlocked (?:a |the )?achievement|passed (?:my |the )?(?:exam|test)|finished (?:a |the )?(?:race|marathon|game)|got promoted|vant|besto (?:prøven|eksamen)|slo (?:bossen|rekorden))\b",re.I)
+WIN = re.compile(r"\b(?:i|we|jeg|vi)\s+(?:(?:just|finally|actually|endelig|nettopp)\s+)*(?:beat (?:that |the |a |my )?(?:boss|level|game|record|score)|won(?!'t)(?: the game| a match| the race)?|unlocked (?:a |the )?achievement|passed (?:my |the )?(?:\w+ )?(?:exam|test|interview)|got (?:the|a|my) (?:new )?(?:job|license|licence|puppy|kitten|house|apartment)|finished (?:a |the )?(?:race|marathon|game)|got promoted|vant|besto (?:prøven|eksamen)|slo (?:bossen|rekorden))\b",re.I)
 REAL = re.compile(r"\b(?:is (?:that|it) (?:true|real)|did you (?:just )?make (?:it|that) up|er det sant|fant du på det)\b",re.I)
 CELEBRATION = re.compile(r"\b(?:yes|yeah|congrats|congratulations|nice|finally|huge|well done|heck|you did it|you got it|you earned|let.s go|amazing|bravo|gg|respect|clutch|proud|legend|celebrate|victory|win|impressive|nailed it|you rock|you crushed|you earned it|way to go|great job)\b",re.I)
 FOOD = re.compile(r"\b(?:garlic|steak|bread|chicken|cheese|onion|pizza|rice|pasta|cake|bacon|toast|potatoes|salmon|soup|eggs|coffee|tea)\b",re.I)
 PIVOT = re.compile(r"\b(?:doubt is|specificity is|the best details are|because safety is a thing|it is only wrong if|the important part is the final hit)\b",re.I)
 REPAIR = re.compile(r"\b(?:sorry|my (?:bad|mistake)|you.re right|i (?:misread|missed|misunderstood|mixed|got|meant|was wrong|answered|should|thought)|let me|you asked|fair|oops|which part|can you clarify)\b",re.I)
+
+
+OUCH = re.compile(r"\b(?:broke (?:down|my)|(?:is|got|are) (?:broken|stolen|cancelled|canceled)|(?:lost|missed|dropped|forgot|spilled|crashed|burn(?:ed|t)) (?:my|the)|(?:i'?m|i am|i was) (?:late|stuck|locked out)|fell (?:off|down|asleep)|(?:doesn'?t|does not|won'?t) (?:work|start))\b",re.I)
+SONG = re.compile(r"\b(?:sing|song|synge?|sang)\b",re.I)
+COLD = re.compile(r"\b(?:i(?:'m| am) not your friend|not my problem|i don'?t care|you(?:'re| are) (?:pathetic|a loser|on your own)|nobody (?:cares|likes you)|get over it)\b",re.I)
 
 
 def callback(rows, current, clock, safe):
@@ -110,6 +115,10 @@ def intent(text):
         return 'pick'
     if CHOICE.search(text):
         return 'choice'
+    if OUCH.search(text) and '?' not in text:
+        return 'ouch'
+    if SONG.search(text):
+        return 'sing'
     return ''
 
 
@@ -120,6 +129,10 @@ def focus(kind, rows, who, current, clock, safe, event_id=''):
                 'never the viewer. No moral or obligatory question. Never assume what they like.')
     if kind=='win':
         return 'Celebrate immediately with genuine excitement. Mention their achievement and give them the spotlight. No lecture.'
+    if kind=='ouch':
+        return 'Something small went wrong for them. Feel it with them for half a sentence, then be funny about the thing that broke, never about them. Do not call it good or lucky.'
+    if kind=='sing':
+        return 'They want to hear you sing. You can sing, and Robin starts your songs. Say yes in your own way, in one short sentence. Never say that you can not sing. No lyrics.'
     if kind=='away':
         return 'Acknowledge their break briefly. Avoid speculating about their private life or changing the topic.'
     past = [r for r in rows if 0 <= clock-r.at <= 150]
@@ -166,6 +179,10 @@ def problem(line,kind=''):
         return 'Acknowledge your mistake and directly answer the missed question, or ask for clarification'
     if kind=='truth' and not re.search(r"\b(?:made (?:it|that) up|invented|fiction|fictional|true|real|imagined|unsure|not sure|don.t know|can.t (?:verify|confirm)|unverified|yes|no)\b",line,re.I):
         return 'Say clearly what you know and what was imagined'
+    if kind=='sing' and re.search(r"\b(?:can't|cannot|can not|don't|won't) (?:really |actually )?sing\b",line,re.I):
+        return 'You can sing. Say that, and that Robin starts your songs'
+    if kind=='ouch' and re.match(r"\W*(?:sweet|perfect|great|nice|that's (?:perfect|great|a chance))\b",line,re.I):
+        return 'Something went wrong for them. Say that it is annoying before you joke about it'
     if PIVOT.search(line):
         return 'Drop the generalization and answer the actual viewer'
     if kind=='choice' and re.match(r"(?:(?:alright|okay|sure|ok)[, ]+)?(?:i'll go with that|it'?s a start|sounds good)[.! ]",line,re.I):
