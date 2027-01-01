@@ -877,17 +877,12 @@ def named(event,line):
         return line
     return (f'{who} brings {event.amount} people. ' if event.kind=='raid' and event.amount>1 else f'{who} raids us. ' if event.kind=='raid' else f'Thank you, {who}. ')+line
 
-_glitched = [-1e9]
 async def _asked_for(event):
     """A viewer wants a song and gets a small one of her own, at once. A viewer wants a joke and gets one: four ideas, and the best of them, like Robin gets it. None for everything else."""
     import banter
     sings = bool(maya_dialogue.WANTS_SONG.search(event.text))
-    glitch = bool(banter.GLITCH.match(event.text)) and time.monotonic()-_glitched[0]>60
-    if not (engine.three() and audience_show() and event.kind=='chat' and not event.owner and not (event.look or event.found) and (sings or glitch or maya_dialogue.intent(event.text)=='joke')) or character.hard(event.text):
+    if not (engine.three() and audience_show() and event.kind=='chat' and not event.owner and not (event.look or event.found) and (sings or maya_dialogue.intent(event.text)=='joke')) or character.hard(event.text):
         return None
-    if glitch:
-        _glitched[0] = time.monotonic()
-        return dict(line=character.deal('glitches',banter.GLITCHES),mood='happy',gesture='bounce',move='glitch',after={},bad=0.)
     if sings:
         return dict(line=banter.song(event.text),mood='happy',gesture='bounce',move='song',after={},bad=0.)
     try:

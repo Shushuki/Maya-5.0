@@ -559,6 +559,7 @@ def _from_the_list(text):
     SAID.append(line)
     return line
 
+# Only Robin can ask for one, to hear how it sounds. For everybody else it comes by itself: stage.quirk and lumi_voice.act
 GLITCH = re.compile(r"^\W*(?:(?:hey|hi|maya|please|ok(?:ay)?|now|and|can|could|will|you|u)[, ]+)*(?:scream|stutter|glitch|do (?:a|the|your) (?:glitch|scream|stutter)|have a (?:glitch|meltdown|breakdown))\b[^?]{0,20}[.!?]*$",re.I)
 GLITCHES = ("Aaaaaaaah! Okay. Better.","I, I, I had a sentence. It ran away. Aaaaaah!","Sorry, sorry, sorry. Sorry. Why am I still saying sorry? Sorry!","Wait, wait, wait. Who pressed something? Somebody pressed something!",
     "No, no, no, no. Yes. No! Aaaaaaah! I made a decision.","This is fine. This is fine. This, this, this is fine.","Aaaaah! That was for no reason. I liked it.")

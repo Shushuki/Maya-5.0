@@ -40,6 +40,21 @@ class Quirks(unittest.IsolatedAsyncioTestCase):
         for text in ('scream', 'maya do a glitch', 'can you stutter?'): self.assertTrue(banter.GLITCH.match(text), text)
         for text in ('my pc has a glitch', 'I scream when I see spiders', 'why do people scream'): self.assertFalse(banter.GLITCH.match(text), text)
         for line in banter.GLITCHES: self.assertFalse(stage.bad(line) or stage.wrong(line), line)
-        with patch.object(director, 'audience_show', lambda: True), patch.object(director.engine, 'three', lambda: True):
-            director._glitched[0] = -1e9; out = await director._asked_for(director.Event('chat', 'Ann', 'maya scream')); self.assertIn(out['line'], banter.GLITCHES); self.assertIsNone(await director._asked_for(director.Event('chat', 'Ben', 'maya scream')))
+        with patch.object(director, 'audience_show', lambda: True), patch.object(director.engine, 'three', lambda: True): self.assertIsNone(await director._asked_for(director.Event('chat', 'Ann', 'maya scream')))
+    def test_coughs_where_it_fits(self):
+        import random, lumi_voice as v
+        class Yes(random.Random):
+            def random(self): return 0.
+        class One(random.Random):
+            n = 0
+            def random(self): self.n += 1; return 0. if self.n == 1 else .9
+        def act(line, rng, mood='smug'): v._sounds.clear(); return v.dress(line, mood, rng)
+        self.assertEqual(act('I definitely did not eat the cake.', One()), 'I <cough> definitely did not eat the cake.'); self.assertEqual(act('I definitely did not eat the cake.', Yes()), 'I <cough> <cough> definitely did not eat the cake.')
+        self.assertEqual(act('You burned the garlic. Again, really, again.', Yes()), 'You burned the garlic. <cough> <cough> Again, <cough> really, again.'); self.assertEqual(act('This is a tragedy.', One()), 'This is a <cough> tragedy.')
+        self.assertEqual(act('The verdict is in. Spring loses.', One()), '<throat> The verdict is in. Spring loses.'); self.assertEqual(v.tagged('<throat> Hello.')[0], '[clear throat] Hello.')
+        for line, mood in (('It is a tragedy, I know.', 'sad'), ('Thank you for the rose, it is a disaster.', 'happy')): self.assertNotRegex(act(line, Yes(), mood), 'cough')
+        self.assertEqual(act('I like this. Here is the verdict.', One()), 'I like this. <throat> Here is the verdict.')
+        v._sounds.clear(); rng = Yes(); out = [v.dress('I definitely did not eat the cake.', 'smug', rng) for _ in range(6)]; self.assertEqual(sum('cough' in o for o in out), 1)
+        for line in ('I definitely did not eat it.', 'You burned the garlic. Again, really, again.', 'Goodbye, little sock. I miss you.'):
+            got = act(line, Yes()); self.assertEqual(' '.join(__import__('re').sub(r'<\w+>', ' ', got).split()), line); self.assertTrue(all(__import__('re').search('[a-z]', __import__('re').sub(r'<\w+>', '', p)) for p in v.pieces(got)), v.pieces(got))
 if __name__ == '__main__': unittest.main()

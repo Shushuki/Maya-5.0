@@ -64,3 +64,5 @@ Known and older: 4 errors in test_live_show on Linux (no Windows calls, no real 
 - She is no longer told that practice viewers are invented, and `stage.backstage()` refuses such a line.
 - `banter.song()`: a viewer who asks for a song gets a short one of her own at once. `maya_dialogue.GAME`: she never says that she has no games.
 - `stage.quirk()`: now and then a stutter, a word three times, or a small scream. Only in the voice, never with a sad mood or a thank you, at most every 35 s. `banter.GLITCHES` on wish ("scream", "do a glitch").
+
+- `lumi_voice.act()` (18:35): coughs, a cleared throat, groans, sniffs and "shh" come by themselves where her own words ask for it (`ACTS`), also in the middle of a sentence. Robin's wish: no viewer can make her do it. Only Robin can type "scream" or "do a glitch", to hear how it sounds.

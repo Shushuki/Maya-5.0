@@ -607,7 +607,7 @@ def quirk(text,mood,rng=random,force=''):
         return text
     made = ''
     first = _AGAIN.match(text)
-    if free('scream',240) and (force or mood in ('shocked','angry','laughing') and rng.random()<.16):
+    if free('scream',240) and (force or mood in ('shocked','angry','laughing') and '!' in text and rng.random()<.3):
         what,made = 'scream',rng.choice(('Aaaaaaah! ','Aaaah! Aaaaaah! ','Nooooooo! ' if mood=='angry' else 'Aaaaaaaah! '))+text
     elif first and free('again',60) and (force or rng.random()<.6):
         word = first['w']

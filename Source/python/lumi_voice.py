@@ -346,7 +346,7 @@ def spark(x,style='',strength=None):
 
 # ---- the words ----
 
-TAGS = dict(laugh='laugh',giggle='chuckle',chuckle='chuckle',sigh='sigh',gasp='gasp',cough='cough',whisper='whispering',whispering='whispering',
+TAGS = dict(laugh='laugh',giggle='chuckle',chuckle='chuckle',sigh='sigh',gasp='gasp',cough='cough',throat='clear throat',groan='groan',sniff='sniff',shush='shush',whisper='whispering',whispering='whispering',
             sarcastic='sarcastic',happy='happy',angry='angry',surprised='surprised',crying='crying')
 STYLE = dict(laugh='Laughing',chuckle='Giggle',sigh='Sigh',gasp='Surprised',whispering='Whisper',happy='Happy',surprised='Surprised',crying='Sad')
 MOOD = dict(happy='Happy',laughing='Laughing',smug='Teasing',shocked='Surprised',angry='',blush='Soft',thinking='',sad='Sad')
@@ -368,6 +368,48 @@ DRESS = dict(laughing=(('laugh',.75,'end'),('chuckle',1.,'start')),smug=(('chuck
     blush=(('chuckle',.4,'start'),),sad=(('sigh',.6,'start'),),thinking=(('sigh',.15,'start'),),happy=(('chuckle',.14,'start'),))
 COLOUR = dict(smug=('sarcastic',.6),shocked=('surprised',1.),angry=('angry',.8),happy=('happy',.5))
 _sounds = []                     # (when, which) of the last ones, so that it never becomes a habit
+# What she says decides the sound: (words in her line, sign, how often, where). before: in the middle of the sentence, right before the word. after: behind its part of the sentence. start: before she begins.
+ACTS = (
+    (r"definitely|technically|totally|obviously|of course|i swear|trust me|i promise|i (?:would )?never|not my fault|was(?:n't| not) me|hypothetically|allegedly|for a friend|innocent",'cough',.5,'before'),
+    (r"burn(?:ed|t|ing|s)?|smoke\w*|smoking|dust\w*|garlic|ash(?:es)?|spicy|chil+i|coal|carbon|fumes",'cough',.6,'after'),
+    (r"traged\w*|tragic|disaster\w*|crimes?|betray\w*|doom\w*|curse[ds]?|catastroph\w*|scandal\w*|ruined|nightmare|villain|destiny|unforgivable|outrage\w*|dramatic|horrif\w*",'cough',.45,'after'),
+    (r"verdict|ladies and gentlemen|announce\w*|attention|officially|i declare|judge|court|rule number|important|speech|for the record",'throat',.6,'start'),
+    (r"secret|between us|don't tell|do not tell|nobody knows|nobody must know|whisper\w*|quiet",'shush',.5,'start'),
+    (r"mondays?|homework|alarm clock|taxes|meetings?|waiting|paperwork|laundry|dishes|vacuum\w*",'groan',.35,'start'),
+    (r"goodbye|farewell|onions?|so beautiful|touching|emotional|last slice|i miss",'sniff',.45,'after'),
+)
+_ACTS = tuple((re.compile(rf'\b(?:{words})(?!\w)',re.I),*rest) for words,*rest in ACTS)
+GAP = dict(cough=50,throat=90,shush=120,groan=120,sniff=120)
+def act(text,mood,rng):
+    """A cough, a cleared throat, a sniff: where the words ask for it, and by herself. Nobody can order one."""
+    if mood in ('','sad') or re.match(r'\W*(?:thank|welcome|happy birthday)',text,re.I):
+        return text
+    now = time.monotonic()
+    if any(now-at<9 for at,_ in _sounds):
+        return text
+    for words,sign,often,place in _ACTS:
+        m = words.search(text)
+        if not m or any(which==sign and now-at<GAP[sign] for at,which in _sounds) or rng.random()>=often:
+            continue
+        _sounds.append((now,sign))
+        if place=='start':
+            at = max((e.end() for e in re.finditer(r'[.!?]+ +',text[:m.start()])),default=0)          # the sentence with the word in it
+            return f'{text[:at]}<{sign}> {text[at:]}'
+        many = f'<{sign}> <{sign}>' if sign=='cough' and rng.random()<.45 else f'<{sign}>'
+        if place=='before' and m.start():
+            return f'{text[:m.start()].rstrip()} {many} {text[m.start():]}'
+        cut = re.search(r'[,;:.!?]+(?= )',text[m.end():])           # the next small pause
+        if cut:
+            at = m.end()+cut.end()
+            text = f'{text[:at]} {many}{text[at:]}'
+            if sign=='cough' and rng.random()<.35 and (later := re.search(r', (?=\w)',text[at+len(many)+2:])):         # and it does not stop
+                at += len(many)+2+later.end()
+                text = f'{text[:at]}<cough> {text[at:]}'
+            return text
+        space = text.rfind(' ',0,m.start())
+        return f'{text[:space]} {many}{text[space:]}' if space>0 else f'{many} {text}'
+    return text
+
 def dress(text,mood='',rng=None):
     """The line with the sounds and the colour of its mood, as signs for this voice only. Nobody sees them. What the brain put in itself stays."""
     import random
@@ -376,7 +418,10 @@ def dress(text,mood='',rng=None):
     if re.search(r'<\w+>',text):
         return text
     now = time.monotonic()
-    del _sounds[:-6]
+    del _sounds[:-12]
+    acted = act(text,mood,rng)
+    if acted!=text:
+        return acted
     one = len(re.split(r'(?<=[.!?]) +',text))==1
     for sign,often,place in DRESS.get(mood,()):
         if rng.random()>=often or any(now-at<(22 if which==sign else 7) for at,which in _sounds):
