@@ -61,6 +61,36 @@ class Dialogue(unittest.TestCase):
         self.assertFalse(d.problem('Imagine I made breakfast for a dragon.'))
         self.assertFalse(d.problem('I would put bacon on that pizza.'))
 
+    def test_joke(self):
+        for text in ('Say something funny then, I will wait','fortell meg en vits'):
+            self.assertEqual(d.intent(text),'joke')
+        self.assertIn('punchline',d.focus('joke',[],'A','tell me a joke',101,bool))
+        self.assertTrue(d.problem("Here's a joke for you.",'joke'))
+
+    def test_viewer_context(self):
+        rows=[message('Maya','Try growing carrots.','A'),message('Maya','Try puzzles.','B')]
+        prompt=d.focus('follow',rows,'A','what happened then',101,bool)
+        self.assertIn('carrots',prompt)
+        self.assertNotIn('puzzles',prompt)
+
+    def test_preferences(self):
+        self.assertEqual(d.intent('what game should I start this weekend'),'pick')
+        self.assertTrue(d.problem('I know you love puzzles.','pick'))
+        self.assertFalse(d.problem('I like games with hidden clues.','pick'))
+
+    def test_concise(self):
+        self.assertEqual(d.reply_size('hi','','thought'),'reply')
+        self.assertEqual(d.reply_size('brb','away','reply'),'reaction')
+        self.assertEqual(d.reply_size('Tell me a story','','story'),'story')
+        self.assertFalse(d.background('ok that actually makes sense, but why?'))
+        self.assertFalse(d.background('@Maya what happened?'))
+
+    def test_desktop_claims(self):
+        for text in ("I mostly just reorganize the folders.", "I'm moving files into folders.", "I opened Robin's desktop."):
+            self.assertTrue(d.problem(text),text)
+        self.assertFalse(d.problem("If I moved files around, I'd sort by color."))
+        self.assertTrue(d.problem('Logic is the only thing that stays consistent.'))
+
     def test_filler(self):
         for line in ('I’m getting tired of talking to ghosts.', 'Why do you think I said that?', 'I need something to talk about.'):
             self.assertTrue(d.problem(line),line)

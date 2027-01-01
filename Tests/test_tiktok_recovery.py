@@ -73,6 +73,44 @@ class Chat(unittest.TestCase):
         self.env['on_tiktok']=lambda:True
         self.assertTrue(show())
 
+    def test_background_chat(self):
+        self.assertTrue(self.q._add(row('ok that actually makes sense')))
+        self.assertTrue(self.q._add(row('@Pixelina how did that happen')))
+        self.assertFalse(self.q.rows)
+        self.env['conversation']._is_answer=lambda *a:True
+        self.assertTrue(self.q._add(row('got it')))
+        self.assertEqual(len(self.q.rows),1)
+
+    def test_joke_priority(self):
+        joke=row('say something funny then, I will wait')
+        self.assertGreater(self.q.score(joke),self.q.score(row('food is ready')))
+        direct=isolated('python/director.py','direct',self.env,'Host')
+        self.assertTrue(direct(joke))
+
+    def test_same_followup_different_people(self):
+        self.env['viewers'].same=lambda *a:True
+        a,b=row('what happened then'),row('what happened then','tt:8')
+        b.user='Second'
+        self.q._add(a)
+        self.q._add(b)
+        self.assertEqual(self.q.rows,[a,b])
+
+    def test_let_punchline_stand(self):
+        self.env.update(audience_show=lambda:True,engine=NS(changed=0))
+        began=isolated('python/director.py','began',self.env,'Host')
+        host=Mock(robin=False,fresh=[],made_up=False)
+        host.look.return_value=NS(waiting=0)
+        host.flow.after.return_value=True
+        began(host,'reply','Tester','tell me a joke')('Good. Get comfortable.')
+        self.assertFalse(host.flow.more)
+        host._more.assert_not_called()
+        host.look.return_value=NS(waiting=1)
+        event=row('what happened then')
+        host.lineup.next.return_value=event
+        began(host,'reply','Tester','what game should I play')('Try a farming sim.')
+        self.assertIs(host.lineup.held,event)
+        self.assertEqual(host.ahead[0],'reply')
+
     def test_twitch_limit(self):
         self.assertTrue(self.q._add(row('hi','7')))
         self.assertFalse(self.q._add(row('how are you?','7')))
