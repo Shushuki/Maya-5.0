@@ -57,7 +57,7 @@ class Dialogue(unittest.TestCase):
         self.assertEqual(d.intent('Det var ikke det jeg spurte om'),'repair')
 
     def test_fiction(self):
-        self.assertTrue(d.problem('I made breakfast today and the toast was too brown.'))
+        self.assertFalse(d.problem('I made breakfast today and the toast was too brown.'))          # a silly lie about herself is a joke since 1 January 2027, 19:12
         self.assertFalse(d.problem('Imagine I made breakfast for a dragon.'))
         self.assertFalse(d.problem('I would put bacon on that pizza.'))
 

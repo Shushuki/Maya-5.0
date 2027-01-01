@@ -10,8 +10,8 @@ FIELD = re.compile(r"^(?:our|the|its) ([a-z][\w-]*(?: [a-z][\w-]*)?) (?:is|was|w
 REVERSE = re.compile(r"^([\w'-]+(?: [\w'-]+)?) (?:is|was) (?:our|the) ([a-z][\w-]*)$",re.I)
 SENSITIVE = re.compile(r"\b(?:password|secret key|pin code|token|email|address|phone number|api key|passphrase|credentials?)\b|@|https?://|\d{7}",re.I)
 RULE = ("Treat the user's own words as evidence. Never invent personal history, things the user said or access to logs. "
-        "Admit unsupported assumptions directly. Keep fictional details distinct from real experiences. "
-        "Answer before joking. New topics need an introduction. Never assume an unseen list or exchange.")
+        "Silly, plainly impossible confessions about yourself are fine and need no explanation. "
+        "React to what was said before you joke. New topics need an introduction. Never assume an unseen list or exchange.")
 
 def clean(s):
     return ' '.join(s.replace('’',"'").split())

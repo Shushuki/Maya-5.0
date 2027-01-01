@@ -10,6 +10,7 @@ an item that was never said does not count. Every line still goes through stage.
   with earlier shows. Without a brain, or with too few good ones, the built-in subjects fill up the list.
 - It is a talk show: nothing in here needs a game, a screen or Robin. Viewers' words are only counted, never put into a task.
 """
+import cheek
 import json
 import random
 import re
@@ -94,7 +95,7 @@ BIT = (22,False,("Play a bit. The situation: {s}. You are in the middle of it. S
     "The end of the bit. The situation: {s}. So far you told: {last} The last sentence of it: something from the beginning comes back and is funny now. At most 20 words, then stop. No lesson."))
 
 # Maya 3 tells a story in one piece. In four pieces a small brain forgot what it was about
-SEGMENTS_3 = dict(SEGMENTS,bit=BIT,
+SEGMENTS_3 = dict(SEGMENTS,bit=BIT,**cheek.SEGMENTS,
     chatting=(5,False,("Start a subject by yourself: {s}. Say what you think about it and why, so that people want to say something back.",
         "Stay with {s}. You said: {last} Now ask chat one short, exact question about it that everybody can answer.")),
     ranking=(2,False,("Begin a ranking about this: {s}. Say which one is in third place, and why. Keep the other two to yourself.",
@@ -226,6 +227,9 @@ class Plan:
         self.left = {k:list(v) for k,v in base.items()}
         if 'bit' in self.segments and 'bit' not in self.left:
             self.left['bit'] = rng.sample(BITS,len(BITS))
+        for k,v in cheek.SUBJECTS.items():
+            if k in self.segments and k not in self.left:
+                self.left[k] = rng.sample(v,len(v))
         for k,v in extra.items():
             self.left.setdefault(k,[])
             for s in v:
@@ -305,7 +309,7 @@ class Plan:
             needs = self.segments[name][1]
             # A ranking without its first place is a joke without an end, so it is told like a story.
         # It ends when it is told to the end, or when nobody cares: at once when it needs chat, else after two steps in a row without anybody
-            if step<len(steps) and (alive or name in ('story','ranking','bit') or not needs and self.cold<1 or step==len(steps)-1 and not self.cold):
+            if step<len(steps) and (alive or name in ('story','ranking','bit','confession','roast') or not needs and self.cold<1 or step==len(steps)-1 and not self.cold):
                 self.cold = 0 if alive else self.cold+1
                 return self._item(name,subject,step,last,turns,at)
             self._close()
@@ -340,7 +344,7 @@ class Plan:
         ready = [k for k in self.segments if self.left.get(k) and k not in self.skip and (people or not self.segments[k][1]) and (k!='goal' or self.count>=2)]
         ready = [k for k in ready if k not in self.done] or ready
         if not people and 'bit' in self.segments:            # nobody writes: only what lives without an answer. "Name a snack", and then she rated her own
-            ready = [k for k in ready if k in ('bit','story','ranking','chatting','unpopular','mystery')] or ready
+            ready = [k for k in ready if k in ('bit','confession','roast','story','ranking','chatting','unpopular','mystery')] or ready
         if not ready:
             return None
         name = self.rng.choices(ready,[self.segments[k][0] for k in ready])[0]

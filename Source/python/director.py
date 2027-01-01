@@ -12,6 +12,7 @@ import re
 import time
 from collections import deque
 import character
+import cheek
 import chronicle
 import live_care
 import maya_dialogue
@@ -454,7 +455,7 @@ def thought(out):
 WARM = dict(raid='Welcome them all in your own voice: plain, warm and happy, and say that they can stay. No insult, no trick, no joke about leaving.',
     **dict.fromkeys(('sub','gift','present'),'Thank them in your own voice: surprised, warm and short, like a friend who got a present. Never like a company: nothing about support, a journey, a community or that it means a lot. No insult, no trick.'))
 LOOSE = ('away','worry','machine','plan','story','chat')         # these leave what is being talked about
-CREEPY = ('machine','threat','offended')                         # not for somebody who writes here for the first time
+CREEPY = ('machine','threat','offended',*cheek.HARSH)                         # not for somebody who writes here for the first time
 GENTLE = "Answer exactly this message, plainly and in a friendly way, in one or two short sentences. No tease, no boasting, no comfort."
 def _tone(about,who=''):
     """How Maya 3 answers a viewer this time."""
@@ -523,7 +524,7 @@ async def _think(task,solo=False,about='',who='',others=(),go_on=None,plan=None,
             continue             # what she reads there she says again, so a worn-out joke is taken out of the conversation
         rows += [dict(role='user',content=before),dict(role='assistant',content=json.dumps(dict(line=line),ensure_ascii=False))]
     notes,known = list(soul),''
-    bit = 'The situation: ' in task
+    bit = 'The situation: ' in task or cheek.alone(task)
     if not who and hosting.away() and audience_show():       # a bit has its own world. Old lines about the fan took it over
         memories = []
     warm_ = bool(event and WARM.get(event.kind))
@@ -641,7 +642,7 @@ async def _think(task,solo=False,about='',who='',others=(),go_on=None,plan=None,
             if not (way=='machine' and three and who and not truth.GEAR.search(about) and random.random()<.75 or way in ('ask','curious') and not plan.free or way in LOOSE and plan.belongs or way in CREEPY and shy):
                 break
             way,how = turn(about)
-        if conversational and not plan.how and who and way not in ('kind','warm') and (plan.answers or plan.belongs):
+        if conversational and not plan.how and who and way not in ('kind','warm') and (plan.answers or plan.belongs) and not (way in cheek.NAMES and random.random()<.6):
             way,how = 'answer','Build on the specific detail they just added. Give your own take without restating their message.'
         if three and not warm and who and character.hard(about) and way!='kind':       # said in other words than the old list knows
             way,how = character.KIND
@@ -651,8 +652,10 @@ async def _think(task,solo=False,about='',who='',others=(),go_on=None,plan=None,
             way,how = 'kind' if plan.sad else 'recall',plan.how
         elif plan.how and way not in ('kind','warm'):
             way,how = '',plan.how
-        if kind and way not in ('kind','warm','recall'):
+        if kind and way not in ('kind','warm','recall') and not (kind in ('pick','choice','follow','why') and way in cheek.NAMES):
             way,how = 'answer',''
+        if way in cheek.NAMES:
+            how = cheek.how(way,how)
         ask = [*notes]
         if fault:
             ask.append(f'Your first idea was no good: {fault}. '+('Try a better answer on this same subject.' if focus else 'Think of something completely different.'))
@@ -681,7 +684,7 @@ async def _think(task,solo=False,about='',who='',others=(),go_on=None,plan=None,
         if three:
             mine = [r.text for r in conversation.lines if r.who=='Maya'][-8:]+([now] if now else [])
             if conversational:
-                issue = natural.retry(line,about,mine,not who and (hosting.away() or just_back),Brain.on('review'))
+                issue = '' if way in cheek.NAMES else natural.retry(line,about,mine,not who and (hosting.away() or just_back),Brain.on('review'))
                 if issue and (not who or attempt+1<TRIES):
                     fault=issue
                     continue
@@ -699,7 +702,7 @@ async def _think(task,solo=False,about='',who='',others=(),go_on=None,plan=None,
                 wrong = maya_dialogue.drift(line,evidence)
 
         if three and not wrong and not who and host:
-            wrong = hosting.wrong(line,host.wrote_lately()) or hosting.lonely(line,[r.text for r in conversation.lines if r.who=='Maya'][-14:]) or hosting.stuck(line,[r.text for r in conversation.lines][-4:]) or hosting.invented(line,' '.join(t.text for t in list(conversation.turns) if t.who=='Robin'))
+            wrong = hosting.wrong(line,host.wrote_lately()) or hosting.lonely(line,[r.text for r in conversation.lines if r.who=='Maya'][-14:]) or hosting.stuck(line,[r.text for r in conversation.lines][-4:]) or not cheek.alone(task) and hosting.invented(line,' '.join(t.text for t in list(conversation.turns) if t.who=='Robin'))
         if not wrong and who and maya_dialogue.COLD.search(line) and (plan.sad or character.hard(about)):
             wrong = 'somebody has a hard time, and that was cold. Be kind: you are here, and they can stay'
         if posing and not wrong:
@@ -737,7 +740,7 @@ async def _think(task,solo=False,about='',who='',others=(),go_on=None,plan=None,
                 bad,why = .9,'you said that before. Make a new one'
             if way not in ('kind','recall','warm'):
                 bad,why = max((bad,why),pace.habit(line,[*(r.text for r in conversation.lines if r.who=='Maya'),*([now] if now else [])],conversation.remarks,pair,about if who else task))
-        if three and bad<.5 and truth.geared(line,about if who else task,[r.text for r in conversation.lines if r.who=='Maya'][-8:]+([now] if now else [])):
+        if three and bad<.5 and way not in cheek.NAMES and not cheek.alone(task) and truth.geared(line,about if who else task,[r.text for r in conversation.lines if r.who=='Maya'][-8:]+([now] if now else [])):
             bad,why = .62 if not who and hosting.away() else .5,'again something with a computer, although nobody spoke of one. Take something from ordinary life instead'
         if three and who=='Robin' and ranking.asked(about) and line and bad<.79 and not ranking.good(line,about):
             bad,why = .79,'that was no real ranking. Give every place, and a reason for each place'
@@ -1015,7 +1018,7 @@ class Host:
             pass
         if plan:
             before,goals = show_plan.past(file) if file else ([],[])
-            left = {k:random.sample(new,len(new)) for k,v in dict(show_plan.BUILT_IN,bit=show_plan.BITS).items() if (new := [s for s in v if s not in before])}
+            left = {k:random.sample(new,len(new)) for k,v in dict(show_plan.BUILT_IN,bit=show_plan.BITS,**cheek.SUBJECTS).items() if (new := [s for s in v if s not in before])}
             games = stage.find('maya_games_and_highlights')
             def point(who):
                 if practice.now:                 # the points of practice are gone when it ends

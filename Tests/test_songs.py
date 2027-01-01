@@ -28,7 +28,7 @@ class Quirks(unittest.IsolatedAsyncioTestCase):
     def setUp(self): stage._quirks.clear()
     def test_kinds(self):
         import random
-        self.assertRegex(stage.quirk('I did not touch the soup.', 'shocked', random.Random(1), 'stutter'), r"^I, I, (?:I, )?I did not"); self.assertRegex(stage.quirk('That is my chair.', 'smug', random.Random(1), 'stutter'), r'^That, that, (?:that, )?that is my chair')
+        self.assertRegex(stage.quirk('I did not touch the soup.', 'shocked', random.Random(1), 'stutter'), r"^I, (?:I, )?I did not"); self.assertRegex(stage.quirk('That is my chair.', 'smug', random.Random(1), 'stutter'), r'^That, (?:that, )?that is my chair')
         self.assertEqual(stage.quirk('Sorry. I missed that.', 'blush', random.Random(1), 'again'), 'Sorry, sorry, sorry. I missed that.'); self.assertRegex(stage.quirk('You did it!', 'shocked', random.Random(1), 'scream'), r'^Aa+h! ')
     def test_rare_and_never_when_sad(self):
         import random

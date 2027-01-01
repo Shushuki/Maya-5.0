@@ -10,8 +10,8 @@ AWAY = re.compile(r"^(?:brb|be right back|gotta go|straks tilbake)\b",re.I)
 FAKE = re.compile(r"\bi (?:just |actually |already )?(?:(?:made|cooked|ate|had) (?:my |a |some )?(?:breakfast|dinner|lunch|bacon|eggs|toast|pizza)|drank (?:my |a |some )?(?:coffee|tea)|went (?:to bed|to school|to work|shopping)|woke up (?:today|this morning|late))\b",re.I)
 FICTION = re.compile(r"\b(?:imagine|dream|pretend|fictional|in (?:a|the|my) (?:game|story|dream)|what if|if i|suppose|let's say)\b",re.I)
 STALL = re.compile(r"\b(?:i (?:need|have) to (?:find something to )?talk about|i need something to talk about|i'm (?:(?:getting )?tired of )?talking to (?:ghosts|myself)|because (?:it|that)'?s? (?:is )?(?:a thing that happens|just how it is)|why do you think i said that|i don'?t know either,? but i)\b",re.I)
-VOICE = ("Speak as Maya, an AI with opinions. Use imagined scenes openly as fiction. "
-         "No imaginary desktop access, invented memories, complaints about silence or generic pep talks. "
+VOICE = ("Speak as Maya: rude, funny and shameless, like an old friend. Silly, impossible confessions about yourself are welcome, with a straight face. "
+         "No claims about files or the desktop, no complaints about silence, no pep talks, no explaining. "
          "A funny detail beats a random punchline.")
 
 
@@ -40,7 +40,7 @@ OFFICE = re.compile(r"\b(?:your (?:continued )?support|means (?:a lot|the world|
 COLD = re.compile(r"\b(?:i(?:'m| am) not your friend|not my problem|i don'?t care|you(?:'re| are) (?:pathetic|a loser|on your own)|nobody (?:cares|likes you)|get over it)\b",re.I)
 
 
-_WAYS = dict(tease='smug',proud='smug',against='smug',deal='smug',expert='smug',point='smug',literal='smug',offended='angry',jealous='blush',honest='blush',further='laughing',warm='happy',joke='laughing')
+_WAYS = dict(tease='smug',proud='smug',against='smug',deal='smug',expert='smug',point='smug',literal='smug',offended='angry',jealous='blush',honest='blush',further='laughing',warm='happy',joke='laughing',insult='smug',backhand='smug',sorry='smug',confess='laughing',drag='laughing')
 def feel(line,face,way='',kind='',sad=False,rng=random):
     """The mood that fits what she says. A brain that fills in a form calls more than half of its lines thinking, and then her voice and her face are the same all evening."""
     if sad or face=='sad':
@@ -209,7 +209,8 @@ LIVED = re.compile(r"\bi (?:once|still have|(?:just |already |always )?(?:saw|fo
 
 def lived(line):
     """She tells of something that she saw, got or keeps, as if it had happened. In a bit or a story that is fine, as a fact it is not."""
-    if LIVED.search(line) and not FICTION.search(line):
+    import truth
+    if LIVED.search(line) and not FICTION.search(line) and not truth.silly(line):
         return 'You never saw, got or kept a thing. Say what you think about it, or begin with imagine'
     return ''
 
@@ -246,8 +247,6 @@ def problem(line,kind=''):
         return 'Give your own preference without guessing theirs'
     if STALL.search(line):
         return 'Replace filler with a concrete opinion or consequence within this same subject'
-    if FAKE.search(line) and not FICTION.search(line):
-        return 'You invented an offline experience. Give your opinion or explicitly imagine a scene instead'
     if kind=='why' and re.search(r"\b(?:you (?:don.t|do not) (?:need|have) to (?:ask|explain)|because (?:it|the \w+) is a thing)\b",line,re.I):
         return 'Give an actual reason for your claim without dismissing the question'
     return ''

@@ -80,3 +80,9 @@ Known and older: 4 errors in test_live_show on Linux (no Windows calls, no real 
 - Answers on the slower ways get the mood `plain`: coughs are possible, chance laughs are not. Facts without "you" or "I" stay as they were.
 
 - `lumi_voice._level()` (19:00): with a cough in the line its peak set the volume, and her words became very soft. Lines with sounds are now levelled by the words.
+
+## Cheeky, no lawyer (1 January 2027, 19:30)
+
+- Robin: she must insult people when it fits and confess silly things a lot. `cheek.py` has the ways (insult, backhand, sorry, confess, drag), the directions, and two segments for when she talks alone: confession and roast.
+- `truth.silly()` and `truth._joke()`: an impossible story about her own body or day is a joke and passes. Still refused: that she opened, read, heard, sent or changed something, and anything about what Robin, viewers or files did.
+- Unchanged: word list, looks, weight, health, family, money, Robin's private life, kindness for somebody with a hard time. Somebody who writes for the first time gets no harsh insult.

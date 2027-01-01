@@ -616,7 +616,7 @@ def quirk(text,mood,rng=random,force=''):
     elif (start := _START.match(text)) and free('stutter',75) and (force or rng.random()<dict(shocked=.45,blush=.5,angry=.35,laughing=.2,smug=.08).get(mood,.1)):
         word = start[0]
         low = word if word.startswith('I') else word.lower()
-        what,made = 'stutter',f'{word}, {low}, '+(f'{low}, ' if rng.random()<.35 else '')+(text if word.startswith('I') else text[:1].lower()+text[1:])
+        what,made = 'stutter',f'{word}, '+(f'{low}, ' if rng.random()<.5 else '')+(text if word.startswith('I') else text[:1].lower()+text[1:])
     if not made:
         return text
     _quirks.update({what:now,'any':now})

@@ -28,6 +28,7 @@ _MEANT = re.compile(r"^\s*(?:$|[,;:]|(?:it|this|that)?\s*(?:what|why|how|where|w
 _FRAME = re.compile(r"\b(?:if|imagine|pretend\w*|suppose|would|could|might|wish|dream\w*|as if|like i|let'?s say|once upon|in (?:my|our|this|the) (?:head|mind|story|dreams?|game|version)|made (?:it|that|this) up|not really|unless|until|before i|once i|when i(?:'ve| have))\b",re.I)
 _NOT = re.compile(r"\b(?:never|didn'?t|haven'?t|hasn'?t|not|nobody)\b",re.I)
 _TALKED = re.compile(r"^\s*(?:you|it|that|this|them|him|her|us)?\s*(?:\w+ )?(?:points?|a point|credit|a (?:seat|spot|place)|an? (?:answer|opinion|chance|reason|joke|name|warning|compliment|question|rating|score)|\d+ (?:out of|points?))\b",re.I)
+_BEING = dict(reading='read',watching='watched',looking='looked',listening='heard',checking='checked',searching='searched',writing='wrote',recording='recorded',counting='counted',learning='learned',deleting='deleted',opening='opened',moving='moved')
 def _past(verb):
     v = verb.lower()
     return v not in _INNER and (v in _IRREGULAR or len(v)>3 and v.endswith('ed') and v not in ('need','indeed','speed','feed','bleed','seed','exceed','succeed','proceed'))
@@ -38,16 +39,26 @@ def _known(claim,evidence):
     want = {character._stem(w) for w in character.plain(claim) if w not in character.COMMON and len(w)>2}
     have = {character._stem(w) for w in character.plain(evidence)}
     return bool(want) and len(want&have)>=max(1,.5*len(want))
+# A confession that an AI plainly can not have done is a joke and no lie: "I ate a battery once". What could be believed, and would matter, is still checked:
+# that she opened, read, heard, sent or changed something, and everything about Robin, viewers, files and the stream
+_MATTERS = set('saw seen heard read watched checked looked searched found opened closed deleted removed sent wrote written called phoned ordered installed downloaded uploaded updated restarted saved recorded moved renamed blocked banned paid reported noticed counted learned learnt met visited googled copied shared posted scheduled booked'.split())
+_REAL = re.compile(r"\b(?:you|your|yours|robin\w*|them|him|her|chat|viewers?|files?|folders?|pc|desktop|e-?mails?|messages?|discord|twitch|tiktok|stream|clips?|calendar|articles?|news|websites?|google|internet|online|youtube|videos?|films?|movies?|series|episodes?|books?|songs?|passwords?|accounts?|settings?|logs?|notes?|reminders?)\b",re.I)
+_BODY = re.compile(r"\b(?:shower\w*|bath\w*|sweat\w*|smell\w*|stink\w*|stank|lick\w*|drool\w*|burp\w*|sneez\w*|snor\w*|ate|eaten|eat|drank|chew\w*|armpits?|toes?|socks?|nose|teeth|soap|laundry|wash\w*|danc\w*|cried|naps?|slept|soup|cake|glitter|goose|geese|pigeons?)\b",re.I)
+def silly(line):
+    """Is it a confession that nobody can take for a fact?"""
+    return bool(_BODY.search(line)) and not _REAL.search(line) and not any(m['v'].lower() in _MATTERS for m in _DID.finditer(line))
+def _joke(verb,rest):
+    return verb.lower() not in _MATTERS and not _REAL.search(rest)
 def _bad(s,evidence,seeing):
     s = re.sub(r'["\u201c][^"\u201d]*["\u201d]?',' ',s)          # somebody's words are no claim of hers
     if _FRAME.search(s):
         return ''
     for m in _DID.finditer(s):
         verb = m['v']
-        if _past(verb) and not _NOT.search((m['how'] or '')+' ') and not _TALKED.match(m['rest']) and not _known(verb+m['rest'],evidence):
+        if _past(verb) and not _joke(verb,m['rest']) and not _NOT.search((m['how'] or '')+' ') and not _TALKED.match(m['rest']) and not _known(verb+m['rest'],evidence):
             return m[0]
     for m in _BEEN.finditer(s):
-        if m['v'].lower() not in _STILL and not _known(m['v']+m['rest'],evidence):
+        if m['v'].lower() not in _STILL and not _joke(_BEING.get(m['v'].lower(),m['v']),m['rest']) and not _known(m['v']+m['rest'],evidence):
             return m[0]
     if not seeing:
         for m in _SENSE.finditer(s):
