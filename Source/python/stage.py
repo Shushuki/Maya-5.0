@@ -590,6 +590,15 @@ def show(header,text,client=None,keep=()):
         suite.set_obs_overlay_state(names,Checked(chat_highlight_text=header,maya_subtitle_text=text),client)
 
 EXTRA = dict(laughing='<laugh> ',angry='<sigh> ',shocked='<gasp> ')
+def _dressed(text,mood):
+    """The line with a laugh, a sigh or a gasp in it, as the voice that is on can do it."""
+    try:
+        import lumi_voice
+        if lumi_voice.on():
+            return lumi_voice.dress(text,mood)
+    except Exception as exc:
+        problem('voice signs',exc)
+    return EXTRA.get(mood,'')+text
 SOUND = 60                       # seconds to make the sound of one line. It takes less than one, but a voice that hangs must not hang the show
 async def say(line,mood='',gesture='',header='',said='',titles=False,client=None,keep=(),patience=15,must=False,own=False,answer=True,label='Twitch',asked=False,to='chat',about='',began=None,delivery=None):
     """Check a line, wait for a pause and say it. Returns 'said', 'filtered', 'late', 'stopped' or 'nothing'.
@@ -611,7 +620,7 @@ async def say(line,mood='',gesture='',header='',said='',titles=False,client=None
         if new!=shown:
             text = tidy(new)
             shown,said,own = ' '.join(TAG.sub(' ',text).split()),'',False      # other words, so they are checked again
-    said = said or (text if TAG.search(text) else EXTRA.get(mood,'')+text)
+    said = said or (text if TAG.search(text) else _dressed(text,mood))
     rank = events.kind.get() or ('question' if asked else 'viewer' if must or to not in ('chat','') else 'plan')
     async with _mouth().turn(rank):
         born = speech_gate.epoch

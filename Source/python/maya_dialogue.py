@@ -1,5 +1,6 @@
 """Short-lived direction for public chat. No model calls, storage or tools."""
 import json
+import random
 import re
 
 CORRECTION = re.compile(r"\b(?:that(?:'s| is| was)? (?:not|never) what i (?:asked|meant)|you (?:misunderstood|missed my (?:point|question))|you didn'?t answer|i meant|det var ikke det jeg (?:spurte|mente)|du misforsto)\b",re.I)
@@ -35,6 +36,31 @@ OUCH = re.compile(r"\b(?:broke (?:down|my)|(?:is|got|are) (?:broken|stolen|cance
 SONG = re.compile(r"\b(?:sing|song|synge?|sang)\b",re.I)
 OFFICE = re.compile(r"\b(?:your (?:continued )?support|means (?:a lot|the world|so much) to|support means|part of (?:this|our|the) (?:journey|community|family)|(?:this|our) journey|(?:truly|really|greatly) appreciate|thank you for being here|valued|look forward to)\b",re.I)
 COLD = re.compile(r"\b(?:i(?:'m| am) not your friend|not my problem|i don'?t care|you(?:'re| are) (?:pathetic|a loser|on your own)|nobody (?:cares|likes you)|get over it)\b",re.I)
+
+
+_WAYS = dict(tease='smug',proud='smug',against='smug',deal='smug',expert='smug',point='smug',literal='smug',offended='angry',jealous='blush',honest='blush',further='laughing',warm='happy',joke='laughing')
+def feel(line,face,way='',kind='',sad=False,rng=random):
+    """The mood that fits what she says. A brain that fills in a form calls more than half of its lines thinking, and then her voice and her face are the same all evening."""
+    if sad or face=='sad':
+        return 'sad' if sad else face
+    low = line.lower()
+    if kind=='win' or re.match(r"\W*(?:no way|wait,? what|what\?!|you did (?:it|what))",low) or line.count('!')>=2:
+        return 'shocked'
+    if kind=='joke':
+        return 'laughing'
+    if re.search(r"\b(?:ha){2,}\b|\blol\b",low):
+        return 'laughing'
+    if face not in ('thinking','happy',''):
+        return face
+    if re.search(r"\b(?:how dare|excuse me|unbelievable|i counted|that is an insult|rude)\b",low):
+        return 'angry'
+    if re.search(r"\b(?:thank you|thanks|i missed you|i like you|we are friends|you are kind)\b",low):
+        return 'blush' if rng.random()<.4 else 'happy'
+    if way in _WAYS and rng.random()<.8:
+        return _WAYS[way]
+    if line.rstrip().endswith('?'):
+        return face or 'thinking'
+    return rng.choices(('smug','happy','laughing','thinking'),(4,4,1.3,1))[0]
 
 
 def callback(rows, current, clock, safe):

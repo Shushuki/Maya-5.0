@@ -817,7 +817,15 @@ async def act(what,value=None):
     if what=='hear' and value in FACES:
         if stage.live() and not __import__('practice').now:
             return 'Not while viewers could hear it. Try it before the stream.'
-        end = await stage.say(LINES[value],value,own=True,asked=True,answer=False,patience=3)
+        said = ''
+        with contextlib.suppress(Exception):     # every mood with its sound, also when the last one was a moment ago
+            import lumi_voice
+            kv = stage.find('small_talk').her_voice()
+            kv._LAST_LAUGH_TS = 0.
+            lumi_voice._sounds.clear()
+            always = type('Always',(),dict(random=staticmethod(lambda:0.)))
+            said = lumi_voice.dress(LINES[value],value,always) if lumi_voice.on() else ''
+        end = await stage.say(LINES[value],value,own=True,asked=True,answer=False,patience=3,**(dict(said=said) if said else {}))
         return '' if end=='said' else 'I could not say it: '+dict(late='something else is going on',stopped='it was stopped',nothing='my voice made no sound').get(end,end)+'.'
     raise ValueError('Unknown click')
 STARTS = dict(twitch='Start co-hosting',tiktok='Connect TikTok',practice='Start practice mode with viewers')

@@ -781,7 +781,7 @@ async def _think(task,solo=False,about='',who='',others=(),go_on=None,plan=None,
     if gesture=='shake' and not re.match(r'(?:no|nope|never|nah|not|absolutely not|i (?:won\'t|don\'t|can\'t|refuse))\b',line,re.I):
         gesture = ''             # otherwise she shakes her head at everything
     if three:
-        face = now_.face(face)
+        face = maya_dialogue.feel(line,now_.face(face),way,kind,bool(plan.sad or who and character.hard(about)))
     line = character.english_only(line)
     return dict(mood=face if face in stage.MOODS else 'happy',gesture=gesture if gesture in stage.GESTURES else '',line=line,move=way,**(dict(after=after,bad=round(bad,2)) if three else {}))
 

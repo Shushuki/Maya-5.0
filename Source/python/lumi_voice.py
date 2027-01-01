@@ -361,6 +361,37 @@ def tagged(text):
     text = re.sub(r'<([^<>]*)>',put,re.sub(r'[\[\]]',' ',text))
     return ' '.join(re.sub(r'[<>]',' ',text).split()),style
 
+# What she does with her voice besides the words: mood -> ((sign, how often, where), ...). The first that gets its turn is used, at most one sound and one colour in a line
+DRESS = dict(laughing=(('laugh',.75,'end'),('chuckle',1.,'start')),smug=(('chuckle',.35,'end'),('sigh',.12,'start')),shocked=(('gasp',.85,'start'),),angry=(('sigh',.6,'start'),),
+    blush=(('chuckle',.4,'start'),),sad=(('sigh',.6,'start'),),thinking=(('sigh',.15,'start'),),happy=(('chuckle',.14,'start'),))
+COLOUR = dict(smug=('sarcastic',.6),shocked=('surprised',1.),angry=('angry',.8),happy=('happy',.5))
+_sounds = []                     # (when, which) of the last ones, so that it never becomes a habit
+def dress(text,mood='',rng=None):
+    """The line with the sounds and the colour of its mood, as signs for this voice only. Nobody sees them. What the brain put in itself stays."""
+    import random
+    rng = rng or random
+    text = ' '.join(str(text).split())
+    if re.search(r'<\w+>',text):
+        return text
+    now = time.monotonic()
+    del _sounds[:-6]
+    one = len(re.split(r'(?<=[.!?]) +',text))==1
+    for sign,often,place in DRESS.get(mood,()):
+        if rng.random()>=often or any(now-at<(22 if which==sign else 7) for at,which in _sounds):
+            continue
+        _sounds.append((now,sign))
+        if place=='end' and not one:
+            text = f'{text} <{sign}>'
+        elif sign=='laugh' and one:
+            text = f'<{sign}> {text}' if rng.random()<.4 else f'{text} <{sign}>'
+        else:
+            text = f'<{sign}> {text}'
+        break
+    colour = COLOUR.get(mood)
+    if colour and '<' not in text and rng.random()<colour[1]:
+        text = f'<{colour[0]}> {text}'
+    return text
+
 END = re.compile(r'(?<=[.!?\u2026])["\')]*\s+(?=[<"\'(]?[A-Z0-9<])')
 SHORT = re.compile(r'\b(?:mr|mrs|ms|dr|st|vs|no|etc|e\.g|i\.e)\.$',re.I)
 def pieces(text,first=25,size=180,most=300):
@@ -376,4 +407,8 @@ def pieces(text,first=25,size=180,most=300):
             out,now = out+[now],part
         else:
             now = f'{now} {part}'.strip()
-    return out+[now] if now else out
+    out = out+[now] if now else out
+    for n in range(len(out)-1,0,-1):             # a laugh behind the last word belongs to it
+        if re.fullmatch(r'(?:\s*<\w+>\s*)+',out[n]):
+            out[n-1] = f'{out[n-1]} {out.pop(n)}'
+    return out

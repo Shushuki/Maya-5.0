@@ -1,4 +1,4 @@
-import asyncio, itertools, os, re, threading, time
+import asyncio, itertools, json, os, re, threading, time
 from collections import OrderedDict
 from concurrent.futures import Future, ThreadPoolExecutor
 from pathlib import Path
@@ -15,7 +15,28 @@ OUT_DIR = Path.home() / "Music" / "Maya_Voices"
 VOICE = (("zf_xiaobei", 0.6), ("jf_alpha", 0.4))
 PITCH = 1.5
 # The same voice in another mood: (pace, semitones, loudness, seconds of silence before a short last sentence). Before 1 January 2027 the mood changed her face and not one sound
-FEEL = dict(happy=(1.03, .1, 1., 0.), laughing=(1.06, .3, 1., .12), smug=(.95, -.1, .96, .3), shocked=(1.1, .5, 1., 0.), angry=(1.05, -.1, 1., .1), blush=(.94, .15, .82, .1), thinking=(.94, -.15, .92, .22), sad=(.88, -.35, .8, .25))
+FEEL = dict(
+    # mood: pace, semitones, loudness, silence before a short last sentence, and how the melody moves: semitones more at the start and at the end
+    happy=(1.05, .35, 1., 0., .2, .5), laughing=(1.1, .7, 1., .12, .6, .3), smug=(.91, -.35, .97, .42, .3, -.9), shocked=(1.14, 1.1, 1., 0., 1.5, .2),
+    angry=(1.09, -.3, 1., .12, .5, -.7), blush=(.9, .45, .7, .15, 0., .5), thinking=(.95, -.1, .95, .25, 0., .25), sad=(.83, -.8, .72, .35, 0., -1.))
+STRENGTH = 1.                    # what Robin chose by ear in "Hear Her Moods.bat": 0.5 a little, 1 clearly, 1.5 a lot
+def _strength():
+    """Read again when the file changes, so the choice counts at once."""
+    global STRENGTH
+    path = places.STATE / "voice_feel.json"
+    try:
+        at = path.stat().st_mtime
+        if at != getattr(_strength, "at", None):
+            STRENGTH, _strength.at = min(1.6, max(0., float(json.loads(path.read_text("utf-8"))["strength"]))), at
+            _MADE.clear()
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
+    return STRENGTH
+def _felt(feel):
+    """The numbers of one mood at the chosen strength."""
+    pace, lift, loud, pause, first, last = FEEL.get(feel, (1., 0., 1., 0., 0., 0.))
+    s = _strength()
+    return 1 + (pace - 1) * s, lift * s, 1 + (loud - 1) * s, pause * min(1.2, .4 + .6 * s) if pause else 0., first * s, last * s
 _KOKORO = None
 _LAST_LAUGH_TS = 0.0
 _MAKER = ThreadPoolExecutor(1)      # makes the sentences that still wait, one after another
@@ -46,10 +67,45 @@ def _pitch_shift(wav, semitones: float = 3.0):
     idx = idx[idx < len(wav) - 1]
     return np.interp(idx, np.arange(len(wav)), wav).astype(np.float32)
 
+def _melody(wav, base, first=0., last=0.):
+    """Another pitch that moves: first semitones more at the start, last at the end, on top of base. A flat shift sounds like the same mood on another key."""
+    import numpy as np
+    n = len(wav)
+    if n < 100:
+        return wav
+    at = np.linspace(0., 1., n)
+    curve = base + first * np.clip(1 - at / .35, 0, 1) + last * np.clip((at - .55) / .45, 0, 1)
+    step = 2. ** (curve / 12.)
+    when = np.concatenate([[0.], np.cumsum(1. / step)[:-1]])          # the moment at which each old sample is heard now
+    return np.interp(np.arange(0., when[-1]), when, wav).astype(np.float32)
+
+def _trim(wav, least=.02):
+    import numpy as np
+    loud = np.flatnonzero(np.abs(wav) > least * (float(np.max(np.abs(wav))) or 1.))
+    return wav[loud[0]:loud[-1] + 1] if len(loud) else wav
+
+_HA = {}
+def _laugh(kokoro, voice_obj, rate=24000):
+    """A laugh out of her own voice: one short "ha", several times, each one lower, softer and a little later. "Ha-ha!" read out loud sounded like reading."""
+    import random
+    import numpy as np
+    if "ha" not in _HA:
+        raw, rate = kokoro.create("Hah!", voice=voice_obj, speed=1.35, lang="en-us")
+        _HA["ha"] = _trim(np.asarray(raw, dtype=np.float32))[:int(rate * .2)]
+    ha, count = _HA["ha"], random.choice((4, 5, 5, 6))
+    hits = []
+    for n in range(count):
+        part = _melody(ha, PITCH + 3.2 - n * .75 + random.uniform(-.3, .3)) * (1. - n * .13)
+        fade = min(len(part), int(rate * .03))
+        part = part.copy()
+        part[-fade:] *= np.linspace(1., 0., fade)
+        hits += [part, np.zeros(int(rate * (.035 + n * .012)), dtype=np.float32)]
+    return np.concatenate(hits).astype(np.float32)
+
 def _may_laugh():
-    """At most once in 90 seconds: a laugh in every other line sounds like a recording. Whichever voice it is."""
+    """At most once in 25 seconds, whichever voice it is."""
     global _LAST_LAUGH_TS
-    if time.time() - _LAST_LAUGH_TS < 90.0:
+    if time.time() - _LAST_LAUGH_TS < 25.0:
         return False
     _LAST_LAUGH_TS = time.time()
     return True
@@ -106,11 +162,13 @@ def _make(text: str, sfx: str):
     import numpy as np
     text = _no_brackets(text)
     sfx, _, feel = (sfx or "").partition("~")
-    pace, lift, loud, pause = FEEL.get(feel, (1., 0., 1., 0.))
+    pace, lift, loud, pause, first, last_ = _felt(feel)
     sfx_prefix = "" if re.search(r"<(?:laugh|chuckle|giggle|sigh|gasp|cough)>", text or "", re.I) else {
         "laugh": "<laugh> ", "sigh": "<sigh> ", "gasp": "<gasp> ", "cough": "<cough> "
     }.get((sfx or "").lower(), "")
-    spoken = _prepare_anime_text(sfx_prefix + str(text or ""))
+    full = sfx_prefix + str(text or "")
+    wants = bool(re.search(r"<(?:laugh|giggle|chuckle)>", full, re.I)) and _may_laugh()
+    spoken = _prepare_anime_text(re.sub(r"<(?:laugh|giggle|chuckle)>\s*", "", full, flags=re.I))
     if not spoken or not re.search(r"[A-Za-z0-9]", spoken):
         return None
 
@@ -126,7 +184,12 @@ def _make(text: str, sfx: str):
     if end:
         last, sr = kokoro.create(end, voice=voice_obj, speed=speed, lang="en-us")
         wav = np.concatenate([wav, np.zeros(int(sr * pause), dtype=np.float32), last])
-    wav = _pitch_shift(wav, PITCH + lift)
+    wav = _melody(wav, PITCH + lift, first, last_) if feel in FEEL else _pitch_shift(wav, PITCH)
+    if wants:                    # after a joke of two sentences or more she laughs about it, else she laughs first
+        laugh = _laugh(kokoro, voice_obj, sr)
+        laugh = laugh / (float(np.max(np.abs(laugh))) or 1.) * (float(np.max(np.abs(wav))) or 1.) * .85
+        gap = np.zeros(int(sr * .1), dtype=np.float32)
+        wav = np.concatenate([wav, gap, laugh] if len(re.split(r"(?<=[.!?]) +", spoken)) > 1 else [laugh, gap, wav])
 
     samples = np.concatenate([wav, np.zeros(int(sr * 0.20), dtype=np.float32)])
     peak = float(np.max(np.abs(samples))) or 1.0

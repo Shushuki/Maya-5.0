@@ -35,7 +35,38 @@ class Voice(unittest.TestCase):
         for q in quiet: run = run + 1 if q else 0; best = max(best, run)
         self.assertGreater(best / 24000, .2)
     def test_the_same_voice(self):
-        self.assertEqual(kv.VOICE, (("zf_xiaobei", 0.6), ("jf_alpha", 0.4))); self.assertEqual(kv.PITCH, 1.5); self.assertTrue(all(.85 <= f[0] <= 1.12 and abs(f[1]) <= .5 for f in kv.FEEL.values()))
+        self.assertEqual(kv.VOICE, (("zf_xiaobei", 0.6), ("jf_alpha", 0.4))); self.assertEqual(kv.PITCH, 1.5); self.assertTrue(all(.8 <= f[0] <= 1.15 and abs(f[1]) <= 1.2 for f in kv.FEEL.values()))
+    def test_a_laugh_is_a_sound_and_no_word(self):
+        fake = Kokoro(); kv._HA.clear()
+        with patch.object(kv, '_get_kokoro', lambda: fake), patch.object(kv, '_LAST_LAUGH_TS', 0.):
+            short = kv._make('You lost.', '~laughing')[0]; kv._LAST_LAUGH_TS = 0.; long = kv._make('<laugh> You lost.', '~laughing')[0]
+            again = kv._make('<laugh> You lost.', '~laughing')[0]; words = [c[0] for c in fake.calls]
+        self.assertGreater(len(long) - len(short), 24000 * .35); self.assertAlmostEqual(len(again), len(short), delta=9); self.assertEqual(words.count('Hah!'), 1); self.assertFalse([w for w in words if 'Ha-ha' in w])
+        self.assertLessEqual(np.abs(long).max(), .86); self.assertTrue(np.isfinite(long).all())
+    def test_robin_chooses_how_much(self):
+        import json as j, places
+        file = places.STATE / 'voice_feel.json'; places.STATE.mkdir(parents=True, exist_ok=True)
+        try:
+            file.write_text(j.dumps(dict(strength=0))); kv._strength.at = None; self.assertEqual(kv._felt('sad')[:3], (1, 0, 1)); flat = len(self.made('sad')[0])
+            import os; file.write_text(j.dumps(dict(strength=1.5))); os.utime(file, (1, 1)); self.assertLess(kv._felt('sad')[0], .8); self.assertGreater(len(self.made('sad')[0]), flat)
+            file.write_text('broken'); os.utime(file, (2, 2)); kv._felt('sad')
+        finally: file.unlink(); kv.STRENGTH = 1.
+        import hear_moods; fake = Kokoro()
+        with patch.object(kv, '_get_kokoro', lambda: fake):
+            keep = kv._strength
+            for feel, text in hear_moods.LINES: self.assertEqual(hear_moods.sound(kv, feel, text, 1.5)[:4], b'RIFF')
+            kv._strength = keep; kv.STRENGTH = 1.
+    def test_lumi_gets_sounds_but_not_all_the_time(self):
+        import random, lumi_voice as lumi
+        lumi._sounds.clear(); r = random.Random(1); out = [lumi.dress('He bought a boat. Now it owns him.', 'laughing', r) for _ in range(5)]
+        self.assertTrue(any(s in out[0] for s in ('<laugh>', '<chuckle>'))); self.assertEqual(sum('<' in o for o in out), 1)
+        lumi._sounds.clear(); self.assertTrue(lumi.dress('No way.', 'shocked', random.Random(3)).startswith(('<gasp>', '<surprised>'))); self.assertEqual(lumi.dress('<sigh> Fine.', 'smug'), '<sigh> Fine.')
+        self.assertEqual(lumi.pieces('I planned the whole evening for you. You brought a spoon. <laugh>'), ['I planned the whole evening for you.', 'You brought a spoon. <laugh>'])
+        self.assertEqual(lumi.tagged('<sarcastic> Great plan.')[0], '[sarcastic] Great plan.'); self.assertEqual(lumi.dress('Hello.', 'nonsense'), 'Hello.')
+    def test_the_mood_fits_the_line(self):
+        import random, maya_dialogue as d
+        r = random.Random(1); self.assertEqual(d.feel('You did it! Forty tries!', 'thinking', kind='win'), 'shocked'); self.assertEqual(d.feel('I am here.', 'happy', sad=True), 'sad'); self.assertEqual(d.feel('He bought a boat.', 'thinking', kind='joke'), 'laughing')
+        got = [d.feel('Cats get praised for lying down.', 'thinking', 'tease', rng=r) for _ in range(200)]; self.assertLess(got.count('thinking'), 30); self.assertGreater(got.count('smug'), 100)
     def test_an_unknown_mood_is_the_plain_voice(self):
         self.assertEqual(kv._key('x', '~nonsense')[1], '~nonsense'); self.assertEqual(len(self.made('nonsense')[0]), len(self.made('')[0]))
 
