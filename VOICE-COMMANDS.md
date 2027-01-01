@@ -35,3 +35,12 @@ Say "Maya" first, or hold the talk key. Other words with the same meaning often 
 - "Maya, enable automatic learning." / "disable automatic learning"
 - "Maya, restore your previous personality." / "forget that interaction"
 - About her last line: "That was funny." / "That wasn't funny." / "Remember that joke." / "Don't repeat that joke." / "You should have roasted me there." / "That was too long." / "You misunderstood them." / "Be more like that."
+
+## Training without viewers
+
+- "Maya, train for one hour." / "practice for eight hours" / "train overnight"
+- "Maya, improve your humor." / "practice being entertaining alone" / "improve your memory" / "practice for a big stream"
+- "Maya, practice every night." / "train for three days" / "stop practicing every night"
+- "Maya, pause training." / "resume training" / "stop training"
+- "Maya, take the exam." (against how she was at the beginning)
+- "Maya, start a real time rehearsal for 5 minutes."

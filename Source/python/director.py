@@ -604,7 +604,7 @@ async def _think(task,solo=False,about='',who='',others=(),go_on=None,plan=None,
     grown = []
     if three and not plan.sad and not warm and not character.hard(about):
         notes += growth.notes()
-        if who:
+        if who or about:
             grown = growth.examples(about,stream_memory.near_to(about))
             if grown:
                 notes.append(growth.told(grown))

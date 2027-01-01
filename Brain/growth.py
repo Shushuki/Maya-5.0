@@ -26,6 +26,8 @@ NOTES = dict(
     cold='When somebody shows a feeling, react to that feeling first.',
     wise='No wisdom about life or people. Say something that one can see or touch.',
     questions='End fewer lines with a question.',
+    lonely='Never speak about an empty or quiet chat, and never ask whether somebody is there.',
+    pretends='When nobody wrote, never say that somebody wrote, asked or voted.',
     jumps='Stay with what they talk about for one more turn before you change the subject.')
 # the trick behind a good line -> how to do it again with other words
 TRICKS = dict(

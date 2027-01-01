@@ -24,12 +24,13 @@ import review
 import stage
 import stars
 import team
+import training
 from Brain import growth,personality
 from registry import STRING,choice,jarvis_tool,schema
 
 GRACE = dict(ended=300,stopped=300,over=900,lost=900,closed=900,changed=900,emergency=None)        # seconds after a show until she looks at it. After an emergency stop never by herself
 REST = 600                       # so long Robin has not talked to her, for what she begins by herself
-LIMITS = dict(minutes=(10,480,120),talks=(12,240,48),calls=(100,6000,2500),disk=(50,2000,300),temp=(60,95,83),days=(1,365,30))         # (least, most, usual)
+LIMITS = dict(minutes=(10,480,120),talks=(12,2000,600),calls=(100,40000,12000),disk=(50,2000,300),temp=(60,95,83),days=(1,365,30),budget=(30,960,360),rest=(5,120,30))         # (least, most, usual)
 _loop = _proc = None
 _job = None                      # what runs or waits: the dict of job.json
 _state = ''                      # why it waits, in words
@@ -104,12 +105,36 @@ def marks():
             _marks = {}
     return [((k.rsplit(':',1)[0],int(k.rsplit(':',1)[1])),v) for k,v in _marks.items() if k.rsplit(':',1)[-1].isdigit()]
 
-def plan(kind,show='',minutes=0,asked=False,talks=0):
+def _train_file():
+    return growth.folder()/'training.json'
+def book():
+    """What the trainings brought: dict(skills, past, used). Numbers, and a few of her own lines."""
+    raw = growth.read(_train_file(),{})
+    raw = raw if isinstance(raw,dict) else {}
+    return dict(skills=training.skills(raw.get('skills')),past=[r for r in raw.get('past',[]) if isinstance(r,dict)],used=raw.get('used') if isinstance(raw.get('used'),dict) else {})
+def _used_today(add=0.):
+    """Minutes of work for the graphics card today."""
+    row,day = book(),time.strftime('%Y-%m-%d')
+    if add:
+        row['used'] = {k:v for k,v in sorted({**row['used'],day:round(row['used'].get(day,0)+add,1)}.items())[-14:]}
+        growth.write(_train_file(),row)
+    return row['used'].get(day,0)
+def _count_work():
+    """Add what the running job did since the last look."""
+    s = growth.read(folder()/'status.json',{}) or {}
+    if _job and s.get('id')==_job['id']:
+        done = s.get('minutes') or 0
+        if done>_job.get('counted',0):
+            _used_today(done-_job.get('counted',0))
+            _job['counted'] = done
+            growth.write(folder()/'job.json',_job)
+
+def plan(kind,show='',minutes=0,asked=False,talks=0,focus='all',solo=0,real=False):
     """Put a job in the line. It starts when nothing is in the way."""
     global _job
     name,extra = stage.model()
     _job = dict(id=time.strftime('%Y%m%d%H%M%S')+f'-{random.randrange(1000):03d}',kind=kind,show=show,minutes=max(LIMITS['minutes'][0],min(LIMITS['minutes'][1],minutes or (45 if kind=='show' else setting('minutes')))),talks=talks or setting('talks'),calls=setting('calls'),temp=setting('temp'),
-        brain=name,extra=extra,preset=personality.preset(),state=growth.state(),marks=marks(),asked=time.time() if asked else 0,made=time.time(),unload=True)
+        brain=name,extra=extra,preset=personality.preset(),state=growth.state(),marks=marks(),asked=time.time() if asked else 0,made=time.time(),unload=True,focus=focus,skills=book()['skills'],solo=solo,real=real,rest_every=90,rest=10,paused=False)
     growth.write(folder()/'job.json',_job)
     return _job
 def _forget_job():
@@ -132,14 +157,15 @@ async def halt():
     proc,_proc = _proc,None
     if proc is None or proc.poll() is not None:
         return False
+    _count_work()
     proc.terminate()
     try:
         await asyncio.to_thread(proc.wait,5)
     except subprocess.TimeoutExpired:
         proc.kill()
     import brain_test
-    judge = (growth.read(growth.folder()/'judges.json',{}) or {}).get('rows',{})
-    for name in judge:
+    s = growth.read(folder()/'status.json',{}) or {}
+    for name in {n for n in (*(growth.read(growth.folder()/'judges.json',{}) or {}).get('rows',{}),s.get('viewer'),s.get('judge')) if n}:
         if name!=stage.model()[0]:
             try:
                 await asyncio.wait_for(brain_test.card(stage.URL,name,True),5)
@@ -204,9 +230,18 @@ def _told(out):
                 faults[f] = faults.get(f,0)+1
         best = sorted([(int((r['opinions'].get(str(x['n'])) or {}).get('funny',0)),n,x) for n,x in enumerate(r.get('rows') or [])],key=lambda y:(-y[0],y[1]))[:5]
         rounds.append(dict(looked=len(o),few=r.get('few'),tricks=tricks,faults=faults,funny=[dict(line=x['line'],about=x['about'],points=p) for p,_,x in best if p>=2],
-            better=[dict(about=w['about'],was=w['was'],now=w['now'],trick=w['trick']) for w in r.get('won',()) if w['now']][:12],tried=len(r.get('won',())),changes=r.get('changes',[]),why=r.get('why',[]),scenes=r.get('scenes',{}),numbers=r.get('numbers'),
+            better=[dict(about=w['about'],was=w['was'],now=w['now'],trick=w['trick'],why=w.get('why','')) for w in r.get('won',()) if w['now']][:12],tried=len(r.get('won',())),changes=r.get('changes',[]),why=r.get('why',[]),scenes=r.get('scenes',{}),numbers=r.get('numbers'),
             test=dict(won=t['won'],lost=t['lost'],same=t['same'],fine=t['fine'],why=t['why'],seconds=t['seconds'],faults=t['faults'],rows=[dict(text=x['text'],old=x['old']['line'],new=x['new']['line'],better=x.get('better','')) for x in t['rows']]) if t else None))
-    return dict(at=time.time(),judge=out['judge'],judges=out['judges'],stopped=out['stopped'],calls=out['calls'],minutes=out['minutes'],rounds=rounds,changes=out['changes'],applied=0)
+    check = lambda t:dict(won=t['won'],lost=t['lost'],same=t['same'],fine=t['fine'],why=t['why'],rows=[dict(text=x['text'],old=x['old']['line'],new=x['new']['line'],better=x.get('better',''),why=x.get('why','')) for x in t['rows']]) if t else None
+    return dict(at=time.time(),judge=out['judge'],judges=out['judges'],stopped=out['stopped'],calls=out['calls'],minutes=out['minutes'],rounds=rounds,changes=out['changes'],applied=0,focus=out.get('focus',''),viewer=out.get('viewer',''),counts=out.get('counts',{}),final=check(out.get('final')),exam=check(out.get('exam')),scores=_scores(out['rounds']))
+def _scores(rounds):
+    """{area: [first half, second half]} in percent, as the judge saw it."""
+    got = {}
+    for n,r in enumerate(rounds):
+        for a,s in r.get('scores',()):
+            got.setdefault(a,[]).append(s)
+    mean = lambda v:round(100*sum(v)/len(v))
+    return {a:dict(seen=len(v),all=mean(v),first=mean(v[:len(v)//2]) if len(v)>=8 else None,last=mean(v[len(v)//2:]) if len(v)>=8 else None) for a,v in got.items()}
 def _take(out):
     """The result of the work: into the report, and when it won, into her."""
     job = _job or {}
@@ -216,7 +251,9 @@ def _take(out):
     if now['version']!=out['base']:              # Robin changed something in the meantime, and his word stays
         new.update(banned=now['banned'],traits=now['traits'],length=now['length'])
     changes = growth.difference(now,new) if out['changes'] else []
-    proof = [f'{r["test"]["won"]} better, {r["test"]["lost"]} worse, {r["test"]["same"]} the same in new messages' for r in told['rounds'] if r['test'] and r['test']['fine']]+[w for r in told['rounds'] for w in r['why']][:6]
+    if told['final'] and told['final']['fine']:
+        told['proof'] = f'Final check: {told["final"]["won"]} better, {told["final"]["lost"]} worse, {told["final"]["same"]} the same'
+    proof = ([told['proof']] if told.get('proof') else [])+[f'{r["test"]["won"]} better, {r["test"]["lost"]} worse, {r["test"]["same"]} the same in new messages' for r in told['rounds'] if r['test'] and r['test']['fine']]+[w for r in told['rounds'] for w in r['why']][:6]
     if changes and asks_first():
         growth.write(folder().parent/'waiting.json',dict(state=new,changes=changes,proof=proof,at=time.time(),show=job.get('show','')))
         told['waiting'] = True
@@ -231,8 +268,27 @@ def _take(out):
         first = next((r['numbers'] for r in told['rounds'] if r.get('numbers')),None)
         if first:
             growth.write(_report_file('practice-'+out['id']),dict(id='practice-'+out['id'],name='practice',practice=True,at=time.time(),over='over',brain=job.get('brain',''),learned=now['version'],numbers=first,best=[],weak=[],weakest=[],compared=[],model=told,made=time.time()))
+    if out['kind']!='show':
+        _remember_training(out,told)
     _examples_for_later(out)
     return told
+def _remember_training(out,told):
+    row = book()
+    if out.get('skills'):
+        row['skills'] = training.skills(out['skills'])
+    c = out.get('counts',{})
+    exam = told['exam']
+    faults = {}
+    for r in told['rounds']:
+        for k,v in r['faults'].items():
+            faults[k] = faults.get(k,0)+v
+    row['past'] = [*row['past'],dict(at=time.time(),kind=out['kind'],focus=out.get('focus',''),minutes=out['minutes'],talks=c.get('talks',0),lines=c.get('lines',0),judged=c.get('judged',0),alternatives=c.get('alternatives',0),alone=c.get('alone_minutes',0),accepted=c.get('accepted',0) if told['applied'] or told.get('waiting') else 0,rejected=c.get('rejected',0)+(0 if told['applied'] or told.get('waiting') else c.get('accepted',0)),
+        applied=told['applied'],changes=told['changes'][:6],faults=faults,scores=told['scores'],final={k:told['final'][k] for k in ('won','lost','same','fine')} if told['final'] else None,exam={k:exam[k] for k in ('won','lost','same')} if exam else None)][-120:]
+    growth.write(_train_file(),row)
+    if exam:
+        import learn
+        if exam['lost']>exam['won'] and learn.luck(exam['lost'],exam['won'])<=.15:       # what she learned made her worse. She does not change back by herself, Robin decides
+            growth.write(growth.folder()/'waiting.json',dict(state=dict(growth.EMPTY,banned=growth.state()['banned']),changes=['back to how she was made'],proof=[f'Exam: as she was made she was better {exam["lost"]} times, and with everything she learned {exam["won"]} times'],at=time.time(),show=''))
 def approve(yes):
     path = growth.folder()/'waiting.json'
     row = growth.read(path)
@@ -383,7 +439,13 @@ def _which(r):
     return f'the {NAMES_OF.get(r["name"],"last")} {"talk" if r["practice"] else "show"} from {stream_memory.when(r["at"])}'
 def tell(what):
     """Short, to be said aloud."""
-    rows = [r for r in reports() if not r['practice']] or reports()
+    if what=='learned' and (running() or _job):
+        return 'I am not finished yet. '+now_doing()
+    rows = [r for r in reports() if not r['practice']]
+    past = book()['past']
+    if what in ('learned','progress') and past and (not rows or past[-1]['at']>rows[0]['at']) and (said := tell_training(what)):
+        return said
+    rows = rows or reports()
     if not rows:
         return 'I have no finished show with a report yet, so there is nothing that I learned. It comes after the next one.'
     r,n = rows[0],rows[0]['numbers']
@@ -423,7 +485,38 @@ def tell(what):
     if fine:
         return f'I tried a change and threw it away, because {fine[0]["why"]}. So I am the same as before.'
     return 'I looked at it and found nothing that was worth a change'+(f', and I had to stop early: {m["stopped"]}' if m.get('stopped') else '')+'.'
+def week(days=7):
+    """What the trainings of the last days brought, added up. None when there was none."""
+    rows = [r for r in book()['past'] if time.time()-r.get('at',0)<days*86400]
+    if not rows:
+        return None
+    add = lambda k:round(sum(r.get(k) or 0 for r in rows))
+    faults = {}
+    for r in rows:
+        for k,v in (r.get('faults') or {}).items():
+            faults[k] = faults.get(k,0)+v
+    return dict(days=days,trainings=len(rows),minutes=add('minutes'),talks=add('talks'),lines=add('lines'),judged=add('judged'),alternatives=add('alternatives'),alone=add('alone'),accepted=add('accepted'),rejected=add('rejected'),changes=[c for r in rows if r.get('applied') for c in r['changes']][-8:],weak=[k for k,_ in sorted(faults.items(),key=lambda x:-x[1])[:3]])
+def tell_training(what):
+    """For "what have you learned" and "show me your progress", when she trained after her last show. '' when there is nothing."""
+    past = book()['past']
+    if not past:
+        return ''
+    r = past[-1]
+    if what=='progress':
+        w = week()
+        if not w:
+            return ''
+        return f'In the last seven days I trained {_many(w["trainings"],"time")}, {w["minutes"]} minutes in all, with {_many(w["talks"],"pretend scene")}. {_many(w["accepted"],"change")} survived and {w["rejected"]} went into the bin. '+(f'Still bad at it: {review.FAULTS.get(w["weak"][0],w["weak"][0]).lower()}. ' if w['weak'] else '')+'The people were invented, so the real exam is you and chat.'
+    if r['kind']=='exam':
+        e = r['exam']
+        return f'I had my exam against the Maya I was at the beginning. I was better {e["won"]} times, she was better {e["lost"]} times, and {e["same"]} times nobody cared. I am not bitter.' if e else 'My exam had nothing to compare, because I did not change yet.'
+    about = training.SAYS.get(r['focus'],'everything')
+    if r['applied']:
+        return f'I trained {about} for {round(r["minutes"])} minutes with {_many(r["talks"],"pretend scene")}. I kept this: {", ".join(r["changes"][:3])}. My brain is the same one, only my habits and my examples changed.'
+    return f'I trained {about} for {round(r["minutes"])} minutes with {_many(r["talks"],"pretend scene")}, and I kept nothing. '+('The final check did not like me. ' if r['final'] and not r['final']['fine'] else 'Nothing was clearly better than I am already. ')+'I choose to take that as a compliment.'
 def now_doing():
+    if _job and _job.get('paused'):
+        return 'The training is paused. Say: resume training.'
     if running():
         s = growth.read(folder()/'status.json',{}) or {}
         return f'{s.get("what","Getting ready")}, {round(s.get("minutes",0))} minutes so far.'
@@ -447,6 +540,14 @@ def panel(change=None):
             activity.save('learning_'+key,max(low,min(high,value)))
         elif key=='do' and value=='practice':
             said = begin('practice')
+        elif key=='train' and isinstance(value,dict) and value.get('focus') in (*training.FOCUS,'exam') and type(value.get('minutes')) is int:
+            said = begin('exam') if value['focus']=='exam' else begin('practice',value['minutes'],focus=value['focus'])
+        elif key=='do' and value in ('pause','resume'):
+            said = pause(value=='pause')
+        elif key=='plan' and value in ('nights','days','off'):
+            said = begin_days(3) if value=='days' else begin_days(0,True) if value=='nights' else self_learning('nights_off')
+        elif key=='week' and type(value) is bool:
+            set_schedule(week=value)
         elif key=='do' and value=='review':
             said = begin('show')
         elif key=='do' and value=='stop':
@@ -477,12 +578,63 @@ def panel(change=None):
     return dict(said=said,auto=auto(),record=experience.recording(),use=growth.on(),ask=asks_first(),limits={k:dict(value=setting(k),low=v[0],high=v[1]) for k,v in LIMITS.items()},now=now_doing(),busy=bool(_job),version=growth.state()['version'],
         state=dict(ways=growth.state()['ways'],traits=growth.state()['traits'],notes=growth.state()['notes'],examples=len(growth.state()['examples']),banned=len(growth.state()['banned'])),waiting=dict(changes=wait['changes'],proof=wait['proof']) if wait else None,
         history=[dict(version=h['version'],when=time.strftime('%d.%m. %H:%M',time.localtime(h['at'])) if h['at'] else '',why=h['why'],proof=h['proof']) for h in growth.history()[:12]],
-        reports=[dict(r,when=time.strftime('%d.%m.%Y %H:%M',time.localtime(r['at'])),title=NAMES_OF.get(r['name'],r['name'])) for r in rows[:6]],faults=review.FAULTS,size=round(_size(),1))
+        reports=[dict(r,when=time.strftime('%d.%m.%Y %H:%M',time.localtime(r['at'])),title=NAMES_OF.get(r['name'],r['name'])) for r in rows[:6]],faults=review.FAULTS,size=round(_size(),1),training=_training_page())
+
+def _training_page():
+    """Everything about training for the window."""
+    s = (growth.read(folder()/'status.json',{}) or {}) if _job else {}
+    s = s if _job and s.get('id')==_job['id'] else {}
+    row,plan_ = book(),schedule()
+    card = {}
+    if running():
+        try:
+            import gpu
+            card = gpu.reading()
+        except Exception:
+            card = {}
+    left = max(0,round(s['of']-s['minutes'])) if running() and s.get('of') else None
+    return dict(running=running(),paused=bool(_job and _job.get('paused')),waiting=bool(_job) and not running(),kind=_job['kind'] if _job else '',focus=training.SAYS.get(_job.get('focus') or 'all','') if _job else '',status={k:s.get(k) for k in ('what','scene','minutes','of','calls','judge','viewer','brain','counts')} if s else None,left=left,
+        card={k:card.get(k) for k in ('gpu','temp','vram','vram_total')} if card else None,choices=[[k,v] for k,v in training.SAYS.items()],skills=[dict(name=training.AREAS[a],level=r['level'],score=round(100*r['score']),seen=r['seen']) for a,r in row['skills'].items()],
+        plan=dict(on=plan_['on'],nightly=plan_['nightly'],week=plan_['week'],paused=plan_['paused'],until=time.strftime('%d.%m. %H:%M',time.localtime(plan_['until'])) if plan_['until'] else '',today=training.SAYS[training.today()],days=[training.SAYS[d] for d in training.WEEK]),used=round(_used_today()),day=week(1),week=week(7),
+        past=[dict(r,when=time.strftime('%d.%m. %H:%M',time.localtime(r['at'])),about=training.SAYS.get(r.get('focus') if r['kind']!='exam' else 'exam','everything')) for r in row['past'][::-1][:10]])
+
+# ---- several days: short sessions, breaks, and a limit for each day ----
+
+def _sched_file():
+    return growth.folder()/'schedule.json'
+def schedule():
+    """dict(on, until, nightly, week, focus, minutes, paused, last) as Robin set it."""
+    r = growth.read(_sched_file(),{})
+    r = r if isinstance(r,dict) else {}
+    number = lambda k:r[k] if isinstance(r.get(k),(int,float)) and not isinstance(r.get(k),bool) else 0
+    return dict(on=r.get('on') is True,until=number('until'),nightly=r.get('nightly') is True,week=r.get('week') is not False,focus=r.get('focus') if r.get('focus') in training.FOCUS else 'all',paused=r.get('paused') is True,last=number('last'))
+def set_schedule(**new):
+    growth.write(_sched_file(),{**schedule(),**new})
+NIGHT = (23,8)                   # from, to: the hours of "every night"
+def session_due(now=None):
+    """(focus, minutes) when the plan wants a session now, else None. Short sessions with breaks between them, never more than the daily limit."""
+    s,now = schedule(),time.time() if now is None else now
+    if not s['on'] or s['paused']:
+        return None
+    if s['until'] and now>s['until']:
+        set_schedule(on=False)
+        return None
+    hour = time.localtime(now).tm_hour
+    if s['nightly'] and not (hour>=NIGHT[0] or hour<NIGHT[1]):
+        return None
+    left = setting('budget')-_used_today()
+    if left<20 or now-s['last']<setting('rest')*60:
+        return None
+    day = time.localtime(now-NIGHT[1]*3600 if s['nightly'] else now).tm_wday          # the night to Tuesday belongs to Monday
+    focus = training.today(day) if s['week'] else s['focus']
+    if focus=='exam' and any(r['kind']=='exam' and now-r['at']<5*86400 for r in book()['past']):
+        focus = 'all'            # one exam in a week, and the rest of Sunday is for everything
+    return focus,int(min(setting('minutes'),left))
 
 # ---- Robin asks for it ----
 
 _wish = []
-def begin(kind,minutes=0,talks=0):
+def begin(kind,minutes=0,talks=0,focus='all',solo=0,real=False):
     """Practice or a review, because Robin asked. Returns what she says."""
     if not engine.three():
         return 'That needs Maya 3. Say: switch to Maya 3. Then ask me again.'
@@ -498,9 +650,29 @@ def begin(kind,minutes=0,talks=0):
             return f'{_which(row)[:1].upper()+_which(row)[1:]} was too short to learn from, only {_many(row["numbers"]["lines"],"line")}. The numbers are on the Learning page.'
         plan('show',ident,asked=True)
         return 'I look at the last show again. The numbers are on the Learning page now, and the rest takes a while. I stop as soon as you need me.'
-    plan('practice',minutes=minutes,asked=True,talks=talks)
+    if kind=='exam':
+        plan('exam',asked=True,minutes=60)
+        return 'I go against the Maya I was at the beginning. Same questions, blind judge. I begin when you leave me alone.'
+    plan('practice',minutes=minutes,asked=True,talks=talks,focus=focus if focus in training.FOCUS else 'all',solo=solo,real=real)
     m = _job['minutes']
-    return f'Good. I practise by myself for at most {f"{m//60} hours" if m>=120 and m%60==0 else f"{m} minutes"}, silent and without the internet. I begin when you leave me alone, and I stop as soon as you talk to me, play or go live. Keep the PC on.'
+    return f'Good. I train {training.SAYS[_job["focus"]]} for at most {f"{m//60} hours" if m>=120 and m%60==0 else "one hour" if m==60 else f"{m} minutes"}, silent and with pretend people. I begin when you leave me alone, and I stop as soon as you talk to me, play or go live. Keep the PC on.'
+def begin_days(days=0,nightly=False):
+    """"Train for three days", "practice every night"."""
+    days = max(0,min(14,int(days)))
+    set_schedule(on=True,until=time.time()+days*86400 if days else 0,nightly=nightly,week=True,paused=False,last=0)
+    return ('Every night from now on' if nightly else f'For {_many(days,"day")} from now')+f', I train whenever you do not need me: at most {setting("minutes")} minutes at a time, then {setting("rest")} minutes of rest, and never more than {round(setting("budget")/60,1):g} hours in a day. Each day has its own subject, and Sunday is the exam. The PC has to stay on and I have to stay open.'
+def pause(on):
+    plan_ = schedule()
+    if not _job and not plan_['on']:
+        return 'There is no training that I could pause.' if on else 'There is no training that I could go on with. Say: train for one hour.'
+    if _job:
+        _job['paused'] = on
+        if not on:
+            _job['asked'] = time.time() if _job['asked'] else 0
+        growth.write(folder()/'job.json',_job)
+    if plan_['on']:
+        set_schedule(paused=on)
+    return 'Paused. What I did so far is kept.' if on else 'I go on as soon as you leave me alone.'
 
 async def _round():
     """One look, every few seconds."""
@@ -522,8 +694,22 @@ async def _round():
             _job['not_before'] = time.time()+wait
             growth.write(folder()/'job.json',_job)
     if not _job:
-        return
-    why = in_the_way(_job['asked'])
+        due = session_due() if engine.three() else None
+        if not due or in_the_way():
+            return
+        plan('exam' if due[0]=='exam' else 'practice',minutes=due[1],focus=due[0] if due[0]!='exam' else 'all')
+        _job['planned'] = True
+        growth.write(folder()/'job.json',_job)
+    if running():
+        _count_work()
+        if _job.get('planned') and _used_today()>=setting('budget')+5:
+            _job['paused'] = True        # until tomorrow
+            _job['tomorrow'] = time.strftime('%Y-%m-%d')
+            growth.write(folder()/'job.json',_job)
+    if _job.get('tomorrow') and _job['tomorrow']!=time.strftime('%Y-%m-%d') and not schedule()['paused']:
+        _job['paused'] = False
+        _job.pop('tomorrow')
+    why = 'training is paused' if _job.get('paused') else in_the_way(_job['asked'])
     if running():
         if why:
             await halt()
@@ -539,6 +725,9 @@ async def _round():
                 raise ValueError
             told = await asyncio.to_thread(_take,out)
             await _page('Learning is finished. '+('I changed: '+', '.join(told['changes']) if told['applied'] else 'A change waits for your yes.' if told.get('waiting') else 'Nothing was good enough to change me.')+' See the Learning page.')
+            _count_work()
+            if _job.get('planned'):
+                set_schedule(last=time.time())
             _forget_job()
         except (OSError,ValueError,KeyError) as exc:
             activity.event('learning','no result / '+type(exc).__name__)
@@ -555,7 +744,7 @@ async def _round():
     if why:
         _state = why
         return
-    if time.time()-_job['made']>2*86400 or await asyncio.to_thread(_size)>setting('disk'):
+    if time.time()-_job['made']>(14 if _job.get('planned') else 3)*86400 or await asyncio.to_thread(_size)>setting('disk'):
         await _page('I dropped the learning job: it was too old, or the folder is full.')
         _forget_job()
         return
@@ -599,17 +788,28 @@ def close():
 
 # ---- the words ----
 
-@jarvis_tool('self_learning','Maya learns from her own shows, practises alone without sound, or tells what came out.',schema(('do',),do=choice('practice','review','stop','on','off','restore','forget','learned','how','best','wrong','improve','progress'),minutes=dict(type='integer',minimum=0,maximum=480)),'low')
-def self_learning(do='learned',minutes=0):
+@jarvis_tool('self_learning','Maya learns from her own shows, practises alone without sound, or tells what came out.',schema(('do',),do=choice('practice','days','nights','nights_off','exam','pause','resume','review','stop','on','off','restore','forget','learned','how','best','wrong','improve','progress'),minutes=dict(type='integer',minimum=0,maximum=480),focus=choice(*training.FOCUS),days=dict(type='integer',minimum=0,maximum=14),real=choice('yes','no')),'low')
+def self_learning(do='learned',minutes=0,focus='all',days=0,real='no'):
     if do=='practice':
-        return begin('practice',int(minutes or 0))
+        return begin('practice',int(minutes or 0),focus=focus,real=real=='yes',solo=int(minutes or 15) if real=='yes' else 0)
+    if do=='exam':
+        return begin('exam')
+    if do in ('days','nights'):
+        return begin_days(days or 1 if do=='days' else 0,do=='nights')
+    if do=='nights_off':
+        set_schedule(on=False)
+        return 'No more planned training.'
+    if do in ('pause','resume'):
+        return pause(do=='pause')
     if do=='review':
         return begin('show')
     if do=='stop':
+        was = schedule()['on']
+        set_schedule(on=False)
         if not _job:
-            return 'I am not learning at the moment.'
+            return 'The plan is off. I do not train any more.' if was else 'I am not learning at the moment.'
         _wish.append('stop')
-        return 'I stop. What I did not finish is not used.'
+        return 'I stop'+(', and the plan for the next days is off too' if was else '')+'. What I did not finish is not used.'
     if do in ('on','off'):
         activity.save('learning_auto',do=='on')
         if do=='off' and _job and not _job['asked']:
@@ -628,8 +828,23 @@ def teach_maya_line(text=''):
     return heard(text) or 'Okay.'
 
 _TIME = r"(?:,? (?:for|up to)(?: (?:the next|about|at most))? (?P<time>.{3,30}?))?"
-SAYS = (('practice',re.compile(rf"(?:practi[cs]e|train)(?: (?:by |on )?(?:your ?self|yourself|alone))? (?:tonight|over ?night|while (?:i'?m|i am|i) .{{3,30}}|when i .{{3,30}}){_TIME}",re.I)),
-    ('practice',re.compile(rf"(?:improve|train|teach|practi[cs]e) (?:your ?self|yourself|your personality|your (?:jokes|humou?r|comedy))(?: (?:tonight|over ?night|now|a bit|while (?:i'?m|i am|i) .{{3,30}}))?{_TIME}",re.I)),
+_N = r"(?:\d{1,3}|an?|one|two|three|four|five|six|seven|eight|nine|ten)"
+SAYS = (('pause',re.compile(r"(?:pause|hold|interrupt) (?:the |your )?(?:training|learning)(?: now| for now)?",re.I)),
+    ('resume',re.compile(r"(?:resume|continue|go on with|carry on with|unpause) (?:the |your )?(?:training|learning)(?: now)?",re.I)),
+    ('nights_off',re.compile(r"(?:stop|cancel|no more|end) (?:(?:practi[cs]ing|training) (?:every night|at night)|(?:the )?(?:planned|nightly) training)",re.I)),
+    ('nights',re.compile(r"(?:practi[cs]e|train)(?: (?:by )?yourself)? (?:every|each) night|(?:practi[cs]e|train) at night from now on",re.I)),
+    ('days',re.compile(rf"(?:practi[cs]e|train)(?: (?:by )?yourself)? for (?:the next )?(?P<days>{_N}) days?|(?:practi[cs]e|train) while (?:i'?m|i am) (?:away|gone|on holiday)(?: for (?P<days2>{_N}) days?)?",re.I)),
+    ('exam',re.compile(r"(?:take|do|start) (?:the |your |an? )?(?:weekly )?exam(?: now)?|test yourself against (?:the |your )?old (?:self|maya|one)",re.I)),
+    ('real',re.compile(rf"(?:start |do )?(?:a )?(?:silent )?real[ -]?time (?:rehearsal|practi[cs]e|training)(?: for (?P<time>.{{3,20}}))?",re.I)),
+    ('solo',re.compile(r"(?:practi[cs]e|train|learn) (?:(?:being|to be) (?:entertaining|funny|interesting) (?:alone|without (?:viewers|chat|anybody))|(?:for )?(?:an )?empty (?:streams?|chat)|(?:being |streaming |hosting )?alone without viewers|with(?:out| zero| no) viewers)(?: for (?P<time>.{3,20}))?",re.I)),
+    ('humor',re.compile(r"(?:improve|train|practi[cs]e|work on) (?:your )?(?:humou?r|jokes|comedy|roasting|sarcasm|insults|comebacks)(?: (?:tonight|now|a bit))?(?: for (?P<time>.{3,20}))?",re.I)),
+    ('chaos',re.compile(r"(?:improve|train|practi[cs]e) (?:your )?(?:confessions|chaos|(?:comedic )?timing)(?: for (?P<time>.{3,20}))?",re.I)),
+    ('feeling',re.compile(r"(?:improve|train|practi[cs]e) (?:your )?(?:feelings|emotions|empathy|emotional intelligence|(?:normal |natural )?(?:conversations?|talking))(?: for (?P<time>.{3,20}))?",re.I)),
+    ('relations',re.compile(r"(?:improve|train|practi[cs]e) (?:your )?(?:memory|callbacks|running jokes)(?: for (?P<time>.{3,20}))?",re.I)),
+    ('live',re.compile(r"(?:improve|train|practi[cs]e) (?:for )?(?:a )?(?:big|busy|large) (?:live|stream|chat|livestream)(?: for (?P<time>.{3,20}))?",re.I)),
+    ('practice',re.compile(rf"train(?: (?:by )?yourself)? for (?P<time>{_N} (?:hours?|minutes?))",re.I)),
+    ('practice',re.compile(rf"(?:practi[cs]e|train)(?: (?:by |on )?(?:your ?self|yourself|alone))? (?:tonight|over ?night|while (?:i'?m|i am|i) .{{3,30}}|when i .{{3,30}}){_TIME}",re.I)),
+    ('practice',re.compile(rf"(?:improve|train|teach|practi[cs]e) (?:your ?self|yourself|your personality)(?: (?:tonight|over ?night|now|a bit|while (?:i'?m|i am|i) .{{3,30}}))?{_TIME}",re.I)),
     ('practice',re.compile(rf"(?:start|begin|do)(?: an?| the| your| some)? (?:offline|silent|night|self) (?:practi[cs]e|training)(?: now| tonight)?{_TIME}",re.I)),
     ('practice',re.compile(r"(?:practi[cs]e|train) for (?P<time>(?:an|one|two|three|four|five|six|seven|eight|\d) hours?)",re.I)),
     ('stop',re.compile(r"(?:stop|end|cancel|quit) (?:the |your |with )?(?:training|learning|offline practi[cs]e|night practi[cs]e|self[ -]?training)(?: now)?|stop (?:improving|training) yourself",re.I)),
@@ -651,21 +866,26 @@ def parse(text):
         s = re.sub(r'^(?:please |can you |could you |i want you to )+','',s.strip(' .!?'),flags=re.I)
         for do,rule in SAYS:
             if m := rule.fullmatch(s):
-                args = dict(do=do)
-                if do=='practice' and (t := m.groupdict().get('time')):
+                args = dict(do=do) if do not in training.FOCUS and do!='real' else dict(do='practice',**(dict(real='yes',focus='solo') if do=='real' else dict(focus=do)))
+                got = m.groupdict()
+                if args['do']=='practice' and (t := got.get('time')):
                     args['minutes'] = _minutes(t)
+                elif args['do']=='practice' and re.search(r'\b(?:over ?night|sleep\w*|tonight)\b',s,re.I):
+                    args['minutes'] = 420
+                if do=='days':
+                    args['days'] = int(_minutes((got.get('days') or got.get('days2') or 'three')+' minutes'))
                 return 'self_learning',args
     found = humour_words.teaches(text)
     if found and found[1]:
         return 'teach_maya_line',dict(text=str(text)[:120])
     return None
-_WORDS = dict(a=1,an=1,one=1,two=2,three=3,four=4,five=5,six=6,seven=7,eight=8,half=.5)
+_WORDS = dict(a=1,an=1,one=1,two=2,three=3,four=4,five=5,six=6,seven=7,eight=8,nine=9,ten=10,half=.5)
 def _minutes(text):
-    m = re.search(r'(\d+|an?|one|two|three|four|five|six|seven|eight|half(?: an?)?) (hour|minute)',text,re.I)
+    m = re.search(r'(\d+|an?|one|two|three|four|five|six|seven|eight|nine|ten|half(?: an?)?) (hour|minute)',text,re.I)
     if not m:
         return 0
     n = float(m[1]) if m[1].isdigit() else _WORDS.get(m[1].lower().split()[0],1)
-    return int(n*(60 if m[2].lower()=='hour' else 1))
+    return min(480,int(n*(60 if m[2].lower()=='hour' else 1)))
 
 NAMES = ('self_learning','teach_maya_line')
 armory.INSIDE |= set(NAMES)                # a part of Maya herself, so no card in the Tool armory

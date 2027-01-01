@@ -121,3 +121,17 @@ Limits that are known: while the work runs, nobody can see that another program 
 ### Training a real model later
 
 Her pairs can be written as `Data/learning/export/sft.jsonl` and `preference.jsonl` (page Learning). For the RX 7800 XT (gfx1101, 16 GB), looked up on 1 January 2027: AMD and Unsloth list RDNA 3 with gfx1101 as supported on Windows, WSL and Linux, with ROCm builds of PyTorch and bitsandbytes, so no CUDA is needed. Unsloth recommends Linux for the broadest support. AMD's own Windows table names the chip gfx1101 but shows the RX 7700 and not the 7800 XT by name, so try it before planning with it. Qwen3 8B with QLoRA should fit into 16 GB, 14B would be tight: both are estimates and were not tried. Ollama documents adapters from safetensors for Llama, Mistral and Gemma, so for Qwen3 merge the adapter, convert the model to GGUF with llama.cpp and make a new Ollama model with another name. Never replace the brain without Robin's yes and a comparison in `Test Her Brain.bat`. A few hundred good pairs, approved by Robin, are needed first.
+
+## Training without viewers (1 January 2027, 21:25 to 22:30)
+
+Built on the learning above. `Source/python/training.py` has the pretend audience (10 characters and new ones), the pretend Robin (only the list ROBIN, nothing private), 17 comedy exercises, 25 scenes in 6 levels, the week, and `Solo`: an empty stream on a clock that runs ahead, 5 minutes to 2 hours. `learn.py` plays them through the code of a real show (`Player`), in rounds of 12 scenes: play, judge, better answers, comparison. After all rounds the whole training has to win one more test with messages that were in none of them, or nothing is taken.
+
+- Brains: Maya's own default brain answers. qwen3:4b plays the audience when it is installed and both fit into the card at once, else her brain plays both. The judge is measured first and is never the brain that wrote the answers. Each round: first all her work, then all of the judge, so there are a few changes of brain and not one for each line.
+- `maya_self_learning.py`: wishes (humor, solo, feeling, relations, chaos, live), pause and resume, days and nights (`Data/learning/schedule.json`), daily limit (6 hours), breaks (30 minutes between sessions, 10 minutes after 90 inside one), skills and history (`Data/learning/training.json`), exam: 40 new messages, Maya as she was made against Maya now. When the exam is clearly lost, a way back waits for Robin's yes.
+- Practice moves examples and reminders only. Never traits, never how often a way of answering comes, never memories of viewers.
+- Silent: no voice, microphone, OBS, VTube Studio, TikTok or internet. Only Ollama on this PC.
+- Real time rehearsal measures how long she thinks between lines. The voice itself is not part of it.
+
+Kinds of learning, so that nobody claims too much: practice, examples that are looked up, settings, reminders in the prompt and collected pairs are there. Training of the weights of a model is not.
+
+Tested with a stand-in for Ollama (45 tests in `Tests/test_learning.py`). NOT tested: real models, real time per round, whether qwen3:4b is installed, and whether people find her funnier. Points of the judge are an opinion of a program.

@@ -56,6 +56,9 @@ def faults(row,lines,question=None):
         out.append('explains')
     if any(_same(text,b) for b in lines[-40:]):
         out.append('repeats')
+    if row.get('alone'):
+        import training
+        out += training.alone_faults(text)
     return out
 
 def numbers(show):
@@ -141,7 +144,7 @@ def moments(show,marks=(),most=5):
     weak = [told(x) for x in sorted(rows,key=lambda x:x[0]) if x[0]<=-1][:most]
     return best,weak
 
-FAULTS = dict(repeats='She repeated herself',too_long='Answers that were too long',explains='Explaining, or talk like an assistant',missed='Questions without an answer',invents='Made up something about somebody',cold='Missed a feeling',wise='Wise nonsense',questions='Too many questions at the end',jumps='Jumped to another subject',dull='Flat, no joke',identity='Mixed up viewers')
+FAULTS = dict(repeats='She repeated herself',too_long='Answers that were too long',explains='Explaining, or talk like an assistant',missed='Questions without an answer',invents='Made up something about somebody',cold='Missed a feeling',wise='Wise nonsense',questions='Too many questions at the end',jumps='Jumped to another subject',lonely='Complained about an empty chat',pretends='Said that somebody wrote, and nobody did',dull='Flat, no joke',identity='Mixed up viewers')
 def report(show,marks=()):
     """Everything that is known at once."""
     best,weak = moments(show,marks)
