@@ -30,6 +30,14 @@ class Real(unittest.TestCase):
         for text, kind in (('I passed my driving test today!!', 'win'), ('I got the job', 'win'), ('my car broke down on the way to work', 'ouch'), ('I missed my bus and it is raining', 'ouch'), ('kan du synge en sang', 'sing'), ('sing for me', 'sing'), ('hi maya', ''), ('tell me a joke', 'joke')): self.assertEqual(maya_dialogue.intent(text), kind, text)
         self.assertTrue(maya_dialogue.problem("I can't sing, but I can hum.", 'sing')); self.assertFalse(maya_dialogue.problem('I can, and Robin picks the song.', 'sing'))
         self.assertTrue(maya_dialogue.problem("Sweet! You get to take the scenic route.", 'ouch')); self.assertFalse(maya_dialogue.problem('Ugh. That car chose violence.', 'ouch'))
+    def test_no_letters_from_a_company(self):
+        self.assertTrue(maya_dialogue.OFFICE.search("Oldlamp, thank you for being here. Your support means a lot, and I'm glad you're part of this journey."))
+        for line in ('Four months, Oldlamp? You could have learned the piano. Thank you!', 'Welcome to the family, Ann! Thank you for the follow!'): self.assertFalse(maya_dialogue.OFFICE.search(line), line)
+        self.assertTrue(maya_dialogue.problem('I know. I answered the wrong one. What did you mean, then?', 'repair')); self.assertFalse(maya_dialogue.problem('Wrong one, my bad. Blue, every time.', 'repair'))
+    def test_her_jokes_may_be_told(self):
+        import banter
+        self.assertEqual(len(set(banter.TOLD)), len(banter.TOLD))
+        for line in banter.TOLD: self.assertFalse(stage.bad(line) or stage.wrong(line) or maya_dialogue.problem(line, 'joke') or maya_dialogue.OFFICE.search(line), line); self.assertLessEqual(len(line.split()), 24)
     def test_numbers_are_said(self):
         self.assertEqual(stage.tidy('100 * 6 is 600.'), '100 times 6 is 600.')
     def test_helpers_use_the_brain_that_is_on(self):

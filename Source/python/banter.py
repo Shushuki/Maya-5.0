@@ -531,10 +531,26 @@ async def _joke(text,live):
         return _joked[0]
     return ''
 
+# Old and new ones, short and about things that everybody knows. Half of the jokes for viewers come from here, each one once before any comes again, because a small brain finds a really good one only now and then
+TOLD = ("My neighbour bought a silent alarm clock. Nobody knows when.","I asked the elevator how work is. It has its ups and downs, but mostly people press its buttons.","The plumber said it is a small leak. We are discussing it on the roof now.",
+    "My friend started yoga to relax. Now she is stressed in three new positions.","The bakery has a sign: fresh bread every day. I like how nobody asks about yesterday's.","He said he would be there in five minutes. That was a lovely summer.",
+    "I have a friend who is very good at parking. Everybody else on the street is not so sure.","The recipe says: cook until golden brown. We have passed golden.","My grandfather does not trust the self checkout. He waves at it, so there are no hard feelings.",
+    "There are two kinds of people: those who finish what they start.","The diet starts tomorrow. Tomorrow has not said anything about it.","Somebody stole my friend's calendar. He got twelve months.",
+    "The smoke alarm is the only one in that kitchen who gives honest feedback.","A goose walked into a job interview. Nobody had the courage to say no.","The gym is ten minutes away by car. On foot nobody knows.",
+    "My cousin reads the terms and conditions. We do not invite him any more.","The ghost in that house moved out. He could not sleep with all the noise upstairs.","I know somebody who irons socks. We let them talk first in arguments.",
+    "They opened a restaurant on the moon. Good food, but no atmosphere.","The printer works fine, as long as nobody needs anything.","He bought a boat. Now he has two places where he does not fix things.",
+    "My friend talks in his sleep. He is much better informed than when he is awake.","The cat knocked over a vase and looked at the dog. The dog apologised.","The meeting could have been a letter. The letter could have been a nap.",
+    "She told the map to shut up and turned left. They live there now.","The snowman had one job, and it got warm.","A parrot learned the sound of the microwave. The family has gained four kilos.","The tent was for four people. It did not say that they had to like each other.")
 async def joke(text):
     """The same for a viewer. Their words only say what it is about, and a name or a link in them is left out."""
     about = re.search(r"\babout ([a-z][a-z ]{2,30}?)[.!?]*$",text,re.I)
-    return character.english_only(await _joke('Tell me a joke about '+about[1]+'.' if about and not stage.bad(about[1]) and not stage.wrong(about[1]) else 'Tell me a joke.',True))
+    about = about[1] if about and not stage.bad(about[1]) and not stage.wrong(about[1]) else ''
+    if not about and random.random()<.5:
+        line = character.deal('told jokes',TOLD)
+        _joked[:] = [line]
+        SAID.append(line)
+        return line
+    return character.english_only(await _joke(f'Tell me a joke about {about}.' if about else 'Tell me a joke.',True))
 
 LIVE = 'You are live on stream now: Robin talks to you, and viewers listen and write in chat.'
 BACK = re.compile(r"\b(?:he|him|his|she|her|they|them|it|that|this)(?:'s|'re|'d|'ll|s)?\b",re.I)

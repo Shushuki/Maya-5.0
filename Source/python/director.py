@@ -451,7 +451,7 @@ def thought(out):
 
 # Who brings people or gives something gets a plain welcome. A random joke came out as "they are moving quickly toward the exit"
 WARM = dict(raid='Welcome them all in your own voice: plain, warm and happy, and say that they can stay. No insult, no trick, no joke about leaving.',
-    **dict.fromkeys(('sub','gift','present'),'Thank them in your own voice: plain, warm and short. No insult, no trick.'))
+    **dict.fromkeys(('sub','gift','present'),'Thank them in your own voice: surprised, warm and short, like a friend who got a present. Never like a company: nothing about support, a journey, a community or that it means a lot. No insult, no trick.'))
 LOOSE = ('away','worry','machine','plan','story','chat')         # these leave what is being talked about
 CREEPY = ('machine','threat','offended')                         # not for somebody who writes here for the first time
 GENTLE = "Answer exactly this message, plainly and in a friendly way, in one or two short sentences. No tease, no boasting, no comfort."
@@ -703,6 +703,8 @@ async def _think(task,solo=False,about='',who='',others=(),go_on=None,plan=None,
             wrong = 'somebody has a hard time, and that was cold. Be kind: you are here, and they can stay'
         if posing and not wrong:
             wrong = hosting.believed(line)
+        if three and not wrong and maya_dialogue.OFFICE.search(line):
+            wrong = 'that sounds like a letter from a company. Say it like a friend, about exactly this person'
         if three and not wrong and conversation.rounds and 'trivia' not in task:
             wrong = conversation.rounds.mislead(line)
         if three and not wrong:

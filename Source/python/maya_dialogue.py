@@ -33,6 +33,7 @@ REPAIR = re.compile(r"\b(?:sorry|my (?:bad|mistake)|you.re right|i (?:misread|mi
 
 OUCH = re.compile(r"\b(?:broke (?:down|my)|(?:is|got|are) (?:broken|stolen|cancelled|canceled)|(?:lost|missed|dropped|forgot|spilled|crashed|burn(?:ed|t)) (?:my|the)|(?:i'?m|i am|i was) (?:late|stuck|locked out)|fell (?:off|down|asleep)|(?:doesn'?t|does not|won'?t) (?:work|start))\b",re.I)
 SONG = re.compile(r"\b(?:sing|song|synge?|sang)\b",re.I)
+OFFICE = re.compile(r"\b(?:your (?:continued )?support|means (?:a lot|the world|so much) to|support means|part of (?:this|our|the) (?:journey|community|family)|(?:this|our) journey|(?:truly|really|greatly) appreciate|thank you for being here|valued|look forward to)\b",re.I)
 COLD = re.compile(r"\b(?:i(?:'m| am) not your friend|not my problem|i don'?t care|you(?:'re| are) (?:pathetic|a loser|on your own)|nobody (?:cares|likes you)|get over it)\b",re.I)
 
 
@@ -164,7 +165,7 @@ def focus(kind, rows, who, current, clock, safe, event_id=''):
         'joke':'Deliver a quick, playful joke now. Use the setup in chat or tease the situation. End on the punchline, no explanation.',
         'follow':'Follow this viewer’s thread, even if others interrupted. Continue the scene by one concrete step. If the reference is unclear, ask which one.',
         'pick':'Name one specific choice first. Defend it with a vivid detail. Keep an earlier choice if relevant or say what changed your mind. Do not invent viewer preferences.',
-        'repair':'Own the misunderstanding briefly and answer the earlier question directly. If unclear, ask one precise clarification.',
+        'repair':'Own the misunderstanding in a few words, never with I know, and answer the earlier question directly. If you can not tell what they asked, name the two things it could be and ask which.',
         'why':'Give the reason behind your previous claim with one concrete example. If unclear, clarify what they mean.',
         'choice':'Check whether you offered options. If not, playfully point out the missing options and ask what they picked.',
     }.get(kind,'Respond to the specific point they made. Lead with the answer. A callback is optional.')
@@ -185,6 +186,8 @@ def problem(line,kind=''):
     line = line.replace('’',"'")
     if kind=='win' and not CELEBRATION.search(line):
         return 'Celebrate their achievement first. Sound excited for them'
+    if kind=='repair' and re.match(r"\W*i know\b",line,re.I):
+        return 'Do not say that you know. Say what you got wrong in three words, then answer'
     if kind=='repair' and not REPAIR.search(line):
         return 'Acknowledge your mistake and directly answer the missed question, or ask for clarification'
     if kind=='truth' and not re.search(r"\b(?:made (?:it|that) up|invented|fiction|fictional|true|real|imagined|unsure|not sure|don.t know|can.t (?:verify|confirm)|unverified|yes|no)\b",line,re.I):
