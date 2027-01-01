@@ -7,6 +7,8 @@ Every packet leaves this file in one shape, see read(). What a viewer wrote is t
 """
 import asyncio
 import contextlib
+import hashlib
+from live_care import health
 import json
 import os
 import re
@@ -18,6 +20,7 @@ import tiktok_host as rules
 
 PORT = 21213
 SILENT = 75                      # seconds. TikTok tells the number of viewers every few seconds, so this long a silence is a dead line
+DIRECT_IDLE = 300   # Legacy workers emit no heartbeat in an empty room.
 REST = 180                       # seconds before TikFinity gets another chance
 READY = 45                       # seconds for the direct listener to reach the live
 PICTURE = re.compile(r'https://[\w.-]{1,120}\.(?:tiktokcdn(?:-\w{2,8})?|ttlivecdn|ibyteimg|muscdn|tiktokv)\.com/[\x21-\x7e]{1,600}')
@@ -56,6 +59,15 @@ def who(item,user):
 KINDS = dict(chat='chat',gift='gift',follow='follow',share='share',subscribe='subscribe',like='like',roomUser='viewers',roomUserSeq='viewers',member='join',join='join',streamEnd='end')
 def read(packet):
     """One packet of TikFinity or of the direct listener as a plain dict, or None when it is nothing for her."""
+    if isinstance(packet,dict) and packet.get('event')=='directGift':
+        # The Windows bridge emits one completed combo. Use its entire stable key.
+        gift = packet.get('data')
+        if not isinstance(gift,dict) or not isinstance(gift.get('gift'),str) or not gift['gift'].strip():
+            return None
+        key = str(gift.get('key') or '') if gift.get('identified') else ''
+        packet = dict(event='gift',data=dict(uniqueId=gift.get('username'),userId=gift.get('uid'),
+            giftName=gift.get('gift'),repeatCount=gift.get('count'),giftType=0,
+            msgId=hashlib.sha256(key.encode()).hexdigest()[:32] if key else ''))
     if not isinstance(packet,dict) or packet.get('event') not in KINDS:
         return None
     kind = KINDS[packet['event']]
@@ -101,6 +113,7 @@ class Feed:
     def __init__(self,take,tell=lambda:None,ended=lambda:False):
         self.take,self.tell,self.ended = take,tell,ended
         self.state,self.source,self.note = 'connecting','',''
+        self.last_packet = None
         self.bad = 0.                    # TikFinity rests until then
         self.proc = None
     def say(self,state,source=None,note=''):
@@ -117,7 +130,7 @@ class Feed:
                 if time.monotonic()>=self.bad and await asyncio.to_thread(open_port):
                     fine = await self.tikfinity()
                     if not fine:
-                        self.bad = time.monotonic()+REST
+                        self.bad = time.monotonic()+(REST if (folder()/'listener.py').is_file() else 5)
                 elif (folder()/'listener.py').is_file():
                     fine = await self.direct()
                 else:
@@ -144,12 +157,13 @@ class Feed:
                     last = time.monotonic()
                     self.say('waiting','TikFinity','TikFinity is there. I wait for your live.')
                     while not self.ended():
+                        if time.monotonic()-last>SILENT:
+                            self.say('connecting','TikFinity','TikFinity went quiet, so I try the direct way.')
+                            health.issue('TikFinity inactive')
+                            return False
                         try:
                             msg = await asyncio.wait_for(ws.receive(),1)
                         except asyncio.TimeoutError:
-                            if time.monotonic()-last>SILENT:
-                                self.say('connecting','TikFinity','TikFinity went quiet, so I try the direct way.')
-                                return got
                             continue
                         if msg.type!=aiohttp.WSMsgType.TEXT:
                             return got
@@ -157,8 +171,8 @@ class Feed:
                             packet = json.loads(msg.data)
                         except ValueError:
                             continue
-                        last = time.monotonic()
                         if isinstance(packet,dict) and packet.get('event') in KINDS:
+                            last = time.monotonic()
                             got = True
                             self.say('live','TikFinity')
                             self._give(packet)
@@ -175,10 +189,16 @@ class Feed:
             self.say('waiting','direct','The direct listener did not start: '+type(exc).__name__)
             return False
         note,line = '',None
+        last = began
         try:
             while not self.ended():
                 line = line or asyncio.ensure_future(asyncio.to_thread(proc.stdout.readline))
                 await asyncio.wait([line],timeout=1)
+                now = time.monotonic()
+                if ready and now-last > DIRECT_IDLE and not line.done():
+                    note = 'No direct packets for five minutes. Renewing the connection.'
+                    health.issue('Direct feed inactive')
+                    break
                 if not line.done():
                     if not ready and time.monotonic()-began>READY:
                         note = note or 'TikTok did not answer the direct way.'
@@ -198,8 +218,10 @@ class Feed:
                     note = next((why for name,why in WHY.items() if name in told),told)
                 elif packet.get('event')=='ready':
                     ready = True
+                    last = now
                     self.say('live','direct')
                 else:
+                    last = now
                     self._give(packet)
         finally:
             self.close()
@@ -209,6 +231,7 @@ class Feed:
             self.say('waiting','direct',note or 'The direct line broke. I try again.')
         return ready
     def _give(self,packet):
+        self.last_packet = time.monotonic()
         try:
             self.take(packet)
         except Exception as exc:         # one odd event never ends the line

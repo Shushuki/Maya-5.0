@@ -4,6 +4,7 @@ import psutil
 import activities
 import character
 import chat_commands
+import live_care
 import director
 import engine
 import practice
@@ -302,6 +303,10 @@ def _log(msg: str):
     except OSError:
         pass
 
+def ch_is_tiktok(event):
+    return str(getattr(event, 'uid', '')).startswith('tt:')
+
+
 def _heard(event):
     """Something happened in the Twitch chat."""
     if director.twice(event):
@@ -327,7 +332,9 @@ def _heard(event):
         if txt.startswith("!") and not txt.lower().startswith(("!askmaya", "!roastme", "!rate")):
             return
     if not _CHAT_MUTED or event.kind not in ("chat", "redeem"):
-        _CHAT_BUFFER.add(event)
+        accepted = _CHAT_BUFFER.add(event)
+        if not accepted and ch_is_tiktok(event):
+            live_care.health.dropped += 1
 
 async def _cohost(ch: str, read=None):
     """read: where the chat comes from. Twitch, or the invented viewers of maya_practice.py: that is the only thing that is different there."""
@@ -335,25 +342,55 @@ async def _cohost(ch: str, read=None):
     _CHAT_BUFFER.clear()
     chat_commands.begin()
     director.new_stream()
+    live = ch == 'tiktok' and read is not None and not practice.now
     t = asyncio.create_task((read or twitch_chat.read)(ch, _heard, lambda: not _TWITCH_RUNNING, _log))
     host = None
     try:
         while _TWITCH_RUNNING:
             await asyncio.sleep(0.2 if engine.three() else 0.4)
+            if live and not _TWITCH_RUNNING:
+                break
+            if live and t.done():
+                # A normal return can be streamEnd. Never resurrect that show.
+                if t.cancelled() or t.exception() is None:
+                    break
+                live_care.health.issue('Reader failed ' + type(t.exception()).__name__)
+                live_care.health.set('Waiting to retry listener')
+                await asyncio.sleep(8)
+                if not _TWITCH_RUNNING:
+                    break
+                t = asyncio.create_task(read(ch, _heard, lambda: not _TWITCH_RUNNING, _log))
             if host and not engine.three():      # Classic from now on
                 host = host.end()
             if practice.now and await stage.find("maya_practice").check(host):     # the time is up, or something real begins
                 break
             if engine.three():                   # one decision after the other, see director.step
-                if host:
-                    host.listen_in()             # what comes after her answer to Robin is prepared while she says it
-                if _CHAT_MUTED or stage.busy() not in ("", "talk"):
-                    continue
-                host = host or director.Host(_CHAT_BUFFER, robin=True, titles=False if practice.now or stage.showing() == "tiktok" else None, room=lambda: _get_crowd_profile()["cooldown"]).begin(DATA / "show_subjects.json")
                 try:
-                    if out := await director.step(host):
+                    if host and not live:
+                        host.listen_in()             # what comes after her answer to Robin is prepared while she says it
+                    why = 'paused' if _CHAT_MUTED else 'stopped' if live and stage.hushed() else stage.busy()
+                    if why not in ('', 'talk'):
+                        if live:
+                            live_care.health.set(why.capitalize())
+                        continue
+                    host = host or director.Host(_CHAT_BUFFER, robin=True, titles=False if practice.now or stage.showing() == "tiktok" else None, room=lambda: _get_crowd_profile()["cooldown"]).begin(DATA / "show_subjects.json")
+                    if live:
+                        live_care.health.set('Answering' if _CHAT_BUFFER else 'Preparing a turn')
+                    out = await director.step(host)
+                    if live:
+                        if out and out[0] != 'said':
+                            live_care.health.issue('Response '+str(out[0]) if out[0] in ('late','filtered','stopped','nothing') else 'No speech')
+                        live_care.health.set('Listening')
+                    if out:
                         _log(f"MAYA [{out[0]}]: {out[1]}")
                 except Exception as exc:
+                    if live and host:
+                        host.drop()
+                        host.flow.failed()
+                        host.ended = time.monotonic()
+                        if not isinstance(exc,asyncio.TimeoutError):
+                            live_care.health.issue('Turn error ' + type(exc).__name__)
+                        live_care.health.set('Retrying next turn')
                     _log(f"No line: {exc!r}")
                     await asyncio.sleep(5.0)
                 if director.stream_memory.due() and not _CHAT_BUFFER:
@@ -379,9 +416,11 @@ async def _cohost(ch: str, read=None):
                 await director.end_stream()
     finally:
         _TWITCH_RUNNING = False
+        t.cancel()
         if host:
             host.end()
-        t.cancel()
+        if live:
+            await asyncio.gather(t, return_exceptions=True)
         if practice.now:
             stage.find("maya_practice").tidy_up()
         else:
