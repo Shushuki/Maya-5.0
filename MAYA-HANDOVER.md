@@ -72,3 +72,9 @@ Known and older: 4 errors in test_live_show on Linux (no Windows calls, no real 
 - `banter.SONGS` had been used twice, so private answers after a wish fell back to the slow way ("banter / AttributeError" in the events). Now `HER_SONGS`, and `test_practice_1831` looks for doubled names.
 - `points.one_place()`: a ranking tells one place at a time.
 - `Logs/maya_pace.log` now says how long the voice took, which mood and which sounds.
+
+## Coughs in the private chat (1 January 2027, 18:55)
+
+- What Robin or a viewer said can be the reason for a cough too (`lumi_voice._CAUGHT`): smoke, drama, "be honest", "did you eat my cake".
+- `banter.OPINION`: "what is the biggest tragedy in a kitchen" is a question for her and not for the tools (it took 13 s).
+- Answers on the slower ways get the mood `plain`: coughs are possible, chance laughs are not. Facts without "you" or "I" stay as they were.

@@ -370,17 +370,24 @@ COLOUR = dict(smug=('sarcastic',.6),shocked=('surprised',1.),angry=('angry',.8),
 _sounds = []                     # (when, which) of the last ones, so that it never becomes a habit
 # What she says decides the sound: (words in her line, sign, how often, where). before: in the middle of the sentence, right before the word. after: behind its part of the sentence. start: before she begins.
 ACTS = (
-    (r"definitely|technically|totally|obviously|of course|i swear|trust me|i promise|i (?:would )?never|not my fault|was(?:n't| not) me|hypothetically|allegedly|for a friend|innocent",'cough',.5,'before'),
-    (r"burn(?:ed|t|ing|s)?|smoke\w*|smoking|dust\w*|garlic|ash(?:es)?|spicy|chil+i|coal|carbon|fumes",'cough',.6,'after'),
-    (r"traged\w*|tragic|disaster\w*|crimes?|betray\w*|doom\w*|curse[ds]?|catastroph\w*|scandal\w*|ruined|nightmare|villain|destiny|unforgivable|outrage\w*|dramatic|horrif\w*",'cough',.45,'after'),
-    (r"verdict|ladies and gentlemen|announce\w*|attention|officially|i declare|judge|court|rule number|important|speech|for the record",'throat',.6,'start'),
+    (r"definitely|technically|totally|obviously|of course|i swear|trust me|i promise|i (?:would )?never|not my fault|was(?:n't| not) me|hypothetically|allegedly|for a friend|innocent",'cough',.75,'before'),
+    (r"burn(?:ed|t|ing|s)?|smoke\w*|smoking|dust\w*|garlic|ash(?:es)?|spicy|chil+i|coal|carbon|fumes",'cough',.85,'after'),
+    (r"traged\w*|tragic|disaster\w*|crimes?|betray\w*|doom\w*|curse[ds]?|catastroph\w*|scandal\w*|ruined|nightmare|villain|destiny|unforgivable|outrage\w*|dramatic|horrif\w*",'cough',.7,'after'),
+    (r"verdict|ladies and gentlemen|announce\w*|attention|officially|i declare|judge|court|rule number|important|speech|for the record",'throat',.65,'start'),
     (r"secret|between us|don't tell|do not tell|nobody knows|nobody must know|whisper\w*|quiet",'shush',.5,'start'),
     (r"mondays?|homework|alarm clock|taxes|meetings?|waiting|paperwork|laundry|dishes|vacuum\w*",'groan',.35,'start'),
     (r"goodbye|farewell|onions?|so beautiful|touching|emotional|last slice|i miss",'sniff',.45,'after'),
 )
 _ACTS = tuple((re.compile(rf'\b(?:{words})(?!\w)',re.I),*rest) for words,*rest in ACTS)
-GAP = dict(cough=50,throat=90,shush=120,groan=120,sniff=120)
-def act(text,mood,rng):
+GAP = dict(cough=40,throat=90,shush=120,groan=120,sniff=120)
+# What somebody said to her can be the reason too: smoke in the kitchen, or a question that she would rather not answer
+_CAUGHT = re.compile(r"\b(?:be honest|was it you|were you|who (?:ate|took|broke|stole|did)|your fault|you (?:lied?|cheat\w*|forgot|ate|stole|broke)|(?:did|have|do) you (?:\w+ )?(?:eat|eaten|take|taken|steal|stolen|lie|lied|hide|hidden|break|broken|delete|deleted|forget|forgotten|cheat|like robin))\b|"+ACTS[1][0]+'|'+ACTS[2][0],re.I)
+def _middle(text,many):
+    """The sound at the first small pause, or after the first words."""
+    cut = re.search(r'[,;:.!?]+(?= \S)',text)
+    at = cut.end() if cut else next((m.start() for n,m in enumerate(re.finditer(' ',text)) if n==1),0)
+    return f'{text[:at]} {many}{text[at:]}' if at else f'{many} {text}'
+def act(text,mood,rng,about=''):
     """A cough, a cleared throat, a sniff: where the words ask for it, and by herself. Nobody can order one."""
     if mood in ('','sad') or re.match(r'\W*(?:thank|welcome|happy birthday)',text,re.I):
         return text
@@ -408,9 +415,12 @@ def act(text,mood,rng):
             return text
         space = text.rfind(' ',0,m.start())
         return f'{text[:space]} {many}{text[space:]}' if space>0 else f'{many} {text}'
+    if about and len(text.split())>3 and _CAUGHT.search(about) and not any(which=='cough' and now-at<GAP['cough'] for at,which in _sounds) and rng.random()<.7:
+        _sounds.append((now,'cough'))
+        return _middle(text,'<cough> <cough>' if rng.random()<.45 else '<cough>')
     return text
 
-def dress(text,mood='',rng=None):
+def dress(text,mood='',rng=None,about=''):
     """The line with the sounds and the colour of its mood, as signs for this voice only. Nobody sees them. What the brain put in itself stays."""
     import random
     rng = rng or random
@@ -419,7 +429,7 @@ def dress(text,mood='',rng=None):
         return text
     now = time.monotonic()
     del _sounds[:-12]
-    acted = act(text,mood,rng)
+    acted = act(text,mood,rng,about)
     if acted!=text:
         return f'{acted} <laugh>' if mood=='laughing' and not any(now-at<22 and which=='laugh' for at,which in _sounds) and not _sounds.append((now,'laugh')) else acted          # a joke keeps its laugh
     one = len(re.split(r'(?<=[.!?]) +',text))==1

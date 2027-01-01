@@ -184,7 +184,10 @@ def _speak_maya_anime_async(text: str, fallback_fn, private=False, own=False, on
         _th_mod.Thread(target=_maya_speech_worker, daemon=True).start()
     born = speech_gate.epoch
     mood = '' if own or only else banter.mood_of(text)
-    said = stage._dressed(text,mood) if mood else text                # the laugh is only for her voice: nobody sees the sign
+    said = stage._dressed(text,mood,banter.asked_of(text)) if mood else text                # the laugh is only for her voice: nobody sees the sign
+    if mood:
+        import pace
+        pace.note('to Robin, '+mood+''.join(' '+s for s in re.findall(r'<\w+>',said)))         # which sounds came, never the words
     good = stage.ahead(text,lambda:born==speech_gate.epoch) if not own and not private and stage.live() else None      # it begins now, so it costs little time
     _MAYA_SPEAK_Q.put((text, fallback_fn, born, dict(private=private,own=own,only=only,good=good,said=said)))
     if only:

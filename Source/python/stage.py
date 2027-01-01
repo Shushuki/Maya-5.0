@@ -604,7 +604,7 @@ def quirk(text,mood,rng=random,force=''):
     """Now and then she gets stuck on a word, says one three times, or screams a little. Only for the ear: the words on the screen stay as they were checked."""
     now = time.monotonic()
     free = lambda what,rest:force==what or not force and now-_quirks.get(what,-1e9)>rest
-    if not force and (mood in ('sad','') or re.match(r'\W*(?:thank|welcome|happy birthday|<)',text,re.I) or now-_quirks.get('any',-1e9)<35):
+    if not force and (mood in ('sad','','plain') or re.match(r'\W*(?:thank|welcome|happy birthday|<)',text,re.I) or now-_quirks.get('any',-1e9)<35):
         return text
     made = ''
     first = _AGAIN.match(text)
@@ -622,13 +622,13 @@ def quirk(text,mood,rng=random,force=''):
     _quirks.update({what:now,'any':now})
     return made
 
-def _dressed(text,mood):
+def _dressed(text,mood,about=''):
     """The line with a laugh, a sigh or a gasp in it, as the voice that is on can do it."""
     try:
         text = quirk(text,mood)
         import lumi_voice
         if lumi_voice.on():
-            return lumi_voice.dress(text,mood)
+            return lumi_voice.dress(text,mood,about=about)
     except Exception as exc:
         problem('voice signs',exc)
     return EXTRA.get(mood,'')+text
@@ -653,7 +653,7 @@ async def say(line,mood='',gesture='',header='',said='',titles=False,client=None
         if new!=shown:
             text = tidy(new)
             shown,said,own = ' '.join(TAG.sub(' ',text).split()),'',False      # other words, so they are checked again
-    said = said or (text if TAG.search(text) else _dressed(text,mood))
+    said = said or (text if TAG.search(text) else _dressed(text,mood,about))
     rank = events.kind.get() or ('question' if asked else 'viewer' if must or to not in ('chat','') else 'plan')
     async with _mouth().turn(rank):
         born = speech_gate.epoch

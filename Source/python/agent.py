@@ -841,7 +841,10 @@ async def _answer(question, history, emit, speak, approve, local_speaker=None, m
             return                  # nobody hears that a viewer said something they never wrote
         if not specialist and not turn.done and recollect.claims(text,'Robin',stage.live(),question+' '+turn.known):
             return                  # and nobody hears "you said ..." about something that Robin did not say
+        if _talks and not turn.done and not stage.live() and len(text.split())>3 and not banter.asked_of(text):
+            banter.felt(text,question,bool(_grave or turn.private),True)          # the slower ways of answering are her too, but a fact gets no laugh
         ((turn.private and local_speaker) or speak)(text)
+    _talks = _grave = False
     chain = (lead.id,)
     task = re.sub(r'\b(?:neruama|neura|neuro\s*sama)\b', 'Neuro-sama', task, flags=re.I)
     plain = re.sub(r'\b(?:neruama|neura|neuro\s*sama)\b', 'Neuro-sama', plain, flags=re.I)
@@ -911,7 +914,11 @@ async def _answer(question, history, emit, speak, approve, local_speaker=None, m
             _is_direct_banter = True
     if intent.video(plain) and intent.makes(plain):         # "write a script for a TikTok about cats" is work and no chat
         _is_direct_banter = _theirs = False
+    if _theirs and not stage.live() and not _has_taught_match and banter.OPINION.search(plain):
+        turn.private = False         # "what is the worst smell" asks for her opinion, and the words "what is" sent it to the tools
+        _is_direct_banter = True
     _just_talk = _theirs and not turn.private
+    _talks = _theirs and not banter.wants_facts(plain) and not WORK.match(plain) and not weather and bool(banter.US.search(plain))
     plan = None
     if _just_talk and stage.live():
         # On a stream he and chat are in one conversation.

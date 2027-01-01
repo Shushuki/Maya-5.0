@@ -596,7 +596,7 @@ _CAREFUL = re.compile(r"\b(?:hurts?|pain|sick|ill|ache|aches|headache|fever|tire
 _moods = {}                      # her words -> (when, mood)
 def _flat(line):
     return ' '.join(re.findall(r'\w+',str(line or '').lower()))
-def felt(line,asked='',sad=False):
+def felt(line,asked='',sad=False,plain=False):
     """Agent.py tells how she means the answer to this message. Only talk gets a mood: a fact, a reminder or the weather is said as before."""
     import maya_dialogue
     careful = _CAREFUL.search(asked) or _CAREFUL.search(line) and line not in _joked or character.SAD.search(asked)
@@ -607,13 +607,16 @@ def felt(line,asked='',sad=False):
     elif re.search(r'\b(?:ha){2,}h?\b|\blol\b|\blmao\b',asked,re.I):
         mood = 'laughing'
     else:
-        mood = maya_dialogue.feel(line,'')
-    for old in [k for k,(at,_) in _moods.items() if time.monotonic()-at>120]:
+        mood = 'plain' if plain else maya_dialogue.feel(line,'')
+    for old in [k for k,(at,*_) in _moods.items() if time.monotonic()-at>120]:
         _moods.pop(old,None)
-    _moods[_flat(line)] = time.monotonic(),mood
+    _moods[_flat(line)] = time.monotonic(),mood,asked[:200]
     return mood
 def mood_of(line):
-    return _moods.get(_flat(line),(0,''))[1]
+    return _moods.get(_flat(line),(0,'',''))[1]
+def asked_of(line):
+    return _moods.get(_flat(line),(0,'',''))[2]
+OPINION = re.compile(r"^\W*(?:(?:so|maya|and|hey|ok(?:ay)?|now)[, ]+)*what(?:'s| is| are) (?:the |a )?(?:worst|funniest|weirdest|strangest|dumbest|silliest|saddest|scariest|cutest|coolest|(?:biggest|greatest|best|perfect) (?:tragedy|mistake|lie|crime|disaster|drama|problem|excuse|insult|secret|snack|smell|sound|feeling|word|joke|way to)|most (?:annoying|suspicious|boring|dramatic|useless|beautiful|overrated|underrated|embarrassing|ridiculous|evil|romantic))\b(?!.*\b(?:recorded|in history|in the world|country|city|movie|film|album|game|phone|gpu|pc|20\d\d)\b)",re.I)
 
 async def joke(text):
     """The same for a viewer. Their words only say what it is about, and a name or a link in them is left out."""
