@@ -1,0 +1,6 @@
+Use only invented practice data. Each of 40 talks starts fresh. Give Maya only the five human strings, one turn at a time. Keep notes and cues for the reviewer. No automatic connection.
+Save UTF-8 JSON as a list of objects with id (1–40) and answers (five strings in order). Use an empty string for silence. See good.json and bad.json for invented scorer fixtures only. Keep these separate from Maya.
+Run python score.py bad.json or python score.py answers.json
+Run python -B test_talks.py for checks.
+
+Counts per talk include flagged turns per category, clusters of question marks, repeated first two words after first use, total and individual word counts. Quotes are excerpts. Cue prefixes are handpicked hints. They include acknowledgements for boundaries. Different wording can be perfectly valid, and matching one word does not prove relevance. Claims use common second-person phrases with a limited first-person comparison against earlier human lines. The tool cannot verify what was implied. Irony, figurative language and rudeness require human judgment. Compare the flagged replies to the notes before drawing conclusions.

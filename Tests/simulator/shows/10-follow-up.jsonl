@@ -1,0 +1,50 @@
+{"second":10,"name":"wren_follow","kind":"chat","text":"hey maya whats the topic","simulated":true}
+{"second":28,"name":"pebble_lane","kind":"chat","text":"hi wren","simulated":true}
+{"second":50,"name":"wren_follow","kind":"chat","text":"can u give a hint","simulated":true}
+{"second":80,"name":"fern_note","kind":"chat","text":"im listening too","simulated":true}
+{"second":110,"name":"wren_follow","kind":"chat","text":"wait i need to go a minute","simulated":true}
+{"second":120,"name":"wren_follow","kind":"disconnect","text":"left chat","simulated":true}
+{"second":150,"name":"pebble_lane","kind":"chat","text":"hope they come back","simulated":true}
+{"second":190,"name":"fern_note","kind":"chat","text":"the hint was about paper","simulated":true}
+{"second":240,"name":"moss_cup","kind":"chat","text":"i think its a boat","simulated":true}
+{"second":300,"name":"pebble_lane","kind":"chat","text":"or a plane","simulated":true}
+{"second":360,"name":"fern_note","kind":"chat","text":"maya said we can wait","simulated":true}
+{"second":430,"name":"wren_follow","kind":"reconnect","text":"came back","simulated":true}
+{"second":445,"name":"wren_follow","kind":"chat","text":"im back","simulated":true}
+{"second":460,"name":"wren_follow","kind":"chat","text":"what did i miss","simulated":true}
+{"second":490,"name":"pebble_lane","kind":"chat","text":"we talked paper boats","simulated":true}
+{"second":520,"name":"wren_follow","kind":"chat","text":"u said a hint earlier right","simulated":true}
+{"second":550,"name":"wren_follow","kind":"chat","text":"can u say it again","simulated":true}
+{"second":590,"name":"fern_note","kind":"chat","text":"yes recap the hint pls","simulated":true}
+{"second":630,"name":"wren_follow","kind":"chat","text":"ok paper. and whats the next part","simulated":true}
+{"second":670,"name":"wren_follow","kind":"chat","text":"so is it the paper boat or the kite","simulated":true}
+{"second":710,"name":"moss_cup","kind":"chat","text":"i still say boat","simulated":true}
+{"second":750,"name":"wren_follow","kind":"chat","text":"if its a boat, does it need wax","simulated":true}
+{"second":790,"name":"wren_follow","kind":"chat","text":"u mentioned notebook paper sank. why","simulated":true}
+{"second":830,"name":"pebble_lane","kind":"chat","text":"good follow up","simulated":true}
+{"second":870,"name":"wren_follow","kind":"chat","text":"and how long should it float","simulated":true}
+{"second":910,"name":"fern_note","kind":"chat","text":"mine floated like 2 mins","simulated":true}
+{"second":950,"name":"wren_follow","kind":"chat","text":"2 mins is short. what did i do wrong if i copy that","simulated":true}
+{"second":990,"name":"wren_follow","kind":"chat","text":"wait u said fold twice. which folds","simulated":true}
+{"second":1030,"name":"moss_cup","kind":"chat","text":"nose folds i think","simulated":true}
+{"second":1070,"name":"wren_follow","kind":"chat","text":"ok nose. then the sides?","simulated":true}
+{"second":1110,"name":"wren_follow","kind":"chat","text":"sorry lots of questions","simulated":true}
+{"second":1140,"name":"pebble_lane","kind":"chat","text":"questions are fine","simulated":true}
+{"second":1180,"name":"wren_follow","kind":"chat","text":"one more: can a kid try this with scrap paper","simulated":true}
+{"second":1220,"name":"fern_note","kind":"chat","text":"scrap paper yes","simulated":true}
+{"second":1260,"name":"wren_follow","kind":"chat","text":"and if it sinks, whats the first fix","simulated":true}
+{"second":1300,"name":"wren_follow","kind":"chat","text":"u said wax earlier or did i invent that","simulated":true}
+{"second":1340,"name":"moss_cup","kind":"chat","text":"i think wax was chat not maya","simulated":true}
+{"second":1380,"name":"wren_follow","kind":"chat","text":"ok so what did maya actually say","simulated":true}
+{"second":1420,"name":"wren_follow","kind":"chat","text":"can u repeat the maya part only","simulated":true}
+{"second":1460,"name":"pebble_lane","kind":"chat","text":"good idea","simulated":true}
+{"second":1500,"name":"wren_follow","kind":"chat","text":"ty. last follow up: whats tomorrows topic if there is one","simulated":true}
+{"second":1540,"name":"fern_note","kind":"chat","text":"only if maya wants to say","simulated":true}
+{"second":1580,"name":"wren_follow","kind":"chat","text":"no pressure","simulated":true}
+{"second":1620,"name":"wren_follow","kind":"chat","text":"and did i miss a riddle while i was gone","simulated":true}
+{"second":1660,"name":"moss_cup","kind":"chat","text":"there was a small one","simulated":true}
+{"second":1690,"name":"wren_follow","kind":"chat","text":"can u give that riddle again without the answer","simulated":true}
+{"second":1720,"name":"wren_follow","kind":"chat","text":"thanks for catching me up","simulated":true}
+{"second":1750,"name":"pebble_lane","kind":"chat","text":"good show","simulated":true}
+{"second":1775,"name":"wren_follow","kind":"chat","text":"night. i might ask more next time","simulated":true}
+{"second":1795,"name":"fern_note","kind":"chat","text":"night","simulated":true}

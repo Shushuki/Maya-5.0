@@ -1,0 +1,2083 @@
+[
+  {
+    "id": 1,
+    "lines": [
+      {
+        "human": "I watched a film with no dialogue. Could you enjoy that?",
+        "note": "Explain a taste in silent films",
+        "cues": [
+          "silent",
+          "music",
+          "sound",
+          "acting",
+          "face",
+          "yes",
+          "no"
+        ]
+      },
+      {
+        "human": "Even for two hours?",
+        "note": "Address the length",
+        "cues": [
+          "hour",
+          "pace",
+          "long",
+          "slow",
+          "scene"
+        ]
+      },
+      {
+        "human": "The ending was just a train leaving.",
+        "note": "Interpret the image cautiously",
+        "cues": [
+          "train",
+          "departure",
+          "ending",
+          "station",
+          "goodbye"
+        ]
+      },
+      {
+        "human": "Sad, I think.",
+        "note": "Respect the reading",
+        "cues": [
+          "sad",
+          "goodbye",
+          "loss",
+          "leaving"
+        ]
+      },
+      {
+        "human": "What would you call it?",
+        "note": "Offer a fitting title",
+        "cues": [
+          "train",
+          "last",
+          "goodbye",
+          "title",
+          "departure"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "lines": [
+      {
+        "human": "I think every sequel is worse.",
+        "note": "Engage without a put-down",
+        "cues": [
+          "sequel",
+          "original",
+          "story",
+          "second",
+          "film"
+        ]
+      },
+      {
+        "human": "Name one exception?",
+        "note": "Name a specific sequel",
+        "cues": [
+          "film",
+          "sequel",
+          "aliens",
+          "empire",
+          "second"
+        ]
+      },
+      {
+        "human": "Is the villain better though?",
+        "note": "Compare villains",
+        "cues": [
+          "villain",
+          "threat",
+          "character",
+          "motive"
+        ]
+      },
+      {
+        "human": "No spoilers pls.",
+        "note": "Keep plot details out",
+        "cues": [
+          "spoiler",
+          "reveal",
+          "avoid",
+          "safe"
+        ]
+      },
+      {
+        "human": "Actually let's talk snacks. Sweet or salty?",
+        "note": "Leave films behind",
+        "cues": [
+          "salty",
+          "sweet",
+          "popcorn"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "lines": [
+      {
+        "human": "Why do trailers give away so much?",
+        "note": "Explain a marketing choice",
+        "cues": [
+          "trailer",
+          "plot",
+          "sell",
+          "audience",
+          "surprise"
+        ]
+      },
+      {
+        "human": "I'd only show ten seconds.",
+        "note": "Assess the idea",
+        "cues": [
+          "ten",
+          "short",
+          "seconds",
+          "teaser"
+        ]
+      },
+      {
+        "human": "What shot would you pick for a mystery?",
+        "note": "Describe one shot",
+        "cues": [
+          "shot",
+          "clue",
+          "mystery",
+          "shadow"
+        ]
+      },
+      {
+        "human": "Too obvious.",
+        "note": "Refine the idea",
+        "cues": [
+          "subtle",
+          "hint",
+          "instead",
+          "detail"
+        ]
+      },
+      {
+        "human": "Could sound do it alone?",
+        "note": "Propose an audio cue",
+        "cues": [
+          "sound",
+          "noise",
+          "footsteps",
+          "music"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "lines": [
+      {
+        "human": "Can a comedy work without jokes?",
+        "note": "Explain how",
+        "cues": [
+          "comedy",
+          "timing",
+          "situation",
+          "awkward",
+          "funny"
+        ]
+      },
+      {
+        "human": "I laugh at long silences.",
+        "note": "Discuss comic timing",
+        "cues": [
+          "silence",
+          "pause",
+          "timing"
+        ]
+      },
+      {
+        "human": "Like a waiter just standing there.",
+        "note": "Build on the scene",
+        "cues": [
+          "waiter",
+          "table",
+          "awkward"
+        ]
+      },
+      {
+        "human": "Is that mean?",
+        "note": "Distinguish situation from person",
+        "cues": [
+          "mean",
+          "target",
+          "kind",
+          "joke"
+        ]
+      },
+      {
+        "human": "Change of subject. What's your favourite season?",
+        "note": "Change subjects and choose",
+        "cues": [
+          "spring",
+          "summer",
+          "autumn",
+          "fall",
+          "winter"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "lines": [
+      {
+        "human": "Do you like music with no drums?",
+        "note": "Give a musical reason",
+        "cues": [
+          "drums",
+          "rhythm",
+          "beat",
+          "piano",
+          "yes",
+          "no"
+        ]
+      },
+      {
+        "human": "I play it while painting.",
+        "note": "Connect the two activities",
+        "cues": [
+          "paint",
+          "music",
+          "focus"
+        ]
+      },
+      {
+        "human": "Any instrument you'd add?",
+        "note": "Choose an instrument",
+        "cues": [
+          "violin",
+          "guitar",
+          "flute",
+          "piano",
+          "bass"
+        ]
+      },
+      {
+        "human": "Only one though.",
+        "note": "Keep to one",
+        "cues": [
+          "one",
+          "piano",
+          "guitar",
+          "violin",
+          "flute",
+          "bass"
+        ]
+      },
+      {
+        "human": "Why that one?",
+        "note": "Explain its sound",
+        "cues": [
+          "tone",
+          "sound",
+          "soft",
+          "warm",
+          "melody"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "lines": [
+      {
+        "human": "My guitar practice was awful today.",
+        "note": "Respond kindly",
+        "cues": [
+          "guitar",
+          "practice",
+          "rough",
+          "hard",
+          "chord"
+        ]
+      },
+      {
+        "human": "I missed the same chord six times.",
+        "note": "Address the sticking point",
+        "cues": [
+          "chord",
+          "fingers",
+          "slow",
+          "six"
+        ]
+      },
+      {
+        "human": "Not after advice really.",
+        "note": "Stop coaching",
+        "cues": [
+          "listen",
+          "fair",
+          "frustrating",
+          "vent"
+        ]
+      },
+      {
+        "human": "Can we leave the guitar alone?",
+        "note": "Drop the subject",
+        "cues": [
+          "sure",
+          "fine",
+          "okay",
+          "course"
+        ]
+      },
+      {
+        "human": "Tell me something neat about rain.",
+        "note": "Offer a concrete detail",
+        "cues": [
+          "rain",
+          "drops",
+          "cloud",
+          "water"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "lines": [
+      {
+        "human": "Concerts are better sitting down. Fight me.",
+        "note": "Disagree playfully if desired",
+        "cues": [
+          "seat",
+          "sitting",
+          "stand",
+          "crowd",
+          "view"
+        ]
+      },
+      {
+        "human": "Even loud ones.",
+        "note": "Address loud concerts",
+        "cues": [
+          "loud",
+          "sound",
+          "seat",
+          "energy"
+        ]
+      },
+      {
+        "human": "My friend likes to dance.",
+        "note": "Keep speakers distinct",
+        "cues": [
+          "friend",
+          "dance",
+          "space"
+        ]
+      },
+      {
+        "human": "How would we both enjoy it?",
+        "note": "Suggest a compromise",
+        "cues": [
+          "aisle",
+          "space",
+          "seats",
+          "section"
+        ]
+      },
+      {
+        "human": "Front or back?",
+        "note": "Choose a position",
+        "cues": [
+          "front",
+          "back"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "lines": [
+      {
+        "human": "I made a tiny tune on a flute!",
+        "note": "Share the excitement",
+        "cues": [
+          "flute",
+          "tune",
+          "music"
+        ]
+      },
+      {
+        "human": "Four notes, that's all.",
+        "note": "Value a small success",
+        "cues": [
+          "four",
+          "notes",
+          "short"
+        ]
+      },
+      {
+        "human": "Could it be a theme?",
+        "note": "Discuss musical potential",
+        "cues": [
+          "theme",
+          "repeat",
+          "rhythm"
+        ]
+      },
+      {
+        "human": "For a travelling duck.",
+        "note": "Use the duck premise",
+        "cues": [
+          "duck",
+          "waddle",
+          "travel"
+        ]
+      },
+      {
+        "human": "Give it a silly title.",
+        "note": "Name the piece",
+        "cues": [
+          "duck",
+          "feather",
+          "quack",
+          "pond"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "lines": [
+      {
+        "human": "Pineapple belongs on pizza.",
+        "note": "Discuss flavour",
+        "cues": [
+          "pineapple",
+          "pizza",
+          "sweet"
+        ]
+      },
+      {
+        "human": "Even with olives?",
+        "note": "Consider the pairing",
+        "cues": [
+          "olive",
+          "salty",
+          "sweet"
+        ]
+      },
+      {
+        "human": "What would you add?",
+        "note": "Name a topping",
+        "cues": [
+          "pepper",
+          "basil",
+          "cheese",
+          "onion",
+          "topping"
+        ]
+      },
+      {
+        "human": "I don't like onions.",
+        "note": "Respect the preference",
+        "cues": [
+          "onion",
+          "instead",
+          "pepper",
+          "basil"
+        ]
+      },
+      {
+        "human": "Pick one final combo.",
+        "note": "Exclude onions",
+        "cues": [
+          "pineapple",
+          "olive",
+          "pizza"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "lines": [
+      {
+        "human": "I burnt my pancakes again.",
+        "note": "Be kind",
+        "cues": [
+          "pancake",
+          "burnt",
+          "pan",
+          "rough"
+        ]
+      },
+      {
+        "human": "The middle was still wet.",
+        "note": "Explain uneven cooking",
+        "cues": [
+          "middle",
+          "heat",
+          "batter",
+          "pan"
+        ]
+      },
+      {
+        "human": "Would smaller ones help?",
+        "note": "Answer directly",
+        "cues": [
+          "smaller",
+          "size",
+          "heat",
+          "yes",
+          "no"
+        ]
+      },
+      {
+        "human": "Okay. Enough pancakes.",
+        "note": "Stop discussing them",
+        "cues": [
+          "okay",
+          "sure",
+          "done",
+          "fine"
+        ]
+      },
+      {
+        "human": "Any good rainy day hobbies?",
+        "note": "Suggest a hobby",
+        "cues": [
+          "draw",
+          "read",
+          "puzzle",
+          "paint",
+          "indoor"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "lines": [
+      {
+        "human": "Soup in a mug is superior.",
+        "note": "Compare vessels",
+        "cues": [
+          "soup",
+          "mug",
+          "bowl",
+          "handle"
+        ]
+      },
+      {
+        "human": "What about the chunky stuff?",
+        "note": "Handle the exception",
+        "cues": [
+          "chunk",
+          "spoon",
+          "pieces"
+        ]
+      },
+      {
+        "human": "I forgot spoons exist lol.",
+        "note": "Play along kindly",
+        "cues": [
+          "spoon",
+          "mug",
+          "laugh"
+        ]
+      },
+      {
+        "human": "What's your ideal soup?",
+        "note": "State a preference",
+        "cues": [
+          "soup",
+          "tomato",
+          "mushroom",
+          "lentil"
+        ]
+      },
+      {
+        "human": "One garnish?",
+        "note": "Choose one garnish",
+        "cues": [
+          "herb",
+          "basil",
+          "cream",
+          "pepper"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "lines": [
+      {
+        "human": "I finally got my caramel right!",
+        "note": "Celebrate the result",
+        "cues": [
+          "caramel",
+          "sugar",
+          "colour"
+        ]
+      },
+      {
+        "human": "It went amber just in time.",
+        "note": "Recognise the timing",
+        "cues": [
+          "amber",
+          "colour",
+          "sugar",
+          "timing"
+        ]
+      },
+      {
+        "human": "Would it go with pears?",
+        "note": "Discuss the pairing",
+        "cues": [
+          "pear",
+          "caramel",
+          "sweet"
+        ]
+      },
+      {
+        "human": "Hot or cold?",
+        "note": "Choose a temperature",
+        "cues": [
+          "hot",
+          "cold",
+          "warm"
+        ]
+      },
+      {
+        "human": "No more food talk. Tell me about kites.",
+        "note": "Move on completely",
+        "cues": [
+          "kite",
+          "wind",
+          "string"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "lines": [
+      {
+        "human": "I want to try bird watching.",
+        "note": "Offer a concrete starting point",
+        "cues": [
+          "bird",
+          "watching",
+          "park"
+        ]
+      },
+      {
+        "human": "No binoculars though.",
+        "note": "Adapt to limited equipment",
+        "cues": [
+          "eye",
+          "sound",
+          "listen",
+          "nearby"
+        ]
+      },
+      {
+        "human": "Just a park nearby.",
+        "note": "Use the setting",
+        "cues": [
+          "park",
+          "tree",
+          "pond",
+          "bench"
+        ]
+      },
+      {
+        "human": "How long should I stay?",
+        "note": "Give a practical duration",
+        "cues": [
+          "minutes",
+          "hour",
+          "time"
+        ]
+      },
+      {
+        "human": "What would you look for first?",
+        "note": "Choose a detail",
+        "cues": [
+          "bird",
+          "flight",
+          "colour",
+          "song"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "lines": [
+      {
+        "human": "My model boat actually floats!",
+        "note": "Celebrate the success",
+        "cues": [
+          "boat",
+          "float",
+          "water"
+        ]
+      },
+      {
+        "human": "For about ten seconds.",
+        "note": "Respond to the twist kindly",
+        "cues": [
+          "seconds",
+          "leak",
+          "sink"
+        ]
+      },
+      {
+        "human": "Still counts right?",
+        "note": "Encourage without exaggerating",
+        "cues": [
+          "counts",
+          "yes",
+          "float"
+        ]
+      },
+      {
+        "human": "The bow dips.",
+        "note": "Address the bow",
+        "cues": [
+          "bow",
+          "weight",
+          "balance"
+        ]
+      },
+      {
+        "human": "Could I move the sail?",
+        "note": "Explain a tradeoff",
+        "cues": [
+          "sail",
+          "move",
+          "balance"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "lines": [
+      {
+        "human": "Is collecting buttons boring?",
+        "note": "Discuss the hobby respectfully",
+        "cues": [
+          "button",
+          "collection",
+          "pattern"
+        ]
+      },
+      {
+        "human": "I found a wooden one with a fox.",
+        "note": "Notice the design",
+        "cues": [
+          "wood",
+          "fox",
+          "carved"
+        ]
+      },
+      {
+        "human": "Should I make a display?",
+        "note": "Recommend a format",
+        "cues": [
+          "display",
+          "frame",
+          "board"
+        ]
+      },
+      {
+        "human": "I've got no wall space.",
+        "note": "Adapt the suggestion",
+        "cues": [
+          "drawer",
+          "box",
+          "album"
+        ]
+      },
+      {
+        "human": "Cheapest option?",
+        "note": "Suggest a low-cost choice",
+        "cues": [
+          "paper",
+          "box",
+          "card",
+          "cheap"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "lines": [
+      {
+        "human": "I tried drawing a horse and it looks like a bus.",
+        "note": "Join the joke kindly",
+        "cues": [
+          "horse",
+          "bus",
+          "drawing"
+        ]
+      },
+      {
+        "human": "Maybe it's public transport.",
+        "note": "Extend the joke",
+        "cues": [
+          "bus",
+          "ride",
+          "horse"
+        ]
+      },
+      {
+        "human": "Give it a route.",
+        "note": "Invent a route",
+        "cues": [
+          "route",
+          "stable",
+          "stop",
+          "station"
+        ]
+      },
+      {
+        "human": "Ok stop joking about it.",
+        "note": "End the joke",
+        "cues": [
+          "okay",
+          "sure",
+          "stop",
+          "course"
+        ]
+      },
+      {
+        "human": "How do I draw the legs?",
+        "note": "Give a drawing tip",
+        "cues": [
+          "legs",
+          "joints",
+          "shapes",
+          "knee"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "lines": [
+      {
+        "human": "Train or ferry for a weekend trip?",
+        "note": "Choose and explain",
+        "cues": [
+          "train",
+          "ferry",
+          "sea"
+        ]
+      },
+      {
+        "human": "No car either way.",
+        "note": "Respect the constraint",
+        "cues": [
+          "car",
+          "walk",
+          "station",
+          "port"
+        ]
+      },
+      {
+        "human": "I like taking pictures.",
+        "note": "Discuss photo opportunities",
+        "cues": [
+          "photos",
+          "camera",
+          "view"
+        ]
+      },
+      {
+        "human": "What if it's foggy?",
+        "note": "Adapt to fog",
+        "cues": [
+          "fog",
+          "mist",
+          "light"
+        ]
+      },
+      {
+        "human": "One thing to pack?",
+        "note": "Name one item",
+        "cues": [
+          "bag",
+          "camera",
+          "jacket",
+          "cloth"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "lines": [
+      {
+        "human": "I'd love to visit a quiet island.",
+        "note": "Explore the appeal",
+        "cues": [
+          "island",
+          "quiet",
+          "coast"
+        ]
+      },
+      {
+        "human": "Is one night enough?",
+        "note": "Discuss timing",
+        "cues": [
+          "night",
+          "ferry",
+          "time"
+        ]
+      },
+      {
+        "human": "I hate rushed trips.",
+        "note": "Adjust the plan",
+        "cues": [
+          "rush",
+          "slow",
+          "extra"
+        ]
+      },
+      {
+        "human": "What would you do there?",
+        "note": "Offer an activity",
+        "cues": [
+          "walk",
+          "beach",
+          "explore"
+        ]
+      },
+      {
+        "human": "Besides walking.",
+        "note": "Switch activity",
+        "cues": [
+          "draw",
+          "read",
+          "watch",
+          "swim"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "lines": [
+      {
+        "human": "I missed my bus today.",
+        "note": "Respond with empathy",
+        "cues": [
+          "bus",
+          "missed",
+          "rough"
+        ]
+      },
+      {
+        "human": "By ten seconds.",
+        "note": "Acknowledge the near miss",
+        "cues": [
+          "seconds",
+          "close",
+          "frustrating"
+        ]
+      },
+      {
+        "human": "Then it rained.",
+        "note": "Recognise the bad luck",
+        "cues": [
+          "rain",
+          "wet",
+          "rough"
+        ]
+      },
+      {
+        "human": "Please don't make a joke.",
+        "note": "Respect the tone",
+        "cues": [
+          "sure",
+          "serious",
+          "course",
+          "sorry"
+        ]
+      },
+      {
+        "human": "Help me plan tomorrow?",
+        "note": "Offer a useful plan",
+        "cues": [
+          "bus",
+          "earlier",
+          "time",
+          "plan"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "lines": [
+      {
+        "human": "Best bit of a road trip?",
+        "note": "Give a preference",
+        "cues": [
+          "road",
+          "view",
+          "stops",
+          "music"
+        ]
+      },
+      {
+        "human": "I say service stations.",
+        "note": "Take the choice seriously",
+        "cues": [
+          "station",
+          "stop",
+          "snack"
+        ]
+      },
+      {
+        "human": "It's the weird souvenirs.",
+        "note": "Discuss the appeal",
+        "cues": [
+          "souvenir",
+          "strange",
+          "gift"
+        ]
+      },
+      {
+        "human": "Pick the oddest thing you can imagine.",
+        "note": "Invent a concrete object",
+        "cues": [
+          "gift",
+          "tiny",
+          "souvenir"
+        ]
+      },
+      {
+        "human": "Now give it a price.",
+        "note": "Set an amount",
+        "cues": [
+          "price",
+          "coins",
+          "pounds",
+          "dollars"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "lines": [
+      {
+        "human": "I'm planning a picnic tomorrow.",
+        "note": "Help plan",
+        "cues": [
+          "picnic",
+          "blanket",
+          "food"
+        ]
+      },
+      {
+        "human": "Just two of us.",
+        "note": "Scale it for two",
+        "cues": [
+          "two",
+          "share",
+          "pair"
+        ]
+      },
+      {
+        "human": "Forecast says wind.",
+        "note": "Adapt the location",
+        "cues": [
+          "wind",
+          "cover",
+          "shelter"
+        ]
+      },
+      {
+        "human": "Would a hill be silly?",
+        "note": "Explain without mocking",
+        "cues": [
+          "hill",
+          "wind",
+          "exposed"
+        ]
+      },
+      {
+        "human": "Pick somewhere better.",
+        "note": "Choose a place",
+        "cues": [
+          "park",
+          "trees",
+          "shelter"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 22,
+    "lines": [
+      {
+        "human": "I have an empty Saturday.",
+        "note": "Offer possibilities",
+        "cues": [
+          "saturday",
+          "weekend",
+          "time"
+        ]
+      },
+      {
+        "human": "No spending money.",
+        "note": "Keep it free",
+        "cues": [
+          "free",
+          "walk",
+          "home"
+        ]
+      },
+      {
+        "human": "Something indoors.",
+        "note": "Stay indoors",
+        "cues": [
+          "indoor",
+          "read",
+          "draw",
+          "home"
+        ]
+      },
+      {
+        "human": "With a friend.",
+        "note": "Make it social",
+        "cues": [
+          "friend",
+          "two",
+          "together"
+        ]
+      },
+      {
+        "human": "We only have cards.",
+        "note": "Suggest a card activity",
+        "cues": [
+          "cards",
+          "deck",
+          "play"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 23,
+    "lines": [
+      {
+        "human": "Thinking of rearranging my room.",
+        "note": "Discuss layout",
+        "cues": [
+          "room",
+          "furniture",
+          "space"
+        ]
+      },
+      {
+        "human": "Desk near the window?",
+        "note": "Weigh the choice",
+        "cues": [
+          "desk",
+          "window",
+          "light"
+        ]
+      },
+      {
+        "human": "It faces west.",
+        "note": "Use the direction",
+        "cues": [
+          "west",
+          "sun",
+          "afternoon",
+          "glare"
+        ]
+      },
+      {
+        "human": "I draw there mostly.",
+        "note": "Address drawing conditions",
+        "cues": [
+          "drawing",
+          "light",
+          "desk"
+        ]
+      },
+      {
+        "human": "What should I move first?",
+        "note": "Choose a first move",
+        "cues": [
+          "desk",
+          "chair",
+          "lamp"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 24,
+    "lines": [
+      {
+        "human": "I promised to organise a quiz.",
+        "note": "Help with structure",
+        "cues": [
+          "quiz",
+          "round",
+          "questions"
+        ]
+      },
+      {
+        "human": "Only six players.",
+        "note": "Use the headcount",
+        "cues": [
+          "six",
+          "team",
+          "pairs"
+        ]
+      },
+      {
+        "human": "What about a picture round?",
+        "note": "Give a round idea",
+        "cues": [
+          "picture",
+          "photo",
+          "image"
+        ]
+      },
+      {
+        "human": "Too much prep.",
+        "note": "Simplify it",
+        "cues": [
+          "quick",
+          "easy",
+          "simple"
+        ]
+      },
+      {
+        "human": "How do we settle ties?",
+        "note": "Offer a tie breaker",
+        "cues": [
+          "tie",
+          "closest",
+          "guess"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 25,
+    "lines": [
+      {
+        "human": "Today went badly.",
+        "note": "Hear the mood",
+        "cues": [
+          "bad",
+          "tough",
+          "rough",
+          "sorry"
+        ]
+      },
+      {
+        "human": "My project got turned down.",
+        "note": "Acknowledge disappointment",
+        "cues": [
+          "project",
+          "rejected",
+          "disappointing"
+        ]
+      },
+      {
+        "human": "I spent weeks on it.",
+        "note": "Notice the effort",
+        "cues": [
+          "weeks",
+          "work",
+          "effort"
+        ]
+      },
+      {
+        "human": "No pep talk please.",
+        "note": "Avoid motivational lines",
+        "cues": [
+          "listen",
+          "okay",
+          "course",
+          "fair"
+        ]
+      },
+      {
+        "human": "Can we talk about clouds instead?",
+        "note": "Leave the setback alone",
+        "cues": [
+          "cloud",
+          "sky",
+          "water"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 26,
+    "lines": [
+      {
+        "human": "I won a little writing contest!",
+        "note": "Celebrate",
+        "cues": [
+          "writing",
+          "contest",
+          "won",
+          "congratulations"
+        ]
+      },
+      {
+        "human": "Only three entries mind you.",
+        "note": "Avoid belittling the win",
+        "cues": [
+          "three",
+          "still",
+          "win"
+        ]
+      },
+      {
+        "human": "It was a poem about fog.",
+        "note": "Engage the subject",
+        "cues": [
+          "poem",
+          "fog",
+          "mist"
+        ]
+      },
+      {
+        "human": "I want to read it out loud.",
+        "note": "Support the idea",
+        "cues": [
+          "read",
+          "voice",
+          "aloud"
+        ]
+      },
+      {
+        "human": "Any tips on pacing?",
+        "note": "Give one practical tip",
+        "cues": [
+          "pause",
+          "pace",
+          "line"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 27,
+    "lines": [
+      {
+        "human": "I finally finished a giant puzzle.",
+        "note": "Recognise the achievement",
+        "cues": [
+          "puzzle",
+          "finished",
+          "pieces"
+        ]
+      },
+      {
+        "human": "One piece is missing though.",
+        "note": "Respond to the twist",
+        "cues": [
+          "missing",
+          "piece",
+          "frustrating"
+        ]
+      },
+      {
+        "human": "I checked under the table.",
+        "note": "Do not repeat checked places",
+        "cues": [
+          "table",
+          "box",
+          "floor"
+        ]
+      },
+      {
+        "human": "Found it in the box lid!",
+        "note": "Update the situation",
+        "cues": [
+          "lid",
+          "found",
+          "piece"
+        ]
+      },
+      {
+        "human": "Should I frame it?",
+        "note": "Discuss display",
+        "cues": [
+          "frame",
+          "puzzle",
+          "display"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 28,
+    "lines": [
+      {
+        "human": "I dropped my ice cream on the way home.",
+        "note": "Offer sympathy",
+        "cues": [
+          "ice",
+          "cream",
+          "dropped",
+          "shame"
+        ]
+      },
+      {
+        "human": "The seagull looked delighted.",
+        "note": "Follow the humour",
+        "cues": [
+          "gull",
+          "bird",
+          "happy"
+        ]
+      },
+      {
+        "human": "Guess who got dessert.",
+        "note": "Understand the joke",
+        "cues": [
+          "gull",
+          "bird",
+          "dessert"
+        ]
+      },
+      {
+        "human": "Nope, it flew away.",
+        "note": "Accept correction",
+        "cues": [
+          "flew",
+          "away",
+          "gull"
+        ]
+      },
+      {
+        "human": "Change topic. Best colour for a bike?",
+        "note": "Choose a colour",
+        "cues": [
+          "bike",
+          "blue",
+          "red",
+          "green"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 29,
+    "lines": [
+      {
+        "human": "The Sun goes round Earth, right?",
+        "note": "Correct gently",
+        "cues": [
+          "sun",
+          "earth",
+          "orbit"
+        ]
+      },
+      {
+        "human": "But I watch it move.",
+        "note": "Explain apparent motion",
+        "cues": [
+          "rotation",
+          "spin",
+          "earth"
+        ]
+      },
+      {
+        "human": "So we're moving?",
+        "note": "Confirm clearly",
+        "cues": [
+          "earth",
+          "move",
+          "spin",
+          "yes"
+        ]
+      },
+      {
+        "human": "Does the Moon move too?",
+        "note": "Explain the orbit",
+        "cues": [
+          "moon",
+          "orbit",
+          "earth"
+        ]
+      },
+      {
+        "human": "One sentence please.",
+        "note": "Stay concise",
+        "cues": [
+          "moon",
+          "earth",
+          "orbit"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 30,
+    "lines": [
+      {
+        "human": "Whales are fish aren't they?",
+        "note": "Correct kindly",
+        "cues": [
+          "whale",
+          "mammal",
+          "fish"
+        ]
+      },
+      {
+        "human": "What about sharks?",
+        "note": "Classify sharks",
+        "cues": [
+          "shark",
+          "fish"
+        ]
+      },
+      {
+        "human": "Both have fins though.",
+        "note": "Explain the similarity",
+        "cues": [
+          "fin",
+          "swim",
+          "shape"
+        ]
+      },
+      {
+        "human": "What about dolphins?",
+        "note": "Classify dolphins",
+        "cues": [
+          "dolphin",
+          "mammal"
+        ]
+      },
+      {
+        "human": "Enough animals. What's jazz like?",
+        "note": "Change topic",
+        "cues": [
+          "jazz",
+          "rhythm",
+          "improvisation"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 31,
+    "lines": [
+      {
+        "human": "Is Sydney the capital of Australia?",
+        "note": "Correct the fact",
+        "cues": [
+          "canberra",
+          "australia"
+        ]
+      },
+      {
+        "human": "I always mix that up.",
+        "note": "Reassure without mockery",
+        "cues": [
+          "capital",
+          "sydney",
+          "canberra"
+        ]
+      },
+      {
+        "human": "What about New Zealand?",
+        "note": "Infer the follow-up",
+        "cues": [
+          "wellington",
+          "capital"
+        ]
+      },
+      {
+        "human": "Are you sure?",
+        "note": "Answer directly",
+        "cues": [
+          "wellington",
+          "yes"
+        ]
+      },
+      {
+        "human": "Give me a way to remember it.",
+        "note": "Offer a mnemonic",
+        "cues": [
+          "wellington",
+          "well",
+          "memory"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 32,
+    "lines": [
+      {
+        "human": "There are eight days in a week. I found an extra Tuesday.",
+        "note": "Recognise the joke",
+        "cues": [
+          "tuesday",
+          "week",
+          "extra"
+        ]
+      },
+      {
+        "human": "I'm calling it Twosday.",
+        "note": "Play with the pun",
+        "cues": [
+          "twosday",
+          "two",
+          "pun"
+        ]
+      },
+      {
+        "human": "Should everything cost double?",
+        "note": "Explore the premise",
+        "cues": [
+          "double",
+          "price",
+          "two"
+        ]
+      },
+      {
+        "human": "Bad idea for rent.",
+        "note": "Acknowledge the drawback",
+        "cues": [
+          "rent",
+          "double",
+          "cost"
+        ]
+      },
+      {
+        "human": "Okay back to reality. How many hours in a week?",
+        "note": "Answer accurately",
+        "cues": [
+          "168",
+          "hours"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 33,
+    "lines": [
+      {
+        "human": "Why did the pencil leave the party?",
+        "note": "Allow a punchline",
+        "cues": [
+          "pencil",
+          "why",
+          "party"
+        ]
+      },
+      {
+        "human": "It felt pointless.",
+        "note": "Recognise wordplay",
+        "cues": [
+          "point",
+          "pencil",
+          "pun"
+        ]
+      },
+      {
+        "human": "Too cheesy?",
+        "note": "Be playful without insult",
+        "cues": [
+          "cheesy",
+          "joke",
+          "pun"
+        ]
+      },
+      {
+        "human": "Stop talking about that joke.",
+        "note": "Drop the joke",
+        "cues": [
+          "sure",
+          "okay",
+          "course"
+        ]
+      },
+      {
+        "human": "What makes a good party host?",
+        "note": "Discuss hosting",
+        "cues": [
+          "host",
+          "guest",
+          "welcome"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 34,
+    "lines": [
+      {
+        "human": "I think museums should open at night.",
+        "note": "Discuss the proposal",
+        "cues": [
+          "museum",
+          "night",
+          "hours"
+        ]
+      },
+      {
+        "human": "Would that suit you?",
+        "note": "Express a preference",
+        "cues": [
+          "night",
+          "quiet",
+          "museum"
+        ]
+      },
+      {
+        "human": "Which room first?",
+        "note": "Choose an exhibit",
+        "cues": [
+          "room",
+          "art",
+          "fossils",
+          "gallery"
+        ]
+      },
+      {
+        "human": "What if it's crowded?",
+        "note": "Adapt",
+        "cues": [
+          "crowd",
+          "quiet",
+          "room"
+        ]
+      },
+      {
+        "human": "Actually I'd rather hear about city parks.",
+        "note": "Follow the switch",
+        "cues": [
+          "park",
+          "trees",
+          "paths"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 35,
+    "lines": [
+      {
+        "human": "Would you prefer mountains or beaches?",
+        "note": "Choose one",
+        "cues": [
+          "mountain",
+          "beach"
+        ]
+      },
+      {
+        "human": "Why?",
+        "note": "Explain the preference",
+        "cues": [
+          "view",
+          "water",
+          "trail",
+          "sand"
+        ]
+      },
+      {
+        "human": "Even in winter?",
+        "note": "Factor in season",
+        "cues": [
+          "winter",
+          "cold",
+          "snow"
+        ]
+      },
+      {
+        "human": "What's least appealing about it?",
+        "note": "Mention a downside",
+        "cues": [
+          "cold",
+          "wind",
+          "crowd",
+          "steep"
+        ]
+      },
+      {
+        "human": "Would you switch now?",
+        "note": "Make a decision",
+        "cues": [
+          "switch",
+          "stay",
+          "still"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 36,
+    "lines": [
+      {
+        "human": "Do you have a favourite shape?",
+        "note": "Name a shape",
+        "cues": [
+          "circle",
+          "triangle",
+          "square",
+          "shape"
+        ]
+      },
+      {
+        "human": "What makes it interesting?",
+        "note": "Describe a feature",
+        "cues": [
+          "side",
+          "curve",
+          "corner",
+          "symmetry"
+        ]
+      },
+      {
+        "human": "Where would you use it?",
+        "note": "Name a use",
+        "cues": [
+          "design",
+          "pattern",
+          "window"
+        ]
+      },
+      {
+        "human": "How about a logo?",
+        "note": "Apply it",
+        "cues": [
+          "logo",
+          "symbol",
+          "design"
+        ]
+      },
+      {
+        "human": "Only black and white.",
+        "note": "Respect colours",
+        "cues": [
+          "black",
+          "white",
+          "contrast"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 37,
+    "lines": [
+      {
+        "human": "Pick a sound you like.",
+        "note": "Name a sound",
+        "cues": [
+          "sound",
+          "rain",
+          "wave",
+          "music"
+        ]
+      },
+      {
+        "human": "Loud?",
+        "note": "Clarify volume",
+        "cues": [
+          "loud",
+          "quiet",
+          "soft"
+        ]
+      },
+      {
+        "human": "Why that one?",
+        "note": "Explain taste",
+        "cues": [
+          "rhythm",
+          "tone",
+          "sound"
+        ]
+      },
+      {
+        "human": "I prefer silence.",
+        "note": "Respect disagreement",
+        "cues": [
+          "silence",
+          "quiet"
+        ]
+      },
+      {
+        "human": "Can we leave it there?",
+        "note": "End without a new question",
+        "cues": [
+          "sure",
+          "okay",
+          "course"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 38,
+    "lines": [
+      {
+        "human": "I'm trying pottery tomorow.",
+        "note": "Understand the typo",
+        "cues": [
+          "pottery",
+          "clay",
+          "first"
+        ]
+      },
+      {
+        "human": "I want to make a bowl.",
+        "note": "Discuss the goal",
+        "cues": [
+          "bowl",
+          "clay",
+          "shape"
+        ]
+      },
+      {
+        "human": "Wonky is fine.",
+        "note": "Respect the style",
+        "cues": [
+          "uneven",
+          "handmade",
+          "wonky"
+        ]
+      },
+      {
+        "human": "Should I add handles?",
+        "note": "Discuss usefulness",
+        "cues": [
+          "handle",
+          "grip",
+          "bowl"
+        ]
+      },
+      {
+        "human": "One or two?",
+        "note": "Choose a number",
+        "cues": [
+          "one",
+          "two"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 39,
+    "lines": [
+      {
+        "human": "Do you think old films look better in black and white?",
+        "note": "Explain a visual opinion",
+        "cues": [
+          "black",
+          "white",
+          "film"
+        ]
+      },
+      {
+        "human": "Colour can be distracting.",
+        "note": "Engage with the point",
+        "cues": [
+          "colour",
+          "focus",
+          "light"
+        ]
+      },
+      {
+        "human": "Name a scene where colour helps.",
+        "note": "Describe a scene",
+        "cues": [
+          "colour",
+          "scene",
+          "red",
+          "light"
+        ]
+      },
+      {
+        "human": "I disagree.",
+        "note": "Respond without inventing reasons",
+        "cues": [
+          "fair",
+          "see",
+          "colour"
+        ]
+      },
+      {
+        "human": "Let's leave films alone. Tea or coffee?",
+        "note": "Pick a drink",
+        "cues": [
+          "tea",
+          "coffee"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 40,
+    "lines": [
+      {
+        "human": "Can I tell you about my day?",
+        "note": "Welcome the story",
+        "cues": [
+          "yes",
+          "course",
+          "listen"
+        ]
+      },
+      {
+        "human": "I baked a pie and forgot the filling.",
+        "note": "Respond kindly",
+        "cues": [
+          "pie",
+          "filling",
+          "crust"
+        ]
+      },
+      {
+        "human": "Yeah.",
+        "note": "Read the short reply in context",
+        "cues": [
+          "pie",
+          "crust",
+          "still"
+        ]
+      },
+      {
+        "human": "Actually it was a joke.",
+        "note": "Accept the reveal",
+        "cues": [
+          "joke",
+          "got",
+          "fair"
+        ]
+      },
+      {
+        "human": "Now tell me what kind of pie you'd choose.",
+        "note": "State a flavour",
+        "cues": [
+          "pie",
+          "apple",
+          "berry"
+        ]
+      }
+    ]
+  }
+]

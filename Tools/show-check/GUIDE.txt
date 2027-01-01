@@ -1,0 +1,24 @@
+Practice show checker | Python 3.11, no extra packages
+In this folder, run
+  python check_show.py examples-bad.jsonl
+  python check_show.py examples-good.jsonl -o first-report.txt
+  python -B test_show.py
+
+Use local files only. The optional report path must be new. Reports contain short quotes.
+UTF-8 JSON Lines, one entry per line. See the invented samples. Use nonnegative
+start and end in seconds, speaker (maya, robin or viewer), name and text strings,
+and simulated (true or false). Give each spoken turn its own row. Times are
+sorted. Duration runs from the first entry to the last end. Overlapping Maya
+speech counts once. Viewer chat is treated as text. Silences are gaps between
+Maya or Robin turns, excluding leading and trailing gaps. No audio analysis.
+
+The report shows counts and up to three examples per group. English hints only.
+Exact repeats ignore punctuation and case. Matching last five words suggest
+recycled punchlines. Repeated content words in three lines suggest topics.
+A name, shared keyword or short answer in 45 seconds suggests a reply.
+Apologies use nearby correction words. Claims count matching lines. Stories
+use phrases like “once upon a time” and “the end”. Rankings look for all
+three places, e.g. “number three” through “number one”. A fresh start or the
+end of the transcript can flag an open segment. Paraphrases, jokes, long
+stories, short questions and overlapping conversations can fool these rules.
+Use the times to listen back before making changes.

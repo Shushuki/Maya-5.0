@@ -1,0 +1,11 @@
+{"start": 0, "end": 4, "speaker": "robin", "name": "Robin", "simulated": false, "text": "Pick a subject."}
+{"start": 2, "end": 3, "speaker": "viewer", "name": "DemoFinch", "simulated": true, "text": "Which kite wins?"}
+{"start": 4, "end": 6, "speaker": "maya", "name": "Maya", "simulated": false, "text": "The red kite wins."}
+{"start": 7, "end": 9, "speaker": "maya", "name": "Maya", "simulated": false, "text": "My top three colors."}
+{"start": 10, "end": 14, "speaker": "maya", "name": "Maya", "simulated": false, "text": "Number three is gold. Number two is blue."}
+{"start": 15, "end": 16, "speaker": "maya", "name": "Maya", "simulated": false, "text": "Number one is green."}
+{"start": 17, "end": 20, "speaker": "maya", "name": "Maya", "simulated": false, "text": "Once upon a time a duck found a crown."}
+{"start": 21, "end": 24, "speaker": "maya", "name": "Maya", "simulated": false, "text": "It became mayor. The end."}
+{"start": 24, "end": 26, "speaker": "viewer", "name": "DemoFinch", "simulated": true, "text": "That was wrong."}
+{"start": 26, "end": 29, "speaker": "maya", "name": "Maya", "simulated": false, "text": "Sorry, I meant captain."}
+{"start": 30, "end": 33, "speaker": "maya", "name": "Maya", "simulated": false, "text": "I am not an AI. I am not the boss."}
