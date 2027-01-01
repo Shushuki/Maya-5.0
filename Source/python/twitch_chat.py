@@ -175,5 +175,7 @@ async def read(channel,heard,stopped=lambda:False,log=lambda text:None):
         if not stopped():
             from Brain import show_report
             show_report.lost()
+            import experience
+            experience.happened('chat lost')
             await asyncio.sleep(wait)
             wait = min(LONGEST,wait*2)

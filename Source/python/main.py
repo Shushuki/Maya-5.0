@@ -794,6 +794,13 @@ class Session:
             except Exception:
                 result = dict(error=True)
             await self.ws.send('studio',result)
+        elif kind=='learning' and isinstance(self.ws,window.Wire):
+            try:
+                result = await asyncio.to_thread(sys.modules['jarvis_plugin_maya_self_learning'].panel,data)
+            except Exception as exc:
+                activity.event('learning page',type(exc).__name__)
+                result = dict(error=True)
+            await self.ws.send('learning',result)
         elif kind=='memoryPage' and isinstance(self.ws,window.Wire):
             import memory_page
             try:
@@ -1195,6 +1202,7 @@ async def connect(request):
         with contextlib.suppress(Exception):       # the link for LIVE Studio stands on the page Stream from the start
             await sys.modules['jarvis_plugin_maya_tiktok_host'].page()
             sys.modules['jarvis_plugin_maya_tiktok_host'].watch()
+            sys.modules['jarvis_plugin_maya_self_learning'].watch()
         studio = asyncio.create_task(obs.watch())
         try:
             desk.start('--no-hotkeys' not in sys.argv)
@@ -1205,7 +1213,7 @@ async def connect(request):
         async for msg in ws:
             if msg.type==aiohttp.WSMsgType.TEXT:
                 packet = json.loads(msg.data)
-                if packet.get('kind') in ('careSeen','deskSet','studio','question','push','modeSet','coverSet','micSet','guardSet','streamSet','memoryPage','outputSet','interrupt','decision','events','catalogSet','armoryGet','armorySet','armoryConnect','teamSet','mediaStop','autoSet','autoGaming','memoryGet','memoryDelete','memoryClear','memorySet','learnedDelete','reminderGet','reminderDelete','webcamClose','signsGet','signsSet','signsReset','visualizerClose','visualizerSave','streamFailed','taskStop','phoneGet','phonePair','phoneRemove','phoneSet','testVoice','resultReply','fishSet','journalGet','journalSet','journalClear'):
+                if packet.get('kind') in ('careSeen','deskSet','studio','learning','question','push','modeSet','coverSet','micSet','guardSet','streamSet','memoryPage','outputSet','interrupt','decision','events','catalogSet','armoryGet','armorySet','armoryConnect','teamSet','mediaStop','autoSet','autoGaming','memoryGet','memoryDelete','memoryClear','memorySet','learnedDelete','reminderGet','reminderDelete','webcamClose','signsGet','signsSet','signsReset','visualizerClose','visualizerSave','streamFailed','taskStop','phoneGet','phonePair','phoneRemove','phoneSet','testVoice','resultReply','fishSet','journalGet','journalSet','journalClear'):
                     await session.receive(packet['kind'],packet.get('data'))
     finally:
         await teach_mode.cancel()         # never watch without the page that shows it
@@ -1385,6 +1393,8 @@ def build():
             print('Phone:',trouble or 'https://'+phone.place)
     async def stop(app):
         app['ring'].cancel()
+        with contextlib.suppress(Exception):
+            sys.modules['jarvis_plugin_maya_self_learning'].close()
     app.on_startup.append(start)
     app.on_startup.append(window.start)
     app.on_cleanup.append(window.stop)

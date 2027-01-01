@@ -93,6 +93,8 @@ def twice(event):
     again = before is not None and (bool(event.id) or now-before<5)
     if not again:
         show_report.event(event)
+        import experience
+        experience.came(event)
         if event.kind in ('raid','sub','gift','bits'):
             try:
                 import window
@@ -598,6 +600,16 @@ async def _think(task,solo=False,about='',who='',others=(),go_on=None,plan=None,
         notes.append(PAIR+(" You asked Robin something before and got no answer. Let that go without a word about it." if not who and conversation.question and not conversation.question['answered'] and not plan.free else ''))
     warm = WARM.get(event.kind,'') if event and engine.three() else ''
     shy = 'their first message ever here' in task and engine.three()
+    from Brain import growth
+    grown = []
+    if three and not plan.sad and not warm and not character.hard(about):
+        notes += growth.notes()
+        if who:
+            grown = growth.examples(about,stream_memory.near_to(about))
+            if grown:
+                notes.append(growth.told(grown))
+        if grown or growth.banned():
+            liked = [*liked,*(r['line'] for r in grown),*growth.banned()]        # persona.copied() looks here: none of them is said again
     conversational = (three and natural.enabled() and not (warm or plan.sad or plan.recall or plan.before or
         story.now or character.hard(about) or event and (event.kind!='chat' or event.found or event.look)))
     if conversational:
@@ -643,10 +655,15 @@ async def _think(task,solo=False,about='',who='',others=(),go_on=None,plan=None,
     from Brain import personality
     if three and not plan.sad and not warm and (extra := personality.note()):
         notes.append(extra)
+    import experience
     if kind=='hurt':
         cheek.spare(who)
+        experience.wish(event,False)
     elif kind=='roastme':
         cheek.forgive(who)
+        experience.wish(event,True)
+    elif public and event and event.kind=='chat' and not cheek.spared(who) and experience.gentle(event):
+        cheek.spare(who)         # they asked for that in an earlier show
     usual,faults,tried = size,[],0
     for attempt in range(TRIES):
         tried += 1
@@ -812,6 +829,10 @@ async def _think(task,solo=False,about='',who='',others=(),go_on=None,plan=None,
     if three:
         face = maya_dialogue.feel(line,now_.face(face),way,kind,bool(plan.sad or who and character.hard(about)))
     line = character.english_only(line)
+    if line and grown:
+        growth.helped(grown)
+    if line and memories and who:
+        await asyncio.to_thread(stream_memory.used,memories,line)
     if three:
         await asyncio.to_thread(cheek.note,'to Robin' if who=='Robin' else 'to a viewer' if who else 'alone',kind,way,now_.strong() if hasattr(now_,'strong') else '',personality.preset(),tried,faults+([why] if why and not line else []),line,time.monotonic()-since)
     return dict(mood=face if face in stage.MOODS else 'happy',gesture=gesture if gesture in stage.GESTURES else '',line=line,move=way,**(dict(after=after,bad=round(bad,2)) if three else {}))
@@ -872,6 +893,8 @@ def told_robin(line):
         host.ended = time.monotonic()
     conversation.said(line,'Robin',row.text if row else '',more=True)
     character.remember(line)
+    import experience
+    experience.said(line,'said','Robin')
     if row:
         before = f'Robin says to you: {json.dumps(row.text,ensure_ascii=False)}'
         if history and history[-1][0]==before:           # the next sentence of the same answer
@@ -947,6 +970,7 @@ async def perform(event,solo=False,lineup=None,client=None,titles=True,keeps=(),
             await shout
         if event.found and not research.kept(out['line'],event.found[1]):
             out = dict(out,line=research.plain(*event.found))
+        thought_at = time.monotonic()
         header = '' if event.kind=='task' else f'@{stage.name(event.user)}: {event.text}' if event.kind=='chat' else f'{event.kind.upper()} // {stage.name(event.user.split(",")[0])}'
         more = dict(began=lambda seconds:began(out['line'])) if began else {}
         say = lambda answer:stage.say(out['line'],out['mood'],out['gesture'],header,titles=titles,client=client,keep=keeps,must=must,answer=answer,own=bool(out['line']) and (getattr(event,'own',False) or out['line']==getattr(event,'plain','')),label=label,to=event.user.split(',')[0] if event.kind!='task' else 'chat',about=event.text if event.kind!='task' else '',**more)
@@ -969,7 +993,10 @@ async def perform(event,solo=False,lineup=None,client=None,titles=True,keeps=(),
                 out = dict(mood='happy',gesture='bounce',line=getattr(event,'plain','') or f'Thank you, {stage.name(event.user.split(",")[0])}. '+character.deal('thanks',character.THANKS))
                 end = await stage.say(out['line'],out['mood'],out['gesture'],titles=titles,client=client,keep=keeps,must=True,own=True,label=label,to=event.user.split(',')[0])
     except stage.Interrupted:
-        end,out = 'stopped',dict(line='',mood='')
+        end,out,thought_at = 'stopped',dict(line='',mood=''),0.
+    if not test:
+        import experience
+        experience.said(out['line'],end,'chat' if event.kind=='task' else '',event,out.get('move',''),out.get('mood',''),thought_at,time.monotonic(),own=event.kind=='task')
     if end in ('late','stopped') and lineup is not None:
         lineup.back(event)
     if end=='said' and not test:
@@ -1040,6 +1067,8 @@ class Host:
         host = self
         studio.begin()
         show_report.begin(stage.showing())
+        import experience
+        experience.begin(stage.showing())
         import activities
         import callbacks
         import show_plan
@@ -1558,11 +1587,14 @@ async def step(host):
     host.fresh = list((out.get('after') or {}).get('left',()))[:points.BEATS]
     if what in ('start','change'):
         conversation.drop()                  # a new subject begins
+    thought_at = time.monotonic()
     try:
         end = await stage.say(line,out['mood'],out['gesture'],titles=stage.live() if host.titles is None else host.titles,client=host.client,patience=10,answer=False,label=host.label,to='Robin' if look.pair else 'chat',about='' if what!='start' else getattr(item,'about',''),began=lambda seconds:host.began(what)(line))
     except stage.Interrupted:
         end = 'stopped'
     host.ended = time.monotonic()
+    import experience
+    experience.said(line,end,'Robin' if look.pair else 'chat',None,'callback' if getattr(item,'kind','')=='callback' or getattr(item,'segment','')=='callback' else getattr(item,'segment','') or out.get('move',''),out['mood'],thought_at,host.ended,own=True)
     if end=='stopped' and host.robin:        # Robin broke in. That is no failure, and the thought may come back
         host.cut()
         return end,line,None

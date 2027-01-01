@@ -99,3 +99,25 @@ Done:
 - `Test Her Personality.bat`: 17 viewer situations, 8 of Robin, all five solo bits and 14 messages with the old answer beside the new one, with the real brain. Add a preset or a brain as an argument.
 What was in the way of jokes before: the rule "what you make up, you make up openly", `truth.invented` and `lived` against every confession, plain answers chosen more often than funny ones, and a note that sent every follow-up to a plain answer.
 Not done, or not known yet: nothing was judged with the real brain here, because it only runs on Robin's PC. First run the personality test and read it. The numbers in PROFILES and OFTEN are a first guess from that.
+
+## Learning from her own shows (1 January 2027, 19:27 to 22:00)
+
+What it is: a private record of each show, a report with numbers, a second brain that judges lines offline, better answers for weak moments, and a comparison with new messages before anything changes. No model weights are trained.
+
+- `Brain/growth.py`: what she learned, hard limits, versions, the way back. The brain that learns picks names from fixed lists (NOTES, TRICKS, ways). It never writes an instruction, and no words of a viewer reach her prompt.
+- `Source/python/experience.py`: the record (`Data/learning/shows/*.bin`, DPAPI, 30 days). Hooks: director (came, said), conversation.robin, stage._free and close_show, tiktok host (ended), emergency, live_care, twitch_chat. Robin's words are never written down. Her lines to Robin only while something is really on air.
+- `Source/python/humour_words.py`: signs in chat, and Robin's verdicts ("that was funny", "don't repeat that joke").
+- `Source/python/review.py`: everything that is counted without a model.
+- `Source/python/learn.py`: a program of its own with a temporary home (`brain_test.setup`). Steps: choose the judge with 12 known pairs, judge up to 30 lines, 4 other answers for up to 10 weak ones, candidate, comparison with 20 messages (pairs judged twice with swapped places). It is taken only when luck would do the same in less than 15 %, and there are not more mistakes or slower answers.
+- `Source/plugins/maya_self_learning.py`: when it may run, pause and go on, commands, the page Learning (`learning` messages in main.py), marks, export.
+- Ways of answering move only with 12 lines, 2 shows and 4 people (or Robin's marks). Practice never moves them. Traits move only by Robin's marks.
+- `stream_memory.used/rested`: a memory rests 20 hours after she used it, and a joke is worn out after 4 times.
+- Fixed here: a preset of the personality could not be saved (`activity.save` takes numbers only), so "chaotic mode" ended in an error.
+
+Tested with a stand-in for Ollama: the whole round, a change that is taken, one that is thrown away, a practice night with silence, gifts, interruption and a brain that does not answer. NOT tested: real models on Robin's PC, so how good the judge is and whether her jokes get better is not known. Look at `Data/learning/judges.json`, `Data/learning/reports/` and `Logs/maya_learning.log`.
+
+Limits that are known: while the work runs, nobody can see that another program wants the card, except a game, a show or Robin talking. Counted silence does not know every reason. Laughing after a line is a hint and no proof. Names are replaced as far as the program knows them, so a name that somebody writes about a stranger can stay.
+
+### Training a real model later
+
+Her pairs can be written as `Data/learning/export/sft.jsonl` and `preference.jsonl` (page Learning). For the RX 7800 XT (gfx1101, 16 GB), looked up on 1 January 2027: AMD and Unsloth list RDNA 3 with gfx1101 as supported on Windows, WSL and Linux, with ROCm builds of PyTorch and bitsandbytes, so no CUDA is needed. Unsloth recommends Linux for the broadest support. AMD's own Windows table names the chip gfx1101 but shows the RX 7700 and not the 7800 XT by name, so try it before planning with it. Qwen3 8B with QLoRA should fit into 16 GB, 14B would be tight: both are estimates and were not tried. Ollama documents adapters from safetensors for Llama, Mistral and Gemma, so for Qwen3 merge the adapter, convert the model to GGUF with llama.cpp and make a new Ollama model with another name. Never replace the brain without Robin's yes and a comparison in `Test Her Brain.bat`. A few hundred good pairs, approved by Robin, are needed first.

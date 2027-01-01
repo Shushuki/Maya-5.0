@@ -49,6 +49,9 @@ def forget(user,sure=True):
     import stage
     import stream_memory
     count,left = stream_memory.forget_person(user,uid(user),sure)
+    import experience
+    number = uid(user)
+    count += experience.forget(('tiktok',) if number.startswith('tt:') else ('twitch','cohost','youtube'),number,user)
     name,body = user.strip().lower(),stage.find('maya_vtuber')
     if body:
         rows = body._load_viewers()

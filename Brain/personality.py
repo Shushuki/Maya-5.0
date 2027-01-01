@@ -42,22 +42,29 @@ def traits():
     out = {**STREAM,**{k:v for k,v in PRESETS[row['name']].items() if k in STREAM}}
     for k in ('sarcasm','roasting'):
         out[k] = max(0,min(100,out[k]+15*row['sharper']))
+    if row['name']!='Serious':
+        from Brain import growth
+        for k,v in growth.traits().items():          # what Robin's own marks taught her, at most 8 points
+            out[k] = max(0,min(100,out[k]+v))
     return out
+def _write(**rows):
+    """activity.save() only takes numbers, and the name of a preset is none."""
+    for k,v in rows.items():
+        activity.query('INSERT OR REPLACE INTO prefs VALUES (?,?)',k,v)
 def choose(name):
     """Robin takes a preset. Only the slider for how often she begins something moves with it, and never the one for her voice."""
     import Brain
     if name not in PRESETS:
         raise ValueError(name)
     _now.update(name=name,sharper=0)
-    activity.save('personality_preset',name)
-    activity.save('personality_sharper',0)
+    _write(personality_preset=name,personality_sharper=0)
     Brain.set_slider('initiative',PRESETS[name]['begins'])
     return name
 def sharper(by):
     """"Increase your sarcasm", "be less mean": one step."""
     row = _load()
     _now.update(name=row['name'],sharper=max(-3,min(3,row['sharper']+by)))
-    activity.save('personality_sharper',_now['sharper'])
+    _write(personality_sharper=_now['sharper'])
     return traits()['sarcasm']
 def reset():
     _now.clear()
@@ -66,9 +73,10 @@ def factor(way,mine=None):
     """How much more or less often this way comes than in a usual stream: 0.05 to 3."""
     mine = mine or traits()
     rows = [mine[t]/max(1,STREAM[t]) for t in LEANS.get(way,())]
+    from Brain import growth
+    f = growth.way(way)          # a little more or less, from many shows, see growth.py
     if not rows:
-        return 1.
-    f = 1.
+        return f
     for r in rows:
         f *= r**(1.6 if r<1 else 1.)
     return max(.05,min(3.,f))

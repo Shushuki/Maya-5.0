@@ -484,6 +484,9 @@ async def _live(channel,heard,ended,log):
             live_care.health.issue(reason)
             feed.say('waiting',feed.source,f'{reason}. Retrying in {delay}s.')
         await live_care.supervise(feed.run,lambda:ended() or bool(over),retry)
+        if over:
+            import experience
+            experience.because('ended')          # TikTok said it. A broken line is no end
         if over and not ended():
             _keep(_over())
     finally:

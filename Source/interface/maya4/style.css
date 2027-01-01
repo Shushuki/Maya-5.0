@@ -107,6 +107,9 @@ html.obs,html.obs body{background:transparent}.obsnote{position:fixed;left:14px;
 .banner{touch-action:none}.banner .guard{cursor:grab}.banner.drag .guard{cursor:grabbing}#app .banner .air{padding:0;border:0;background:none;border-radius:0}.banner button.grip{padding:0 4px;background:none;color:rgba(255,205,218,.8);cursor:inherit;font-size:15px}.banner button.grip:hover{background:none;color:#fff}
 #app .banner.own{right:auto!important;bottom:auto!important;align-items:flex-start}
 .recap{margin:6px 0 0;padding:14px 18px;max-height:340px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:14px;line-height:1.5;border-radius:14px;background:rgba(5,7,17,.5)}
+/* the page Learning */
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:10px 0}.facts>div{padding:10px 12px;border-radius:12px;background:rgba(128,128,128,.1)}.facts small{display:block;opacity:.75}.facts b{font-size:1.05em}
+.card details{margin-top:8px}.card summary{cursor:pointer;padding:8px 0;font-weight:600}.ba{padding:10px 12px;margin:8px 0;border-radius:12px;background:rgba(128,128,128,.1)}.ba p{margin:4px 0 0}.ba small{opacity:.75}b.up{color:#7bd88f}b.down{color:#ff9a8a}
 
 #maya5-public {
   /* The containing box stays transparent outside the panel. */

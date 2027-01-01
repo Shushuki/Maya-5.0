@@ -72,6 +72,8 @@ class Health:
         """Why she says nothing at this moment, for the page that only Robin sees. Empty: nothing is in the way."""
         if why!=self.why:
             self.why,self.why_at = why,time.monotonic()
+            import experience
+            experience.happened('quiet: '+why if why else 'quiet is over')
 
     def told(self):
         """(the reason in words, seconds) when something has kept her quiet for a while."""
@@ -82,6 +84,8 @@ class Health:
         if self.history and self.history[-1][1] == label and time.monotonic()-self.history[-1][0] < 10:
             return
         self.history.append((time.monotonic(), label, time.strftime('%H:%M:%S')))
+        import experience
+        experience.happened(('chat lost: ' if 'eader' in label or 'etry' in label or 'istener' in label else '')+label)
         try:
             import activity
             activity.event('tiktok_health', label)

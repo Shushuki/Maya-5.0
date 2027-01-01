@@ -264,6 +264,8 @@ def robin(text,at=0):
         waiting.owner_turn = True
         import chronicle
         chronicle.heard('Robin',waiting.text,waiting.at)
+        import experience
+        experience.robin()
     return waiting
 
 def owner_rows():

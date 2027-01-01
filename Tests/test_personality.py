@@ -7,10 +7,11 @@ import conftest, test_tiktok_show as shows
 import activity, cheek, conversation, director, maya_dialogue as d, persona, show_plan, speech_gate, stage
 import Brain
 from Brain import personality as p, studio
+REAL = activity.query, activity.save
 class Sides(unittest.TestCase):
     def setUp(self):
         self.kept = {}; p.reset()
-        for o, n, v in ((activity, 'save', lambda k, v: self.kept.__setitem__(k, v)), (activity, 'query', lambda *a: list(self.kept.items()))):
+        for o, n, v in ((activity, 'save', lambda k, v: self.kept.__setitem__(k, v)), (activity, 'query', lambda sql, *a: self.kept.__setitem__(*a) or [] if sql.startswith('INSERT') else list(self.kept.items()))):
             q = patch.object(o, n, v); q.start(); self.addCleanup(q.stop)
         self.addCleanup(p.reset)
     def test_six_presets_that_stay(self):
@@ -18,6 +19,13 @@ class Sides(unittest.TestCase):
         for name, row in p.PRESETS.items():
             self.assertFalse(set(row) - set(p.STREAM) - {'heat', 'begins', 'note'}, name); p.choose(name); p.reset(); self.assertEqual(p.preset(), name)
         p.choose('Savage'); a = p.factor('insult'); p.choose('Serious'); self.assertGreater(a, 1.1); self.assertLess(p.factor('insult'), .1); self.assertLess(p.factor('confession'), .1); self.assertGreater(p.factor('answer'), 2)
+    def test_a_preset_is_really_written_down(self):
+        # the other tests here use a pretended file, and so nobody saw that the real one refused a word
+        import tempfile, importlib
+        with tempfile.TemporaryDirectory() as d, patch.object(activity, 'DB', Path(d) / 'a.sqlite3'):
+            importlib.import_module('sqlite3')
+            with patch.object(activity, 'query', REAL[0]), patch.object(activity, 'save', REAL[1]):
+                p.choose('Chaotic'); p.sharper(1); p.reset(); self.assertEqual(p.preset(), 'Chaotic'); self.assertEqual(p._load()['sharper'], 1); activity.preferences()
     def test_her_voice_is_not_touched(self):
         before = Brain.slider('delivery')
         for name in p.PRESETS: p.choose(name); self.assertEqual(Brain.slider('delivery'), before)

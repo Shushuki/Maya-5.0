@@ -23,6 +23,8 @@ async def stop():
     # 1. Silence. Nothing here waits for anything.
     stage.hush()
     speech_gate.stop()
+    import experience
+    experience.because('emergency')
     sess,small = stage.session(),stage.find('small_talk')
     if sess:
         sess.voice.interrupt_speech()

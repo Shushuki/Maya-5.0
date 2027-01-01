@@ -25,3 +25,13 @@ Say "Maya" first, or hold the talk key. Other words with the same meaning often 
 - "Start recording" records your webcam, as before. For OBS say "start recording in OBS".
 - In a hurry, use the four safety keys. They work even when Maya doesn't hear you. FIRST-STREAM.md lists them.
 - Maya never starts or ends a stream alone. If you say "go live" or "end the stream", Maya asks you first. The safest way is the button in OBS.
+
+## Learning
+
+- "Maya, practice tonight." / "Maya, practice for two hours." (she practises alone, silent)
+- "Maya, review the last stream."
+- "Maya, stop training."
+- "Maya, what did you learn today?" / "how did you perform?" / "what was your funniest moment?" / "what mistakes did you make?" / "what should we improve?" / "show me your progress"
+- "Maya, enable automatic learning." / "disable automatic learning"
+- "Maya, restore your previous personality." / "forget that interaction"
+- About her last line: "That was funny." / "That wasn't funny." / "Remember that joke." / "Don't repeat that joke." / "You should have roasted me there." / "That was too long." / "You misunderstood them." / "Be more like that."

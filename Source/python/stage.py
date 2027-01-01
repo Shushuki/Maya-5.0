@@ -72,6 +72,8 @@ def _free(row):
         import hosting
         from Brain import show_report
         show_report.end()
+        import experience
+        experience.end()
         chronicle.end()
         conversation.clear()
         hosting.clear()
@@ -137,6 +139,8 @@ async def close_show(seconds=25):
     if not name:
         return ''
     row.ending = True
+    import experience
+    experience.because('stopped')
     if row.stop:
         row.stop()
     began = time.monotonic()
@@ -583,6 +587,8 @@ def problem(where,exc):
     rows = traceback.extract_tb(exc.__traceback__) if exc.__traceback__ else ()
     place = f' at {os.path.basename(rows[-1].filename)}:{rows[-1].lineno}' if rows else ''
     activity.event('stage',f'{where} / {type(exc).__name__}{place}')
+    import experience
+    experience.happened(f'{where} / {type(exc).__name__}')
 
 def _subtitled():
     """The picture of 5.0 in OBS shows the subtitles already."""

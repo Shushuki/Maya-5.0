@@ -158,12 +158,34 @@ def nearness(vec,row):
     a,b = np.frombuffer(base64.b64decode(vec),'float32'),np.frombuffer(base64.b64decode(row['vec']),'float32')
     return float(a@b) if a.shape==b.shape else 0.
 
+_near = ('',None)                # what was asked last, and its meaning. growth.py uses it too, so that nothing is measured twice
+def near_to(about):
+    return _near[1] if _near[0]==re.sub(r'\bmaya\b','',about,flags=re.I).strip() else None
+
+NIGHT,TOLD = 20*3600,4
+def rested(row,now=None):
+    """May this memory come back by itself? Not twice in one evening, and a joke that came back four times is worn out. When somebody speaks of it, it always may."""
+    now = time.time() if now is None else now
+    return now-row.get('used',0)>NIGHT and not (row.get('kind')=='joke' and row.get('told',0)>=TOLD) and not row.get('told',0)>=2*TOLD
+def used(rows,line):
+    """She took up one of these in her line: it rests now."""
+    import character
+    mine = character.subjects(line)
+    try:
+        for r in rows:
+            if r.get('id') is not None and len(mine&character.subjects(r['text']))>=(1 if len(character.subjects(r['text']))<4 else 2):
+                r.update(used=time.time(),told=r.get('told',0)+1)
+                activity.query('UPDATE stream_memory SET payload=? WHERE id=?',journal.protect(json.dumps({k:v for k,v in r.items() if k!='id'},ensure_ascii=False).encode(),True),r['id'])
+    except Exception as exc:
+        activity.event('stream memory','used / '+type(exc).__name__)
+
 async def recall(who,about,most=4):
     return [r['text'] for r in await recall_rows(who,about,most)]
 
 async def recall_rows(who,about,most=4):
     """The memories that fit: about this person first, then about this subject."""
     import practice
+    global _near
     if not practice.allows('memory') or str(who).endswith(practice.MARK):
         return []
     try:
@@ -179,12 +201,13 @@ async def recall_rows(who,about,most=4):
             if near:
                 least = EMBEDS.get(_embeds[1],(.45,))[0]
                 mine = packed(near[0])
+                _near = about,mine
                 found = [r for s,r in sorted(((nearness(mine,r),r) for r in rows),key=lambda x:-x[0]) if s>=least][:most]
             else:
                 want = {w for w in memory.words(about) if len(w)>3}
                 found = [r for n,r in sorted(((len(want&memory.words(r['text'])),r) for r in rows),key=lambda x:-x[0]) if n>=2][:most]
         out = []
-        for r in [*theirs[-2:],*found]:
+        for r in [*[r for r in theirs if rested(r)][-2:],*found]:
             if r['text'] not in [o['text'] for o in out]:
                 out.append(r)
         return out[:most]
