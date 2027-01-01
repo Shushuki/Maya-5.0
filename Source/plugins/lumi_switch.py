@@ -1,17 +1,23 @@
 """Her second voice by name: "switch to Lumi Spark", "switch to your normal voice", "which voice are you using?".
 
-The voice itself is in python/lumi_voice.py, and kokoro_voice.py asks there for every line. Like a brain without "make it my default" the choice counts
-until Maya is started again: she always begins with her normal voice.
+The voice itself is in python/lumi_voice.py, and kokoro_voice.py asks there for every line. Since 1 January 2027 she remembers the choice: after a start Lumi Spark
+comes back by itself, but only after her brain is on the graphics card, or the brain would have to move to the slow memory. Until then, and when there is no room, her normal voice speaks.
 """
 import asyncio
+import contextlib
+import json
 import re
 import sys
+import aiohttp
 import agent
 import armory
 import lumi_voice
 import phone
 import phrases
+import places
+import stage
 import team
+from config import URL
 from registry import choice,jarvis_tool,schema
 
 _loop = None
@@ -22,13 +28,49 @@ def aloud(text):
         asyncio.run_coroutine_threadsafe(here.announce(text,private=False),_loop)
 lumi_voice.tell = aloud
 
+CHOICE = places.STATE/'voice_choice.json'
+def remember(which):
+    with contextlib.suppress(OSError):
+        places.STATE.mkdir(parents=True,exist_ok=True)
+        CHOICE.write_text(json.dumps(dict(voice=which)),'utf-8')
+def chosen():
+    try:
+        return json.loads(CHOICE.read_text('utf-8')).get('voice')
+    except (OSError,ValueError,AttributeError):
+        return ''
+
+_back = None
+def opened():
+    """Her window is there. The first time after a start, the voice that Robin chose comes back."""
+    global _loop,_back
+    _loop = asyncio.get_running_loop()
+    if _back is None and chosen()=='lumi' and lumi_voice.state=='off':
+        _back = asyncio.create_task(_bring())
+async def _bring():
+    try:
+        name,extra = stage.model()
+        async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=120)) as client:
+            async with client.post(URL.rstrip('/')+'/api/generate',json=dict(model=name,keep_alive='30m',options=dict(num_ctx=stage.CONTEXT,**extra))) as r:
+                await r.read()
+    except Exception as exc:
+        stage.problem('voice waits for the brain',exc)
+    if team.gaming or chosen()!='lumi' or lumi_voice.state!='off':
+        return
+    lumi_voice.hello = False
+    if why := await asyncio.to_thread(lumi_voice.begin):
+        if why!='on':
+            aloud(why)
+
 @jarvis_tool('switch_voice','Switch between her normal voice and Lumi Spark, or tell which one is on.',schema(which=choice('lumi','normal','ask')),'low')
 async def switch_voice(which='ask'):
     global _loop
     _loop = asyncio.get_running_loop()
     if which=='normal':
+        remember('normal')
         return 'I am back on my normal voice.' if await asyncio.to_thread(lumi_voice.end) else 'This is my normal voice already.'
     if which=='lumi':
+        remember('lumi')
+        lumi_voice.hello = True
         why = await asyncio.to_thread(lumi_voice.begin)
         if why=='on':
             return 'I am Lumi Spark already.' if lumi_voice.state=='ready' else 'I am still loading Lumi Spark.'

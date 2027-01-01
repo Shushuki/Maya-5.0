@@ -14,7 +14,7 @@ import threading
 import time
 from pathlib import Path
 
-WANTED = ('hf.co/unsloth/gemma-4-12b-it-GGUF','qwen3:8b','qwen3:14b','gemma4','gemma3','llama3.1:8b','qwen2.5:14b')
+WANTED = ('maya-brain','hf.co/unsloth/gemma-4-12b-it-GGUF','qwen3:8b','qwen3:14b','gemma4','gemma3','llama3.1:8b','qwen2.5:14b')
 # (what somebody writes, what the answer has to be). The kinds of messages are the ones of a real evening, the people are not
 SINGLE = (('hi',''),('Hii',''),("what's 100 * 6",'600'),('tell me a joke','short'),('can you talk Swedish',''),('say hi in Swedish','hej'),('Are we friends now?',''),('is Robin messy',''),('Boss',''),('a cactus does not have a smell',''),
     ('how do you know it smells',''),('why are you mean to Robin',''),('What do you like about Brad Pitt',''),('happy new year, what are you going to do this year',''),('She is kind',''),('I passed my driving test today!!','glad'),

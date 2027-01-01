@@ -414,7 +414,8 @@ async def _once(rows,about,go_on,tokens=170,own='',quick=False):
     """quick: an answer to a viewer. What she would say after it is not asked for, which saves about a third of the time."""
     three = engine.three()
     form = FORM if quick else FORM_3 if three else FORM
-    raw = await stage.ask(rows,points.shape(form,own) if own else form,.95,tokens+(50 if three and not quick else 0)+(110 if own else 0),**(dict(go_on=go_on) if go_on else {}))
+    heat = .8 if stage.model()[0].startswith('qwen3:8b') else .95          # the small one writes nonsense when it may be too free: "600 is the number of seconds in a minute"
+    raw = await stage.ask(rows,points.shape(form,own) if own else form,heat,tokens+(50 if three and not quick else 0)+(110 if own else 0),**(dict(go_on=go_on) if go_on else {}))
     after = {}
     try:
         out = json.loads(raw)

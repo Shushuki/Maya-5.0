@@ -37,6 +37,7 @@ class Failed(Exception):
 state = 'off'                    # off, loading or ready
 engine = None                    # the program that runs now
 misses = 0                       # failures in a row
+hello = True                     # does she say that the voice is ready? Not when it comes back by itself after a start
 tell = lambda text:None          # plugins/lumi_switch.py puts in here how she says something by herself
 _lock = threading.RLock()        # for the four above
 _one = threading.Lock()          # the program makes one line at a time
@@ -183,7 +184,8 @@ def _load(mine):
         state = 'ready'
     activity.event('voice','Lumi Spark')
     threading.Thread(target=_watch,args=(mine,),daemon=True).start()
-    tell('This is Lumi Spark. If you want the other one back, say: switch to your normal voice.')
+    if hello:
+        tell('This is Lumi Spark. If you want the other one back, say: switch to your normal voice.')
 
 def end(only=None):
     """Back to the normal voice. True when there was something to end. only: just this program, not one that was started after it."""

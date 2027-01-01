@@ -45,3 +45,9 @@ Known and older: 4 errors in test_live_show on Linux (no Windows calls, no real 
 ## Back to before
 
 `Maya\Backups\2027-01-01-before-entertaining`, "Undo this update.bat". Close Maya first.
+
+## Lumi Spark stays, and a smaller brain (1 January 2027, evening)
+
+- The chosen voice is kept in `Data/state/voice_choice.json`. After a start her brain loads first, then Lumi Spark comes back by itself. No room or a game: the normal voice stays. Saying "switch to your normal voice" ends it.
+- `Get The Small Funny Brain.bat` downloads qwen3:14b as Q3_K_M (7.3 instead of 9 GB) and names it `maya-brain:14b`. Not yet tried on the PC: how good it is, and if it fits together with Lumi Spark (3.5 GB free needed).
+- qwen3:8b gets a lower temperature (.8) on stage, because it wrote nonsense.

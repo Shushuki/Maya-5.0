@@ -1161,6 +1161,8 @@ async def connect(request):
             await brains.show()
         activity.event('session','connected')
         present = session
+        with contextlib.suppress(Exception):       # the voice that Robin chose comes back after a start
+            sys.modules['jarvis_plugin_lumi_switch'].opened()
         gcal.tell = tasks.tell = session.announce
         tasks.show = session.show_task
         with contextlib.suppress(Exception):       # what she says by herself in quiet moments
