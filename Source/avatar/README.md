@@ -1,13 +1,35 @@
 # Maya Avatar Output · experimental
 
-The private Avatar Studio page opens a separate local browser window on demand. It defaults to VTube Studio until the new page acknowledges drawing. The bridge sends only mouth level for public lines, a rest flag, background key and allowlisted face and gesture names. Audio stays with Maya. Treat all output URLs as private. Close old windows after stopping the bridge. Restart the bridge with Return to VTube Studio, then Open output.
+The private Avatar Studio page opens a separate local browser window on demand. It defaults to VTube Studio until the new page acknowledges drawing. The bridge sends only mouth level for public lines, a rest flag, background key and allowlisted face and gesture names. Audio stays with Maya. Treat all output URLs as private. Close old windows after stopping the bridge. Restart the bridge with Return to VTube Studio, then Open window.
 
-## Assets kept outside Git
+## Open-LLM-VTuber setup on Windows
+
+Use a complete checkout of this branch, with Maya closed. Keep a backup of your installed Maya version. These commands configure the renderer for this checkout only. They do not upgrade an older Maya installation.
+
+1. Have your own authorized Live2D export ready, including its .model3.json, .moc3, PNG textures, expressions, motions and physics. Keep its original folder intact. Obtain the official [Cubism SDK for Web](https://www.live2d.com/en/sdk/download/web/) under the applicable terms. Keep the SDK ZIP or select its Core/live2dcubismcore.min.js. Never use a third-party Core script.
+2. Run **Setup Maya Avatar.cmd** from the root. Pick the SDK and model. The script uses py -3.11, checks all 55 upstream sources against the pinned SHA-256 list and compiles just the WebSDK locally. It uses Node 24+ or retrieves a temporary Windows x64 Node 24 build and checks the archive against the published Node checksum. No npm dependencies, global installs, second Ollama server, or extra voice engine. A network connection is needed for first-time downloads only.
+3. Start the branch privately. Open **Avatar Studio**, click **Check WebSDK files**, select **Open-LLM-VTuber** and click **Open window**. Keep VTube Studio available until you verify the mouth, expressions and output in a private preview. Maya passes the WebSDK the envelope of the public Lumi Spark playback through signals.speech. No microphone loopback is needed. Models need a LipSync group or ParamMouthOpenY. Idle animations and facial expression support vary by rig.
+4. For one platform, select portrait for TikTok Window Capture or landscape for the OBS source. **TikTok + Twitch** opens a 720×1280 window and prepares a separate 1280×720 OBS URL. Each renderer draws a separate copy of your model. For the lowest GPU cost use only one. Mode caps are 30/24/20 FPS with a 20 FPS pressure cap. These are limits, not benchmarks.
+5. **Return to VTube Studio** stops both bridges and releases control. Close the browser windows. To undo renderer setup, close Maya and run **Rollback Maya Avatar.cmd**. It restores the last renderer or disables the first install and keeps the displaced files locally. It does not change your original model.
+
+### Custom mapping and offline build
+
+The installer matches expression names and aliases, for example happy or joy. For other rigs, pass an Open-LLM-VTuber model_dict.json with exactly one matching model filename, or a JSON object mapping Maya face names to zero-based expression indexes or exact names. The generated mapping is Data/avatar/openllm/expressions.json. Back up custom edits before setup. External references and parent paths are refused. The importer copies only referenced supported assets and drops motion audio from the copy.
+
+With a local Node 24 and the pinned upstream checkout, use the following at the project root. Omit optional arguments as needed.
+
+```powershell
+py -3.11 Source/avatar/setup_openllm.py --sdk-source "C:\Open-LLM-VTuber-Web\src\renderer\WebSDK" --mapping "C:\Models\model_dict.json"
+```
+
+The WebSDK comes from [Open-LLM-VTuber-Web at d176e7d](https://github.com/Open-LLM-VTuber/Open-LLM-VTuber-Web/tree/d176e7df2366952e3bacbf12cf9a8b18a4315932/src/renderer/WebSDK). See OPEN-LLM-LICENSE.txt, the Live2D notices in the sources and the SDK terms. No model, compiled third-party runtime or proprietary Core is shipped. The compiler adapts the WAV lip hook and canvas dimensions. Maya drives the SDK update loop on demand. The original full Open-LLM-VTuber app is unnecessary.
+
+## Other renderer options
 
 Use only trusted local assets and runtime scripts you have permission to use. Nothing is downloaded by the plugin. Paths below are relative to Maya's Data/avatar folder.
 
 * PNG mode needs closed.png and open.png of equal size with transparent backgrounds. It switches on volume and supports simple gestures.
-* Live2D mode is an experimental adapter. Place an authorized exported Cubism model under model/ with its descriptor named model.model3.json. Preserve the referenced filenames and subdirectories. Only .json, .png and .moc3 assets are served. It expects standard ParamMouthOpenY, ParamEyeLOpen, ParamEyeROpen and ParamAngleX/Y. Custom rigs may need mapping changes.
+* Pixi Live2D mode is a separate experimental adapter. Place an authorized exported Cubism model under model/ with its descriptor named model.model3.json. Preserve the referenced filenames and subdirectories. Only .json, .png and .moc3 assets are served. It expects standard ParamMouthOpenY, ParamEyeLOpen, ParamEyeROpen and ParamAngleX/Y. Custom rigs may need mapping changes.
 * Supply compatible browser distributions at runtime/pixi.min.js (PixiJS 6 full build), runtime/live2dcubismcore.min.js (authorized Cubism Core), runtime/cubism4.min.js (pixi-live2d-display 0.4 Cubism 4 bundle). Check the runtime and avatar terms before streaming or distributing. No runtime or model is bundled.
 * Optional expressions.json maps Maya names to expression indexes or names, for example `{"happy":0,"smug":1}`. Use your model's own values. Other supported names are laughing, shocked, angry, blush, thinking and sad.
 
@@ -28,6 +50,6 @@ Edge launches with its own profile under Data/avatar-edge and requests reduced b
 
 ## Reusable OBS source
 
-Choose either window capture or OBS browser output. Only one client drives the avatar. Select renderer and size first. Click Start OBS source and then Copy private OBS URL. Paste into a local OBS Browser Source at the selected dimensions. The address is loopback only on port 21326. Keep it private, including when sharing scene collections or clipboard history. It is stored indirectly via Data/state/avatar-obs.key. Stop the source and remove this key to rotate it. If the port is occupied, stop that source before retrying.
+Each output accepts one client. Dual mode provides a separate window and OBS source. Select renderer and size first. Click Start OBS source and then Copy private OBS URL. Paste into a local OBS Browser Source at the selected dimensions. The address is loopback only on port 21326. Keep it private, including when sharing scene collections or clipboard history. It is stored indirectly via Data/state/avatar-obs.key. Stop the source and remove this key to rotate it. If the port is occupied, stop that source before retrying.
 
 Start the source again after restarting Maya. Refresh the browser source if OBS opened first or the connection dropped. The saved address redirects to the active canvas size. Check audio separately. The output sends no audio.

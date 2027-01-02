@@ -1,0 +1,16 @@
+// Verify the real, compiled SDK graph and configuration without loading a model or proprietary Core.
+const {pathToFileURL}=require('node:url'), path=require('node:path'), assert=require('node:assert/strict');
+const load=name=>import(pathToFileURL(path.resolve(process.argv[2],'src',name+'.mjs')).href);
+global.document={getElementById:()=>({width:720,height:1280})};
+(async()=>{
+    const {LAppDelegate}=await load('lappdelegate');
+    const {LAppModel,LoadStep}=await load('lappmodel');
+    const config=await load('lappdefine');
+    config.updateModelConfig('./','model','model',1);
+    assert.equal(config.ModelFileNames[0],'model');
+    assert.equal(config.CanvasSize.height,1280);
+    assert.equal(typeof LAppDelegate.getInstance,'function');
+    assert.equal(typeof LoadStep.CompleteSetup,'number');
+    assert.match(LAppModel.prototype.update.toString(),/mayaMouth/);
+    console.log('Open-LLM-VTuber modules verified.');
+})().catch(e=>{console.error(e);process.exitCode=1;});

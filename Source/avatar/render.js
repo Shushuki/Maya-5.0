@@ -81,7 +81,14 @@ async function live() {
     };
 }
 async function run() {
-    const draw=await (kind==='live2d'?live():png());
+    let draw;
+    if(kind==='openllm'){
+        await script('live2dcubismcore');
+        const {openLLM}=await import('./openllm.mjs');
+        draw=await openLLM(w,h);
+    } else {
+        draw=await (kind==='live2d'?live():png());
+    }
     draw(quiet);
     const url=new URL('pose',location.href);
     url.protocol='ws:';

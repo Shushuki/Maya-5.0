@@ -1,6 +1,7 @@
-"""Private controls and an on-demand, local, single-viewer playback bridge."""
+"""Private controls and an on-demand, local, playback bridge."""
 import asyncio
 import os
+import json
 from pathlib import Path
 import secrets
 import re
@@ -19,6 +20,9 @@ KEYS = {'green':'#00ff00','blue':'#0000ff','magenta':'#ff00ff','night':'#101325'
 FACES = ('happy','laughing','smug','shocked','angry','blush','thinking','sad')
 MOVES = ('nod','shake','bounce','tilt','gasp','zoom_in')
 OWNER = 'maya avatar'
+RENDERERS = {'openllm':'Open-LLM-VTuber','png':'PNG','live2d':'Pixi Live2D'}
+DRAWING = set()  # Only successfully acknowledged outputs hold a claim.
+
 
 
 LINE_FACES = dict(smile='happy',amused='laughing',sarcastic='smug',
@@ -75,7 +79,7 @@ class Pose:
                        if t<=now-delay/1000 and line==speech['line']),0)
         return dict(mouth=max(0,min(1,amount)),rest=resting,
                     face='' if resting else self.face if now<self.until else self.mood,
-                    move=self.move if not self.mute and now<self.end else '')
+                    move=self.move if not resting and now<self.end else '')
 
 
 def launch(url):
@@ -119,7 +123,7 @@ def copy_link(url):
 
 class Output:
     def __init__(self):
-        self.runner = self.socket = None
+        self.runner = self.socket = self.secondary = None
         self.lock = asyncio.Lock()
         self.size, self.key, self.delay = 'portrait','green',0
         self.status = 'VTube Studio is the default.'
@@ -134,58 +138,100 @@ class Output:
             dict(title='Maya Avatar Output',text=self.status,
                  facts=[['Draw acknowledgements',f'{rate:.1f} per second']],rows=[
                 dict(title=label,control=dict(kind='choice',act=name,value=getattr(self,name),
-                     choices=[[v,v.title()] for v in choices]))
-                for label,name,choices in [('Renderer','kind',('png','live2d')),
+                     choices=[[v,RENDERERS.get(v,v.title())] for v in choices]))
+                for label,name,choices in [('Renderer','kind',RENDERERS),
                     ('Canvas','size',SIZES),('Background','key',KEYS)] ]+[
                 dict(title='Mouth delay',control=dict(kind='slider',act='delay',value=self.delay,
                     low=0,high=250,step=10,unit='ms'))],
                 buttons=[dict(text='Open window',act='open',main=True),
                          dict(text='Start OBS source',act='obs'),
-                         dict(text='Copy private OBS URL',act='copy',off=not self.obs_url),
+                         dict(text='TikTok + Twitch',act='both'),
+                         dict(text='Copy private OBS URL',act='copy',off=not self.link()),
                          dict(text='Return to VTube Studio',act='stop')]),
-            dict(title='Local assets',text='Use your own closed.png and open.png under Data/avatar, or configure Live2D as described in Source/avatar/README.md. Stop output before changing renderer or canvas.')])
+            dict(title='Open-LLM-VTuber',text='Run Setup Maya Avatar.cmd with Maya closed. Select the renderer above. Dual mode opens a portrait window and a separate landscape OBS browser source. Each draws its own model.',
+                 facts=[['Twitch output',self.secondary.status]] if self.secondary else [],
+                 buttons=[dict(text='Check WebSDK files',act='check')])])
+
+    def link(self):
+        return self.secondary.obs_url if self.secondary else self.obs_url
+
+    def check_assets(self):
+        from config import DATA
+        root=DATA/'avatar'/'openllm'
+        if not (root/'revision.txt').is_file():
+            return 'Open-LLM-VTuber is not set up yet. Close Maya and run Setup Maya Avatar.cmd.'
+        try:
+            expected=json.loads((ROOT/'websdk.lock.json').read_text('utf8'))
+            if (root/'revision.txt').read_text('ascii')!=expected['commit']:
+                return 'The WebSDK version changed. Run Setup Maya Avatar.cmd again.'
+            files=[root/'sdk'/Path(f).with_suffix('.mjs') for f in expected['files']]
+            files.extend([root/'model/model.model3.json',root/'runtime/live2dcubismcore.min.js'])
+            if not all(f.is_file() and f.stat().st_size for f in files):
+                return 'Incomplete renderer files. Run setup again.'
+            mapped=json.loads((root/'expressions.json').read_text('utf8'))
+            return 'WebSDK files present. Mapped faces · '+(', '.join(n for n in FACES if n in mapped) or 'none')+'. Check motion in private preview.'
+        except (KeyError,OSError,ValueError,TypeError):
+            return 'Could not read renderer configuration. Run setup again.'
 
     async def act(self, name, value):
         async with self.lock:
+            if name == 'check':
+                return await asyncio.to_thread(self.check_assets)
             if name == 'stop':
                 await self.stop()
-            elif name == 'copy' and self.obs_url:
+            elif name == 'copy' and self.link():
                 try:
-                    await asyncio.to_thread(copy_link,self.obs_url)
+                    await asyncio.to_thread(copy_link,self.link())
                 except (KeyError,OSError,subprocess.SubprocessError):
                     return 'Could not copy the OBS address.'
                 return 'Private URL copied. Paste only into your local OBS browser source.'
-            elif name in ('open','obs'):
+            elif name in ('open','obs','both'):
                 if self.runner:
                     return 'Stop the current output before reopening.'
                 from config import DATA
                 try:
-                    url = await self.start(DATA/'avatar',obs=name=='obs')
-                    if name=='open':
+                    if name=='both':
+                        self.secondary = Output()
+                        side = self.secondary
+                        side.kind,side.key,side.delay,side.size = self.kind,self.key,self.delay,'landscape'
+                        await side.start(DATA/'avatar',obs=True)
+                    url = await self.start(DATA/'avatar',obs=name=='obs',portrait=name=='both')
+                    if name!='obs':
                         await asyncio.to_thread(launch,url)
+                except FileNotFoundError:
+                    await self.stop()
+                    self.status = 'Missing renderer files. Run Setup Maya Avatar.cmd for Open-LLM-VTuber or check the selected assets.'
+                    sections.refresh()
+                    return self.status
                 except Exception:
                     await self.stop()
                     self.status = 'Could not open output. Check assets, browser and port availability.'
             elif name == 'delay' and type(value) in (int,float) and 0<=value<=250:
                 self.delay = int(value)
-            elif isinstance(value,str) and value in {'size':SIZES,'kind':('png','live2d'),'key':KEYS}.get(name,()):
+            elif isinstance(value,str) and value in {'size':SIZES,'kind':RENDERERS,'key':KEYS}.get(name,()):
                 if self.runner and name!='key':
                     return 'Stop output first.'
                 setattr(self,name,value)
             else:
                 return 'Invalid output setting.'
+            if self.secondary:
+                self.secondary.key,self.secondary.delay = self.key,self.delay
             sections.refresh()
             return self.status
 
-    async def start(self, folder, obs=False):
-        self.folder = folder.resolve()
+    async def start(self, folder, obs=False, portrait=False):
+        folder = folder.resolve()
+        self.folder = folder/'openllm' if self.kind=='openllm' else folder
         required = ['closed.png','open.png'] if self.kind=='png' else [
             'model/model.model3.json','runtime/pixi.min.js','runtime/live2dcubismcore.min.js',
             'runtime/cubism4.min.js']
-        if not all((self.folder/p).is_file() for p in required):
+        if self.kind=='openllm':
+            required = ['model/model.model3.json','runtime/live2dcubismcore.min.js',
+                        'sdk/src/lappdelegate.mjs','expressions.json','revision.txt']
+        if not await asyncio.to_thread(lambda:all((self.folder/p).is_file() for p in required)):
             raise FileNotFoundError()
         app = web.Application()
-        key = await asyncio.to_thread(obs_key,self.folder) if obs else secrets.token_urlsafe(24)
+        key = await asyncio.to_thread(obs_key,folder) if obs else secrets.token_urlsafe(24)
         prefix = '/'+key+'/'
         if obs:
             async def source(request):
@@ -205,14 +251,18 @@ class Output:
             self.obs_url = 'http://'+self.host+prefix+'source'
             self.status = 'OBS source ready. Copy its URL and refresh your browser source.'
             return self.obs_url
-        return 'http://'+self.host+prefix+'?'+self.kind+'&'+self.size
+        return 'http://'+self.host+prefix+'?'+self.kind+'&'+('portrait' if portrait else self.size)
 
     async def asset(self, request):
         if request.host!=self.host:
             raise web.HTTPForbidden()
         name = request.match_info['path'] or 'index.html'
-        if name in ('index.html','render.js'):
+        if name in ('index.html','render.js','openllm.mjs'):
             path = ROOT/name
+        elif self.kind=='openllm' and re.fullmatch(r'sdk/(?:[A-Za-z0-9_]+/)+[A-Za-z0-9_]+[.]mjs',name):
+            path = (self.folder/name).resolve()
+            if not path.is_relative_to(self.folder/'sdk'):
+                raise web.HTTPForbidden()
         elif name in ('open.png','closed.png','expressions.json','runtime/pixi.min.js',
                       'runtime/live2dcubismcore.min.js','runtime/cubism4.min.js') or (
                 name.startswith('model/') and Path(name).suffix.lower() in ('.png','.json','.moc3')):
@@ -223,7 +273,8 @@ class Output:
             raise web.HTTPNotFound()
         if not path.is_file():
             raise web.HTTPNotFound()
-        return web.FileResponse(path,headers={'Cache-Control':'no-store','Referrer-Policy':'no-referrer',
+        headers = {'Content-Type':'text/javascript'} if path.suffix=='.mjs' else {}
+        return web.FileResponse(path,headers={**headers,'Cache-Control':'no-store','Referrer-Policy':'no-referrer',
             'Content-Security-Policy':"default-src 'none'; script-src 'self' 'unsafe-eval'; img-src 'self' data: blob:; style-src 'unsafe-inline'; connect-src 'self' ws://"+self.host+"; frame-ancestors 'none'"})
 
     async def connect(self, request):
@@ -247,8 +298,10 @@ class Output:
                 if await sock.receive_str(timeout=2)!='drawn':
                     break
                 self.frames.append(time.monotonic())
-                if signals.renderer != OWNER:
-                    signals.claim(OWNER)
+                if self not in DRAWING:
+                    DRAWING.add(self)
+                    if signals.renderer != OWNER:
+                        signals.claim(OWNER)
                     signals.face(True,'Drawing')
                     self.status = 'Drawing · '+self.kind
                     sections.refresh()
@@ -265,7 +318,8 @@ class Output:
         return sock
 
     def release(self):
-        if signals.renderer==OWNER:
+        DRAWING.discard(self)
+        if not DRAWING and signals.renderer==OWNER:
             signals.face(False,'Output stopped')
             signals.claim()
         self.frames.clear()
@@ -273,6 +327,9 @@ class Output:
         sections.refresh()
 
     async def stop(self):
+        if self.secondary:
+            await self.secondary.stop()
+            self.secondary = None
         self.obs_url = None
         self.release()
         if self.socket is not None:

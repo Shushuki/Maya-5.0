@@ -288,6 +288,46 @@ class Extension(unittest.IsolatedAsyncioTestCase):
                     finally:
                         await out.stop()
 
+    async def test_openllm_dual(self):
+        a=self.avatar_output
+        out=a.Output()
+        self.addAsyncCleanup(out.stop)
+        folder=self.data/'avatar'/'openllm'
+        for item in ('model/model.model3.json','runtime/live2dcubismcore.min.js',
+                     'sdk/src/lappdelegate.mjs','expressions.json','revision.txt'):
+            (folder/item).parent.mkdir(parents=True,exist_ok=True)
+            (folder/item).write_text('fixture')
+        await out.act('kind','openllm')
+        with patch.object(a,'launch') as launch, patch.object(a,'OBS_PORT',0), patch.object(self.signals,'state',return_value=dict(n=0)):
+            await out.act('both',None)
+            window=launch.call_args.args[0]
+            self.assertIn('?openllm&portrait',window)
+            base=window.split('?')[0]
+            async with aiohttp.ClientSession() as client:
+                async with client.get(out.link()) as r:
+                    self.assertIn('?openllm&landscape',str(r.url))
+                    obs=str(r.url).split('?')[0]
+                for item in ('openllm.mjs','sdk/src/lappdelegate.mjs'):
+                    async with client.get(base+item) as r:
+                        self.assertEqual(r.status,200)
+                        self.assertIn('javascript',r.content_type)
+                async with client.get(base+'revision.txt') as r:
+                    self.assertEqual(r.status,404)
+                async with client.ws_connect(base+'pose',origin='http://'+out.host) as first:
+                    await first.receive_json()
+                    await first.send_str('drawn')
+                    await first.receive_json()
+                    async with client.ws_connect(obs+'pose',origin='http://'+out.secondary.host) as second:
+                        await second.receive_json()
+                        await second.send_str('drawn')
+                        await second.receive_json()
+                        self.assertEqual(len(a.DRAWING),2)
+                        await first.close()
+                        await asyncio.sleep(.08)
+                        self.assertEqual(self.signals.renderer,a.OWNER)
+                    await asyncio.sleep(.08)
+                    self.assertEqual(self.signals.renderer,'vtube')
+
     async def test_order_and_context(self):
         calls=await self.server()
         await self.brains.for_game(True,'fast')
