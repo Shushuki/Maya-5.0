@@ -252,7 +252,8 @@ def report():
 
 async def benchmark():
     cards = await asyncio.to_thread(report)
-    return dict(sub='Offline results · text only',cards=cards+[
+    import perf_benchmark as bench
+    return dict(sub=bench.read(bench.folder()/'status.json').get('status','Offline results'),cards=bench.cards()+cards+[
         dict(title='Compare installed brains',text='Close Maya and run Test Her Brain.bat. Reopen this page afterwards. Review humor separately in the local report. No model is selected automatically.')])
 
 
@@ -260,4 +261,5 @@ def register():
     sections.register('performance',performance,act)
     sections.register('gaming',gaming,act)
     sections.register('hardware',hardware)
-    sections.register('benchmark',benchmark)
+    import perf_benchmark
+    sections.register('benchmark',benchmark,perf_benchmark.act)
