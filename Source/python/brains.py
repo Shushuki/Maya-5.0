@@ -117,6 +117,9 @@ def spoken(name):
     short = re.sub(r':latest$','',name.rsplit('/',1)[-1])
     return re.sub(r'([a-z])(\d)',r'\1 \2',short.replace(':',', ').replace('-',' '),count=1,flags=re.I)
 
+class Confirmed(str):
+    """Only a completed selection can be saved as the startup model."""
+
 async def switch(said):
     global active
     key = SAID.get(re.sub(r'\s+',' ',said.lower()).strip(' .'),'')
@@ -135,12 +138,12 @@ async def switch(said):
     if not has(name,names):
         return f'The {key} brain, {spoken(name)}, is not on this PC yet. '+('Run Local-Brains-Setup.cmd once.' if key in ('fast','heavy') else 'Fetch it first with: ollama pull '+name+'.')+f' I stay on {active[0] or spoken(active[1])}.'
     key = key or next((k for k,v in known.items() if v and tagged(v)==tagged(name)),'')
+    if _changing.locked():
+        return 'A brain change is already in progress.'
     if tagged(name)==tagged(active[1]):
         active = key,active[1]
         await show()
-        return f'I am already using {spoken(name)}.'
-    if _changing.locked():
-        return 'A brain change is already in progress.'
+        return Confirmed(f'I am already using {spoken(name)}.')
     async with _changing:
         import stage
         old = active
@@ -149,7 +152,7 @@ async def switch(said):
         if not available() or not await release(old[1],available) or not available():
             return 'I kept my current brain. Try again off air when Ollama is idle.'
         activity.event('brain','switching / '+(key or 'by name'))
-        return await swap(old,(key,name))
+        return await swap(old,(key,name),asked=True)
 
 _changing = asyncio.Lock()
 
@@ -180,18 +183,22 @@ async def release(old,allowed):
                 async with client.get(URL+'/api/ps',allow_redirects=False) as r:
                     if r.status!=200:
                         raise ValueError()
-                    return [tagged(m['name']) for m in (await r.json())['models']]
+                    return [m['name'] for m in (await r.json())['models']
+                            if m.get('size_vram') != 0]
             names = await loaded()
-            if not names:
-                return True
-            if any(n!=tagged(old) for n in names) or not allowed():
+            owned = {tagged(n).lower() for n in (old,VISION,VISION.replace('-thinking','')+'-instruct') if n}
+            if any(tagged(n).lower() not in owned for n in names):
                 return False
-            body = dict(model=old,keep_alive=0,options=dict(num_ctx=stage.CONTEXT))
-            async with client.post(URL+'/api/generate',json=body,allow_redirects=False) as r:
-                if r.status!=200:
+            # Release the picture model first. Keep CPU-only embedding models resident.
+            for name in sorted(names,key=lambda n:tagged(n).lower()==tagged(old).lower()):
+                if not allowed():
                     return False
-                await r.read()
-            return not await loaded()
+                body = dict(model=name,keep_alive=0,options=dict(num_ctx=stage.CONTEXT))
+                async with client.post(URL+'/api/generate',json=body,allow_redirects=False) as r:
+                    if r.status!=200:
+                        return False
+                    await r.read()
+            return not names or not await loaded()
     except Exception as exc:
         activity.event('brain','release failed / '+type(exc).__name__)
         return False
@@ -200,15 +207,21 @@ async def warm(new):
     import stage
     try:
         async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=90)) as client:
-            body = dict(model=new,keep_alive='2m' if team.gaming else '30m',options=dict(num_ctx=stage.CONTEXT))
+            options = dict(num_ctx=stage.CONTEXT)
+            import sys
+            switcher = sys.modules.get('jarvis_plugin_brain_switcher')
+            layers = switcher.layers(new) if switcher else None
+            if layers:
+                options['num_gpu'] = layers
+            body = dict(model=new,keep_alive='2m' if team.gaming else '30m',options=options)
             async with client.post(URL+'/api/generate',json=body,allow_redirects=False) as r:
                 return r.status==200 and (await r.json()).get('done') is True
     except Exception as exc:
         activity.event('brain','warm-up failed / '+type(exc).__name__)
         return False
 
-async def swap(old,target):
-    """Called under _changing, after release has verified an empty model list."""
+async def swap(old,target,asked=False):
+    """Called under _changing, after release has verified an empty GPU model list."""
     global active
     import signals
     import stage
@@ -217,14 +230,17 @@ async def swap(old,target):
     signals.send('brain',model=new,profile=key,state='loading')
     if await warm(new) and active==target:
         await show()
-        return 'Loaded '+(key or spoken(new))+'.'
+        return Confirmed('Loaded '+(key or spoken(new))+'.')
     if active==target:
         def idle():
-            return active==target and not stage.live() and not stage.asking and not stage.busy()
+            return active==target and not stage.live() and not stage.asking and not (stage.busy(asked=True) if asked else stage.busy())
         if idle() and await release(new,idle) and idle():
             active = old
             await show('loading')
-            await show('online' if await warm(old[1]) else 'offline')
+            restored = await warm(old[1])
+            await show('online' if restored else 'offline')
+            if not restored:
+                return 'Neither brain loaded. Check Ollama before going live.'
             return 'Warm-up failed. Restored the previous profile.'
         await show('offline')
     return 'Warm-up unconfirmed. Check Ollama before going live.'

@@ -79,9 +79,9 @@ class Extension(unittest.IsolatedAsyncioTestCase):
         self.models=['base']
         async def handle(req):
             if req.path=='/api/tags':
-                return web.json_response(dict(models=[dict(name='small')]))
+                return web.json_response(dict(models=[dict(name='small',size=13000000000)]))
             if req.path=='/api/ps':
-                return web.json_response(dict(models=[dict(name=m) for m in self.models]))
+                return web.json_response(dict(models=[dict(name=m,size_vram=0 if m=='memory' else 1000) for m in self.models]))
             body=await req.json()
             calls.append(body)
             if body['keep_alive']==0:
@@ -99,6 +99,59 @@ class Extension(unittest.IsolatedAsyncioTestCase):
         await web.TCPSite(runner,'127.0.0.1',0).start()
         self.brains.URL='http://127.0.0.1:'+str(runner.addresses[0][1])
         return calls
+
+    def switcher(self):
+        original = self.brains.swap
+        modules = dict(places={}, agent=dict(direct=lambda t:None), armory=dict(INSIDE=set()),
+            eyes={}, phrases={}, registry=dict(tools={},jarvis_tool=lambda *a:lambda f:f,
+            schema=lambda *a,**k:{}), studio_setup=dict(put=None),jarvis_plugin_brain_tools={})
+        for name, values in modules.items():
+            sys.modules[name]=types.SimpleNamespace(**values)
+        sys.modules['team'].HIDDEN=()
+        sys.modules['config'].BASE=sys.modules['config'].PLUGINS=self.data
+        key='jarvis_plugin_brain_switcher'
+        path=Path(__file__).resolve().parents[1]/'Source/plugins/brain_switcher.py'
+        spec=importlib.util.spec_from_file_location(key,path)
+        plugin=sys.modules[key]=importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(plugin)
+        self.assertIs(original,self.brains.swap)
+        return plugin
+
+    async def test_picture_and_embeddings(self):
+        calls=await self.server()
+        self.models.extend(['image','memory'])
+        await self.brains.for_game(True,'fast')
+        self.assertEqual(self.models,['memory','small'])
+        self.assertEqual([r['model'] for r in calls],['image','base','small'])
+
+    async def test_refused_spoken_change(self):
+        calls=await self.server()
+        plugin=self.switcher()
+        self.stage.live=lambda:True
+        with patch.object(plugin,'save') as save:
+            result=await plugin.switch_brain('fast',True)
+            self.assertIn('kept',result)
+            save.assert_not_called()
+        self.assertFalse(calls)
+
+    async def test_spoken_rollback(self):
+        await self.server(True)
+        plugin=self.switcher()
+        self.stage.busy=lambda asked=False:'' if asked else 'busy'
+        with patch.object(plugin,'save') as save:
+            result=await plugin.switch_brain('fast',True)
+            self.assertIn('Restored',result)
+            save.assert_not_called()
+        self.assertEqual(self.models,['base'])
+        self.assertEqual(self.brains.model(),'base')
+
+    async def test_warm_layers(self):
+        calls=await self.server()
+        plugin=self.switcher()
+        result=await plugin.switch_brain('fast')
+        self.assertIsInstance(result,self.brains.Confirmed)
+        self.assertEqual(calls[-1]['options']['num_gpu'],plugin.fit(dict(model='base'))['options']['num_gpu'])
+        self.assertEqual(calls[-1]['options']['num_ctx'],self.stage.CONTEXT)
 
     async def test_order_and_context(self):
         calls=await self.server()
