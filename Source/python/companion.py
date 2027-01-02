@@ -242,9 +242,17 @@ _hearing = None
 def listen(samples,quick):
     """(words, how sure). In a thread. The words that Robin corrected are used here too."""
     import hearing
-    model = hearing.load()[1]
-    text,sure = ce.read(model,samples,quick,hearing.hints())
+    text,sure = ce.read(hearing.load()[1],samples,quick,hearing.hints())
     return (hearing.meant(text) if text else ''),sure
+
+async def for_the_log(text):
+    """A sentence for Robin's own health log goes the way that it always goes, to Maya on the PC and unchanged. This file reads, keeps and answers nothing of it. True when it was one."""
+    import hearing
+    if not hearing.urgent(text):
+        return False
+    import phone                     # main.py puts the way to the one conversation in there
+    await (await phone.get_session()).from_phone(text)
+    return True
 
 def remembered(text):
     """What she knows about this subject from the talks at home. Only when Robin's words ask for it."""
@@ -366,6 +374,14 @@ class Call:
             self.talk.pop()
         self.talk.append(('user',self.open))
         await self.tell(t='you',text=text)
+        try:
+            if await for_the_log(text):
+                self.talk.pop()
+                self.open = ''
+                return await self.tell(t='note',text='I gave that to your log on the PC.')
+        except Exception as exc:
+            activity.event('companion','log / '+type(exc).__name__)
+            return await self.tell(t='note',text='I could NOT reach your log on the PC. Please tell it there.')
         self.job = asyncio.ensure_future(self.reply(self.turn,self.open,must=must))
     async def hush(self):
         """Silence. The phone is told first."""

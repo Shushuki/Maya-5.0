@@ -87,6 +87,10 @@ async def main():
         began = time.perf_counter()
         text,sure = ce.read(model,x[:16000*long] if len(x)>=16000*long else np.resize(x,16000*long),quick)
         say(what+', only noise',ce.junk(text,sure),f'{time.perf_counter()-began:.2f} s, sure {sure:.2f}')
+    for phrase,sound in hearing.recordings(('Maya, stop.','Hold on, where is the big spoon?')):
+        began = time.perf_counter()
+        text,sure = ce.read(model,sound,True)
+        say('reading "'+phrase+'"',ce.stops(text),f'{time.perf_counter()-began:.2f} s, "{text}", sure {sure:.2f}')
     import cv2
     c._store['host'] = host
     say('square for the camera',c.picture().startswith('data:image/png;base64,'))

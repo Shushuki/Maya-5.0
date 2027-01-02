@@ -42,7 +42,7 @@ def tuned(name,sensitive=0,end=0):
 
 # ---- words ----
 
-_NAME = r"(?:(?:hey|ok(?:ay)?|no|please|um+|uh+|maya|mya|maia|my a|maja|mia)[ ,.!]+)*"
+_NAME = r"(?:(?:hey|ok(?:ay)?|no|please|um+|uh+|maya|mya|maia|my a|my|maja|mia)[ ,.!]+)*"
 STOP = re.compile(rf"^\W*{_NAME}(?:stop(?: (?:it|that|talking|speaking|now|please|maya))*|wait(?: (?:wait|a (?:second|sec|minute|moment)|up|please|maya))*|hold on(?: (?:a (?:second|sec|minute|moment)|maya))?|hang on|"
     r"listen(?: to me)?|(?:just )?(?:one|a) (?:second|sec|moment|minute)|shut up|be quiet|quiet|silence|enough|pause|let me (?:talk|speak|finish)|not now)\b",re.I)
 _JUNK = re.compile(r"^\W*(?:(?:thank you|thanks)(?: (?:so much|very much|for watching))?|you|bye(?:[ -]bye)?|okay|subtitles? by .*|please subscribe.*|(?:h+m+|m+h*m*|u+h+|a+h+|o+h+|e+h+)|\[.*\]|\(.*\)|♪.*)\W*$",re.I)
@@ -227,14 +227,20 @@ class Ears:
 
 # ---- reading words ----
 
+LEAST = 800                       # 8 s. Whisper looks at 30 s even for one word. With 8 s it took 0.25 s instead of 1.2 s on Robin's PC, and the words were as good. With 5 s it began to stutter
 def read(model,samples,quick=False,hints=''):
     """(text, how sure from 0 to 1) with the hearing that Maya has already. quick: for the question if she should stop."""
-    parts,_ = model.transcribe(samples,language='en',beam_size=1 if quick else 3,vad_filter=False,initial_prompt=hints or None,condition_on_previous_text=False,
-        temperature=0. if quick else (0.,.4),max_new_tokens=24 if quick else 200,no_speech_threshold=None)
-    parts = list(parts)
-    text = ' '.join(s.text.strip() for s in parts).strip()
-    if not parts:
-        return '',0.
-    long = sum(max(.1,s.end-s.start) for s in parts)
-    sure = sum(math.exp(min(0.,s.avg_logprob))*(1-min(1.,max(0.,s.no_speech_prob))*.6)*max(.1,s.end-s.start) for s in parts)/long
-    return text,sure
+    from faster_whisper.audio import pad_or_trim
+    from faster_whisper.tokenizer import Tokenizer
+    picture = model.feature_extractor(samples)
+    picture = pad_or_trim(picture,min(3000,max(LEAST,len(samples)//160+100)))
+    words_ = Tokenizer(model.hf_tokenizer,False)
+    before = [words_.sot_prev,*words_.encode(' '+hints.strip())[-200:]] if hints and not quick else []
+    got = model.model.generate(model.encode(picture),[[*before,words_.sot,words_.no_timestamps]],beam_size=1 if quick else 3,max_length=len(before)+(40 if quick else 220),
+        return_scores=True,return_no_speech_prob=True)[0]
+    text = words_.decode(got.sequences_ids[0]).strip()
+    return ('',0.) if stuck(text) else (text,math.exp(min(0.,got.scores[0]))*(1-min(1.,max(0.,got.no_speech_prob))*.6))
+def stuck(text):
+    """Out of noise it sometimes writes the same word again and again."""
+    w = words(text)
+    return len(w)>7 and len(set(w))<=len(w)/3

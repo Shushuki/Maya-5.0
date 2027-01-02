@@ -43,6 +43,9 @@ class Words(unittest.TestCase):
         self.assertEqual(ce.verdict('I think the toaster is innocent, you are wrong',.9,LINE,ce.PROFILES['kitchen']),'talk')
         self.assertEqual(ce.verdict('stop',.9,'Now stop right there and listen to me',ce.PROFILES['normal']),'echo')
         self.assertEqual(ce.verdict('Maya stop',.9,'Now stop right there and listen to me',ce.PROFILES['normal']),'stop')
+    def test_stuck(self):
+        self.assertTrue(ce.stuck('Wait '*20))
+        self.assertFalse(ce.stuck('wait wait wait') or ce.stuck('I think that we need more garlic and more time'))
     def test_noise_and_nods(self):
         k = ce.PROFILES['kitchen']
         for t,s in (('Thank you.',.5),('you',.5),('',0),('Mm.',.9),('♪♪',.9),('The pan is',.2)):
@@ -174,11 +177,23 @@ class Talking(unittest.IsolatedAsyncioTestCase):
         self.hear = ('What am I holding',.9)
         stage = types.SimpleNamespace(showing=lambda:'',live=lambda:False,session=lambda:None,find=lambda n:None)
         for p in (patch.object(c,'think',think),patch.object(c,'voice',lambda t,m,a='':(b'\1\0'*6000,24000)),patch.object(c,'listen',lambda s,q:self.hear),patch.object(c,'remembered',lambda t:''),
-                patch.object(c,'who',lambda see='off':'You are Maya. '+see),patch.object(c,'save',lambda:None),patch.object(c,'_studio',lambda:False),patch.object(c.activity,'event',lambda *a,**k:None),patch.dict(sys.modules,dict(stage=stage))):
+                patch.object(c,'who',lambda see='off':'You are Maya. '+see),patch.object(c,'for_the_log',self.log),patch.object(c,'save',lambda:None),patch.object(c,'_studio',lambda:False),patch.object(c.activity,'event',lambda *a,**k:None),patch.dict(sys.modules,dict(stage=stage))):
             p.start(); self.addCleanup(p.stop)
         self.stage = stage
     async def send(self,row):
         self.sent.append(row)
+    async def log(self,text):
+        if text=='broken':
+            raise RuntimeError
+        return text=='for the log'
+    async def test_the_log_goes_its_own_way(self):
+        call = self.new()
+        await call.answer('for the log')
+        await self.rest()
+        self.assertEqual((self.asked,call.talk),([],[]))
+        self.assertIn('gave that to your log',self.sent[-1]['text'])
+        await call.answer('broken')
+        self.assertIn('NOT',self.sent[-1]['text'])
     def kinds(self):
         return [r['t'] if isinstance(r,dict) else 'sound' for r in self.sent]
     async def rest(self,s=.05):
