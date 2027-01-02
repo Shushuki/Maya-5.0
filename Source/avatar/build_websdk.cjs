@@ -20,8 +20,19 @@ for(const file of files){
         code=code.slice(0,start)+`
           for (let i=0;i<this._lipSyncIds.getSize();i++)
               this._model.setParameterValueById(this._lipSyncIds.at(i),this.mayaMouth || 0);
+          this.mayaRig?.(this._model);
         `+code.slice(end);
-        code=code.replace('this._model.update();','this.mayaFace?.(); this._model.update();');
+        code=code.replace('this._dragManager.update(deltaTimeSeconds);',`
+          if (this.mayaRest) {
+              this._model.loadParameters();
+              for (let i=0;i<this._lipSyncIds.getSize();i++)
+                  this._model.setParameterValueById(this._lipSyncIds.at(i),0);
+              this.mayaRig?.(this._model);
+              this._model.update();
+              return;
+          }
+          this._dragManager.update(deltaTimeSeconds);`);
+        code=code.replaceAll('this._model.update();','this.mayaFace?.(); this._model.update();');
         code=code.replace('enum LoadStep {','export enum LoadStep {');
     }
     if(file==='src/lappdefine.ts'){

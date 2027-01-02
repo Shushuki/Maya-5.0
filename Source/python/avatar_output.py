@@ -6,17 +6,21 @@ from pathlib import Path
 import secrets
 import re
 import subprocess
+import sys
 import time
 import webbrowser
 from collections import deque
 
 from aiohttp import web
+from avatar_director import Director
+import avatar_import
+import avatar_lips
 import sections
 import signals
 
 ROOT = Path(__file__).resolve().parents[1]/'avatar'
 SIZES = {'portrait':[720,1280], 'landscape':[1280,720], 'compact':[540,960]}
-KEYS = {'green':'#00ff00','blue':'#0000ff','magenta':'#ff00ff','night':'#101325'}
+KEYS = {'transparent':'transparent','green':'#00ff00','blue':'#0000ff','magenta':'#ff00ff','night':'#101325'}
 FACES = ('happy','laughing','smug','shocked','angry','blush','thinking','sad')
 MOVES = ('nod','shake','bounce','tilt','gasp','zoom_in')
 OWNER = 'maya avatar'
@@ -25,7 +29,7 @@ DRAWING = set()  # Only successfully acknowledged outputs hold a claim.
 
 
 
-LINE_FACES = dict(smile='happy',amused='laughing',sarcastic='smug',
+LINE_FACES = dict(embarrassed='blush',disappointed='sad',excited='happy',confused='thinking',smile='happy',amused='laughing',sarcastic='smug',
                   surprised='shocked',annoyed='angry',curious='thinking',empathetic='sad')
 
 
@@ -40,6 +44,9 @@ class Pose:
         self.mood = self.face = self.move = ''
         self.until = self.end = self.n = 0
         self.mute = self.emergency = False
+        self.lips = avatar_lips.Envelope()
+        self.public_start=None
+        self.director = Director()
         self.levels = deque(maxlen=20)
 
     def event(self, row):
@@ -48,6 +55,11 @@ class Pose:
         self.n = row['n']
         kind, d = row['name'], row['data']
         name = d.get('name','')
+        self.director.event(kind,d,row.get('at',time.monotonic()))
+        if kind=='speech.start' and d.get('public'):
+            self.public_start=row.get('at')
+        elif kind in ('speech.end','mute','emergency'):
+            self.public_start=None
         if kind == 'emergency' or kind == 'mute' and d.get('on'):
             if kind == 'emergency':
                 self.emergency = True
@@ -55,12 +67,14 @@ class Pose:
                 self.mute = True
             self.mood = self.face = self.move = ''
             self.levels.clear()
+            self.lips.reset()
         elif kind == 'speech.start' and d.get('public') and self.emergency:
             self.emergency = False
         elif kind == 'mute':
             self.mute = self.emergency = False
         elif kind == 'speech.end':
             self.levels.clear()
+            self.lips.reset()
         elif kind == 'mood':
             self.mood = mood_face(name)
         elif kind == 'face' and name in FACES:
@@ -68,18 +82,26 @@ class Pose:
         elif kind == 'gesture' and name in MOVES:
             self.move, self.end = name, row['at']+min(5,float(d.get('seconds') or .8))
 
-    def frame(self, now, delay):
+    def frame(self, now, delay, settings=None):
+        playback=avatar_lips.speech_gate.now
         resting = self.mute or self.emergency
         speech = None if resting else signals.speech()
         if not speech or not speech['public']:
             self.levels.clear()
+            self.lips.reset()
         else:
-            self.levels.append((now,speech['line'],speech['level']))
+            self.levels.append((now,speech['line'],avatar_lips.level(speech,playback)))
         amount = next((v for t,line,v in reversed(self.levels)
-                       if t<=now-delay/1000 and line==speech['line']),0)
-        return dict(mouth=max(0,min(1,amount)),rest=resting,
-                    face='' if resting else self.face if now<self.until else self.mood,
-                    move=self.move if not resting and now<self.end else '')
+                       if t<=now-delay/1000 and line==speech['line']),None)
+        if amount is not None:
+            amount=self.lips.sample(speech['line'],amount,now,settings or avatar_lips.defaults())
+        else:
+            amount=0
+        cues=dict(face='',move='') if resting else self.director.frame(
+            now,self.face if now<self.until else '',self.move if now<self.end else '')
+        if not resting and not cues['face']:
+            cues['face']=self.mood
+        return dict(mouth=max(0,min(1,amount)),rest=resting,**cues)
 
 
 def launch(url):
@@ -160,6 +182,11 @@ class Output:
         self.status = 'VTube Studio is the default.'
         self.kind = 'png'
         self.obs_url = None
+        self.settings = avatar_lips.defaults()
+        self.wizard = avatar_import.Wizard()
+        self.preview = None
+        self.tests = []
+        self.support = {}
         self.frames = deque(maxlen=90)
         self.framing = read_framing()
         self.layout = 'portrait'
@@ -186,9 +213,13 @@ class Output:
                      kind='slider',act=k,value=self.framing[k],low=low,high=high,step=1,unit='%'))
                        for k,(low,high,_) in FRAMING.items()],
                  buttons=[dict(text='Reset framing',act='reset_frame')]),
-            dict(title='Open-LLM-VTuber',text='Run Setup Maya Avatar.cmd with Maya closed. Select the renderer above. Dual mode opens a portrait window and a separate landscape OBS browser source. Each draws its own model.',
+            dict(title='Open-LLM-VTuber',text='Run Setup Maya Avatar.cmd with Maya closed. Select the renderer above. Dual mode opens a portrait window and a separate landscape OBS browser source. Each draws its own model. To render once, open one portrait window and capture that same window in both apps. Crop or reposition it in OBS. Use a color key for window capture or Transparent for browser sources.',
                  facts=[['Twitch output',self.secondary.status]] if self.secondary else [],
-                 buttons=[dict(text='Check WebSDK files',act='check')])])
+                 buttons=[dict(text='Check WebSDK files',act='check')]),self.wizard.card(),avatar_lips.card(self.settings)]+([
+            dict(title='Private rig preview',facts=[[label,'Available' if enabled else 'Unavailable']
+                for label,enabled in self.support.items()],rows=[dict(title='Test for two seconds',control=dict(
+                kind='choice',act='preview',value='',choices=[('','Select a test')]+[r for r in self.tests if self.support.get(r[1],True)]))])]
+            if self.tests else []))
 
     def link(self):
         return self.secondary.obs_url if self.secondary else self.obs_url
@@ -206,6 +237,8 @@ class Output:
             files.extend([root/'model/model.model3.json',root/'runtime/live2dcubismcore.min.js'])
             if not all(f.is_file() and f.stat().st_size for f in files):
                 return 'Incomplete renderer files. Run setup again.'
+            if 'mayaRig' not in (root/'sdk/src/lappmodel.mjs').read_text('utf8'):
+                return 'Older Maya adapter. Rerun Setup Maya Avatar.cmd for mapped parameters and preview.'
             mapped=json.loads((root/'expressions.json').read_text('utf8'))
             return 'WebSDK files present. Mapped faces · '+(', '.join(n for n in FACES if n in mapped) or 'none')+'. Check motion in private preview.'
         except (KeyError,OSError,ValueError,TypeError):
@@ -213,6 +246,34 @@ class Output:
 
     async def act(self, name, value):
         async with self.lock:
+            if name.startswith('lip.'):
+                key=name[4:]
+                if key not in avatar_lips.CONTROLS or type(value) not in (int,float):
+                    return 'Invalid control.'
+                _,_,low,high,_=avatar_lips.CONTROLS[key]
+                if not low<=value<=high:
+                    return 'Outside calibration range.'
+                self.settings[key]=int(value)
+                sections.refresh()
+                return 'Calibration updated.'
+            if name.startswith('rig.') or name=='preview':
+                import stage
+                from config import DATA
+                if stage.live():
+                    return 'Only available off air.'
+                if name=='preview':
+                    if value not in dict(self.tests) or not self.support.get(dict(self.tests).get(value),True) or self not in DRAWING:
+                        return 'Open a private Open-LLM window first.'
+                    self.preview=(value,time.monotonic()+2)
+                    return 'Previewing the installed copy.'
+                if self.runner:
+                    return 'Stop output before importing.'
+                try:
+                    result=await asyncio.to_thread(self.wizard.action,name,value,DATA/'avatar/openllm')
+                    sections.refresh()
+                    return result
+                except Exception:
+                    return 'Could not read this export or runtime. Check the files and try again.'
             if name == 'check':
                 return await asyncio.to_thread(self.check_assets)
             if name in FRAMING or name=='reset_frame':
@@ -245,6 +306,7 @@ class Output:
                     if name=='both':
                         self.secondary = Output()
                         side = self.secondary
+                        side.settings=self.settings
                         side.framing = self.framing
                         side.kind,side.key,side.delay,side.size = self.kind,self.key,self.delay,'landscape'
                         await side.start(DATA/'avatar',obs=True)
@@ -284,6 +346,12 @@ class Output:
                         'sdk/src/lappdelegate.mjs','expressions.json','revision.txt']
         if not await asyncio.to_thread(lambda:all((self.folder/p).is_file() for p in required)):
             raise FileNotFoundError()
+        if self.kind=='openllm' and not obs and not portrait:
+            def tests():
+                refs=json.loads((self.folder/'model/model.model3.json').read_text('utf8'))['FileReferences']
+                return [('mouth','Mouth'),('blink','Blink'),('move','Head and body')]+[
+                    (str(i),e['Name']) for i,e in enumerate(refs.get('Expressions',[])[:36])]
+            self.tests=await asyncio.to_thread(tests)
         app = web.Application()
         key = await asyncio.to_thread(obs_key,folder) if obs else secrets.token_urlsafe(24)
         prefix = '/'+key+'/'
@@ -340,23 +408,50 @@ class Output:
             await sock.prepare(request)
             pose, loop = Pose(), asyncio.get_running_loop()
             ear = signals.listen(lambda row:loop.call_soon_threadsafe(pose.event,row),
-                ('mute','emergency','face','gesture','mood','speech.start','speech.end'))
+                ('mute','emergency','face','gesture','mood','speech.start','speech.end','gift','viewer','microphone','game'))
             state = signals.state()
             pose.n = state['n']
+            pose.director.listening=bool((state.get('microphone') or {}).get('on'))
             pose.mute = bool((state.get('mute') or {}).get('on'))
             mood = (state.get('mood') or {}).get('name')
             pose.mood = mood_face(mood)
             while not sock.closed:
                 start = time.monotonic()
-                frame = dict(pose.frame(start,self.delay),key=KEYS[self.key])
+                frame=pose.frame(start,self.delay,self.settings)
+                perf=sys.modules.get('perf_center')
+                if perf and perf.policy.get('quality')=='Reduced':
+                    frame.update(gaze=0,move='')
+                if self.preview:
+                    import stage
+                    test,end=self.preview
+                    if start>=end or stage.live() or frame['rest'] or signals.speech():
+                        self.preview=None
+                    elif test=='mouth':
+                        frame['mouth']=abs((end-start)%1-.5)*2
+                    elif test=='move':
+                        frame['move']='shake'
+                    elif test=='blink':
+                        frame['blink']=(end-start)%1<.18
+                    else:
+                        frame['expression']=int(test)
+                if self.kind=='png':
+                    frame.pop('gaze',None)
+                    frame.pop('blink',None)
                 zoom = self.framing[self.layout+'_zoom']
                 height = self.framing[self.layout+'_height']
                 if zoom!=100 or height:
                     frame.update(zoom=zoom/100,height=height/100)
-                await asyncio.wait_for(sock.send_json(frame),1)
-                if await sock.receive_str(timeout=2)!='drawn':
+                await asyncio.wait_for(sock.send_json(dict(frame,key=KEYS[self.key])),1)
+                ack=await sock.receive_str(timeout=2)
+                if self.kind=='openllm' and not self.frames and re.fullmatch(r'drawn:[01]{3}',ack):
+                    self.support={label:bit=='1' for (_,label),bit in zip(self.tests[:3],ack[-3:])}
+                elif ack!='drawn':
                     break
                 self.frames.append(time.monotonic())
+                if pose.public_start is not None and frame['mouth']>0:
+                    import perf_history
+                    perf_history.events['speech_ms']=(self.frames[-1]-pose.public_start)*1000
+                    pose.public_start=None
                 if self not in DRAWING:
                     DRAWING.add(self)
                     if signals.renderer != OWNER:
@@ -365,6 +460,8 @@ class Output:
                     self.status = 'Drawing · '+self.kind
                     sections.refresh()
                 fps = 20 if signals.resources.get('pressure') else {'gaming':24,'heavy':20}.get(signals.mode['name'],30)
+                if perf:
+                    fps=min(fps,perf.fps)
                 await asyncio.sleep(max(0,1/fps-(time.monotonic()-start)))
         except (TimeoutError,ConnectionError,TypeError,RuntimeError):
             pass
@@ -381,14 +478,17 @@ class Output:
         if not DRAWING and signals.renderer==OWNER:
             signals.face(False,'Output stopped')
             signals.claim()
+        self.support={}
         self.frames.clear()
-        self.status = 'VTube Studio selected. Refresh OBS or reopen the window to reconnect.'
+        self.status = 'Output disconnected. Reconnecting.' if self.runner else 'VTube Studio selected.'
         sections.refresh()
 
     async def stop(self):
         if self.secondary:
             await self.secondary.stop()
             self.secondary = None
+        self.tests=[]
+        self.preview=None
         self.obs_url = None
         self.release()
         if self.socket is not None:

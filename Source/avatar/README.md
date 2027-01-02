@@ -1,6 +1,6 @@
 # Maya Avatar Output · experimental
 
-The private Avatar Studio page opens a separate local browser window on demand. It defaults to VTube Studio until the new page acknowledges drawing. The bridge sends only mouth level for public lines, a rest flag, background key and allowlisted face and gesture names. Audio stays with Maya. Treat all output URLs as private. Close old windows after stopping the bridge. Restart the bridge with Return to VTube Studio, then Open window.
+The private Avatar Studio page opens a separate local browser window on demand. It defaults to VTube Studio until the new page acknowledges drawing. The bridge carries public mouth level, rest, background, framing, face and gesture cues, gaze, blink and private test indexes. It never carries samples, speech text or viewer names. Audio stays with Maya. Treat all output URLs as private. Close old windows after stopping the bridge. Restart the bridge with Return to VTube Studio, then Open window.
 
 ## Open-LLM-VTuber setup on Windows
 
@@ -8,7 +8,7 @@ Use a complete checkout of this branch, with Maya closed. Keep a backup of your 
 
 1. Have your own authorized Live2D export ready, including its .model3.json, .moc3, PNG textures, expressions, motions and physics. Keep its original folder intact. Obtain the official [Cubism SDK for Web](https://www.live2d.com/en/sdk/download/web/) under the applicable terms. Keep the SDK ZIP or select its Core/live2dcubismcore.min.js. Never use a third-party Core script.
 2. Run **Setup Maya Avatar.cmd** from the root. Pick the SDK and model. Setup and rollback prefer `.venv\Scripts\python.exe` and fall back to `py -3.11`. Setup checks all 55 upstream sources against the pinned SHA-256 list and compiles just the WebSDK locally. It uses Node 24+ or retrieves a temporary Windows x64 Node 24 build and checks the archive against the published Node checksum. No npm dependencies, global installs, second Ollama server, or extra voice engine. A network connection is needed for first-time downloads only.
-3. Start the branch privately. Open **Avatar Studio**, click **Check WebSDK files**, select **Open-LLM-VTuber** and click **Open window**. Keep VTube Studio available until you verify the mouth, expressions and output in a private preview. Maya passes the WebSDK the envelope of the public Lumi Spark playback through signals.speech. No microphone loopback is needed. Models need a LipSync group or ParamMouthOpenY. Idle animations and facial expression support vary by rig.
+3. Start the branch privately. Open **Avatar Studio**, click **Check WebSDK files**, select **Open-LLM-VTuber** and click **Open window**. Keep VTube Studio available until you verify the mouth, expressions and output in a private preview. Maya passes the WebSDK the envelope of the public Lumi Spark playback using the clock from signals.speech and a read-only 40 ms window from speech_gate.now. No microphone loopback is needed. Models need a LipSync group or ParamMouthOpenY. Idle animations and facial expression support vary by rig.
 4. For one platform, select portrait for TikTok Window Capture or landscape for the OBS source. **TikTok + Twitch** opens a 720×1280 window and prepares a separate 1280×720 OBS URL. Each renderer draws a separate copy of your model. For the lowest GPU cost use only one. Mode caps are 30/24/20 FPS with a 20 FPS pressure cap. These are limits, not benchmarks.
 5. **Return to VTube Studio** stops both bridges and releases control. Close the browser windows. To undo renderer setup, close Maya and run **Rollback Maya Avatar.cmd**. It restores the last renderer or disables the first install and keeps the displaced files locally. It does not change your original model.
 
@@ -58,4 +58,27 @@ Edge launches with its own profile under Data/avatar-edge and requests reduced b
 
 Each output accepts one client. Dual mode provides a separate window and OBS source. Select renderer and size first. Click Start OBS source and then Copy private OBS URL. Paste into a local OBS Browser Source at the selected dimensions. The address is loopback only on port 21326. Keep it private, including when sharing scene collections or clipboard history. It is stored indirectly via Data/state/avatar-obs.key. Stop the source and remove this key to rotate it. If the port is occupied, stop that source before retrying.
 
-Start the source again after restarting Maya. Refresh the browser source if OBS opened first or the connection dropped. The saved address redirects to the active canvas size. Check audio separately. The output sends no audio.
+Start the source again after restarting Maya. The client retries a dropped socket with bounded backoff. Refresh the browser source if OBS opened first or retry attempts ran out. The saved address redirects to the active canvas size. Check audio separately. The output sends no audio.
+
+## Private workflow after the January review
+
+Start with a complete development checkout. Rebuild older adapters with the setup command above. Keep the original export outside Maya. Confirm that the model, expressions and Core are authorized for your intended use, including gifts and monetization, before using any output publicly.
+
+1. With output stopped, use **Avatar Import Wizard** to choose the export folder or check the usual VTube Studio locations. For custom Steam libraries select the folder directly. Review missing assets and suggested mappings. Parameter choices come from the export groups and referenced display metadata. Use the next page for large rigs. Import stages a separate copy and retains the previous setup. Only referenced files are copied. Never unpack protected assets.
+2. Select Open-LLM-VTuber and open a single private window. The preview reports mouth, eye and movement parameter support from the loaded rig. Use the two-second tests for expressions, mouth, blink and movement. A declared parameter cannot guarantee a visible effect. Adjust lip sensitivity, gate, attack, release, maximum and delay in this session. Check speech pauses, laughter, effects, mute and emergency in a local recording. Delay only postpones mouth motion.
+3. For a single render use the same portrait window in two capture scenes and crop or reposition in each host. Use a solid key for window capture. For independent framing use dual output and select Transparent for a browser source that supports alpha. Reusing a window avoids the second SDK instance. Actual capture cost and covered-window behavior still need measurement.
+4. In **Gaming Mode**, edit a title and save individual controls. Automatic switching requires a brain choice. Clear brain choices to disable switching. Choose manual Minecraft Java or Other game when executable detection is ambiguous. Return to Follow detection afterwards. The FPS setting is capped by the global mode. Reduced animation removes directed gaze and gestures. Background vision limits never turn off direct questions.
+5. In **Brain Benchmark**, detect local completion models and select candidates. **Find My Best Brain** queues a private console worker. Close Maya within five minutes, close OBS and LIVE Studio, and wait for an empty Ollama resident list. Do not start another inference client during the run. Use Ctrl+C to stop an active run. Reopen Studio to compare answers, vote or export. Select unfinished models again to resume. Completed trials are reused by model name. Move the prior studio.json to a private backup before retesting a changed model with the same name. Reports contain synthetic answers and stay private.
+6. Use **Hardware Monitor** to export numeric readings to Data/diagnostics/session.json. Playback to mouth ACK measures the interval from the public speech signal to the first acknowledged open mouth, including configured delay. It cannot measure speaker or headset latency. Use **Performance Center** for the isolated simulator. The report is Data/diagnostics/simulation.json. It uses local socket traffic and synthetic inputs, including simulated model loads and renderer acknowledgements.
+
+## Code recovery for a separate development checkout
+
+Source/avatar/recovery.py is a code-only delta for the exact d1d3b72 development baseline. It refuses differing bytes, including changed line endings, extra files at new destinations or an existing backup. This is **not a 7.0 upgrade**. Follow docs/coordination/INSTALL-PLAN.md for the older PC. The recovery utility assumes the default Maya port and an offline target.
+
+Run the following read-only preflight from the newer checkout using the Maya environment.
+
+```powershell
+.venv\Scripts\python.exe Source/avatar/recovery.py check "D:\Maya-Review"
+```
+
+The same command accepts verify to compare the updated code and diagnose for a synthetic minute in a temporary folder. Only after separate installation approval and with Maya closed, apply backs up the listed files under Backups/avatar-d1d3b72 and verifies the result. Restore uses the same newer checkout and target with the restore action. It refuses later edits. Neither action migrates personal data, installs dependencies or replaces the private SDK build. Keep the review checkout for rollback.
