@@ -238,3 +238,7 @@ Stand-ins: Gemma 4, Wikipedia, Wikimedia, Discord, Twitch, TikTok, OBS.
 NOT tested: how good the websites of Gemma 4 are and how long one takes, the real Wikipedia answer, the real Discord, OBS with the presentation link, LIVE Studio, windows on three monitors (`play_windows.py` needs Windows), Qwen2.5-Coder.
 
 Back: the files of `Backups/2027-01-02-before-maya7`, or Settings, "The Maya 7 menu" off for the old menu only.
+
+## Maya 7.1 and two developers (2 January 2027, 14:00)
+
+Claude and ChatGPT work side by side now. Read `docs/coordination/` first: CLAUDE-HANDOVER, INTEGRATION-CONTRACT, FILE-OWNERSHIP, SHARED-ROADMAP.

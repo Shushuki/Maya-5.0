@@ -1,0 +1,111 @@
+# Handover of Claude, 2 January 2027
+
+## Where
+
+- Branch: `claude/maya-7.1`
+- Commit with the code: `d78a98968c935e1e900c91327b3fda200555ec5f`. The commit after it only adds these documents. A file cannot hold the number of its own commit, so take the newest one of the branch.
+- It stands on `claude/maya-7` (`cc5fbe8952da1e6eb8bc53e5a407dfff94ba234f`). That is what is installed on Robin's PC, with one exception: `Source/plugins/live_control.py` is there in the version of `a640348`, so that the waiting demonstration update still fits.
+- **7.1 is not installed on his PC.**
+- All branches stand in one line: `codex/maya-tiktok-recovery` (c727fbd) → `claude/maya-entertaining` → `claude/maya-6` → `6.1` → `6.2` → `7` → `7.1`. So 7.1 has everything.
+- `main` (23c32a9) is old. Pull requests #1 (Tests and Tools folders) and #2 (TikTok recovery) are open. Nothing was merged.
+
+## Done
+
+Details: `MAYA-HANDOVER.md`, `LIVE-UPDATE-GUIDE.md` (6.2), `MAYA-7.md` (7.0).
+- Never falls silent: the cause was a window that reads nothing, guard with 50 seconds.
+- Character, comebacks, opinions, moods, things made together (6.0, 6.1). Learning from shows, training without viewers.
+- Live updates that are checked first and can go back, parts that begin again, Live Control Center (6.2).
+- Request Center, Creative Playground, games, memes, discovery, Discord text bot, new window (7.0).
+- 7.1: `signals.py`, `sections.py`, `pages/sections.js`; on a wish a line "Maya would do this"; a time filter in the Request Center; her own ideas rest while gaming mode is on.
+
+## Partly done
+
+- VTube Studio: mouth, blinking, moods, gestures (`maya_vtuber.py`). Never confirmed by eye since the changes of 1 January.
+- Gaming mode: a small brain and unloading the models, started by the running game.
+- Card, processor and memory are read and shown in the top line and sent to the window (`gpu.py`, `main.py`).
+
+## Not done
+
+- Discord voice, posts on Discord by a clock, publishing websites. The reasons are in `MAYA-7.md`.
+- Saying the first sentence before the whole line is checked.
+- Repairs of the songs: Robin has not decided.
+
+## Known problems
+
+- `test_desk.test_a_busy_stream` fails now and then, depending on the order. Older than 6.2. It passed today.
+- Two tests of `test_learning` can fail when many test files run at the same time. Alone all 45 pass.
+- When a PC game starts and she is not working, gaming mode unloads the models. Her next answer then waits for a model to load. ChatGPT's gaming modes should solve this for a show.
+- `brains.active` changes before the new model is loaded. `loading` is only sent by `switch`, not by `for_game`.
+- Voices other than her own do not go through `speech_gate`, so there is no lip position for them.
+
+## Tests
+
+Confirmed on Robin's PC:
+- Speed of Maya 6 with real Gemma: middle answer 1.97 s, before 3.73 to 3.88 s. Blind test by Robin: old 9, Maya 6 5, the same 6. That led to more changes that are **not** measured again.
+- Gemma 4 12B and Lumi Spark run together on his card.
+
+Tested with stand-ins only (no real brain, voice, Twitch, TikTok, OBS, Discord):
+- test_signals 11, test_playground 60, test_maya7_interface 9, test_live_control 46, test_learning 45, test_maya6 33, test_maya61 15, test_tiktok_show 53, test_her_own 21, test_personality 16, test_voice_and_face 11 and the smaller ones: all passed.
+
+Existing failures, the same before and after 7.1 (the test computer is Linux without some packages):
+- test_live_show 4 errors, test_chronicle 12, test_recollect 15.
+- Cannot start there at all: test_grok_points, test_maya3, test_maya3_shows, test_monday_twitch, test_parts5, test_practice, test_privacy, test_quiet_answer, test_stream_safety.
+
+New failures: none found.
+
+Needs Robin's PC:
+- The first start of 6.2 and 7.0. The files are installed, but Maya was not started since.
+- A live update while she runs. The new window in WebView2. Windows on three monitors. The picture in OBS and LIVE Studio.
+- Discord with his own bot. Lips and face in VTube Studio. A change of brain with real models during a talk.
+- `Test Maya Signals.bat`, `Test Maya Playground.bat`, `Test Maya 7 Interface.bat`.
+
+## Files changed in 7.1
+
+New: `Source/python/signals.py`, `Source/python/sections.py`, `interface-src/maya4/pages/sections.js`, `pages/ext/README.md`, `Tests/test_signals.py`, `Test Maya Signals.bat`, `docs/coordination/`.
+Changed: `speech_gate.py`, `brains.py`, `emergency.py`, `director.py`, `live_parts.py`, `main.py`, `playground.py`, `play_maker.py`, `plugins/maya_vtuber.py`, `plugins/maya_self_learning.py`, `interface-src/maya4/build.py`, `live/live-app.js`, `pages/hub.js`, `pages/requests.js`, `pages/seven.css`, the built `interface/maya4/`, `Tests/test_maya7_interface.py`.
+
+## Decisions
+
+- One process, no second event bus. `signals` only tells. It decides nothing.
+- Her voice waits for no listener. Talking can not be limited.
+- No page without a part behind it.
+- `stage.CONTEXT` (12288) is the same in every request, or Ollama loads the model again.
+- One large model on the card at a time. Helpers ask the brain that is on.
+- Only the window on the PC can say yes to a wish. The backend checks it.
+
+## Hardware
+
+RX 7800 XT 16 GB, 32 GB memory, Windows 11, Ollama, Gemma 4 12B (Q4_K_M), Lumi Spark in its own process. The window is WebView2, the address is 127.0.0.1:8766, creations use ports 21320 to 21325.
+
+## Install
+
+Only with Robin's yes and while Maya is closed.
+1. Close Maya. Look that http://127.0.0.1:8766 does not answer.
+2. Copy the files that will change to `Maya\Backups\<date and name>`.
+3. Compare each file on the PC with the version that should be there (`cc5fbe8`). If one is different, stop: it may be Robin's.
+4. Copy the new files. `Data/`, `.env` and the models stay.
+5. Start Maya. 7.1 changes `main.py`, so a live update is not enough.
+
+## Back
+
+Close Maya and copy the files from the backup. `Backups\2027-01-02-before-maya7` leads back to 6.2. 7.1 changes no stored data.
+
+## Next
+
+1. Robin starts Maya and tries 7.0 in private.
+2. Repairs, if there are any. Then 7.1 on the PC, if he says yes.
+3. `Test Maya 6.1.bat` with the real brain.
+
+## Overlap with ChatGPT: build on it, do not build it again
+
+| What | Where |
+|---|---|
+| Mouth from the real sound | `stage.mouth`, `speech_gate.now`, `signals.speech()` |
+| VTube Studio, moods, gestures, blinking | `plugins/maya_vtuber.py` |
+| Status page for OBS | `window.py` |
+| Gaming mode, small brain in a game | `plugins/gaming_mode.py`, `brains.for_game`, `main.watch_game`, setting `GAMING_BRAIN` |
+| Change of brain, falling back | `brains.py`, `plugins/brain_switcher.py` |
+| Who may use the card | `Brain/resources.py` |
+| Graphics card, processor, memory | `gpu.py`, `plugins/system_stats.py` |
+| Test of a brain | `brain_test.py`, `Test Her Brain.bat` |
+| Health of parts, begin again | `live_parts.py` |
