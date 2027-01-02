@@ -1,5 +1,7 @@
 # Handover of Claude, 2 January 2027
 
+**Newest, 15:20: read `CLAUDE-VALIDATION-7.2.md`.** It has the state of the PC, the install tool, the measurements to come, and the review of c4d8c6b and bec9d4c. Where older parts say that 7.0 was never started: that was wrong.
+
 ## Install candidate: `claude/maya-7.2`
 
 The work of both: `claude/chat-fixes` and `codex/maya-avatar-performance` (d1d3b72). Not installed, not in main. See INSTALL-PLAN.md and CLAUDE-REVIEW-AVATAR-PERFORMANCE-4.md. Nothing is open there that stops a private test. ChatGPT can start new work from this branch, on a branch of its own.
