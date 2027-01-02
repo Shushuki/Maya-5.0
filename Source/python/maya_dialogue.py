@@ -3,8 +3,9 @@ import json
 import random
 import re
 import cheek
+import thread_care
 
-CORRECTION = re.compile(r"\b(?:that(?:'s| is| was)? (?:not|never) what i (?:asked|meant)|you (?:misunderstood|missed my (?:point|question))|you didn'?t answer|i meant|det var ikke det jeg (?:spurte|mente)|du misforsto)\b",re.I)
+CORRECTION = thread_care.CORRECTION
 WHY = re.compile(r"(?:(?:ok(?:ay)?|yeah|wait|but|and|men|ja)[, ]+)*(?:why|how come|hvorfor)(?: though| da)?[?!., ]*",re.I)
 CHOICE = re.compile(r"\b(?:the (?:first|second|third)(?: one)?|option [abc123]|den (?:første|andre))\b",re.I)
 AWAY = re.compile(r"^(?:brb|be right back|gotta go|straks tilbake)\b",re.I)
@@ -80,11 +81,11 @@ def callback(rows, current, clock, safe):
     return ''
 
 
-def thread_detail(rows, who, current, clock, safe, event_id=''):
+def thread_detail(rows, who, current, clock, safe, event_id='', owner=False):
     """An earlier viewer statement, never Maya's paraphrase or another speaker's line."""
-    if who in ('','Robin','Maya','someone','somebody'):
+    if who in ('','Maya','someone','somebody') or who=='Robin' and not owner:
         return ''
-    personal = [r for r in rows if r.who==who and 0<=clock-r.at<=150]
+    personal = [r for r in rows if r.who==who and 0<=clock-r.at<=150 and (not owner or getattr(r,'owner_turn',False))]
     for i in range(len(personal)-1,-1,-1):
         r = personal[i]
         if (event_id and r.id==event_id) or (not (event_id and r.id) and r.text==current):
@@ -94,12 +95,15 @@ def thread_detail(rows, who, current, clock, safe, event_id=''):
         # Some adapters do not retain message IDs. Do not borrow later messages.
         if event_id or any(r.text==current for r in personal):
             return ''
-    for r in reversed(personal[-5:]):
+    found = []
+    for r in reversed(personal[-8:]):
         if not safe(r.text):
-            return ''
+            break
         if intent(r.text) not in ('follow','why','repair') and not background(r.text):
-            return r.text[:180]
-    return ''
+            found.insert(0,r.text[:180])
+            if len(found)==3 or not thread_care.leans(r.text):
+                break            # "it is black now" says nothing without the one before it
+    return ' / '.join(found)
 
 
 def drift(line, evidence):
@@ -156,7 +160,7 @@ def intent(text):
     return ''
 
 
-def focus(kind, rows, who, current, clock, safe, event_id=''):
+def focus(kind, rows, who, current, clock, safe, event_id='', owner=False):
     """Only recent, public conversation before this message. Ignore other viewers."""
     from Brain import six
     if not kind and six.on():
@@ -188,14 +192,16 @@ def focus(kind, rows, who, current, clock, safe, event_id=''):
         return next((r for r in reversed(seq) if r.who=='Maya' and r.to in ('','chat',who)),None)
     context = []
     if kind=='repair':
-        mine = [i for i in range(len(past)) if past[i].who==who]
-        asked = [i for i in mine[-4:] if six.on() and past[i].text.strip().endswith('?')]          # the question is what they want back, not the "no" after it
-        prior = asked[-1] if asked else mine[-1] if mine else None
-        if who in ('','someone','somebody','Maya','Robin') or prior is None or not safe(past[prior].text):
+        mine = [i for i in range(len(past)) if past[i].who==who and (not owner or getattr(past[i],'owner_turn',False))]
+        at = thread_care.asked([past[i] for i in mine],lambda t:background(t) or bool(WHY.fullmatch(t.strip())) and len(mine)>1)          # the question is what they want back, not the "no" after it
+        prior = mine[at] if at is not None else None
+        if who in ('','someone','somebody','Maya') or who=='Robin' and not owner or prior is None or not safe(past[prior].text):
             return 'You missed their point. Own it briefly and ask which part they meant. Never guess the old question.'
         context.append('Their earlier message was '+quote(past[prior]))
         if six.on() and (intent(past[prior].text)=='truth' or re.search(r"\b(?:true|real|really happen(?:ed)?|made (?:that|it) up|a lie|invented?)\b[^?]*\?",past[prior].text,re.I)):
             context.append('So they want to know if it was true. When you made it up, say so.')
+        if no := thread_care.denied(current):
+            context.append('They took back the word '+json.dumps(no)+', so use the one that they named now.')
         past = past[:prior]
     anchor = last_reply(past)
     if kind in ('follow','pick','why') and who not in ('','someone','somebody','Robin','Maya'):

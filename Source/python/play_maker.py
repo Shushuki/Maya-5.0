@@ -109,11 +109,16 @@ async def write(j,messages,tokens,temperature=.7,show=True):
         check(j)
         began = time.monotonic()
         name,options,own,j.place = choice()
-        j.model = name
+        j.model,resting = name,''
         while j.pause or not signals.may('build') or own and needed() or own and not settings()['live'] and stage.live():
             check(j)
+            if not resting and not signals.may('build'):         # Robin approved it and sees nothing happen: say why
+                resting = j.phase
+                step(j,f'Waiting until the PC has room ({signals.mode["name"]} mode)' if signals.mode['name']!='normal' else 'Waiting until the PC has room')
             j.waited += .2
             await asyncio.sleep(.2)
+        if resting:
+            step(j,resting)
         rows = messages+([dict(role='assistant',content=had)] if had else [])
         body = dict(model=name,messages=rows,stream=True,think=False,keep_alive='30m' if own else '3m',options=dict(options,temperature=temperature,num_predict=left))
         new,ended,first = '',False,None

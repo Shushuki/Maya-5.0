@@ -10,12 +10,14 @@ import json
 import random
 import re
 import time
+import types
 from collections import deque
 import character
 import cheek
 import chronicle
 import live_care
 import maya_dialogue
+import thread_care
 import conversation
 import engine
 import flow
@@ -658,7 +660,7 @@ async def _think(task,solo=False,about='',who='',others=(),go_on=None,plan=None,
         if kind in ('pick','joke'):
             focus += ' '+maya_dialogue.callback(list(conversation.lines),about,time.monotonic(),
                 lambda text:not character.hard(text) and not stage.bad(text))
-        if kind in ('why','follow','repair','truth'):
+        if kind in ('why','follow','repair','truth') or thread_care.leans(about) and not plan.answers:
             detail = maya_dialogue.thread_detail(list(conversation.lines),stage.name(who),about,time.monotonic(),
                 lambda text:not character.hard(text) and not stage.bad(text),getattr(event,'id',''))
             if detail:
@@ -679,6 +681,18 @@ async def _think(task,solo=False,about='',who='',others=(),go_on=None,plan=None,
         focus,size = focus.replace('Keep the same characters and stakes. Give one concrete scene, a choice, then a consequence. ','Stay in this one situation, with these people. Nothing from your PC in it. '),'brief' if size=='brief' else 'thought'
     if focus and who and general is not None:     # the same advice stood there twice, in other words. A small brain then follows neither
         notes.pop(general)
+    alike = lambda text:not character.hard(text) and not stage.bad(text)
+    if three and who and not focus and not (warm or story.now or plan.sad or plan.recall) and event and event.kind=='chat' and not (event.look or event.found) and thread_care.corrects(about):
+        kind = 'repair'          # on Twitch and from Robin too
+        focus = maya_dialogue.focus(kind,list(conversation.lines),plan.who,about,time.monotonic(),alike,getattr(event,'id',''),by=='Robin')
+        evidence = maya_dialogue.thread_detail(list(conversation.lines),plan.who,about,time.monotonic(),alike,getattr(event,'id',''),by=='Robin')+' '+about
+    missed = ('',[])
+    if kind=='repair':           # what they asked, and what she said to that
+        near = [r for r in list(conversation.lines) if time.monotonic()-r.at<150]
+        own_ = [r for r in near if r.who==plan.who and (by!='Robin' or getattr(r,'owner_turn',False)) and not thread_care.corrects(r.text)]
+        at = thread_care.asked(own_,maya_dialogue.background)
+        if at is not None:
+            missed = own_[at].text,[r.text for r in near if r.who=='Maya' and r.to==plan.who and r.at>=own_[at].at]
     posing = three and who!='Robin' and hosting.poser([*((r.who,r.text) for r in list(conversation.lines)[-5:]),(who,about)])
     if posing:
         notes.append(hosting.POSER)
@@ -807,7 +821,12 @@ async def _think(task,solo=False,about='',who='',others=(),go_on=None,plan=None,
             wrong = maya_dialogue.problem(line,kind) or ('' if who or bit or 'made-up story' in task else maya_dialogue.lived(line))
             if not wrong and kind in ('why','follow','repair'):
                 wrong = maya_dialogue.drift(line,evidence)
-
+        if three and who and by!='Robin' and line and not wrong:
+            near = [r for r in list(conversation.lines) if time.monotonic()-r.at<300]
+            older = [types.SimpleNamespace(who=stage.name(r[0]),text=r[1]) for r in list(stream_memory.talked)[-60:] if r[0]]         # this show, longer ago. One of them comes back now and then as a running joke
+            wrong = thread_care.misnamed(line,near,plan.who,about) or thread_care.borrowed(line,older+near,plan.who,about,[(stage.name(r['who']),r['text']) for r in memories if r['who']])
+        if three and who and line and not wrong:
+            wrong = thread_care.swapped(line,evidence,about) or (thread_care.same_miss(line,missed[1],missed[0],character.subjects) if missed[1] else '')
         if three and not wrong and not who and host:
             wrong = hosting.wrong(line,host.wrote_lately()) or hosting.lonely(line,[r.text for r in conversation.lines if r.who=='Maya'][-14:]) or hosting.stuck(line,[r.text for r in conversation.lines][-4:]) or not cheek.alone(task) and hosting.invented(line,' '.join(t.text for t in list(conversation.turns) if t.who=='Robin'))
         if not wrong and who and maya_dialogue.COLD.search(line) and (plan.sad or character.hard(about)):
@@ -894,9 +913,9 @@ async def _think(task,solo=False,about='',who='',others=(),go_on=None,plan=None,
         line = ''                # better nothing than the same joke again
     if kind in ('repair','win') and not line and not posing and not plan.sad and (not go_on or go_on()):
         if kind=='win':
-            line,face,gesture,after = 'Yes! You did it! How did you pull that off?', 'happy','bounce',{}
+            line,face,gesture,after = thread_care.fixed(thread_care.WON,[r.text for r in conversation.lines if r.who=='Maya']),'happy','bounce',{}
         else:
-            line,face,gesture,after = 'I missed your point. Which part should I go back to?', 'thinking','',{}
+            line,face,gesture,after = thread_care.fixed(thread_care.LOST,[r.text for r in conversation.lines if r.who=='Maya']),'thinking','',{}
     if three and not who and bad>=(.7 if hosting.away() and (new or host and host.flow.dry>=2) else .6):          # after two that came to nothing, a line that is only a little like another one is better than silence
         line = ''                # nobody asked, so nobody misses it
     if three and not line and not who:

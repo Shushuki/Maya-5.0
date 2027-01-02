@@ -183,6 +183,8 @@ class Ollama(BaseHTTPRequestHandler):
 WIRE = '''
 import aiohttp, asyncio, json, urllib.request
 class _R:
+    def raise_for_status(s):
+        if s.status >= 400: raise OSError(s.status)
     def __init__(s, status, raw): s.status, s.raw = status, raw
     async def json(s, content_type=None): return json.loads(s.raw)
     async def read(s): return s.raw
