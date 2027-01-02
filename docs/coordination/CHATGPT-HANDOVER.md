@@ -1,3 +1,66 @@
+# 7.2 development freeze · independent regression audit
+
+**Decision for Robin and Claude, 2 January 2027.** Keep `claude/maya-7.2` at `926f446bd84172eaee8d15cbf09a4e06395512e6` as the only installation candidate. Robin has not tested it. Keep the private 7.0 startup and permission steps in INSTALL-PLAN.md. Claude owns Windows validation and installation preparation. The QA branch is for review only.
+
+## Exact comparison
+
+The common ancestor is d1d3b72, accepted in Claude’s fourth review. [Candidate-side changes](https://github.com/Shushuki/Maya-5.0/compare/926f446bd84172eaee8d15cbf09a4e06395512e6...c4d8c6bc26ba37d1f745ba3d33eb2c82b3698cb3) cover 31 files, 17 added and 14 modified. [Changes unique to 7.2](https://github.com/Shushuki/Maya-5.0/compare/c4d8c6bc26ba37d1f745ba3d33eb2c82b3698cb3...926f446bd84172eaee8d15cbf09a4e06395512e6) cover five more files. These are the Maya 6.1 test correction, Claude’s handover, fourth review, install plan and roadmap. There is no path overlap. QA merge 7b0e2c5 has 7.2 as first parent and c4d8c6b as second. It preserves all five. The original branches were left alone.
+
+**7.2 already contains** Claude’s chat fixes, signal and section contracts, all five private pages, local WebSDK setup and rollback, fallback faces, per-orientation framing, portrait and landscape output, VTube Studio fallback, public mouth levels, hardware readings, sustained pressure rules, opt-in game brain selection, ten-second unload polling, return retries and manual override. Claude’s earlier real-rig observations apply to that version. This audit adds no Windows evidence.
+
+| Area | What c4d8c6b adds or changes | Regression exposure |
+|---|---|---|
+| Renderer and import | Source/avatar README, index, render, openllm, compiler and verifier. Python avatar_output and new avatar_import. Transparent key, reconnect, local folder scan, staged copying, preview and parameter mapping. | Old SDK builds lack the new hook. Rebuild separately before testing. Each dual output still loads a rig. Metadata may miss custom channels and loose expressions. |
+| Animation and lips | New avatar_director and avatar_lips. Prioritized reactions, gaze, blink, read-only post-effects RMS, smoothing and session controls. | SDK blink and procedural blink can overlap. Verify motion, expression strength, pauses, mute, laughter and speaker delay. Outcomes require explicit cues. |
+| Benchmark | New perf_benchmark and changed perf_center. Isolated console worker, local model discovery, sequential requests, results, blind votes and five heuristic rankings. | Requires empty Ollama and Maya closed. Process checks cannot reserve Ollama against unrelated clients. A model name can refer to new weights. Saved results can become stale. |
+| Performance | New perf_history. Shared brains.py reads response timing metadata. system_stats.py adds a shared-memory condition for VRAM warnings. | Missing shared counters may suppress warnings. Playback-to-mouth acknowledgement measures renderer response, not sound-device latency. |
+| Gaming | New perf_games. Shared main.py calls process-name detection. Shared Brain/resources.py defers background vision. Per-title choices, caps, pressure thresholds and workload policy. | A second process scan runs after a miss. Executable names can vary. Java selection is manual. Manual sessions require ending the override. Direct questions stay enabled. |
+| Rehearsal | New perf_simulator child with fake inputs and local WebSocket acknowledgements. | Exercises Python timing, no real browser, GPU stress, inference, Discord, viewer storage or stream. |
+| Recovery | Source/avatar/recovery.py and update.json provide an 18-file development delta, preflight, verified backup and restore. | Exact bytes and default port required. Not an installer for 7.0. Renderer assets and personal data are outside this delta. |
+| Evidence | Updated SDK check, new browser, director, importer, recovery, benchmark, gaming, history and simulator coverage, plus this handover. | Browser checks need a working executable. |
+
+## Confirmed failures and limited repairs
+
+[QA code dc5db9c](https://github.com/Shushuki/Maya-5.0/commit/dc5db9cf454a362eb6e53636ed83899cb1523055) changes only the development benchmark, simulator, recovery helper, matching manifest and tests. No change to Claude-owned files or the three shared runtime files after integration.
+
+- Malformed benchmark JSON was treated as an empty history and could be overwritten. Structurally invalid rows could break the private page. Invalid histories now pause the page and block execution without writing over results.
+- A broadcast starting during the model-list await could let the next benchmark prompt through. Recheck after the await. A failed console launch previously left a queued status and now reports failure.
+- Cancelling before the simulator coroutine started left the running message visible. The cancellation path now clears it.
+- Recovery treated any missing copy source as an instruction to delete. Only manifest-confirmed removal of new files can delete a destination. A vanished source raises and preserves the destination.
+
+## Evidence and limits
+
+Linux, Python 3.12, aiohttp and Node 24. Changed runtime files also parsed with Python 3.11 grammar. Paired runs used isolated project copies and test homes. The candidate-side run includes Claude’s corrected test and coordination documents from the merge. Production code is identical to c4d8c6b in that run. Counts below exclude exploratory probes and reruns.
+
+| Tree | Suites | Passed | Skipped | Failed |
+|---|---:|---:|---:|---:|
+| 7.2 | 17 | 392 | 3 | 0 |
+| c4d8c6b integration | 25 | 402 | 4 | 0 |
+| QA dc5db9c | 26 | 416 | 4 | 0 |
+
+Three Playground browser checks skipped on all trees. The additional Chromium integration test skipped on the newer trees. The launcher has no working binary here.
+
+Suites covered avatar performance, setup, signals, brain_test, voice_and_face, thread_care, Maya 6 and 6.1, personality, learning, live_control, her_own, cheek, songs, never_silent, playground and mocked tiktok_show. Candidate runs also covered director, importer, recovery, benchmark, gaming, history, simulator and the optional browser test. Tests/test_perf_freeze.py adds 14 probes. Missing project fixtures and a subprocess importing from the wrong working directory caused initial errors. Restoring the matching fixtures and running from Tests resolved those. A baseline TikTok loopback connection was refused during concurrent checks and was rerun separately.
+
+- All 55 pinned WebSDK modules passed verification and compilation. Node renderer mocks and the eight-face mixer passed on all three trees. The SDK setup test substitutes Core, rig and graphics. No live model, capture or acoustic result is claimed.
+- Fake Ollama checked delayed unload, timeout, rollback, model residency, context, manual priority, live transition during release and delayed return. The destructive permanent-failure retry cycle noted in review 4 is inherited and still open. A failed return can keep retrying every 30 seconds. Decide on a cap with Claude after Windows observations.
+- Twelve open, acknowledge, stop-while-waiting cycles released listeners, sockets and renderer ownership. Occupied-port startup failed cleanly. Active simulator cancellation reaped its child. Two short synthetic cycles checked reconnect and game switching. Existing tests on both sides emitted resource warnings and pending chat-highlight auto-hide tasks. Claude should inspect those separately. These checks cannot prove there are no leaks.
+- Title settings and framing survived reload. Manual override and lip tuning are session controls. Numeric export excluded test markers, paths, messages and arbitrary keys. Keep synthetic benchmark responses private. Apply, verify and restore of the 18-file delta passed on a disposable exact copy. Local edits blocked restore.
+- No changes to stage.py, speech_gate.py, Gemma or Lumi defaults, chat, personality, memory or learning code. The paired tests found no behavioral regression in those covered paths. Real contention, voice quality and continuity during a physical model switch remain unverified.
+
+## Costs and integration order
+
+**Measured locally.** Five batches of 1,500 Pose.frame calls with a mocked public signal and 1,920 Python floats per 40 ms window yielded median CPU times of 5.71 microseconds for 7.2, 185.63 for the candidate and 180.69 for QA. This isolates Python work and excludes real playback, drawing and capture. With seven synthetic counters the history stopped growing at 3,600 rows. Traced allocation was about 1.21 MB at 3,600 and 1.22 MB at 14,400 inserts.
+
+**Estimates only.** At 30 frames per second the measured difference projects to roughly 5.3 ms of CPU per second per output with this fixture. Two independent clients roughly double this part. Real sample types, GPU memory, frame drops, benchmark duration and game overhead need Robin’s machine. No GPU budget or ranking is assumed.
+
+1. Keep 7.2 frozen. Claude and Robin should follow INSTALL-PLAN.md first. Confirm mute, emergency, memory, Gemma, Lumi and manual switching privately.
+2. After Robin’s results, review numeric telemetry and game policy separately. Test pressure, missing counters, persistent return failure and manual overrides. Leave automatic model changes off until selected.
+3. Check one licensed rig, original assets unchanged, prior runtime rollback, then expression and audio calibration. Compare covered-window and dual output only in private previews.
+4. Keep benchmark and simulator isolated until Windows child startup, cancellation and resource release are observed. Defer new presets, game outcome signaling, wider migrations and tuning. No approval to install or broadcast is implied.
+
+---
+
 # Studio and performance review candidate · 2 January 2027
 
 Branch `codex/maya-avatar-performance`, code `38c2730a7d9995f822627006d515445c6fb7b0e6`. Started at 9dd4796. Merged the concurrent d1d3b72 including Claude’s third review, installation plan, runtime faces, independent framing and Windows launchers at 9f64d42. No installation on Robin’s PC, broadcast, main update, model download or voice changes. Keep the installation plan and confirm model authorization for the intended use. See Source/avatar/README.md for controls and rollback.
