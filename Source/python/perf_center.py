@@ -52,6 +52,7 @@ overridden = False
 saving = asyncio.Lock()
 notice = 'Saved game profiles ready.' if any(targets.values()) else 'Choose a gaming profile to opt in.'
 attempt = None
+retry_at = None
 job = None
 
 
@@ -105,7 +106,7 @@ def desired(mode):
 
 
 def schedule(mode):
-    global attempt, job, notice, before, overridden
+    global attempt, retry_at, job, notice, before, overridden
     if job and not job.done():
         return
     if (before or mode != 'maximum') and revision != brains.manual_revision:
@@ -120,7 +121,7 @@ def schedule(mode):
         if mode == 'maximum' and notice.startswith('Live show'):
             notice = 'Game ended. Current brain retained.'
         return
-    if attempt == (mode,target):
+    if attempt == (mode,target) and (retry_at is None or time.monotonic() < retry_at):
         return
     import stage
     if stage.live():
@@ -132,12 +133,13 @@ def schedule(mode):
     if stage.asking or stage.busy():
         notice = 'Waiting for an idle, off-air moment.'
         return
+    retry_at = None
     attempt = mode,target
     job = asyncio.create_task(change(mode,target,brains.manual_revision))
 
 
 async def change(mode,target,started):
-    global notice, before, revision, attempt
+    global notice, before, revision, attempt, retry_at
     def allowed():
         return current == mode and desired(mode) == target and started == brains.manual_revision
     try:
@@ -152,11 +154,15 @@ async def change(mode,target,started):
                     before, revision = old, started
             else:
                 import stage
-                if stage.live() or stage.asking or stage.busy() or not allowed():
+                if not allowed() or (mode != 'maximum' and (stage.live() or stage.asking or stage.busy())):
                     attempt = None
     except Exception as exc:
         notice = 'Switch stopped · '+type(exc).__name__
     finally:
+        # Let the normal scheduler recheck manual choices, pressure and live state.
+        if mode == 'maximum' and before and allowed():
+            retry_at = time.monotonic()+30
+            notice += ' Retrying in 30 seconds when idle.'
         sections.refresh()
 
 

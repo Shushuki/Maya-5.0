@@ -158,8 +158,11 @@ async def _select(said):
         old = active
         def available():
             return old==active and not stage.live() and not stage.asking
-        if not available() or not await release(old[1],available) or not available():
+        if not available():
             return 'I kept my current brain. Try again off air when Ollama is idle.'
+        refusal = await prepare_switch(old[1],available)
+        if refusal:
+            return refusal
         activity.event('brain','switching / '+(key or 'by name'))
         return await swap(old,(key,name),asked=True)
 
@@ -184,9 +187,19 @@ async def for_game(on, profile=None, allowed=lambda:True):
             return Confirmed('Already using '+(profile or spoken(new))+'.')
         if not safe() or not has(new,await installed() or []) or not safe():
             return 'Profile unavailable or busy. Select again when idle.'
-        if not await release(old[1],safe) or not safe():
-            return 'Could not safely release the old model. Current profile retained.'
+        refusal = await prepare_switch(old[1],safe)
+        if refusal:
+            return refusal
         return await swap(old,(profile,new))
+
+async def prepare_switch(old,allowed):
+    if not await release(old,allowed):
+        return 'Switch stopped. I could not confirm the release. The previous brain may need to reload.'
+    if not allowed():
+        return 'Switch stopped. The previous brain is unloaded and may need to reload on the next request.'
+    return ''
+
+RELEASE_TIMEOUT = 10
 
 async def release(old,allowed):
     import stage
@@ -211,7 +224,14 @@ async def release(old,allowed):
                     if r.status!=200:
                         return False
                     await r.read()
-            return not names or not await loaded()
+            # Ollama can acknowledge an unload before /api/ps drops the model.
+            if names:
+                async with asyncio.timeout(RELEASE_TIMEOUT):
+                    while remaining := await loaded():
+                        if any(tagged(n).lower() not in owned for n in remaining):
+                            return False
+                        await asyncio.sleep(.25)
+            return True
     except Exception as exc:
         activity.event('brain','release failed / '+type(exc).__name__)
         return False

@@ -86,7 +86,8 @@ class Extension(unittest.IsolatedAsyncioTestCase):
             body=await req.json()
             calls.append(body)
             if body['keep_alive']==0:
-                self.models.remove(body['model'])
+                timer=asyncio.get_running_loop().call_later(.5,self.models.remove,body['model'])
+                self.addCleanup(timer.cancel)
             elif fail and body['model']=='small':
                 return web.json_response({},status=500)
             else:
@@ -178,6 +179,46 @@ class Extension(unittest.IsolatedAsyncioTestCase):
         p.apply()
         await p.job
         self.assertEqual(self.models,['base'])
+
+    async def test_return_retries_after_release_failure(self):
+        await self.server()
+        p=self.perf_center
+        await p.act('gaming','fast')
+        p.team.gaming=True
+        p.apply()
+        await p.job
+        self.assertEqual(self.models,['small'])
+        p.team.gaming=False
+        self.models.append('other')
+        with patch.object(p,'time',types.SimpleNamespace(monotonic=lambda:now)):
+            now=100
+            p.apply()
+            failed=p.job
+            await failed
+            self.models.remove('other')
+            now=129
+            p.apply()
+            self.assertIs(p.job,failed)
+            now=130
+            p.apply()
+            await p.job
+        self.assertEqual(self.models,['base'])
+        self.assertIsNone(p.before)
+
+    async def test_release_timeout_never_loads_target(self):
+        calls=await self.server()
+        with patch.object(self.brains,'RELEASE_TIMEOUT',.1):
+            result=await self.brains.switch('fast')
+        self.assertIn('may need to reload',result)
+        self.assertEqual([c['model'] for c in calls],['base'])
+        self.assertEqual(self.brains.model(),'base')
+
+    async def test_aborted_after_unload(self):
+        calls=await self.server()
+        result=await self.brains.for_game(True,'fast',lambda:bool(self.models))
+        self.assertFalse(self.models)
+        self.assertIn('unloaded',result)
+        self.assertEqual([c['model'] for c in calls],['base'])
 
     async def test_previous_and_manual(self):
         await self.server()
