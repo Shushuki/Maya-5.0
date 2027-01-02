@@ -5,6 +5,12 @@ global.document={getElementById:()=>({width:720,height:1280})};
 (async()=>{
     const {LAppDelegate}=await load('lappdelegate');
     const {LAppModel,LoadStep}=await load('lappmodel');
+    const {CubismModel}=await load('../Framework/src/model/cubismmodel');
+    const orders=CubismModel.prototype.getDrawableRenderOrders;
+    const expected=new Int32Array([1,0]);
+    assert.equal(orders.call({_model:{drawables:{renderOrders:expected}}}),expected);
+    const newer={drawables:{},values:expected,getRenderOrders(){return this.values;}};
+    assert.equal(orders.call({_model:newer}),expected,'Core without drawables.renderOrders');
     const config=await load('lappdefine');
     config.updateModelConfig('./','model','model',1);
     assert.equal(config.ModelFileNames[0],'model');

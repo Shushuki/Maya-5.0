@@ -1,3 +1,9 @@
+# Cubism compatibility check for Maya 7.2
+
+Isolated from 926f446. The pinned WebSDK read drawables.renderOrders and returned undefined with a simulated method-only Core. The build now falls back to model.getRenderOrders(). Setup verifies both interfaces against the compiled framework. No changes to installed Maya or VTube Studio.
+
+Linux, Node 24.24.0, 55 pinned modules. The new assertion failed on the original build. All seven setup tests, mock renderer and face tests passed after repair. Core, GL and rig were simulated. No claim of support for new offscreen drawing features. Windows, Node 26, the official 5-r.6 ZIP and YuNavisLux still need a private rendering check. After Robin approves, test in a separate copy with Maya closed. Keep VTube Studio as fallback. Check layer order, masking, movement, mouth, fallback expressions and rollback before considering integration.
+
 # Third review follow-up
 
 Merged Claude 05593e5 into 9dd4796 at f582031 on codex/maya-avatar-performance. The delayed release polling, retry and interrupted-switch reporting in 9dd4796 were already newer than the reviewed 0cffa54. The half-second fake Ollama now explicitly records whether a GPU model was still loaded before warm-up.

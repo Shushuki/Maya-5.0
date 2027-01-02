@@ -13,6 +13,12 @@ for (const file of files) {
 for(const file of files){
     let code=read(file);
     const notice=code.match(/\/\*\*[\s\S]*?Copyright[\s\S]*?\*\//)?.[0] || '';
+    if(file==='Framework/src/model/cubismmodel.ts'){
+        // Web 5-r.5 moved render orders from the drawable array to a Core model method.
+        const legacy='this._model.drawables.renderOrders';
+        if(!code.includes(legacy))throw Error('Unrecognized Cubism render order lookup');
+        code=code.replace(legacy,legacy+' ?? this._model.getRenderOrders()');
+    }
     if(file==='src/lappmodel.ts'){
         // Expose readiness and replace the sample WAV reader with Maya's post-effects envelope.
         const start=code.indexOf('if (this._lipsync) {'), end=code.indexOf('if (this._pose != null)',start);
