@@ -1242,6 +1242,8 @@ async def connect(request):
             live_update.tell = lambda text,how,wire=wire:None if classic else loop.call_soon_threadsafe(lambda:asyncio.ensure_future(wire.send('control',dict(note=text,how=how))))
             live_update.start()
             live_parts.start()
+            import signals
+            signals.start()
         except Exception as exc:
             activity.event('live control','did not start / '+type(exc).__name__)
         try:

@@ -41,6 +41,11 @@ def view(state='online'):
     return dict(profile=active[0],model=active[1],state=state)
 
 async def show(state='online'):
+    try:
+        import signals
+        signals.send('brain',model=active[1],profile=active[0],state=state)      # loading, online or offline
+    except Exception:
+        pass
     if tell:
         await tell('brain',view(state))
 

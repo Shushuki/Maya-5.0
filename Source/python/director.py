@@ -93,6 +93,11 @@ def twice(event):
     again = before is not None and (bool(event.id) or now-before<5)
     if not again:
         show_report.event(event)
+        try:
+            import signals
+            signals.send('gift' if event.kind in ('gift','bits','sub','raid') else 'viewer',kind=event.kind,who=stage.name(event.user)[:40],amount=int(event.amount or 0),practice=bool(practice.now))       # no words of theirs
+        except Exception:
+            pass
         import experience
         experience.came(event)
         import humour_words

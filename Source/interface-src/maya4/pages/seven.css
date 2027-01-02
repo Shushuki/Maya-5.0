@@ -38,3 +38,4 @@ input.text,.pick select,textarea.order{font:inherit;color:inherit;background:rgb
 .quick7{display:none}#app.seven[data-page=home] .quick7{position:absolute;left:calc(var(--sw) + 14px);right:14px;top:70px;z-index:11;display:flex;gap:8px;flex-wrap:wrap}#app.seven[data-page=home]:not(.notalk) .quick7{right:376px}
 @media(max-width:1440px){.seven .modeb span{display:none}.seven .modeb{padding:0 10px}}@media(max-width:1340px){.chip2{padding:0 9px;font-size:12.5px}.chip2.long{max-width:120px}}
 @media(min-width:2200px){.pg{max-width:1440px}}
+.navmore{display:flex;flex-direction:column;gap:inherit;align-self:stretch}.navmore:empty{display:none}

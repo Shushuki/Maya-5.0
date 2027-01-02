@@ -972,7 +972,7 @@ const ago=t=>t?long(Date.now()/1000-t)+' ago':''
 const short=n=>String(n||'').split('/').pop().replace(/-GGUF|:latest$/g,'')
 class Hub{
  constructor(link){this.link=link;this.d=null;this.w=null;this.doing={pending:0,notes:[],seen:{}};this.ears={};this.open=new Set
-  link.on('play',d=>{this.d=d;this.tell('play')}).on('wishes',d=>{if(d.rows)this.w=d;this.tell('wishes')}).on('doing',d=>{this.doing=d;this.tell('doing')}).on('source',d=>this.tell('source',d)).on('pictures',d=>this.tell('pictures',d)).on('blank',()=>this.tell('blank'))
+  link.on('play',d=>{this.d=d;this.tell('play')}).on('wishes',d=>{if(d.rows)this.w=d;this.tell('wishes')}).on('doing',d=>{this.doing=d;this.tell('doing')}).on('source',d=>this.tell('source',d)).on('pictures',d=>this.tell('pictures',d)).on('blank',()=>this.tell('blank')).on('section',d=>this.tell('section',d))
    .on('played',d=>{if(d?.said)toast(d.said,{stay:6000})}).on('note',d=>{if(!d)return;if(d.how==='go'){this.go(d.go);return}toast(d.text,{icon:d.how==='bad'?'warn':d.how==='new'?'bell':undefined,stay:7000,act:d.go?['Look',()=>this.go(d.go)]:undefined})}).on('hello',()=>this.watch())}
  on(k,f){(this.ears[k]||=[]).push(f);return this} tell(k,x){for(const f of this.ears[k]||[])f(x)}
  send(x){if(!this.link.send('playground',x))toast('Connect to Maya first.')}
@@ -999,13 +999,13 @@ const TABS=[['pending','Pending',['pending']],['approved','Approved',['approved'
 const STATE={pending:['Waits for you','yellow'],approved:['Allowed','green'],working:['She works on it','purple'],ready:['Look at it, then show it','blue'],done:['Done','green'],later:['Later','off'],rejected:['Rejected','red'],expired:['Too old','off'],cancelled:['Stopped','off'],failed:['Did not work','red']}
 const FROM={Twitch:'#a970ff',TikTok:'#63e8ff',Discord:'#7f8cff',Practice:'#ffc27a'}
 function requests(hub){
- const el=h('div.ctl'),tabs=h('div.seg.ctltabs',{role:'tablist','aria-label':'Request Center'}),body=h('div.ctlbody');let tab='pending',from='',kind='',who='',open=new Set,edit=null
+ const el=h('div.ctl'),tabs=h('div.seg.ctltabs',{role:'tablist','aria-label':'Request Center'}),body=h('div.ctlbody');let tab='pending',from='',kind='',who='',since=0,open=new Set,edit=null
  const lamp=(c,t)=>h('span.lamp',{class:c},h('i'),t)
  const list=(v,rows,label,set)=>h('div.pick',h('select',{'aria-label':label,onchange:e=>set(e.target.value)},rows.map(([k,t])=>{const o=h('option',{value:k},t);if(k===v)o.selected=true;return o})))
  const say=(r,d,x={})=>hub.send({do:d,id:r.id,version:r.version,...x})
  const one=r=>{const[n,ic]=KIND[r.kind]||[r.kind,'dots'],[st,c]=STATE[r.state]||[r.state,'off'],waits=r.state==='pending'||r.state==='later',area=h('textarea.order',{rows:2,maxLength:600,'aria-label':'The order for Maya'});area.value=edit?.id===r.id?edit.text:r.order;area.oninput=()=>{edit={id:r.id,text:area.value}}
   return h('article.wish',{class:r.warn.length?'warned':''},h('header',h('span.wk',icon(ic,18),n),h('b',r.who),h('span.from',{style:{'--c':FROM[r.platform]||'#bfc9e8'}},r.platform),r.practice?h('span.tag.sim','Simulated'):null,h('small',ago(r.at)),h('div.sp'),lamp(c,st)),
-   h('blockquote',r.text||'(nothing)'),r.order!==r.text?h('p.why',h('b','Your order: '),r.order):null,
+   h('blockquote',r.text||'(nothing)'),r.order!==r.text?h('p.why',h('b','Your order: '),r.order):null,r.idea?h('p.why',h('b','Maya would do this: '),r.idea):null,
    ...r.warn.map(w=>h('p.warnline',icon('warn',16),w)),r.also.length?h('p.why','The same from: '+r.also.join(', ')):null,r.similar?.length?h('p.why','Similar wishes wait from: '+r.similar.join(', ')):null,r.why?h('p.why',r.why):null,
    edit?.id===r.id&&waits?h('div.edit',area,h('div.acts',btn('Allow this order',{class:'main',on:()=>{const t=area.value;edit=null;say(r,'approve',{text:t})}}),btn('Only keep the text',{on:()=>{const t=area.value;edit=null;say(r,'edit',{text:t})}}),btn('Cancel',{class:'quiet',on:()=>{edit=null;draw()}}))):
    h('div.acts',waits?[btn('Approve',{class:'main',icon:'check',on:()=>r.warn.length?dialog('Allow this one?',h('p',r.warn.join(' ')),[['No','quiet'],['Allow it','main',()=>{say(r,'approve')}]]):say(r,'approve')}),btn('Edit and approve',{icon:'edit',on:()=>{edit={id:r.id,text:r.order};draw()}}),btn('Reject',{class:'danger',on:()=>say(r,'reject')}),r.state==='pending'?btn('Later',{on:()=>say(r,'later')}):btn('Back to pending',{on:()=>say(r,'pending')})]:null,
@@ -1017,8 +1017,8 @@ function requests(hub){
  const draw=()=>{const f=el.ownerDocument.activeElement;if(el.contains(f)&&f.matches('textarea,input,select')&&draw.was)return;draw.was=true
   const w=hub.w,box=el.closest('.pagebox,.winbody'),y=box?.scrollTop||0;if(!w){fill(body,card('',{},h('p.sub','Maya is not connected.')));return}
   for(const b of tabs.children){const[,n,st]=TABS.find(t=>t[0]===b.dataset.t),c=st?w.rows.filter(r=>st.includes(r.state)).length:0;b.replaceChildren(n,c?h('span.cnt',String(c)):'');b.setAttribute('aria-selected',String(tab===b.dataset.t))}
-  const st=TABS.find(t=>t[0]===tab)[2],L=w.rows.filter(r=>(!st||st.includes(r.state))&&(!from||r.platform===from)&&(!kind||r.kind===kind)&&(!who||r.who.toLowerCase().includes(who.toLowerCase())))
-  fill(body,h('div.filters',h('button.sw',{type:'button',role:'switch','aria-label':'Take wishes','aria-checked':String(w.set.on),onclick:()=>hub.send({do:'wishes',name:'on',value:!w.set.on})},h('i')),h('span',w.set.on?'Viewers can wish':'Wishes are off. Chat goes on as always'),h('div.sp'),list(from,[['','All platforms'],...Object.keys(FROM).map(x=>[x,x])],'Platform',v=>{from=v;f?.blur();draw()}),list(kind,[['','All kinds'],...Object.entries(KIND).map(([k,[n]])=>[k,n])],'Kind',v=>{kind=v;f?.blur();draw()}),h('input.text',{type:'search',placeholder:'Viewer',value:who,'aria-label':'Viewer',onchange:e=>{who=e.target.value.trim();e.target.blur();draw()}})),
+  const st=TABS.find(t=>t[0]===tab)[2],L=w.rows.filter(r=>(!st||st.includes(r.state))&&(!from||r.platform===from)&&(!kind||r.kind===kind)&&(!since||Date.now()/1000-r.at<since)&&(!who||r.who.toLowerCase().includes(who.toLowerCase())))
+  fill(body,h('div.filters',h('button.sw',{type:'button',role:'switch','aria-label':'Take wishes','aria-checked':String(w.set.on),onclick:()=>hub.send({do:'wishes',name:'on',value:!w.set.on})},h('i')),h('span',w.set.on?'Viewers can wish':'Wishes are off. Chat goes on as always'),h('div.sp'),list(from,[['','All platforms'],...Object.keys(FROM).map(x=>[x,x])],'Platform',v=>{from=v;f?.blur();draw()}),list(kind,[['','All kinds'],...Object.entries(KIND).map(([k,[n]])=>[k,n])],'Kind',v=>{kind=v;f?.blur();draw()}),list(String(since),[['0','Any time'],['900','Last 15 minutes'],['3600','Last hour'],['86400','Last day']],'Time',v=>{since=+v;f?.blur();draw()}),h('input.text',{type:'search',placeholder:'Viewer',value:who,'aria-label':'Viewer',onchange:e=>{who=e.target.value.trim();e.target.blur();draw()}})),
    ...(L.length?L.slice(0,60).map(one):[h('div.empty',icon('chat',26),h('b',tab==='pending'?'No wishes are waiting':'Nothing here'),h('p','Viewers can write !website, !game, !meme, !quiz, !research, !challenge, !idea or !change. Maya may react, but nothing is made before you say yes.'),btn('Try it with pretend viewers',{class:'small',on:()=>hub.send({do:'rehearse'})}))]),set())
   if(box)box.scrollTop=y}
  for(const[t,n]of TABS)tabs.append(h('button',{type:'button',role:'tab','data-t':t,onclick:()=>{tab=t;draw.was=false;draw()}},n))
@@ -1222,6 +1222,33 @@ function lab(hub,link,prac){
 }
 
 return{NAV7,SUB,dashboard,lab,statusbar,windows}})();
+M['sections.js']=(()=>{
+// Pages of parts that somebody else builds (Avatar Studio, Performance Center, Gaming Mode, Brain Benchmark, Hardware Monitor). python/sections.py says which of them are there. What is not there is not in the menu.
+const {h,btn,row,card,dialog,page,fill}=M['kit.js'];
+const OWN={},NAME={avatar:'Avatar Studio',performance:'Performance Center',gaming:'Gaming Mode',benchmark:'Brain Benchmark',hardware:'Hardware Monitor'}
+/** A page with a drawing of its own: section('avatar', hub => ({el, open, left, data})). Files for that go into pages/ext/ */
+const section=(id,make)=>{OWN[id]=make}
+const lamp=(c,t)=>h('span.lamp',{class:c},h('i'),t)
+function plain(hub,id){
+ const el=h('div.ctl'),act=(a,v)=>hub.send({do:'section',id,act:a,value:v}),button=b=>btn(b.text,{class:(b.main?'main ':'')+(b.danger?'danger ':'')+'small',disabled:b.off,on:()=>b.sure?dialog(b.text+'?',h('p',b.sure),[['Cancel','quiet'],[b.text,b.danger?'danger':'main',()=>{act(b.act,b.value)}]]):act(b.act,b.value)})
+ const ctl=(c,name)=>{if(!c)return null;if(c.kind==='button')return button(c);if(c.kind==='lamp')return lamp(c.color,c.text);if(c.kind==='switch')return h('button.sw',{type:'button',role:'switch','aria-label':name,'aria-checked':String(c.on),onclick:()=>act(c.act,!c.on)},h('i'))
+  if(c.kind==='choice')return h('div.pick',h('select',{'aria-label':name,onchange:e=>act(c.act,e.target.value)},c.choices.map(([k,t])=>{const o=h('option',{value:k},t);if(k===c.value)o.selected=true;return o})))
+  const out=h('output',c.value+c.unit),r=h('input',{type:'range',min:c.low,max:c.high,step:c.step,'aria-label':name});r.value=c.value;const p=()=>r.style.setProperty('--p',100*(r.value-c.low)/(c.high-c.low||1)+'%');p();r.oninput=()=>{out.textContent=r.value+c.unit;p()};r.onchange=()=>act(c.act,+r.value);return h('div.slide',r,out)}
+ const draw=d=>{const f=el.ownerDocument.activeElement;if(el.contains(f)&&f.matches('input,select'))return
+  fill(el,d.sub?h('p.sub',d.sub):null,d.cards.map(c=>card(c.title,{sub:c.sub,right:c.lamp?lamp(c.lamp.color,c.lamp.text):null},c.text?h('p',c.text):null,c.facts.length?h('div.facts',c.facts.map(([a,b])=>h('div',h('small',a),h('b',b||'–')))):null,
+   ...c.bars.map(b=>row(b.name,b.text,h('div.meter',h('i',{style:{width:(b.value==null?0:Math.max(0,Math.min(100,100*b.value/b.of)))+'%'}})))),...c.rows.map(r=>row(r.title,r.text,ctl(r.control,r.title))),c.buttons.length?h('div.acts',c.buttons.map(button)):null,c.log.length?h('pre.recap',c.log.join('\n')):null)))}
+ return{el,open:()=>hub.send({do:'section',id}),left:()=>hub.send({do:'section',id:''}),data:draw}
+}
+/** The pages for live-app.js. The menu gets a button for each part that is there, and loses it when the part goes away. */
+function sections(hub,box,button,shown){
+ const made={},get=id=>made[id]||=(OWN[id]||(h2=>plain(h2,id)))(hub),P={};let was='',now=''
+ for(const id in NAME)P['x_'+id]=()=>{const m=get(id);now=id;setTimeout(()=>m.open(),0);return page(NAME[id],'',m.el)}
+ hub.on('section',d=>{if(d&&made[d.id])made[d.id].data?.(d)})
+ hub.on('doing',()=>{if(now&&shown()!=='x_'+now){made[now]?.left?.();now=''}const L=hub.doing.sections||[],k=L.map(x=>x.id).join();if(k===was)return;was=k;fill(box,L.map(x=>button(['x_'+x.id,x.name,x.icon])));const b=box.querySelector('[data-k='+shown()+']');b?.classList.add('on')})
+ return P
+}
+
+return{sections}})();
 M['live-link.js']=(()=>{
 // The line between the window and Maya's program. One WebSocket, every message is {kind,data}, both ways. The list of kinds is in CONNECT.md.
 // It also understands the words of Maya 3.1 (state as free text, playing, record), so the program can move to the new kinds one by one.
@@ -1401,6 +1428,7 @@ const {Hub,short}=M['hub.js'];
 const {requests}=M['requests.js'];
 const {playground}=M['playground.js'];
 const {discord}=M['discord.js'];
+const {sections}=M['sections.js'];
 const {NAV7,SUB,dashboard,statusbar,windows,lab}=M['center.js'];
 const {emptyState,takePage,voiceData,highlightsData,performanceData,voiceActions,highlightsActions}=M['host.js'];
 const SAY={idle:'',listening:'Listening',thinking:'Thinking',speaking:'Speaking',researching:'Looking it up',executing:'Working on it',error:'Something went wrong',interrupted:'Go ahead',sleeping:'Asleep'}
@@ -1429,7 +1457,7 @@ function boot(){
  const go=p=>store.set('page',p)
  const care=new Care(link,()=>streaming);document.body.append(care.pill)
  const seven=store.get('seven'),groupOf=p=>seven?NAV7.flatMap(g=>g[1]).find(x=>x[0]===p||x[3]?.includes(p)):null,lastSub={}
- const navB=([k,n,ic,sub])=>h('button.nav',{type:'button','data-k':k,'data-tip':n,onclick:()=>go(sub?lastSub[k]||sub[0]:k)},icon(ic,20),h('span',n)),navs=()=>seven?NAV7.flatMap(([t,L])=>[h('small.navcap',t),...L.map(navB)]):NAV.map(navB);root.classList.toggle('seven',seven)
+ const navB=([k,n,ic,sub])=>h('button.nav',{type:'button','data-k':k,'data-tip':n,onclick:()=>go(sub?lastSub[k]||sub[0]:k)},icon(ic,20),h('span',n)),navs=()=>seven?NAV7.flatMap(([t,L])=>[h('small.navcap',t),...L.map(navB),t==='System'?h('div.navmore'):null].filter(Boolean)):[...NAV.map(navB),h('div.navmore')];root.classList.toggle('seven',seven)
  side.append(h('div.brand',h('i.mark'),h('b','Maya')),...navs(),h('div.sp'),h('button.nav.fold',{type:'button','data-tip':'Show names',onclick:()=>store.flip('side')},icon('side',20),h('span','Make smaller')))
  const wide=()=>store.get('side')&&innerWidth>=760,fold=()=>root.classList.toggle('narrowside',!wide());store.on('side',v=>{fold();side.querySelector('.fold').setAttribute('aria-label',v?'Make the sidebar smaller':'Show the names in the sidebar')})
  /* ---- top bar ---- */
@@ -1642,9 +1670,10 @@ function boot(){
  const studioP={el:h('div.pg'),open:()=>{studioP.el.append(checkBox,tikBox,sceneBox);if(link.online)link.send('streamSet',{look:true})},left:()=>{}},winP=windows(hub,link,{wishes:wishP,desk:deskP,studio:studioP,play:playP,control:{el:ctlP.el,open:ctlP.open,left:()=>{}},discord:dcP});
  link.on('control',x=>{if(x?.voice)hub.voice=x.voice});
  const quick=h('div.quick7'),PRE=()=>(hub.studio?.presets||[]),drawQuick=()=>quick.replaceChildren(btn('Interrupt',{class:'small',icon:'stop',on:()=>link.send('interrupt')}),btn('AFK or back',{class:'small',icon:'moon',on:()=>link.send('deskSet',{afk:true})}),btn('Practice',{class:'small',icon:'flask',on:()=>go('lab')}),...PRE().map(p=>btn(p,{class:'small'+(p===hub.studio.preset?' main':''),on:()=>studioSend({preset:p})})));if(seven){root.append(quick);drawQuick();link.on('studio',d=>{if(d?.presets){hub.studio=d;drawQuick()}})}
+ const extra=sections(hub,side.querySelector('.navmore'),navB,()=>shown);
  const bar7=seven?statusbar(hub,link,top,{windows:()=>winP.menu(),badge:k=>side.querySelector('[data-k='+k+']')}):null;if(bar7){top.querySelector('.statusat').append(bar7.el);top.querySelector('.vsep').after(bar7.win,bar7.bell)}
  const own=(k,t,x,p)=>()=>{if(winP.out(k))return winP.gone(k);p.open();return page(t,x,p.el)};hub.on('windows',()=>{if(['wishes','desk','studio','play','control','discord'].includes(shown))redraw()});
- const P={home:()=>'',dash:()=>{dashP.open();return page('Dashboard','',dashP.el)},wishes:own('wishes','Request Center','Viewers wish, you decide. Nothing is made before you say yes, and nothing is shown before you say yes again.',wishP),play:own('play','Creative Playground','What Maya makes. It stays private until you show it.',playP),discord:own('discord','Discord','Her own bot. Private talks never get on a stream.',dcP),lab:()=>{labP.open();labP.el.querySelector('.pracat')?.remove();drawPrac();labP.el.children[2]?.before(pracBox);return page('Practice Lab','Try everything in private.',labP.el)},
+ const P={home:()=>'',...extra,dash:()=>{dashP.open();return page('Dashboard','',dashP.el)},wishes:own('wishes','Request Center','Viewers wish, you decide. Nothing is made before you say yes, and nothing is shown before you say yes again.',wishP),play:own('play','Creative Playground','What Maya makes. It stays private until you show it.',playP),discord:own('discord','Discord','Her own bot. Private talks never get on a stream.',dcP),lab:()=>{labP.open();labP.el.querySelector('.pracat')?.remove();drawPrac();labP.el.children[2]?.before(pracBox);return page('Practice Lab','Try everything in private.',labP.el)},
   person:()=>{if(link.online)studioSend();return page('Brain & Personality','Who she is, and what she thinks with.',brainBox(),studioBox)},desk:()=>{if(winP.out('desk'))return winP.gone('desk');deskP.open();if(seven)setTimeout(()=>{const t=deskP.el.querySelector('h1');if(t)t.textContent='Live desk'},0);return deskP.el},control:own('control','Live Control Center','Change and repair Maya while she runs. Only you see this.',ctlP),voice:()=>{if(link.online)studioSend();MayaVoice.start(voiceBox,voiceData(pages),voiceActions(link));return voiceBox},highlights:()=>{if(link.online)studioSend();MayaHighlights.start(highBox,highlightsData(pages),{...highlightsActions(link),copyTime:async t=>{try{await navigator.clipboard.writeText(t)}catch{}}});return highBox},performance:()=>{MayaPerformance.start(perfBox,performanceData(pages),{});return perfBox},memory:()=>{memShut();if(link.online)memSend({});return page('Memory','It stays on this PC. The health log is separate and is not shown here.',memBox)},studio:()=>{if(winP.out('studio'))return winP.gone('studio');studioP.open();return page(seven?'Platforms and OBS':'Stream','You start and end the stream yourself. TikTok hosting does not need OBS.',studioP.el,...(seven?[]:[(drawPrac(),pracBox)]))},learning:()=>{if(link.online)learnSend();return page('Learning','What she learned from her shows. Only you see this.',learnBox)},care:()=>care.page(),settings:()=>page('Settings','Your preferences stay on this PC.',...(seven?[]:[studioBox]),
   card('Menu',{},row('The Maya 7 menu','Off brings back the menu from before. All pages stay. The window loads again',toggle('seven','The Maya 7 menu'))),
   card('Picture',{},row('Quality','High looks best. Low is for a busy PC.',choice('preset',[['low','Low'],['balanced','Balanced'],['high','High']],{label:'Quality'})),row('Lines of light','Fewer lines look calmer',slider('density',{label:'Lines of light',unit:' %'})),row('Save power while gaming','Uses almost nothing of the graphics card while you play',toggle('savegame','Save power while gaming')),row('Less movement','Slower and smaller waves',toggle('calm','Less movement'))),

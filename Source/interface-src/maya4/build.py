@@ -3,7 +3,9 @@ The parts were copied from Interface-Preview on 30 December 2026. This copy belo
 import re
 from pathlib import Path
 S = Path(__file__).resolve().parent; O = S.parents[1]/'interface'/'maya4'; O.mkdir(exist_ok=True)
-ORDER = ['aura/gl.js','aura/aura.js','ui/kit.js','pages/rules.js','pages/host.js','pages/voice.js','pages/highlights.js','pages/performance.js','pages/desk.js','pages/hub.js','pages/requests.js','pages/playground.js','pages/discord.js','pages/center.js','live/live-link.js','live/care.js','live/control.js','live/live-app.js']
+ORDER = ['aura/gl.js','aura/aura.js','ui/kit.js','pages/rules.js','pages/host.js','pages/voice.js','pages/highlights.js','pages/performance.js','pages/desk.js','pages/hub.js','pages/requests.js','pages/playground.js','pages/discord.js','pages/center.js','pages/sections.js','live/live-link.js','live/care.js','live/control.js','live/live-app.js']
+EXT = sorted(f'pages/ext/{p.name}' for p in (S/'pages'/'ext').glob('*.js'))          # pages of other developers, see pages/sections.js
+ORDER[ORDER.index('live/live-link.js'):ORDER.index('live/live-link.js')] = EXT
 IMP = re.compile(r"^import \{([^}]+)\} from '(?:\.{1,2}/)+(?:\w+/)*([\w-]+\.js)'\s*$",re.M)
 def build():
     texts = {p.split('/')[-1]:(S/p).read_text('utf-8') for p in ORDER}; wanted = {n:set() for n in texts}

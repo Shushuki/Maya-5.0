@@ -312,6 +312,17 @@ PARTS = (
     ('plugins','Plugins','Tools and small helpers',_plugins,None,''),
     ('updates','Live updates','This page',_updates,None,''))
 BY = {p[0]:p for p in PARTS}
+def join(id,name,text,look,again=None,stops=''):
+    """One more part, from sections.py. With the same id it takes the place of the old one."""
+    global PARTS
+    leave(id)
+    PARTS = (*PARTS,(id,name,text,look,again,stops))
+    BY[id] = PARTS[-1]
+def leave(id):
+    global PARTS
+    PARTS = tuple(p for p in PARTS if p[0]!=id)
+    BY.pop(id,None)
+    rows.pop(id,None)
 async def look(ids=None):
     """Asks every part how it is."""
     async def one(p):

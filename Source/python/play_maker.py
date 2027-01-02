@@ -16,6 +16,7 @@ import play_rights as rights
 import play_server as server
 import play_store as store
 import play_test
+import signals
 import stage
 from config import URL
 
@@ -109,7 +110,7 @@ async def write(j,messages,tokens,temperature=.7,show=True):
         began = time.monotonic()
         name,options,own,j.place = choice()
         j.model = name
-        while j.pause or own and needed() or own and not settings()['live'] and stage.live():
+        while j.pause or not signals.may('build') or own and needed() or own and not settings()['live'] and stage.live():
             check(j)
             j.waited += .2
             await asyncio.sleep(.2)
@@ -134,7 +135,7 @@ async def write(j,messages,tokens,temperature=.7,show=True):
                     ended = True
                     break
                 check(j)
-                if j.pause or own and needed():
+                if j.pause or not signals.may('build') or own and needed():
                     break
         had = (join(had,new) or had) if had else new
         if ended or left<=0:

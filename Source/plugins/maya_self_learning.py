@@ -68,7 +68,7 @@ def in_the_way(asked_at=0.):
         return 'a show is on'
     if practice.now:
         return 'we are practising'
-    if team.gaming or team.game:
+    if team.gaming or team.game or not __import__('signals').may('learning'):
         return 'you are playing'
     quiet = _talked()
     if asked_at and time.time()-asked_at<quiet+20:

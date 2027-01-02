@@ -5,7 +5,7 @@ export const ago=t=>t?long(Date.now()/1000-t)+' ago':''
 export const short=n=>String(n||'').split('/').pop().replace(/-GGUF|:latest$/g,'')
 export class Hub{
  constructor(link){this.link=link;this.d=null;this.w=null;this.doing={pending:0,notes:[],seen:{}};this.ears={};this.open=new Set
-  link.on('play',d=>{this.d=d;this.tell('play')}).on('wishes',d=>{if(d.rows)this.w=d;this.tell('wishes')}).on('doing',d=>{this.doing=d;this.tell('doing')}).on('source',d=>this.tell('source',d)).on('pictures',d=>this.tell('pictures',d)).on('blank',()=>this.tell('blank'))
+  link.on('play',d=>{this.d=d;this.tell('play')}).on('wishes',d=>{if(d.rows)this.w=d;this.tell('wishes')}).on('doing',d=>{this.doing=d;this.tell('doing')}).on('source',d=>this.tell('source',d)).on('pictures',d=>this.tell('pictures',d)).on('blank',()=>this.tell('blank')).on('section',d=>this.tell('section',d))
    .on('played',d=>{if(d?.said)toast(d.said,{stay:6000})}).on('note',d=>{if(!d)return;if(d.how==='go'){this.go(d.go);return}toast(d.text,{icon:d.how==='bad'?'warn':d.how==='new'?'bell':undefined,stay:7000,act:d.go?['Look',()=>this.go(d.go)]:undefined})}).on('hello',()=>this.watch())}
  on(k,f){(this.ears[k]||=[]).push(f);return this} tell(k,x){for(const f of this.ears[k]||[])f(x)}
  send(x){if(!this.link.send('playground',x))toast('Connect to Maya first.')}

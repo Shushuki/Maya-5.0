@@ -26,6 +26,9 @@ async def stop():
     import experience
     experience.because('emergency')
     with contextlib.suppress(Exception):
+        import signals
+        signals.send('emergency',on=True)
+    with contextlib.suppress(Exception):
         import playground
         playground.stop_all()                # what she builds, shows or writes on Discord
     sess,small = stage.session(),stage.find('small_talk')

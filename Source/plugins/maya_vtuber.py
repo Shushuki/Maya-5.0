@@ -73,18 +73,27 @@ def _infer_mood(text: str) -> str:
         return "thinking"
     return random.choice(["happy", "happy", "smug", "thinking"])
 
+def _signal(kind: str, /, **data):
+    try:
+        import signals
+        signals.send(kind, **data)
+    except Exception:
+        pass
+
 def trigger_gesture(gesture: str, duration: float = 2.4):
     global _ACTIVE_GESTURE, _GESTURE_UNTIL
     g = (gesture or "").strip().lower()
     if g in {"nod", "shake", "bounce", "tilt", "gasp", "zoom_in"}:
         _ACTIVE_GESTURE = g
         _GESTURE_UNTIL = time.monotonic() + duration
+        _signal("gesture", name=g, seconds=round(duration, 1))
 
 def set_avatar_reaction(text: str = "", mood: str = "", gesture: str = "", duration: float = 6.0):
     global _TARGET_MOOD, _MOOD_UNTIL
     m = mood.strip().lower() if mood else ""
     _TARGET_MOOD = m if m in MOOD_PRESETS else _infer_mood(text)
     _MOOD_UNTIL = time.monotonic() + duration
+    _signal("face", name=_TARGET_MOOD, strength=0.7, seconds=round(duration, 1))
     if gesture:
         trigger_gesture(gesture, duration=2.6)
     elif "?" in (text or ""):
@@ -229,6 +238,11 @@ async def _animator_line():
     next_shift, idle_mood = 0.0, "happy"
     for _ in (1,):
         try:
+            import signals
+            if signals.renderer != "vtube":          # another part shows her face now
+                _VTS["connected"] = False
+                await asyncio.sleep(1.0)
+                continue
             if not await _wait_port(4.0):
                 await asyncio.sleep(2.5)
                 continue
@@ -244,6 +258,8 @@ async def _animator_line():
                     now = time.monotonic()
                     if now - looked > 30 and stage.mouth(now) is None:        # another model may have been loaded meanwhile
                         known, looked = await _vts_known(ws) or known, now
+                    if signals.renderer != "vtube":
+                        break
                     if _VTS.pop("again", False):       # the Live Control Center wants a new line
                         break
                     if _VTS.pop("asked", False):       # Robin wants the report. Her face stands still for a moment, and only then

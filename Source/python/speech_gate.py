@@ -28,6 +28,11 @@ def _tell(*what):
             ear(*what)
     except Exception:
         pass                    # her voice goes on
+    try:
+        import signals
+        signals.voice(*what)    # for the parts that move her lips. It waits for nobody
+    except Exception:
+        pass
 
 def soften(most=2.5):
     """Let her stop like a person: at the next short pause between two words, at most this many seconds from now. False when there is none, then she ends her line."""

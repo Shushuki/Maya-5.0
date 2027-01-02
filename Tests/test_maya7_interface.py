@@ -73,4 +73,14 @@ class Window(T.Base):
     async def test_7_how_light_it_is(self):
         m = await self.pg.evaluate("()=>({nodes:document.querySelectorAll('*').length,load:Math.round(performance.getEntriesByType('navigation')[0].loadEventEnd),heap:Math.round((performance.memory?.usedJSHeapSize||0)/1e5)/10})"); self.assertLess(m['nodes'], 1500); self.assertEqual(await self.pg.locator('iframe').count(), 0, 'no preview before it is opened'); print('\nThe window:', m)
     def test_8_the_same_rules_as_in_the_program(self): self.assertIn('range(21320,21326)', src); self.assertIn("frame-ancestors 'none'", src)
+    async def test_9_a_page_of_another_part(self):
+        import sections; n = lambda q: self.pg.locator(q).count(); self.addCleanup(lambda: [sections.unregister(i) for i in list(sections.rows)]); sections.changed = P.push; clicks = []
+        self.assertEqual(await n('.nav[data-k^=x_]'), 0); on = dict(v=True)
+        def act(name, value): clicks.append((name, value)); on['v'] = value if name == 'watch' else on['v']; sections.refresh(); return ''
+        sections.register('hardware', lambda: dict(sub='A test page.', cards=[dict(title='Graphics card', lamp=dict(color='green', text='Good'), facts=[('Memory', '11 of 16 GB'), ('<b>x</b>', 1)], bars=[dict(name='Memory', value=11, of=16, text='11 GB')], rows=[dict(title='Watch', text='Every second', control=dict(kind='switch', act='watch', on=on['v'])), dict(title='Limit', control=dict(kind='slider', act='limit', value=50, low=0, high=100, unit=' %'))], buttons=[dict(text='Clean up', act='clean', sure='Really?')])]), act)
+        await self.pg.wait_for_selector('.nav[data-k=x_hardware]'); await self.nav('x_hardware'); await self.pg.wait_for_selector('text=Graphics card'); self.assertEqual(await n('.pagebox .facts b >> text=11 of 16 GB'), 1); self.assertEqual(await n('.facts small b'), 0)
+        await self.pg.click('.pagebox button.sw'); await self.pg.wait_for_selector('.pagebox button.sw[aria-checked=false]'); self.assertEqual(clicks, [('watch', False)]); await self.pg.click('.pagebox >> text="Clean up"'); self.assertEqual(len(clicks), 1, 'it asks first')
+        if os.environ.get('MAYA_SHOT'): await self.pg.screenshot(path=os.environ['MAYA_SHOT'])
+        await self.pg.click('dialog[open] >> text="Clean up", .modal >> text="Clean up"') if await n('dialog[open]') else None
+        sections.unregister('hardware'); await self.pg.wait_for_selector('.nav[data-k=x_hardware]', state='detached'); self.assertEqual(self.errors, [])
 if __name__ == '__main__': unittest.main(defaultTest=['Window'])
