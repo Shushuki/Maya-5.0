@@ -95,8 +95,8 @@ def swapped(line,theirs,about=''):
 def _things(text):
     return {w for m in re.finditer(r"\b(?:my|our) ([a-z]+)(?: ([a-z]+))?",flat(text).lower().replace("'s",'')) for w in m.groups() if w and len(w)>2}
 _PLAIN = frozenset('and the was has had just got are not for with from that this own new old first last best very day life name turn god mind head face opinion question point way time favourite favorite hand hands hair eyes brain heart voice body back chat stream message question answer friend friends home house phone word words idea plan joke jokes whole entire little big only next same chair room'.split())
-def borrowed(line,rows,who,about):
-    """"Your dog" to somebody who has none here: another viewer spoke of a dog."""
+def borrowed(line,rows,who,about,memories=()):
+    """"Your dog" to somebody who has none here: another viewer spoke of a dog. memories: [(who, text)] of earlier shows, in the third person: "Ben has a dog"."""
     low = flat(line).lower()
     theirs = _wide(w for r in rows if r.who==who for w in _words(r.text))|_wide(_words(about))
     for r in reversed(rows):
@@ -105,6 +105,12 @@ def borrowed(line,rows,who,about):
         for w in _things(r.text)-theirs-_PLAIN:
             if len(w)>2 and re.search(rf"\byour (?:[a-z]+ )?{re.escape(w)}\b",low):
                 return f'"{w}" belongs to what another viewer wrote, not to this one. Answer only this person'
+    theirs |= _wide(w for name,text in memories if name.lower()==who.lower() for w in _words(text))
+    for name,text in memories:
+        if name and name.lower()!=who.lower() and not re.search(rf"\b{re.escape(name.lower())}\b",low):
+            for w in (set(_words(text))&set().union(*GROUPS))-theirs:
+                if re.search(rf"\byour (?:[a-z]+ )?{w}\b",low):
+                    return f'"{w}" belongs to {name}, from an earlier show, and not to this one. Answer only this person'
     return ''
 
 def misnamed(line,rows,who,about):

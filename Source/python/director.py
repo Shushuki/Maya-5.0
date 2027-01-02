@@ -10,6 +10,7 @@ import json
 import random
 import re
 import time
+import types
 from collections import deque
 import character
 import cheek
@@ -822,7 +823,8 @@ async def _think(task,solo=False,about='',who='',others=(),go_on=None,plan=None,
                 wrong = maya_dialogue.drift(line,evidence)
         if three and who and by!='Robin' and line and not wrong:
             near = [r for r in list(conversation.lines) if time.monotonic()-r.at<300]
-            wrong = thread_care.misnamed(line,near,plan.who,about) or thread_care.borrowed(line,near,plan.who,about)
+            older = [types.SimpleNamespace(who=stage.name(r[0]),text=r[1]) for r in list(stream_memory.talked)[-60:] if r[0]]         # this show, longer ago. One of them comes back now and then as a running joke
+            wrong = thread_care.misnamed(line,near,plan.who,about) or thread_care.borrowed(line,older+near,plan.who,about,[(stage.name(r['who']),r['text']) for r in memories if r['who']])
         if three and who and line and not wrong:
             wrong = thread_care.swapped(line,evidence,about) or (thread_care.same_miss(line,missed[1],missed[0],character.subjects) if missed[1] else '')
         if three and not wrong and not who and host:

@@ -43,6 +43,13 @@ class RightViewer(Talk):
         for good in ('Ben has a dog, you have a cat. This will end badly.', 'Hide it, Ann.', 'Benches are chairs, for friends.'): self.assertEqual(K.misnamed(good, rows, 'Ann', 'I have a cat'), '', good)
         self.assertEqual(K.misnamed('Ben, she means you.', rows, 'Ann', 'Ben is funny'), ''); self.assertEqual(K.borrowed('Ben, your dog is a thief.', rows, 'Ben', 'he did it again'), ''); self.assertEqual(K.borrowed('Keep it away from Ben, your dog lover.', rows, 'Ann', 'hm'), ''); self.assertEqual(K.borrowed('My dog would never.', rows, 'Ann', 'hm'), '')
 
+    def test_a_memory_of_somebody_else(self):
+        rows = [NS(who='Ann', text='hello again')]; old = [('Ben', 'Ben has a dog that steals shoes.'), ('Ann', 'Ann plays the trumpet at night.')]
+        self.assertIn('Ben', K.borrowed('Did your dog behave this week?', rows, 'Ann', 'hello again', old)); self.assertEqual(K.borrowed('Is your trumpet still awake?', rows, 'Ann', 'hello again', old), ''); self.assertEqual(K.borrowed('Ben, is your dog in jail?', rows, 'Ann', 'how is Ben', old), ''); self.assertEqual(K.borrowed('Did your dog behave?', rows, 'Ann', 'my dog says hi', old), '')
+        import stream_memory
+        async def rows_(who, about, most=4): return [dict(who='Ben', text='Ben has a dog that steals shoes.', at=0, kind='claimed')]
+        with patch.object(stream_memory, 'recall_rows', rows_): self.assertEqual(self.talk(('Ann', 'I am back from work', ['Your dog missed you more than I did.', 'Work has returned you in one piece. Suspicious.']))[0], ['Work has returned you in one piece. Suspicious.'])
+
 class SameThing(Talk):
     def test_garlic_from_the_first_answer_on(self): self.assertEqual(self.talk(('Ann', 'I burned the garlic. again.', ['That steak looks like coal.', 'The garlic has resigned.']))[0], ['The garlic has resigned.'])
     def test_garlic_after_three_messages(self):
