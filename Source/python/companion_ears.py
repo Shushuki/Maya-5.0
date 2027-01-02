@@ -125,6 +125,7 @@ class Ears:
       'duck' None         maybe Robin interrupts her: make her quieter
       'back' why          it was nothing: as loud as before
       'read' sound        read these words now, and give them to words()
+      'nothing' None      what began was only a noise
       'heard' sound       a whole sentence of Robin, to be read and answered
     words(text, sure, last) -> 'stop', 'talk' or '' while she speaks.
     speaking: she is heard on the phone now. line: what she said in the last seconds."""
@@ -197,6 +198,8 @@ class Ears:
         elif self.still>=p.end or len(self.part)*MS>=30000:
             if self.voiced>=160:
                 out.append(('heard',self._sound()))
+            elif not self.over:
+                out.append(('nothing',None))
             self._quiet('over',out)
             self._off()
         return out

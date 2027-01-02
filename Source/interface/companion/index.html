@@ -14,7 +14,7 @@
   <form><input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="8" placeholder="ABC 234" aria-label="Code"><button class="wide">Pair</button></form><p id="pairNote" role="status"></p></section>
  <section id="home"><div class="orb"></div><h1>Maya is there</h1><p>Only you and her. Nothing goes to a stream.</p><p id="last" role="status"></p><button id="start" class="wide">Start Conversation</button></section>
  <section id="call"><div class="stage"><div class="orb" id="orb"></div><p id="doing" role="status">Listening</p></div>
-  <div id="me" hidden><video id="view" playsinline muted autoplay></video><span class="rec">Camera on</span><button id="flip" class="round small" aria-label="Switch camera"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 0 1 14-4l2 2M20 13a8 8 0 0 1-14 4l-2-2M20 4v5h-5M4 20v-5h5"/></svg></button><button id="look">Look at this</button></div>
+  <div id="me" hidden><video id="view" playsinline muted autoplay></video><span class="rec" id="rec">Camera on</span><button id="flip" class="round small" aria-label="Switch camera"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 0 1 14-4l2 2M20 13a8 8 0 0 1-14 4l-2-2M20 4v5h-5M4 20v-5h5"/></svg></button><button id="look">Look at this</button></div>
   <div id="caps" aria-live="polite"><p class="you"></p><p class="her"></p></div><div id="all" hidden></div>
   <p id="note" role="alert"></p>
   <nav><button id="mic" class="round" aria-pressed="true" aria-label="Microphone"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3"/><path class="off" d="M4 3l16 18"/></svg><span>Mic</span></button>
@@ -23,10 +23,12 @@
    <button id="end" class="round end" aria-label="End conversation"><svg viewBox="0 0 24 24"><path d="M3.5 14.5c5-5 12-5 17 0l-2.5 2.6-3.4-1.7v-2.6a9 9 0 0 0-5.2 0v2.6L6 17.1z"/></svg><span>End</span></button></nav></section>
 </main>
 <dialog id="set"><form method="dialog"><h2>Settings</h2><button class="round small" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form>
- <h3>Microphone</h3><div id="profiles" role="radiogroup" aria-label="Microphone"></div>
+ <h3>Microphone</h3><div id="profiles" class="pick" role="radiogroup" aria-label="Microphone"></div>
  <label>How easily she hears you <output id="sensO"></output><input id="sens" type="range" min="-5" max="5" step="1"></label>
  <label>Her volume <output id="volO"></output><input id="vol" type="range" min="0" max="150" step="5"></label>
  <button id="noise" class="wide soft">Test the kitchen noise</button>
+ <h3>When the camera is on, she looks</h3><div id="watches" class="pick" role="radiogroup" aria-label="She looks"></div><p class="tiny">She is no alarm. She can miss smoke, fire or burning food, so use a timer.</p>
+ <h3>She says something by herself</h3><div id="chats" class="pick" role="radiogroup" aria-label="She says something by herself"></div>
  <h3>View</h3><div class="row"><span>Kitchen view<small>Very large buttons</small></span><button id="kitchen" role="switch" aria-checked="false" aria-label="Kitchen view"><i></i></button></div>
  <div class="row"><span>Show the words<small>What you and Maya said last</small></span><button id="words" role="switch" aria-checked="true" aria-label="Show the words"><i></i></button></div>
  <div class="row"><span>Keep the screen on<small>During a conversation</small></span><button id="awake" role="switch" aria-checked="true" aria-label="Keep the screen on"><i></i></button></div>

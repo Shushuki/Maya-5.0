@@ -1,5 +1,5 @@
 // Only so that the app opens and can say that the PC is off. Nothing of a conversation is ever kept.
-const NAME='maya-1',SHELL=['/','/app.js','/app.css','/ears.js','/app.webmanifest','/icon-180.png','/icon-512.png']
+const NAME='maya-2',SHELL=['/','/app.js','/app.css','/ears.js','/app.webmanifest','/icon-180.png','/icon-512.png']
 addEventListener('install',e=>{skipWaiting();e.waitUntil(caches.open(NAME).then(c=>c.addAll(SHELL)))})
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==NAME).map(n=>caches.delete(n)))).then(()=>clients.claim())))
 addEventListener('fetch',e=>{

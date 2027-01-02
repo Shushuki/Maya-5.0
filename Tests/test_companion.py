@@ -104,6 +104,7 @@ class Hearing(unittest.TestCase):
         e = self.ears(speaking=False)
         self.assertEqual(names(feed(e,sound(1200)+sound(900,False,.002))),['begin','heard'])
         self.assertEqual(names(feed(e,sound(64)+sound(900,False,.002))),[])
+        self.assertEqual(names(feed(e,sound(100)+sound(900,False,.002))),['begin','nothing'])
 
 class Pairing(unittest.TestCase):
     def setUp(self):
@@ -165,7 +166,7 @@ class Pairing(unittest.TestCase):
 
 class Talking(unittest.IsolatedAsyncioTestCase):
     def setUp(self):
-        c._store = dict(host='h',on=True,phones=[],profile='kitchen',sensitive=0,end=0)
+        c._store = dict(host='h',on=True,phones=[],profile='kitchen',sensitive=0,end=0,watch='full',chatty='normal')
         c.call = None
         self.sent,self.asked = [],[]
         self.answers = ['[smug] That is an onion. I have seen better ones, honestly.']
@@ -259,6 +260,7 @@ class Talking(unittest.IsolatedAsyncioTestCase):
         call.ears.line = LINE
         for self.hear in ((LINE[5:50],.9),('Thank you.',.3),('',0)):
             await call.heard(None,0)
+            self.assertEqual(self.sent[-1],dict(t='state',state='listening'))
         self.assertEqual(self.asked,[])
     async def test_never_with_a_stream(self):
         self.stage.showing = lambda:'twitch'
@@ -342,6 +344,68 @@ class Talking(unittest.IsolatedAsyncioTestCase):
             await c.message('p1',self.send,dict(t='pic',data=jpg))
             self.assertTrue((await ask('look at this'))[0]['content'].endswith('off'))
             await c.hang_up()
+    async def test_she_watches_by_herself(self):
+        import base64
+        jpg = base64.b64encode(b'\xff\xd8'+b'x'*900).decode()
+        async def yes(): return True
+        looked,row = [],dict(sees='Robin peels potatoes at the counter',person=True,sure=9,new=7,worth=7)
+        async def ask(rows,form=None,heat=0,tokens=0,seconds=0,go_on=None):
+            looked.append((rows,go_on()))
+            return json.dumps(row)
+        self.stage.ask = ask
+        call = self.new()
+        call.cam = True
+        async def see(ago=99,**more):
+            row.update(more)
+            call.glanced -= 99
+            call.own = call.spoke = time.monotonic()-ago
+            await call.watched(jpg)
+            await self.rest()
+            for id in list(call.lines):
+                await call.played(id,True); await call.played(id,False)
+            await self.rest(.3)
+        with patch.object(c,'sees',yes):
+            await see(150)
+            self.assertEqual(looked[0][0][1]['images'],[jpg])
+            self.assertTrue(looked[0][1])
+            self.assertEqual(len(self.asked),1)                          # one remark of her own
+            self.assertIn('by yourself just now: Robin peels potatoes',self.asked[0][-1]['content'])
+            self.assertNotIn(jpg,str(call.talk)+str(call.seen))
+            await see(150,sees='Robin peels potatoes at the counter.')   # nothing new: no note, no word
+            self.assertEqual((len(call.seen),len(self.asked)),(1,1))
+            await see(30,sees='A pot of water boils on the stove, nobody is there',person=False)
+            self.assertEqual((len(call.seen),len(self.asked)),(2,1))     # noted, but she spoke a moment ago
+            call.gone = time.monotonic()-60
+            await see(150,sees='Somebody holds a large onion',person=True,new=5,worth=5)
+            self.assertIn('came back',call.seen[-1][1])
+            self.assertEqual(len(self.asked),2)
+            c.store()['chatty'] = 'quiet'
+            await see(900,sees='A cat sits in the sink',worth=9)
+            self.assertEqual(len(self.asked),2)
+            await see(900,sees='Flames come out of the pan',worth=7,sure=9,new=9)
+            self.assertIn('no joke',self.asked[-1][-1]['content'])
+            await see(900,sees='unclear',worth=9)
+            await see(900,sees='maybe a spoon',sure=2,worth=9)
+            self.assertEqual(len(self.asked),3)
+            await call.answer('tell me a story')
+            await self.rest()
+            self.assertIn('peels potatoes',self.asked[-1][0]['content']) # she remembers the first thing
+            n = len(looked)
+            call.state = 'speaking'
+            await see()
+            self.assertEqual(len(looked),n)                              # never while somebody talks
+            call.state = 'listening'
+            call.ears.on = True
+            await see()
+            call.ears.on = False
+            c.store()['watch'] = 'eco'
+            await see()
+            c.store()['watch'] = 'full'
+            call.cam = False
+            await see()
+            self.assertEqual(len(looked),n)
+            await call.end()
+            self.assertEqual(call.seen,[])
     async def test_noise_test_counts(self):
         call = self.new()
         await call.try_noise('stir')

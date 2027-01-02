@@ -8,7 +8,7 @@ Claude, 2 January 2027. Branch `claude/maya-mobile-companion`, from `claude/chat
 
 | Part | State |
 |---|---|
-| `companion.py`: server on 127.0.0.1:8768, pairing with a yes on the PC, list of phones, the call, never with a stream | Written. 33 tests here. On the real PC: real server, pairing, cookie, line, refusals, 30 checks good |
+| `companion.py`: server on 127.0.0.1:8768, pairing with a yes on the PC, list of phones, the call, never with a stream | Written. 34 tests here. On the real PC: real server, pairing, cookie, line, refusals, 30 checks good |
 | `companion_ears.py`: who interrupts her | Written. With the real Silero network: made-up stirring, water, sizzling, cutlery and chopping, 20 s each, in all five profiles: she got quieter 0 times. Made-up voice, also next to loud water: always noticed, first reading after 0.55 to 1.4 s |
 | Reading words | Whisper `small.en` as before, but it looks at 8 s and not at 30 s: **0.23 to 0.28 s instead of 1.1 to 1.7 s** on Robin's PC, words as good. 5 s was too short: it stutters. Other parts of Maya could use this too |
 | Phone app `interface/companion/` | Written. Tried in Chromium with a pretend microphone and camera against the real call code: pairing, talk, cooking noise while she speaks, Stop, lost line, a show ends the call, camera, switching it, turning the phone |
@@ -16,7 +16,10 @@ Claude, 2 January 2027. Branch `claude/maya-mobile-companion`, from `claude/chat
 | Noise test on the phone | Written, not tried with real noise |
 | Page "Mobile Companion" | In `sections.py`, place `companion`. New block there: `picture` (PNG only) |
 | Setup and removal in Tailscale | Written, tested with a pretend Tailscale. Looks first, asks for YES, changes one port, never Funnel |
-| She looks and speaks by herself, notes of what she saw with time, avatar, presets Eco to Full | **Not written** |
+| She looks by herself | Written. The phone compares small pictures each second and sends one only after a change, at most every 4 or 9 s, and only while nobody speaks. Gemma answers with what, how sure, how new, how worth a remark. A word of Robin breaks it off. Real Gemma on Robin's PC, four drawn pictures: 1.5 to 2.4 s each, all judged right (onion: worth 3; the same onion: new 0; flames: worth 7; black: unclear). Real kitchen: not tried |
+| She speaks by herself | Written. Five steps from Quiet to Mischievous: a pause of 45 to 240 s between remarks, 9 s of silence before one. Flames and smoke: plain words, no joke. **She is no alarm, and the app says so** |
+| Notes of what she saw, with time and "not sure" | Written, words only, gone with the call |
+| Avatar on the phone | **Not written** |
 
 Changed files of the program: `stage.py` (claim: no show during a call), `main.py` (two places: start and stop), `sections.py`, `pages/sections.js`, `seven.css`, and the built `app.js` and `style.css`. Nothing of ChatGPT's. Sentences for Robin's health log go the old way through `phone.get_session`, unchanged.
 

@@ -99,13 +99,23 @@ const eyes={stream:null,facing:kept.get('facing','environment'),on:false,
   this.stream.getVideoTracks()[0].onended=()=>this.close()
  },
  close(){this.stream?.getTracks().forEach(t=>{t.onended=null;t.stop()});this.stream=null;this.on=false;$('#view').srcObject=null;$('#me').hidden=true;$('#me').classList.remove('large');body.classList.remove('large');$('#cam').setAttribute('aria-pressed',false);say('cam',{on:false})},
+ // Small grey pictures are compared here on the phone, once a second. Only when something changed and the picture is calm again, one goes to her
+ old:null,last:null,sent:0,pen:null,
+ compare(){
+  const v=$('#view');if(!this.on||!calling||!now.every||!v.videoWidth||document.hidden||state!=='listening')return
+  const c=this.pen||=document.createElement('canvas');c.width=40;c.height=30;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(v,0,0,40,30)
+  const d=g.getImageData(0,0,40,30).data,f=new Float32Array(1200);let mid=0;for(let i=0;i<1200;i++){f[i]=(d[i*4]*3+d[i*4+1]*6+d[i*4+2])/10;mid+=f[i]/1200}for(let i=0;i<1200;i++)f[i]-=mid          // a lamp or the automatic exposure is no change
+  const far=(a,b)=>{let n=0;for(let i=0;i<1200;i++)if(Math.abs(a[i]-b[i])>22)n++;return n/1200},moves=this.last?far(f,this.last):1,fresh=this.old?far(f,this.old):1,wait=(performance.now()-this.sent)/1000;this.last=f
+  if(wait<now.every||fresh<.035||moves>.25&&wait<now.every*3)return
+  const p=this.shot(640,.7);if(p){this.old=f;this.sent=performance.now();say('seen',{data:p})}
+ },
+ shot(most,q){const v=$('#view'),k=Math.min(1,most/Math.max(v.videoWidth,v.videoHeight)),c=document.createElement('canvas');c.width=v.videoWidth*k;c.height=v.videoHeight*k;c.getContext('2d').drawImage(v,0,0,c.width,c.height);let d=c.toDataURL('image/jpeg',q);while(d.length>240000&&q>.3)d=c.toDataURL('image/jpeg',q-=.15);return d.split(',')[1]},
  snap(){
   const v=$('#view');if(!this.on||!v.videoWidth||document.hidden)return say('pic',{data:''})
-  const k=Math.min(1,768/Math.max(v.videoWidth,v.videoHeight)),c=document.createElement('canvas');c.width=v.videoWidth*k;c.height=v.videoHeight*k;c.getContext('2d').drawImage(v,0,0,c.width,c.height)
-  let q=.8,d=c.toDataURL('image/jpeg',q);while(d.length>240000&&q>.3)d=c.toDataURL('image/jpeg',q-=.15)
-  say('pic',{data:d.split(',')[1]});$('#me').animate?.([{opacity:.55},{opacity:1}],260)
+  say('pic',{data:this.shot(768,.8)});$('#me').animate?.([{opacity:.55},{opacity:1}],260)
  }
 }
+setInterval(()=>eyes.compare(),1000)
 const blind=e=>note(e?.name==='NotAllowedError'?'Maya may not use the camera. Allow it in the Settings of your iPhone.':'The camera did not start.')
 $('#cam').onclick=()=>eyes.on?eyes.close():eyes.open().catch(blind)
 $('#flip').onclick=e=>{e.stopPropagation();eyes.facing=eyes.facing==='user'?'environment':'user';kept.put('facing',eyes.facing);eyes.open().catch(blind)}
@@ -173,9 +183,11 @@ $('#pair form').onsubmit=async e=>{
 
 // ---- settings ----
 let now={profile:'normal',sensitive:0}
+const group=(where,key,rows,on)=>$(where).replaceChildren(...(rows||[]).map(([k,t])=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('role','radio');b.setAttribute('aria-checked',k===on);b.onclick=()=>say('set',{key,value:k});return b}))
 function settings(m){
  if(!m.profiles)return;now=m
- $('#profiles').replaceChildren(...m.profiles.map(([k,t])=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('role','radio');b.setAttribute('aria-checked',k===m.profile);b.onclick=()=>say('set',{key:'profile',value:k});return b}))
+ group('#profiles','profile',m.profiles,m.profile)
+ group('#watches','watch',m.watches,m.watch);group('#chats','chatty',m.chats,m.chatty);$('#rec').textContent=m.every?'She sees you':'Camera on'
  $('#sens').value=m.sensitive;$('#sensO').textContent=m.sensitive>0?'+'+m.sensitive:m.sensitive
 }
 $('#sens').onchange=e=>say('set',{key:'sensitive',value:+e.target.value});$('#sens').oninput=e=>$('#sensO').textContent=e.target.value
