@@ -1,3 +1,24 @@
+# ChatGPT handover · review follow-up
+
+Branch `codex/maya-avatar-performance`. Merged Claude's adfb884 and then 2d5fb883ae7728fde1421c0905c7831d7f4c21d6 (merge 3cec372) before repairs. No changes to main, Claude branches, stage.py, the signals contract or the installed PC. No stream started. This section supersedes the historical notes below.
+
+## Review results in order
+
+1–4 · `1c8017516f211032b3e9443a72632c0918773c77`. Source/python/brains.py and Source/plugins/brain_switcher.py. Ignore CPU-only residents. Check foreign GPU consumers before unloading the configured picture model and prior brain. Refuse on unknown competing GPU users. The spoken tool reports the actual result and saves a default only on confirmed success. Rollback distinguishes the owner's running command from other work. Removed the obsolete swap replacement. Warm-up uses the same layer rule and stage.CONTEXT as inference.
+
+5 · `ed3a609ffa6b422ddb0470055ca79127d92d8c6a`. Gaming Mode saves named profile choices locally in Data/state/gaming-profiles.json, separately from startup defaults. Until Gaming is chosen, automatic detection does not select a new model. Heavy defaults to the gaming choice. Maximum selects the return brain, defaulting to the previously active model. Manual brain selection while gaming wins. Live and busy checks defer automatic switches. The page explains a live deferral. No model download. The selected mode itself resets to Auto on restart. Persisted profile names refer to the existing configured models. No changes to the separate emergency model fallback. A show starting during a model operation still needs a PC transition test.
+
+6–10 · `1173b900516e882ffefc542695bf019fd3eccced`. Normal gaming allows approved builds. Heavy or sustained pressure defers builds. Pose maps speech moods plus Brain.mood.FACES at connect and on events. Unknown moods return to neutral. Three readings of RAM at 93% or more, or dedicated VRAM at 96% or more together with at least 1 GiB shared GPU memory, trigger pressure. Eight clear readings release it. High GPU utilization or a large model cache alone no longer triggers it. Thresholds are provisional. Edge uses a dedicated profile and background rendering flags. The page reports draw acknowledgements. An optional OBS source uses loopback port 21326 and a private saved key. Window mode remains ephemeral. See Source/avatar/README.md for setup and key rotation.
+
+## Verification and outstanding Windows checks
+
+- `py -3.11 Tests/test_avatar_performance.py -v` is the Windows command. On Linux Python 3.12 all 22 tests passed using stand-ins, real aiohttp loopback requests and a WebSocket. Both renderer mocks passed with `node Tests/test_avatar_renderer.cjs`. Python compilation passed on selected source files. GitHub contents were compared with the tested files. Full application suite not run.
+- Run `py -3.11 Tests/avatar_window_check.py` only in a private Windows test with Maya closed. This synthetic display check is unrun. Verify actual changing pixels in a covered LIVE Studio preview, not just acknowledgements. No Windows/Edge, actual OBS capture, authorized rig, real Ollama swap, Lumi playback, GPU pressure or game latency measurements available here.
+- For offline tests verify normal Gaming with a build, Heavy suspension and resume, true live-state guard using a stand-in, profile round trip after restart and manual override. Check the branch together with Claude's chat fixes before any approved installation.
+- Speech remains a proposal. Claude agrees only to offline evaluation. Wait for Robin before changing stage.py. Use only the selected candidate from director._think. Hold speculative audio until the full checks pass and compare with the final first sentence after plan.fix, persona.cut and stage.tidy. Discard changed, muted, stopped, interrupted or rejected speech. Compare first and second sentence onset, voice continuity and GPU contention. No speculative speech code added.
+
+---
+
 # ChatGPT handover · first integration candidate
 
 Branch `codex/maya-avatar-performance` from `claude/maya-7.1` at eb13b38c33860c79aa2cbb3dac774882129b71bc. Code commit 36f414882f765488750d0719d600a7b8e6bf2190. This document follows that commit. No merge, PC installation or stream.
