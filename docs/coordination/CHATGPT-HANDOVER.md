@@ -1,3 +1,7 @@
+# Node 26 setup failure on Windows
+
+The 7.2 version check accepted Node 26, which rejected transform mode before activation. Setup now tests an enum transform first and uses the existing checksum-verified temporary Node 24 fallback on Windows if needed. Eight setup tests passed on Linux with Node 24 and pinned sources, including simulated Windows fallback. A separate PowerShell installer that selects its own node.exe must adopt the same check. No Windows installation verified here.
+
 # Cubism compatibility check for Maya 7.2
 
 Isolated from 926f446. The pinned WebSDK read drawables.renderOrders and returned undefined with a simulated method-only Core. The build now falls back to model.getRenderOrders(). Setup verifies both interfaces against the compiled framework. No changes to installed Maya or VTube Studio.

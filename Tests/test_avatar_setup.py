@@ -41,6 +41,26 @@ class Setup(unittest.TestCase):
             with self.assertRaises(ValueError):
                 setup.asset(self.root,name)
 
+    def test_strip_only_node_uses_verified_temporary_compiler(self):
+        import hashlib
+        import io
+        import zipfile
+        from subprocess import CompletedProcess
+        name='node-v24.24.0-win-x64'
+        data=io.BytesIO()
+        with zipfile.ZipFile(data,'w') as archive:
+            archive.writestr(name+'/node.exe',b'test compiler')
+        raw=data.getvalue()
+        sums=(hashlib.sha256(raw).hexdigest()+'  '+name+'.zip').encode()
+        with patch.object(setup.sys,'platform','win32'), patch.object(setup.shutil,'which',return_value='node26'), \
+             patch.object(setup,'download',side_effect=[sums,raw]), \
+             patch.object(setup.subprocess,'run',side_effect=[CompletedProcess([],1),CompletedProcess([],0)]) as run:
+            binary=setup.node_binary(self.root)
+        self.assertEqual(Path(binary).read_bytes(),b'test compiler')
+        first,second=[c.args[0] for c in run.call_args_list]
+        self.assertIn("mode:'transform'",first[-1])
+        self.assertEqual(second,[binary,'-e',first[-1]])
+
     def test_corrupt_sdk_stops_before_compiler(self):
         with patch.object(setup,'download',return_value=b'tampered'), patch.object(setup,'node_binary') as compiler:
             with self.assertRaisesRegex(ValueError,'checksum mismatch'):

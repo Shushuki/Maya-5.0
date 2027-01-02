@@ -32,7 +32,10 @@ def download(url,limit=2_000_000):
 
 def node_binary(work):
     node = shutil.which('node')
-    if node and subprocess.run([node,'-e',"process.exit(Number(process.versions.node.split('.')[0])>=24?0:1)"]).returncode==0:
+    # Node 26 removed transform mode. The pinned SDK contains enums that need it.
+    probe = ("if (Number(process.versions.node.split('.')[0]) < 24) process.exit(1);"
+             "require('node:module').stripTypeScriptTypes('enum Probe { Ready }',{mode:'transform'});")
+    if node and subprocess.run([node,'-e',probe],capture_output=True,timeout=15).returncode==0:
         return node
     if sys.platform!='win32':
         raise RuntimeError('A local Node 24 installation is required outside Windows.')
@@ -48,6 +51,7 @@ def node_binary(work):
     binary=work/'node.exe'
     with zipfile.ZipFile(path) as z:
         binary.write_bytes(z.read(name[:-4]+'/node.exe'))
+    subprocess.run([str(binary),'-e',probe],check=True,timeout=15)
     return str(binary)
 
 
