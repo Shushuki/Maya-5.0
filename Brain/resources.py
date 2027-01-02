@@ -78,9 +78,13 @@ def fits(url,model):
     except Exception:
         return True
 
+pause_background_vision = False
+
 def picture(url,body,seconds):
     """One question to the picture model, in a thread. Returns the answer of Ollama. GivesWay when something more important comes, or when there is no room for it."""
     kind = who.get()
+    if pause_background_vision and kind!="question":
+        raise GivesWay("background vision paused for gaming")
     parts = urlsplit(url)
     if Brain.on('resources') and kind!='question':
         if direct():

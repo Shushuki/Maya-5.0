@@ -8,6 +8,7 @@ from difflib import SequenceMatcher
 from importlib.util import find_spec
 import aiohttp
 import activity
+import perf_history
 import team
 from config import MODEL,URL,VISION,env
 
@@ -248,7 +249,11 @@ async def warm(new):
                 options['num_gpu'] = layers
             body = dict(model=new,keep_alive='2m' if team.gaming else '30m',options=options)
             async with client.post(URL+'/api/generate',json=body,allow_redirects=False) as r:
-                return r.status==200 and (await r.json()).get('done') is True
+                if r.status!=200:
+                    return False
+                result=await r.json()
+                perf_history.generation(result)
+                return result.get('done') is True
     except Exception as exc:
         activity.event('brain','warm-up failed / '+type(exc).__name__)
         return False
@@ -377,6 +382,7 @@ async def think(payload,native):
             try:
                 async for part in through_langchain(library,now):
                     begun = True
+                    perf_history.generation(part)
                     yield part
                 return
             except asyncio.CancelledError:
@@ -390,6 +396,7 @@ async def think(payload,native):
         try:
             async for part in native(now):
                 begun = True
+                perf_history.generation(part)
                 yield part
             return
         except aiohttp.ClientError as exc:

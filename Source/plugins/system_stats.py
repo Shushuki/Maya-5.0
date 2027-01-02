@@ -24,7 +24,7 @@ def warnings(info):
     found = {}
     if (info.get('temp') or 0)>HOT:
         found['temp'] = f"The graphics card is at {info['temp']} degrees. That is warmer than it should be. Check the fans and the airflow."
-    if (info.get('vram') or 0)>FULL:
+    if (info.get('vram') or 0)>FULL and (info.get('gpu_shared') or 0)>=1:
         found['vram'] = f"Graphics memory is nearly full, at {number(info['vram'])} gigabytes. "+(own() or 'Close a program or a game to free some.')
     return found
 

@@ -1,0 +1,74 @@
+{
+  "Brain/resources.py": [
+    "43ec82ea9c143f290a60a81f04cc8d9ff7d8288d192948f8d6160112da53edc4",
+    "6aa8982a0f5a67f0a728512d38df1444ecb2de1f260bb635eb81e956c881daac"
+  ],
+  "Source/avatar/build_websdk.cjs": [
+    "74306fa8ea227083a8322be4f67fffd3a8c12c04297c335bd57a8536ab542e52",
+    "426d9e996fe3303dde5c84e539aeb2a080df0666a6e20305988931c948c892a3"
+  ],
+  "Source/avatar/index.html": [
+    "9cbaab79d4391200f4f7c7aa4bfc56b2b85b2b33744d4c00c1851e0041f27bbe",
+    "7378912a098786aa58873199175d9abd4c93c7e900a23f063d55ba8694b2e790"
+  ],
+  "Source/avatar/openllm.mjs": [
+    "aec81211e0769da758cc1501a3db26a2d6a88ef16f6ef3838d09f2dfdbccb0c4",
+    "74534df4f601349f0d52674431b60cbdf63ea2153f07bf55e934e138fe3edcdc"
+  ],
+  "Source/avatar/render.js": [
+    "1dd33a515fc0d72d09547fbcfd1ccbd312c8e12ee055a07f61575cb311554b74",
+    "8779bfb8f2c0dc23236c0cef814a6bedc89252108c6d89e1c5f6aa11e6e8762b"
+  ],
+  "Source/avatar/verify_websdk.cjs": [
+    "b22e91a0cd724f01cac54ad913c42f9846f333397889eb41821e78ff7bfb0e33",
+    "c30841734f390a20e56a9bd050698c2be2e3052b6e806a44f221a50639102f80"
+  ],
+  "Source/plugins/system_stats.py": [
+    "3131db6a5b9055450653a242a8e144218467cb7f76c3816fddc30c37651c3178",
+    "f77cddf236641ec32aab35dd1cbaf36761e3f8d0606a18e47845868100629348"
+  ],
+  "Source/python/avatar_director.py": [
+    null,
+    "e13dc578dbfb3c024bc7549d00d00b5512b9f0040a0e85cdabd3f6fb0c16e626"
+  ],
+  "Source/python/avatar_import.py": [
+    null,
+    "41695b7fcbbb2fefef710cef1898249aafaa19280c0f3bfe1485518447bffb95"
+  ],
+  "Source/python/avatar_lips.py": [
+    null,
+    "fd447122a7aec2225bcb80a4dfcdb4981eafc769dfd228d8d12d53635f93fe55"
+  ],
+  "Source/python/avatar_output.py": [
+    "f396f1cfbdadfd48847f3a9083eb824976d0cfc9e361565c31d2adcee79da619",
+    "d3520b2453a567142beea8ded64034dbd7ca69c2e8c2ba6b672ff168322be968"
+  ],
+  "Source/python/brains.py": [
+    "1e450fdceead5a1db7b3bad0bed7bc1e0db941b8e4f2130781a3cc3540ab9105",
+    "148d9a1f6ff373d59d500f3666aa79e233980559845d4c4248578e72c4a645d5"
+  ],
+  "Source/python/main.py": [
+    "c647cbf1e40dd3b4060af5ad425b7f13c71436d7d21b085e098ef110aeb00ca4",
+    "b99902816fa2aebb678e7f61ac9654fbd750f7a75bbe4272c0757073b53d929f"
+  ],
+  "Source/python/perf_benchmark.py": [
+    null,
+    "7969cd1ed68265bb3f22ab496f361d293b131cfd5e7b59764f00f141a248d20a"
+  ],
+  "Source/python/perf_center.py": [
+    "956eca736fce1c5dc9ac738cf18d7657efb126b4f37a0779f6a523377aa060a7",
+    "3743d74259910b66a5a115e0b208512f70bb2a79d2190e8914e0d5c2ce138604"
+  ],
+  "Source/python/perf_games.py": [
+    null,
+    "ee9c8c0c5ee18a7924da287b6de3fdc10f8daf8b6673f14d9908ec5a6350c6b3"
+  ],
+  "Source/python/perf_history.py": [
+    null,
+    "a8f2eba6b650e89371d0124b142d34d526b9dd7f96c6545d75000762074d42ec"
+  ],
+  "Source/python/perf_simulator.py": [
+    null,
+    "6cbbe3eeb742ec54cac484f64400439c06f532eb4c6402912a73be4c990f333b"
+  ]
+}

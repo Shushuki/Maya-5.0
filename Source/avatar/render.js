@@ -57,9 +57,9 @@ async function live() {
         const core=model.internalModel.coreModel;
         core.setParameterValueById('ParamMouthOpenY',pose.mouth);
         const t=performance.now()/1000;
-        const blink=pose.rest ? 1 : Math.min(1,Math.abs(t%4.7-2)*12);
+        const blink=pose.rest ? 1 : pose.blink?0:1;
         for(const side of ['L','R']) core.setParameterValueById('ParamEye'+side+'Open',blink);
-        core.setParameterValueById('ParamAngleX',pose.rest?0:5*Math.sin(t*.85));
+        core.setParameterValueById('ParamAngleX',pose.rest?0:15*(pose.gaze||0)+2*Math.sin(t*.85));
         core.setParameterValueById('ParamAngleY',pose.rest?0:3*Math.cos(t*.61));
     });
     return p=>{
@@ -92,23 +92,36 @@ async function run() {
     draw(quiet);
     const url=new URL('pose',location.href);
     url.protocol='ws:';
-    const ws=new WebSocket(url);
-    let timer;
-    function rest() {
-        clearTimeout(timer);
-        ws.close();
-        draw(quiet);
+    let retry=500;
+    function connect() {
+        const ws=new WebSocket(url);
+        let timer, first=true;
+        function rest() {
+            clearTimeout(timer);
+            ws.close();
+            draw(quiet);
+        }
+        ws.onclose=event=>{
+            clearTimeout(timer);
+            try { draw(quiet); } catch { location.reload(); return; }
+            if(event && event.code!==1001 && retry<=8000){
+                setTimeout(connect,retry);
+                retry*=2;
+            }
+        };
+        ws.onmessage=e=>{
+            clearTimeout(timer);
+            try {
+                const pose=JSON.parse(e.data);
+                document.body.style.background=pose.key;
+                draw(pose);
+                ws.send(first && draw.support ? 'drawn:'+draw.support : 'drawn');
+                first=false;
+                retry=500;
+                timer=setTimeout(rest,1500);
+            } catch {ws.close();}
+        };
     }
-    ws.onclose=()=>{clearTimeout(timer);draw(quiet);};
-    ws.onmessage=e=>{
-        clearTimeout(timer);
-        try {
-            const pose=JSON.parse(e.data);
-            document.body.style.background=pose.key;
-            draw(pose);
-            ws.send('drawn');
-            timer=setTimeout(rest,1500);
-        } catch {rest();}
-    };
+    connect();
 }
 run().catch(()=>{document.title='Maya Avatar Output · Check assets';});

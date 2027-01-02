@@ -72,29 +72,35 @@ export async function openLLM(width,height) {
     let previous='', turn=0, lift=0, zoom=1, last=performance.now(), checked=false;
     const setting=model._modelSetting;
     const names=Array.from({length:setting.getExpressionCount()},(_,i)=>setting.getExpressionName(i));
+    const core=model.getModel();
+    const actual=new Map();
+    for(let i=0;i<(core.getParameterCount?.()||0);i++)
+        actual.set(core.getParameterId(i).getString().s,i);
+    const slots=config._parameters||{};
     const mix=faceMixer(model.getModel());
     let fallback='';
     const view=app.getView()._viewMatrix;
     LAppPal.updateTime();
-    return p=>{
+    const draw=p=>{
         if(gl.isContextLost()) throw Error('WebGL context lost');
         const now=performance.now(), t=now/1000;
         const ease=p.rest?1:1-Math.exp(-Math.min(120,now-last)/95);
         last=now;
-        if(previous!==p.face) {
-            const entry=config[p.face];
+        const face=Number.isInteger(p.expression)?p.expression:p.face;
+        if(previous!==face) {
+            const entry=Number.isInteger(face)?face:config[p.face];
             const name=Number.isInteger(entry)?names[entry]:entry;
             model._expressionManager?.stopAllMotions();
-            const mapped=p.face && names.includes(name);
+            const mapped=names.includes(name);
             fallback=mapped?'':p.face;
             if(mapped) model.setExpression(name);
-            previous=p.face;
+            previous=face;
         }
         const wave=Math.sin(9*t);
         const x=p.rest?0:p.move==='shake'?wave*.46:p.move==='tilt'?-.38:
-            (p.face==='smug' ? .2 : 0)+.1*Math.sin(.83*t);
+            (p.face==='smug' ? .2 : 0)+(p.gaze||0)+.035*Math.sin(.83*t);
         const y=p.rest?0:p.move==='nod'?wave*.5:p.move==='bounce'?Math.abs(wave)*.45:
-            p.move==='gasp' ? .4 : .08*Math.cos(.61*t);
+            p.move==='gasp' ? .4 : p.face==='blush' ? -.22 : p.face==='thinking' ? .14 : .04*Math.cos(.61*t);
         turn+=ease*(x-turn);
         lift+=ease*(y-lift);
         zoom+=ease*((p.rest?1:p.move==='zoom_in'?1.15:p.move==='gasp'?1.07:1)-zoom);
@@ -105,6 +111,24 @@ export async function openLLM(width,height) {
         manager.onDrag(turn,lift);
         model.mayaFace=()=>mix(fallback,now,p.rest);
         model.mayaMouth=p.rest?0:p.mouth;
+        model.mayaRest=p.rest;
+        model.mayaRig=rig=>{
+            function set(slot,v,standard){
+                const i=actual.get(slots[slot]||standard);
+                if(i!==undefined) rig.setParameterValueByIndex(i,v);
+            }
+            set('mouth',model.mayaMouth,'ParamMouthOpenY');
+            set('head',turn*30);
+            set('pitch',lift*30);
+            if(p.move==='tilt') set('tilt',-10,'ParamAngleZ');
+            set('body',turn*10);
+            set('gaze',turn);
+            if(!p.rest && slots.breath && slots.breath!=='ParamBreath') set('breath',.5+.3*Math.sin(t*1.4));
+            if(p.blink){
+                set('left',0,'ParamEyeLOpen');
+                set('right',0,'ParamEyeROpen');
+            }
+        };
         LAppPal.updateTime();
         gl.viewport(0,0,width,height);
         gl.clearColor(0,0,0,0);
@@ -118,4 +142,14 @@ export async function openLLM(width,height) {
             checked=true;
         }
     };
+    // Only fixed flags go back to the private preview. Never transmit parameter names.
+    const has=(key,id)=>actual.has(slots[key]||id);
+    const lips=Array.from({length:model._lipSyncIds.getSize()},(_,i)=>model._lipSyncIds.at(i));
+    const mapped=typeof model.update==='function' && model.update.toString().includes('mayaRig');
+    draw.support=[
+        (mapped && has('mouth','ParamMouthOpenY')) || lips.some(id=>actual.has(id.getString?.().s)),
+        mapped && (has('left','ParamEyeLOpen')||has('right','ParamEyeROpen')),
+        has('head','ParamAngleX')||has('body','ParamBodyAngleX')
+    ].map(Number).join('');
+    return draw;
 }
