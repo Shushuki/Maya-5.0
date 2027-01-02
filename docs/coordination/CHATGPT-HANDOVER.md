@@ -1,3 +1,15 @@
+# ChatGPT handover · Open-LLM-VTuber WebSDK
+
+Branch `codex/maya-avatar-performance`, code b071a32ce44d2a5b2633d6978981149ffd17e158 on 348de4f. The notes below supersede the older renderer descriptions. Nothing installed on Robin's PC. No main or Claude branch changes, live stream, stage.py changes, model changes or voice changes.
+
+- This phase uses actual Open-LLM-VTuber-Web WebSDK sources at d176e7df2366952e3bacbf12cf9a8b18a4315932. Setup verifies and compiles 55 pinned modules. Only Maya runs inference and audio. No second backend. The SDK uses its native model loader, motion, gaze, expression, blink and physics support. A build adaptation replaces WAV-driven lips with Maya's public playback envelope and sets the canvas resolution. The existing signals contract and private sections still apply.
+- In a separate complete checkout with Maya closed, Setup Maya Avatar.cmd prepares Data/avatar/openllm. Robin supplies an authorized Cubism SDK for Web ZIP or Core file and his Live2D model export. No SDK Core, personal model or secret goes into Git. See Source/avatar/README.md for the offline build, custom expression mapping, checks, licenses and Rollback Maya Avatar.cmd. This is renderer setup only. Do not run it on the older 7.0 installation as an app updater.
+- Single Edge window or OBS browser output remains available. Dual mode uses two independent WebGL renderers (portrait TikTok window and landscape Twitch/OBS). A working output retains the face when the other drops. Dual rendering can consume more GPU and texture memory. Prefer one output when measuring gaming headroom.
+- Verification on Linux with Node 24 and Python 3.12: 23 tests in Tests/test_avatar_performance.py, 7 in Tests/test_avatar_setup.py with MAYA_TEST_WEBSDK pointing to the pinned WebSDK tree. The latter ran the actual compiler, module imports, Tests/avatar_sdk_check.cjs, staging and rollback in a temporary checkout with synthetic assets. Both previous mocks in Tests/test_avatar_renderer.cjs passed. All 14 code commit files compared with GitHub successfully.
+- Still unverified: Windows file dialogs and temporary Node download, actual licensed Cubism Core, real model and expression names, GPU rendering, Lumi sync, Edge occlusion, OBS and LIVE Studio captures. Check private output with one source first and confirm visible motion in both before considering a live show. No performance improvement measured. No approval for first speech changes.
+
+---
+
 # ChatGPT handover · review follow-up
 
 Branch `codex/maya-avatar-performance`. Merged Claude's adfb884 and then 2d5fb883ae7728fde1421c0905c7831d7f4c21d6 (merge 3cec372) before repairs. No changes to main, Claude branches, stage.py, the signals contract or the installed PC. No stream started. This section supersedes the historical notes below.
