@@ -445,7 +445,9 @@ async def _once(rows,about,go_on,tokens=170,own='',quick=False,sort='talk'):
     if line and line[-1] not in '.!?"\'':                                # only whole sentences
         whole = re.match(r'.*[.!?]',line)
         line = whole[0] if whole else line+'.'
-    line = weather_truth.on_air(line,about)
+    from Brain import six
+    aired = weather_truth.on_air(line,about)
+    line = '' if six.on() and aired!=line and aired==weather_truth.ON_AIR and not weather_truth.asks(about) else aired          # nobody asked for the weather, so it is another try and no announcement
     if own and (left := points.pieces(raw,own,lambda s:not stage.bad(s) and not stage.wrong(s) and not hosting.invented(s))):
         after = dict(after,left=left)
     return line,mood,gesture,after
@@ -671,6 +673,10 @@ async def _think(task,solo=False,about='',who='',others=(),go_on=None,plan=None,
             notes.append(extra)
         if who and (extra := six.note()):
             notes.append(extra)
+        if who and by!='Robin' and (extra := six.someone(about,stage.name(who),conversation.lines)):
+            notes.append(extra)
+        elif who and by!='Robin' and six.no_robin(about,who,conversation.lines):
+            notes.append('Leave Robin out of this one.')
     if new and public:
         notes = six.slim(notes,kind)
     from Brain import personality
@@ -693,7 +699,7 @@ async def _think(task,solo=False,about='',who='',others=(),go_on=None,plan=None,
         turn = (lambda text:_tone(text,who)) if three and not character.hard(about) and not plan.sad else character.move
         way,how = ('warm',warm) if warm else turn(about) if who else ('','')
         for _ in range(60):      # another one, when this does not fit here
-            if not (way=='machine' and three and who and not truth.GEAR.search(about) and random.random()<.75 or way in ('ask','curious') and not plan.free or way in LOOSE and plan.belongs or way in CREEPY and shy or way in (*cheek.HARSH,'tease','deadpan') and cheek.spared(who)):
+            if not (new and way in ('robin','drag') and six.no_robin(about,who,conversation.lines) or way=='machine' and three and who and not truth.GEAR.search(about) and random.random()<.75 or way in ('ask','curious') and not plan.free or way in LOOSE and plan.belongs or way in CREEPY and shy or way in (*cheek.HARSH,'tease','deadpan') and cheek.spared(who)):
                 break
             way,how = turn(about)
         if conversational and not plan.how and who and way not in ('kind','warm') and (plan.answers or plan.belongs) and not (way in cheek.NAMES and random.random()<.6):
@@ -748,6 +754,10 @@ async def _think(task,solo=False,about='',who='',others=(),go_on=None,plan=None,
             mine = [r.text for r in conversation.lines if r.who=='Maya'][-8:]+([now] if now else [])
             if conversational:
                 issue = '' if way in cheek.NAMES or kind=='hurt' else natural.retry(line,about,mine,not who and (hosting.away() or just_back),Brain.on('review'))
+                if issue and new and not who:            # the sentence that she said already goes, the new one stays
+                    left = ' '.join(s for s in re.split(r'(?<=[.!?])\s+',line) if not natural.echo(s,mine))
+                    if len(left.split())>=6 and not natural.retry(left,about,mine,hosting.away() or just_back,Brain.on('review')):
+                        line,issue = left,''
                 if issue and (not who or attempt+1<TRIES):
                     fault=issue
                     continue
@@ -760,6 +770,7 @@ async def _think(task,solo=False,about='',who='',others=(),go_on=None,plan=None,
             if not line:
                 continue
         plan.task = task
+        plan.fiction = new and (way=='confess' or not who and cheek.alone(task))
         line,wrong = plan.fix(line)
         if focus and line and not wrong:
             wrong = maya_dialogue.problem(line,kind) or ('' if who or bit or 'made-up story' in task else maya_dialogue.lived(line))
@@ -845,11 +856,11 @@ async def _think(task,solo=False,about='',who='',others=(),go_on=None,plan=None,
             line,face,gesture,after = 'Yes! You did it! How did you pull that off?', 'happy','bounce',{}
         else:
             line,face,gesture,after = 'I missed your point. Which part should I go back to?', 'thinking','',{}
-    if three and not who and bad>=(.7 if hosting.away() and host and host.flow.dry>=2 else .6):          # after two that came to nothing, a line that is only a little like another one is better than silence
+    if three and not who and bad>=(.7 if hosting.away() and (new or host and host.flow.dry>=2) else .6):          # after two that came to nothing, a line that is only a little like another one is better than silence
         line = ''                # nobody asked, so nobody misses it
     if three and not line and not who:
         pace.note(f'an idea was refused after {time.monotonic()-since:.0f} s'+(f': {why or fault} [{(best or (0,""))[1][:120]}]' if practice.WATCHED else ''))
-    if three and who and who!='Robin' and character.GENDER.search(line) and re.search(r'\b(?:he|she|him|her|robin|streamer)\b',about,re.I) and not re.search(r"\b(?:my|our|his|a|an|this|that) \w+",about,re.I):
+    if three and who and who!='Robin' and not (new and six.someone(about,stage.name(who),conversation.lines)) and character.GENDER.search(line) and re.search(r'\b(?:he|she|him|her|robin|streamer)\b',about,re.I) and not re.search(r"\b(?:my|our|his|a|an|this|that) \w+",about,re.I):
         line = re.sub(r'\b(?:his|her)\b','their',re.sub(r'\bhim\b','them',re.sub(r"\b(?:he|she)\b(?=[' ])",'Robin',line,flags=re.I),flags=re.I),flags=re.I)      # "where did he go": they mean Robin
     if gesture=='shake' and not re.match(r'(?:no|nope|never|nah|not|absolutely not|i (?:won\'t|don\'t|can\'t|refuse))\b',line,re.I):
         gesture = ''             # otherwise she shakes her head at everything

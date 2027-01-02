@@ -44,6 +44,37 @@ class Moments(Base):
         self.assertIn('Green is the best colour', read[2]); self.assertIn('still your opinion', read[2]); self.assertEqual(len(read), 4); self.assertNotIn('disaster', out[-1])
         self.assertEqual(six.flips('I changed my mind, green is awful.', 'Green is the best colour.'), ''); self.assertTrue(six.flips('Green is awful.', 'Green is the best colour.'))
 
+class Found(Base):
+    """What the test with the real brain showed on 2 January."""
+    def robin(self, *rows):
+        import banter
+        out = []
+        for t in rows: conversation.robin(t); p = conversation.Plan('Robin', t, []); out.append((p.sad, banter.kind(t)))
+        conversation.clear(); return out
+    def test_no_joke_is_no_bad_day(self):
+        import recollect
+        for t in ('no joke, you got really good', 'honestly, no joke that was great'): self.assertFalse(recollect.LIMIT.search(t), t)
+        for t in ('no jokes now', 'no jokes please', 'no joke now, please', 'I am serious, no jokes'): self.assertTrue(recollect.LIMIT.search(t), t)
+        self.assertFalse(self.robin('honestly, I am proud of you', 'no joke, you got really good')[1][0]); self.assertNotEqual(self.robin('it really was broken')[0][1], 'fault'); self.assertEqual(self.robin('you are broken')[0][1], 'fault')
+    def test_a_joke_that_hurt(self):
+        for t in ('that last joke hurt a bit', 'the joke was too mean', 'your last roast really hurt'): self.assertEqual(maya_dialogue.intent(t), 'hurt', t)
+        for t in ('that one was fair', 'tell me a joke', 'the last one was good', 'my foot hurt after that one'): self.assertNotEqual(maya_dialogue.intent(t), 'hurt', t)
+        out, read = self.play([('Kim', 'that last joke hurt a bit')], ['Robin coded my humor, blame them.', 'I am sorry, that was too much.']); self.assertEqual(out, ['I am sorry, that was too much.'])
+    def test_he_is_the_brother(self):
+        out, read = self.play([('Tone', 'my brother borrowed my charger'), ('Tone', 'he lives two hours away'), ('Tone', 'and he says he never saw it')], ['Classic brother.', 'He walks two hours for a charger? Respect.', 'He saw it. They always saw it.']); self.assertIn('is the brother of Tone', read[1]); self.assertNotIn('Robin', out[1] + out[2])
+    def test_robin_is_not_in_every_line(self):
+        rows = [NS(who='Maya', text='Robin did it.')]; self.assertTrue(six.no_robin('I like rain', 'Ann', rows)); self.assertFalse(six.no_robin('where is Robin', 'Ann', rows)); self.assertFalse(six.no_robin('I like rain', 'Ann', [rows[0], *[NS(who='Maya', text='Rain.')] * 3]))
+    def test_her_own_stories_may_be_silly(self):
+        import truth
+        for line in ('Cone nine opened a bakery and I counted the crumbs.', 'I read all the rules and then I skipped to the font.'): self.assertTrue(truth.invented(line)); self.assertEqual(truth.invented(line, fiction=True), '')
+        for line in ('I deleted the files of Robin.', 'I read your messages yesterday.', 'I checked the news.'): self.assertTrue(truth.invented(line, fiction=True), line)
+        self.assertEqual(maya_dialogue.intent('what is the worst thing you ever did'), 'secret'); out, _ = self.play([('Bo', 'what is the worst thing you ever did')], ['I opened a tiny bakery for geese and it closed in tears.']); self.assertTrue(out[0])
+    def test_the_good_half_stays(self):
+        out, read = self.play([('Ann', 'hello maya my friend')], ['I checked your messages yesterday. Oh good, another witness for my case.']); self.assertEqual(len(read), 1); self.assertEqual(out, ['Another witness for my case.'] if out[0].startswith('Another') else ['Oh good, another witness for my case.'] if out[0].startswith('Oh') else ['Good, another witness for my case.'])
+    def test_no_weather_report(self):
+        out, read = self.play([('Ann', 'I am home again')], ['It is raining outside today.', 'Home is where the snacks wait.']); self.assertEqual(out, ['Home is where the snacks wait.'])
+        out, _ = self.play([('Ann', 'what is the weather today?')], ['It is raining outside today.'] * 3); self.assertIn("won't guess", out[0])
+
 class Less(Base):
     def test_notes_are_short_and_do_not_fight(self):
         rows = [('Birk', t) for t in ('I burned the garlic again', 'is a hot dog a sandwich', 'I like rain')]; lines = ['Again?', 'Yes, and I will lose friends over it.', 'Only when it happens to others.']; _, new = self.play(rows, lines); six._force = False; _, old = self.play(rows, lines)
@@ -126,5 +157,5 @@ class Test(Base):
         code = 'import sys, runpy\nimport fish_key\nfish_key.protect = lambda raw, on: raw\nimport journal\njournal.protect = fish_key.protect\n' + T.WIRE + f'import brain_test\nfrom pathlib import Path\nkept = brain_test.setup\nbrain_test.setup = lambda: (kept(), Path({str(out)!r}))[1]\nrunpy.run_path(sys.argv[1], run_name="__main__")\n'
         import os
         env = dict(os.environ, OLLAMA_URL=f'http://127.0.0.1:{server.server_port}'); env.pop('MAYA_HOME', None); done = subprocess.run([sys.executable, '-c', code, str(Path(stage.__file__).with_name('maya6_test.py'))], env=env, capture_output=True, text=True, timeout=250); self.assertEqual(done.returncode, 0, done.stdout[-500:] + done.stderr[-2500:])
-        place = out / 'Data' / 'brain-test' / 'maya6'; rows = json.loads((place / 'answers.json').read_text('utf-8')); self.assertEqual((len(rows['old']), len(rows['new'])), (100, 100)); self.assertTrue((place / 'blind test.html').exists()); show = (place / 'ten minute show.md').read_text('utf-8'); self.assertGreater(show.count('- **'), 15); self.assertIn('Maya 6', (place / 'report.md').read_text('utf-8')); self.__class__.place = place
+        place = next((out / 'Data' / 'brain-test' / 'maya6').iterdir()); rows = json.loads((place / 'answers.json').read_text('utf-8')); self.assertEqual((len(rows['old']), len(rows['new'])), (100, 100)); self.assertTrue((place / 'blind test.html').exists()); show = (place / 'ten minute show.md').read_text('utf-8'); self.assertGreater(show.count('- **'), 15); self.assertIn('Maya 6', (place / 'report.md').read_text('utf-8')); self.__class__.place = place
 if __name__ == '__main__': unittest.main()

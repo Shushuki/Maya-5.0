@@ -633,8 +633,14 @@ class Plan:
         if problem := maya_grounding.rejection(line,told):
             return '', problem
         import truth
-        if 'made-up story' not in getattr(self,'task','') and (problem := truth.invented(line,' '.join(self.notes)+' '+getattr(self,'task',''),self.text)):
-            return line,problem
+        if 'made-up story' not in getattr(self,'task',''):
+            proof,fiction = ' '.join(self.notes)+' '+getattr(self,'task',''),getattr(self,'fiction',False)
+            if problem := truth.invented(line,proof,self.text,fiction):
+                from Brain import six
+                rest = truth.honest(line,proof,self.text,fiction) if six.on() else ''
+                if len(rest.split())<4:
+                    return line,problem
+                line = rest              # the other sentence is fine, so nobody waits for a new idea
         wrong = self.recall.wrong(line) if self.recall else false_quote(line,self.text)
         if not wrong and self.sad:
             line = recollect.fresh(line,' '.join(r.text for r in lines if r.who==self.who)) or line

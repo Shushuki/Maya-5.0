@@ -155,3 +155,19 @@ def face(mood,now=None):
     return SPARKS[name][1] if mood in ('happy','smug','') and (name := spark(now)) else mood
 def said():
     _now['left'] = max(0,_now['left']-1)
+
+# ---- who is meant ----
+
+_HE = re.compile(r"\b(?:he|she|him|his|her|hers)\b",re.I)
+_THEIRS = re.compile(r"\b(?:my|our) ((?:(?:little|big|older|younger|old|best|new|ex) )?(?:brother|sister|mom|mum|mother|dad|father|son|daughter|wife|husband|boyfriend|girlfriend|friend|uncle|aunt|cousin|grandma|grandpa|boss|teacher|neighbou?r|roommate|colleague|dog|cat|bird|horse|hamster|rabbit|pet))\b",re.I)
+def someone(about,who,lines):
+    """"He lives two hours away": that is the brother of this viewer, and not Robin. A note, or ''."""
+    if not _HE.search(about) or re.search(r"\b(?:robin|streamer)\b",about,re.I):
+        return ''
+    for text in [about,*(r.text for r in reversed([r for r in lines if r.who==who][-4:]))]:
+        if m := _THEIRS.search(text):
+            return f'He or she in this message is the {m[1].lower()} of {who}. It is not Robin, so leave Robin out of it.'
+    return ''
+def no_robin(about,who,lines):
+    """Robin was in one of her last three lines. Once is a joke, each time is a tic."""
+    return who!='Robin' and not re.search(r"\brobin\b",about,re.I) and any(re.search(r"\brobin\b",r.text,re.I) for r in [r for r in lines if r.who=='Maya'][-3:])

@@ -139,6 +139,7 @@ QUIET = re.compile(rf"(?:(?:please|just|oh|ok(?:ay)?|now|maya|omg|can you|will y
 WISH = re.compile(r"(?:(?:please|and|but|no|ok(?:ay)?|now|just|maya|hey)[, ]+)*(?:stop|quit|don'?t|do not|never|no more|be|act|behave|pretend|try to|talk like|speak like|sound like)\b(?!\s+(?:you|we|i)\b)",re.I)
 WANTS = re.compile(r"\bi (?:do not|don'?t|didn'?t) (?:want|need) (?:you|it|that|any|a|another|your|this)\b|\bi (?:want|need) you to (?:be|stop|not|act)\b|\bno more\b",re.I)
 FAULT = re.compile(r"\b(?:you|u|your|ur|that|it|this|the (?:song|lyrics?|jokes?|answers?))\b.*\b(?:(?:do(?:es)?|did)(?: not|n'?t) (?:\w+ )?(?:make (?:any )?sen[sc]e|work|listen|answer|understand|get|rhyme|fit)|makes? no sen[sc]e|keep \w+ing|always \w+|again and again|repeat\w*|forgot|(?:is|are|was|were|sounds?) (?:\w+ )?(?:wrong|bad|boring|annoying|weird|broken))\b",re.I)
+BROKE = re.compile(r"(?:\w+[, ]+){0,2}?it (?:\w+ ){0,2}(?:is|was|were) (?:\w+ )?broken\W*$",re.I)          # "it really was broken" is about the controller
 TEASE = re.compile(r"\b(?:fuck (?:off|you)|you suck|suck at|useless|usel\w+|stupid|dumb|idiot|boring|robot|machine|chat ?bot|calculator|computer|toaster|trash|garbage|ugly|loser|noob|hate you|go away|get lost|(?:so|very) mean|at ?least i(?:'?m)?|unlike you|better than you|you (?:do not|don'?t|can'?t|can ?not))\b|\bbut you (?:dont|don't|do not|can't|cant)\b",re.I)
 FRIENDLY = re.compile(r"(?:\w+[, ]+){0,2}?(?:sounds? (?:good|great|nice|fun)|good|great|nice|cool|perfect|thank(?:s| you)|love (?:it|that|you|your \w+)|i like (?:it|that|you|your \w+)|(?:you|u|ur|your)(?:'?re| are)? (?:so |really |very |pretty )*(?:funny|smart|clever|cute|awesome|amazing|the best))\b.{0,30}",re.I)
 ROAST = re.compile(r"\b(?:roast|insult|make fun of|diss|destroy)\b.*\b(?:me|myself)\b",re.I)
@@ -188,7 +189,7 @@ def kind(text):
         return 'last'
     if '?' not in text and (WISH.match(text) or WANTS.search(text)):
         return 'wish'
-    if FAULT.search(text) and not (OTHER_THING.search(text) and not AT_HER.search(text)) or SAME.search(text) and re.search(r'\b(?:you|u|your|ur)\b',text,re.I):
+    if FAULT.search(text) and not (BROKE.match(text) and not AT_HER.search(text)) and not (OTHER_THING.search(text) and not AT_HER.search(text)) or SAME.search(text) and re.search(r'\b(?:you|u|your|ur)\b',text,re.I):
         return 'fault'
     if FRIENDLY.fullmatch(text.strip(' .!')):
         return 'friendly'

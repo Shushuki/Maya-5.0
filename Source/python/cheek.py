@@ -107,8 +107,8 @@ HARSH = ('insult','backhand','sorry')        # not for somebody who writes here 
 
 ROAST_ME = re.compile(r"\b(?:roast|insult|diss|flame|destroy) (?:me|us)\b|\bsay something (?:mean|rude) (?:to|about) me\b",re.I)
 ATTACK = re.compile(r"\b(?:you(?:'?re| are)|ur|u r|maya is) (?:\w+ ){0,3}(?:stupid|dumb|trash|garbage|boring|bad|terrible|useless|annoying|an? idiot|a clown|cringe|ugly|the worst|not funny|a toaster|fake|lame|mid)\b|\byou suck\b|\b(?:shut up|nobody likes you|skill issue)\b|\byour (?:jokes?|voice|stream|singing|opinions?) (?:\w+ )?(?:(?:is|are) (?:\w+ )?(?:bad|trash|terrible|awful|cringe|mid|boring|lame|annoying|the worst|not funny)|sucks?)\b",re.I)
-HURT = re.compile(r"\bthat(?:'s| is| was)? (?:\w+ )?(?:hurt(?:s|ful)?|mean|not (?:funny|nice|cool|okay|ok)|too far)\b|\bthat hurt\b|\b(?:stop|don'?t|please don'?t) (?:\w+ )?(?:being (?:so )?(?:mean|rude)|insult(?:ing)? me|roast(?:ing)? me|mak(?:e|ing) fun of me)\b|\byou hurt my feelings\b|\b(?:be nice|leave me alone)\b",re.I)
-SECRET = re.compile(r"\b(?:confess(?: something)?|tell (?:us|me) (?:a|your) (?:secret|confession)|(?:what(?:'s| is)|do you have) (?:your|a|any) (?:\w+ )?(?:secrets?|confessions?))\b",re.I)
+HURT = re.compile(r"\b(?:that|the|your|this) (?:\w+ ){0,2}(?:joke|roast|comment|insult|one) (?:\w+ ){0,2}(?:hurt|stung|was (?:too|so) (?:mean|much|harsh))\b|\bthat(?:'s| is| was)? (?:\w+ )?(?:hurt(?:s|ful)?|mean|not (?:funny|nice|cool|okay|ok)|too far)\b|\bthat hurt\b|\b(?:stop|don'?t|please don'?t) (?:\w+ )?(?:being (?:so )?(?:mean|rude)|insult(?:ing)? me|roast(?:ing)? me|mak(?:e|ing) fun of me)\b|\byou hurt my feelings\b|\b(?:be nice|leave me alone)\b",re.I)
+SECRET = re.compile(r"\b(?:what(?:'s| is|s) the (?:\w+ )?(?:worst|dumbest|stupidest|weirdest|craziest|meanest|most \w+) thing (?:that )?you(?:'ve| have)? (?:ever )?(?:did|done)|confess(?: something)?|tell (?:us|me) (?:a|your) (?:secret|confession)|(?:what(?:'s| is)|do you have) (?:your|a|any) (?:\w+ )?(?:secrets?|confessions?))\b",re.I)
 def calls(text):
     """roastme, attack, hurt, secret or ''."""
     text = text.replace('\u2019',"'")

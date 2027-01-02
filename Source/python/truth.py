@@ -49,10 +49,12 @@ def silly(line):
     return bool(_BODY.search(line)) and not _REAL.search(line) and not any(m['v'].lower() in _MATTERS for m in _DID.finditer(line))
 def _joke(verb,rest):
     return verb.lower() not in _MATTERS and not _REAL.search(rest)
-def _bad(s,evidence,seeing):
+def _bad(s,evidence,seeing,fiction=False):
     s = re.sub(r'["\u201c][^"\u201d]*["\u201d]?',' ',s)          # somebody's words are no claim of hers
     if _FRAME.search(s):
         return ''
+    if fiction and not _REAL.search(s):
+        return ''                # an open joke about herself: nobody takes a promoted traffic cone for a fact
     for m in _DID.finditer(s):
         verb = m['v']
         if _past(verb) and not _joke(verb,m['rest']) and not _NOT.search((m['how'] or '')+' ') and not _TALKED.match(m['rest']) and not _known(verb+m['rest'],evidence):
@@ -94,21 +96,21 @@ def looking():
         return bool(eyes and eyes.watching())
     except Exception:
         return False
-def invented(line,evidence='',about=''):
-    """What is wrong, in words for her, or ''. evidence: what she was told for this answer. about: the message."""
+def invented(line,evidence='',about='',fiction=False):
+    """fiction: her own shows and confessions. There only what sounds like something real is checked: Robin, viewers, files, the stream. What is wrong, in words for her, or ''. evidence: what she was told for this answer. about: the message."""
     if not engine.three() or story_on() or _FRAME.search(about) and re.search(r'\b(?:pretend|imagine|story|dream)\b',about,re.I) or re.search(r'\bin (?:your|ur|my) (?:head|mind|imagination)\b',about,re.I):
         return ''
     proof,seeing = evidence+' '+happened(),looking()
     for s in _sentences(line):
-        if found := _bad(s,proof,seeing):
+        if found := _bad(s,proof,seeing,fiction):
             return f'you say {json.dumps(found[:70],ensure_ascii=False)}, but that never happened. You only did what the notes say. Say what you think or want instead, or say openly that you imagine it'
     return ''
-def honest(line,evidence='',about=''):
+def honest(line,evidence='',about='',fiction=False):
     """The line without the sentences that claim such a thing."""
-    if not invented(line,evidence,about):
+    if not invented(line,evidence,about,fiction):
         return line
     proof,seeing = evidence+' '+happened(),looking()
-    return ' '.join(s for s in _sentences(line) if not _bad(s,proof,seeing)).strip()
+    return ' '.join(s for s in _sentences(line) if not _bad(s,proof,seeing,fiction)).strip()
 
 # ---- is it a correction? ----
 

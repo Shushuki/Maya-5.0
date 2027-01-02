@@ -1,6 +1,6 @@
 """Maya before against Maya 6, with the brain that is on. "Test Maya 6.bat" runs this. Nothing is live, nobody hears it, and her real memory is not touched.
 
-Both answer the same 100 turns through the same code as in a show, in Data/brain-test/maya6:
+Both answer the same 100 turns through the same code as in a show, in Data/brain-test/maya6, in a folder with the date and time:
 - blind test.html: ten pairs without the names. Robin chooses. The key lies in "blind key.txt", so open that one last.
 - report.md: every answer of both, the times, and the cases in which the new one was worse.
 - ten minute show.md: what Maya 6 does for ten minutes when nobody writes.
@@ -250,7 +250,7 @@ async def main():
     names = await learn.tags(stage.URL)
     if name not in names:
         name = next((n for n in names if n.split(':')[0]==name.split(':')[0]),names[0] if names else '')
-    folder = real/'Data'/'brain-test'/'maya6'
+    folder = real/'Data'/'brain-test'/'maya6'/time.strftime('%Y-%m-%d %H-%M')        # each run has its own, so an open blind test is never written over
     folder.mkdir(parents=True,exist_ok=True)
     try:
         print(f'Brain: {name}. {turns()} turns for each Maya. This takes 15 to 25 minutes. You can use the PC for small things, but do not play.')
@@ -276,6 +276,7 @@ async def main():
         (folder/'report.md').write_text(report(old,new,name,time.strftime('%d.%m.%Y %H:%M'),judged,show),'utf-8')
         a,b = summary(old),summary(new)
         print(f'\n\nReady. Middle time: {a["middle"]} s before, {b["middle"]} s with Maya 6. Lines written again: {a["again"]} before, {b["again"]} with Maya 6.')
+        print('Saved in',folder)
         print('The blind test opens now. Choose, and send the last line to Claude. Look into "blind key.txt" only after that.')
         if sys.platform=='win32':
             os.startfile(folder/'blind test.html')
