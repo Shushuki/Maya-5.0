@@ -158,6 +158,9 @@ def intent(text):
 
 def focus(kind, rows, who, current, clock, safe, event_id=''):
     """Only recent, public conversation before this message. Ignore other viewers."""
+    from Brain import six
+    if not kind and six.on():
+        return six.QUESTION if six.asks(current) else six.ANSWER
     if not kind:
         return ('Answer this viewer first. Use one or two short sentences. If you tease, tease the situation, '
                 'never the viewer. No moral or obligatory question. Never assume what they like.')
@@ -185,10 +188,14 @@ def focus(kind, rows, who, current, clock, safe, event_id=''):
         return next((r for r in reversed(seq) if r.who=='Maya' and r.to in ('','chat',who)),None)
     context = []
     if kind=='repair':
-        prior = next((i for i in reversed(range(len(past))) if past[i].who==who),None)
+        mine = [i for i in range(len(past)) if past[i].who==who]
+        asked = [i for i in mine[-4:] if six.on() and past[i].text.strip().endswith('?')]          # the question is what they want back, not the "no" after it
+        prior = asked[-1] if asked else mine[-1] if mine else None
         if who in ('','someone','somebody','Maya','Robin') or prior is None or not safe(past[prior].text):
             return 'You missed their point. Own it briefly and ask which part they meant. Never guess the old question.'
         context.append('Their earlier message was '+quote(past[prior]))
+        if six.on() and (intent(past[prior].text)=='truth' or re.search(r"\b(?:true|real|really happen(?:ed)?|made (?:that|it) up|a lie|invented?)\b[^?]*\?",past[prior].text,re.I)):
+            context.append('So they want to know if it was true. When you made it up, say so.')
         past = past[:prior]
     anchor = last_reply(past)
     if kind in ('follow','pick','why') and who not in ('','someone','somebody','Robin','Maya'):

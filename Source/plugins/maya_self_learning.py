@@ -25,7 +25,7 @@ import stage
 import stars
 import team
 import training
-from Brain import growth,personality
+from Brain import growth,life,personality,six
 from registry import STRING,choice,jarvis_tool,schema
 
 GRACE = dict(ended=300,stopped=300,over=900,lost=900,closed=900,changed=900,emergency=None)        # seconds after a show until she looks at it. After an emergency stop never by herself
@@ -111,7 +111,7 @@ def book():
     """What the trainings brought: dict(skills, past, used). Numbers, and a few of her own lines."""
     raw = growth.read(_train_file(),{})
     raw = raw if isinstance(raw,dict) else {}
-    return dict(skills=training.skills(raw.get('skills')),past=[r for r in raw.get('past',[]) if isinstance(r,dict)],used=raw.get('used') if isinstance(raw.get('used'),dict) else {})
+    return dict(skills=training.skills(raw.get('skills')),past=[r for r in raw.get('past',[]) if isinstance(r,dict)],used=raw.get('used') if isinstance(raw.get('used'),dict) else {},ends=[r for r in raw.get('ends',[]) if isinstance(r,dict)] if isinstance(raw.get('ends'),list) else [])
 def _used_today(add=0.):
     """Minutes of work for the graphics card today."""
     row,day = book(),time.strftime('%Y-%m-%d')
@@ -137,6 +137,15 @@ def plan(kind,show='',minutes=0,asked=False,talks=0,focus='all',solo=0,real=Fals
         brain=name,extra=extra,preset=personality.preset(),state=growth.state(),marks=marks(),asked=time.time() if asked else 0,made=time.time(),unload=True,focus=focus,skills=book()['skills'],solo=solo,real=real,rest_every=90,rest=10,paused=False)
     growth.write(folder()/'job.json',_job)
     return _job
+def _ended(why):
+    """Why a training or a pause came, in words, so that nobody has to guess later. The last ten stay."""
+    row = growth.read(_train_file(),{})
+    row = row if isinstance(row,dict) else {}
+    s = growth.read(folder()/'status.json',{}) or {}
+    s = s if _job and s.get('id')==_job['id'] else {}
+    row['ends'] = [*(r for r in row.get('ends',[]) if isinstance(r,dict)),dict(at=time.time(),why=str(why)[:120],minutes=s.get('minutes',0),scenes=(s.get('counts') or {}).get('talks',0),doing=str(s.get('what') or '')[:80])][-10:]
+    growth.write(_train_file(),row)
+    activity.event('learning','ended: '+str(why)[:80])
 def _forget_job():
     global _job
     _job = None
@@ -369,7 +378,7 @@ def heard(text):
         return _SAY.get(kind,'') if loud else ''
     _last_mark[:] = kind+line,time.monotonic()
     return judge_line(kind,line,loud,near)
-_SAY = dict(again='Fine. That one is buried.',keep='Saved. I will not repeat it, I will only be this good again.',best='Noted. More of exactly that.',misread='You are right, I missed what they meant. Noted.',long='Shorter. Got it.',roast='I was being polite. Never again.')
+_SAY = dict(harsh='Too far. I will be softer with them tonight.',person='I mixed them up. Noted, and I am blaming the chairs.',info='That was wrong. Noted.',again='Fine. That one is buried.',keep='Saved. I will not repeat it, I will only be this good again.',best='Noted. More of exactly that.',misread='You are right, I missed what they meant. Noted.',long='Shorter. Got it.',roast='I was being polite. Never again.')
 def judge_line(kind,line,loud=True,show=True):
     global _marks
     place = None
@@ -379,6 +388,9 @@ def judge_line(kind,line,loud=True,show=True):
     marks()
     if place:
         _mark(place,kind)
+    if kind=='harsh' and (row := next((r for r in reversed(conversation.lines) if r.who=='Maya'),None)) and row.to not in ('','chat','Robin'):
+        import cheek
+        cheek.spare(row.to)
     now = growth.state()
     if kind=='again':
         growth.apply(dict(now,banned=[*[b for b in now['banned'] if b!=line],line],examples=[e for e in now['examples'] if e['line']!=line]),'You said: do not repeat that joke',['Robin said it'])
@@ -542,6 +554,13 @@ def panel(change=None):
             said = begin('practice')
         elif key=='train' and isinstance(value,dict) and value.get('focus') in (*training.FOCUS,'exam') and type(value.get('minutes')) is int:
             said = begin('exam') if value['focus']=='exam' else begin('practice',value['minutes'],focus=value['focus'])
+        elif key=='six' and type(value) is bool:
+            activity.save('maya_six',value)
+            said = 'Maya 6 is on.' if value else 'She is the Maya from before again. The next show uses it, and nothing is lost.'
+        elif key=='life' and isinstance(value,dict) and set(value)=={'add'}:
+            said = 'It is a part of her life now.' if life.add(value['add']) else 'That did not work. Use 2 to 30 words, and at most ten of your own.'
+        elif key=='life' and isinstance(value,dict) and set(value)=={'drop'} and isinstance(value['drop'],str):
+            said = 'Done.' if life.drop(value['drop']) else 'I do not have that.'
         elif key=='do' and value in ('pause','resume'):
             said = pause(value=='pause')
         elif key=='plan' and value in ('nights','days','off'):
@@ -561,7 +580,7 @@ def panel(change=None):
         elif key=='restore' and type(value) is int:
             back = growth.restore(value)
             said = f'I am back at version {back}.' if back is not None else 'That version is not there any more.'
-        elif key=='mark' and isinstance(value,dict) and value.get('kind') in ('good','bad','long','again','roast','best') and isinstance(value.get('show'),str) and type(value.get('n')) is int:
+        elif key=='mark' and isinstance(value,dict) and value.get('kind') in ('good','bad','long','again','roast','best','harsh','person','info','dull') and isinstance(value.get('show'),str) and type(value.get('n')) is int:
             path = experience.shows()/f'{re.sub(r"[^0-9-]","",value["show"])}.bin'
             row = next((r for r in experience.load(path)['rows'] if r['n']==value['n'] and r.get('line')),None) if path.exists() else None
             if row:
@@ -578,7 +597,7 @@ def panel(change=None):
     return dict(said=said,auto=auto(),record=experience.recording(),use=growth.on(),ask=asks_first(),limits={k:dict(value=setting(k),low=v[0],high=v[1]) for k,v in LIMITS.items()},now=now_doing(),busy=bool(_job),version=growth.state()['version'],
         state=dict(ways=growth.state()['ways'],traits=growth.state()['traits'],notes=growth.state()['notes'],examples=len(growth.state()['examples']),banned=len(growth.state()['banned'])),waiting=dict(changes=wait['changes'],proof=wait['proof']) if wait else None,
         history=[dict(version=h['version'],when=time.strftime('%d.%m. %H:%M',time.localtime(h['at'])) if h['at'] else '',why=h['why'],proof=h['proof']) for h in growth.history()[:12]],
-        reports=[dict(r,when=time.strftime('%d.%m.%Y %H:%M',time.localtime(r['at'])),title=NAMES_OF.get(r['name'],r['name'])) for r in rows[:6]],faults=review.FAULTS,size=round(_size(),1),training=_training_page())
+        reports=[dict(r,when=time.strftime('%d.%m.%Y %H:%M',time.localtime(r['at'])),title=NAMES_OF.get(r['name'],r['name'])) for r in rows[:6]],faults=review.FAULTS,size=round(_size(),1),training=_training_page(),six=six.on(),life=dict(threads=[dict(key=k,text=v,told=life.book()['threads'].get(k,{}).get('told',0),far=life.book()['threads'].get(k,{}).get('far',''),own=k in life.book()['own']) for k,v in life.every().items()],off=[k for k in life.book()['off'] if k in life.THREADS],standing=life.standing()))
 
 def _training_page():
     """Everything about training for the window."""
@@ -593,7 +612,7 @@ def _training_page():
         except Exception:
             card = {}
     left = max(0,round(s['of']-s['minutes'])) if running() and s.get('of') else None
-    return dict(running=running(),paused=bool(_job and _job.get('paused')),waiting=bool(_job) and not running(),kind=_job['kind'] if _job else '',focus=training.SAYS.get(_job.get('focus') or 'all','') if _job else '',status={k:s.get(k) for k in ('what','scene','minutes','of','calls','judge','viewer','brain','counts')} if s else None,left=left,
+    return dict(ends=[dict(r,when=time.strftime('%d.%m. %H:%M',time.localtime(r.get('at',0)))) for r in row['ends'][::-1][:5]],running=running(),paused=bool(_job and _job.get('paused')),waiting=bool(_job) and not running(),kind=_job['kind'] if _job else '',focus=training.SAYS.get(_job.get('focus') or 'all','') if _job else '',status={k:s.get(k) for k in ('what','scene','minutes','of','calls','judge','viewer','brain','counts')} if s else None,left=left,
         card={k:card.get(k) for k in ('gpu','temp','vram','vram_total')} if card else None,choices=[[k,v] for k,v in training.SAYS.items()],skills=[dict(name=training.AREAS[a],level=r['level'],score=round(100*r['score']),seen=r['seen']) for a,r in row['skills'].items()],
         plan=dict(on=plan_['on'],nightly=plan_['nightly'],week=plan_['week'],paused=plan_['paused'],until=time.strftime('%d.%m. %H:%M',time.localtime(plan_['until'])) if plan_['until'] else '',today=training.SAYS[training.today()],days=[training.SAYS[d] for d in training.WEEK]),used=round(_used_today()),day=week(1),week=week(7),
         past=[dict(r,when=time.strftime('%d.%m. %H:%M',time.localtime(r['at'])),about=training.SAYS.get(r.get('focus') if r['kind']!='exam' else 'exam','everything')) for r in row['past'][::-1][:10]])
@@ -680,6 +699,8 @@ async def _round():
     if _wish:
         _wish.clear()
         was = running()
+        if _job:
+            _ended('you stopped it')
         await halt()
         _forget_job()
         if was:
@@ -712,6 +733,7 @@ async def _round():
     why = 'training is paused' if _job.get('paused') else in_the_way(_job['asked'])
     if running():
         if why:
+            _ended('paused, because '+why)
             await halt()
             _state = why
             await _page(f'Learning paused, because {why}. It goes on later.')
@@ -726,12 +748,15 @@ async def _round():
             told = await asyncio.to_thread(_take,out)
             await _page('Learning is finished. '+('I changed: '+', '.join(told['changes']) if told['applied'] else 'A change waits for your yes.' if told.get('waiting') else 'Nothing was good enough to change me.')+' See the Learning page.')
             _count_work()
+            _ended('finished'+(', '+out['stopped'] if out['stopped'] else ''))
             if _job.get('planned'):
                 set_schedule(last=time.time())
             _forget_job()
         except (OSError,ValueError,KeyError) as exc:
             activity.event('learning','no result / '+type(exc).__name__)
             _job['failed'] = _job.get('failed',0)+1
+            s = growth.read(folder()/'status.json',{}) or {}
+            _ended('it broke: '+str(s.get('error') or 'the program ended without a result, see Logs, maya_learning.log'))
             if _job['failed']>=2:
                 _forget_job()
                 await _page('Learning did not work. The reason is in Logs, maya_learning.log. Nothing was changed.')
@@ -788,10 +813,15 @@ def close():
 
 # ---- the words ----
 
-@jarvis_tool('self_learning','Maya learns from her own shows, practises alone without sound, or tells what came out.',schema(('do',),do=choice('practice','days','nights','nights_off','exam','pause','resume','review','stop','on','off','restore','forget','learned','how','best','wrong','improve','progress'),minutes=dict(type='integer',minimum=0,maximum=480),focus=choice(*training.FOCUS),days=dict(type='integer',minimum=0,maximum=14),real=choice('yes','no')),'low')
+@jarvis_tool('self_learning','Maya learns from her own shows, practises alone without sound, or tells what came out.',schema(('do',),do=choice('six_on','six_off','standing','practice','days','nights','nights_off','exam','pause','resume','review','stop','on','off','restore','forget','learned','how','best','wrong','improve','progress'),minutes=dict(type='integer',minimum=0,maximum=480),focus=choice(*training.FOCUS),days=dict(type='integer',minimum=0,maximum=14),real=choice('yes','no')),'low')
 def self_learning(do='learned',minutes=0,focus='all',days=0,real='no'):
     if do=='practice':
         return begin('practice',int(minutes or 0),focus=focus,real=real=='yes',solo=int(minutes or 15) if real=='yes' else 0)
+    if do in ('six_on','six_off'):
+        activity.save('maya_six',do=='six_on')
+        return 'Maya 6 is on. I feel taller already.' if do=='six_on' else 'Fine. I am the Maya from before. Say turn on Maya 6 when you miss me.'
+    if do=='standing':
+        return life.standing()
     if do=='exam':
         return begin('exam')
     if do in ('days','nights'):
@@ -853,6 +883,9 @@ SAYS = (('pause',re.compile(r"(?:pause|hold|interrupt) (?:the |your )?(?:trainin
     ('review',re.compile(r"(?:review|analy[sz]e|go over|look at|learn from|study) (?:the |your |our |today'?s? |yesterday'?s? |this |my )*(?:last |latest )?(?:live ?stream|stream|show|live)(?: (?:again|now|today|from today))?",re.I)),
     ('restore',re.compile(r"(?:restore|bring back|go back to|load) (?:your |the )(?:previous|last|old|earlier) (?:personality|version|self)|(?:undo|roll back|take back) (?:what you learned|your (?:learning|last change)|the last (?:lesson|change))",re.I)),
     ('forget',re.compile(r"forget (?:that|this|the last) (?:interaction|conversation|exchange|talk with (?:them|him|her))",re.I)),
+    ('six_on',re.compile(r"(?:turn on|switch to|go back to|use) maya (?:6|six)(?: again)?",re.I)),
+    ('six_off',re.compile(r"(?:turn off|switch off|leave) maya (?:6|six)|(?:go|switch) back to (?:the )?(?:old|previous) maya|(?:go|switch) back to maya (?:5|five)",re.I)),
+    ('standing',re.compile(r"(?:what(?:'s| is) )?(?:your |the )?(?:driving school|tiny court|court|driving) (?:score|points|record|standing)s?|how (?:is|'?s) (?:your|the) (?:driving school|tiny court)(?: going)?",re.I)),
     ('learned',re.compile(r"what (?:did|have) you learn(?:ed|t)?(?: (?:today|from (?:the|your|our) (?:last )?(?:stream|show|live)|yesterday|tonight|lately|so far|last night))?",re.I)),
     ('how',re.compile(r"how did (?:you|we) (?:perform|do)(?: (?:today|(?:in|on|during) (?:the|your|our) (?:last )?(?:stream|show|live)|tonight|last night))?|how was (?:your|the) performance",re.I)),
     ('best',re.compile(r"what (?:was|is) (?:your|the) (?:funniest|best) (?:moment|line|joke)(?: (?:today|tonight|(?:of|in|from) (?:the|your) (?:last )?(?:stream|show|live)))?",re.I)),

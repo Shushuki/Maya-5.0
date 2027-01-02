@@ -144,7 +144,8 @@ SUBJECTS = dict(confession=CONFESS,roast=ROBIN,plot=PLANS,announcement=NEWS,thou
 _STARTS = tuple(step.split('{')[0][:22] for _,_,steps in SEGMENTS.values() for step in steps)
 def alone(task):
     """Is this one of the things above?"""
-    return task.startswith(_STARTS)
+    from Brain import life
+    return task.startswith(_STARTS) or life.alone(task)
 
 _plan = ['',0.]
 def plan():

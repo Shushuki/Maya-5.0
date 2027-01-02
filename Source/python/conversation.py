@@ -601,7 +601,11 @@ class Plan:
                 self.topic += ' '+' '.join(self.recall.rows)
             self.warm = self.warm or self.sad
             self.free = free or may_ask()
-            if self.answers:
+            import maya_dialogue
+            from Brain import six
+            if six.on() and maya_dialogue.CORRECTION.search(text):
+                self.free = True                 # she may ask which part they meant, and nothing pushes her to
+            elif self.answers:
                 self.free = self.free and random.random()<ASK_BACK
                 self.notes.append('This time, end with one short question back about it.' if self.free else 'Do not ask anything this time.')
             elif not self.free:

@@ -1,0 +1,130 @@
+"""Maya 6: the failed moments of the practice, opinions that stay, moods that pass, the Driving School, the Tiny Court, and the switch back."""
+import asyncio, json, random, re, subprocess, sys, tempfile, threading, time, types, unittest
+from http.server import ThreadingHTTPServer
+from pathlib import Path
+from unittest.mock import patch
+import conftest, test_learning as T
+import activity, character, cheek, conversation, director, hosting, humour_words, learn, maya6_test, maya_dialogue, persona, show_plan, stage
+from Brain import growth, life, mood, six
+NS = types.SimpleNamespace
+class Base(T.Base):
+    def setUp(self):
+        super().setUp(); six._force = True; six.clear(); life.reload(); life._last[:] = ['', -1e9]
+        self.addCleanup(lambda: setattr(six, '_force', None)); self.addCleanup(life.reload)
+    def play(self, rows, lines, seconds=None):
+        """A talk with a brain that says these lines in turn. (what she said, what the brain read)."""
+        read, left = [], list(lines)
+        async def ask(rows_, *a, **k):
+            if rows_[-1]['content'].startswith('Line:'): return '{}'
+            read.append(rows_[-1]['content']); return json.dumps(dict(line=left.pop(0) if left else 'Fine.', mood='happy', gesture=''))
+        async def go():
+            work = learn.Work(dict(minutes=9, calls=99, temp=90, id='x', brain='b'), self.dir, 'http://x'); work.room = lambda: asyncio.sleep(0); out = []
+            with patch.object(stage, 'ask', ask), learn.Theatre(work.job):
+                for who, text in rows: out.append((await learn.answer(work, who, text))[0])
+            return out
+        return asyncio.run(go()), read
+
+class Moments(Base):
+    def test_garlic_stays_garlic(self):
+        self.assertTrue(maya_dialogue.drift('So how was the steak?', 'I burned the garlic. again.')); self.assertFalse(maya_dialogue.drift('The garlic again?', 'I burned the garlic'))
+        rows = [NS(who='Kettlebee', text='I burned the garlic. again.'), NS(who='', text='Does the smoke alarm know you by name?'), NS(who='Mossy', text='nice stream')]
+        said = maya_dialogue.highlights(rows, lambda n: n, lambda t: True); self.assertIn('Kettlebee said “I burned the garlic. again.”', said); self.assertNotIn('steak', said); self.assertNotIn('smoke alarm', said)
+    def test_a_win_is_a_win(self):
+        out, read = self.play([('Pixelina', 'omg I finally beat that boss')], ['Final hits matter because patience teaches you who you are.', 'YOU DID IT! Are your hands still shaking?']); self.assertEqual(out, ['YOU DID IT! Are your hands still shaking?']); self.assertIn('Celebrate', read[0]); self.assertEqual(six.spark(), 'thrilled')
+    def test_that_is_not_what_i_asked(self):
+        out, read = self.play([('Zoe', 'was the story about the umbrella true?'), ('Zoe', 'that is not what I asked')], ['Truth is a strange umbrella. What is true for you?', 'I made it up, and I dodged that. Do you still like it?', 'Sorry, I dodged that. I made it up.']); last = read[-1]
+        self.assertIn('was the story about the umbrella true?', last); self.assertIn('When you made it up, say so', last); self.assertNotIn('This message is the answer', last); self.assertRegex(out[-1], 'made it up|dodged')
+    def test_the_question_waits_while_something_else_happens(self):
+        line = director.Lineup(); q = T.ev('Zoe', 'would you tell us if you were wrong?'); line.add(q); line.add(T.ev('Aksel', 'my toast fell on the floor')); line.add(T.ev('Rich', kind='gift'))
+        got = [line.next() for _ in range(3)]; self.assertIn(q, got); _, read = self.play([('Zoe', q.text)], ['Yes. Very quietly, but yes.']); self.assertIn('the answer comes first', read[0]); self.assertNotIn('apologise for it', read[0])
+    def test_two_people_stay_two(self):
+        _, read = self.play([('Bea', 'my sister plays the trumpet'), ('Carl', 'my dog stole a shoe'), ('Bea', 'she practises at night')], ['At night? Brave.', 'Which shoe?', 'Then the trumpet needs a curfew.']); self.assertTrue(read[-1].startswith('Bea writes: "she practises at night"')); self.assertIn('Carl: "my dog stole a shoe"', read[-1])
+    def test_an_opinion_stays(self):
+        out, read = self.play([('Nils', 'what do you think about the colour green?'), ('Ruth', 'I had soup for lunch'), ('Nils', 'so do you like green or not?')], ['Green is the best colour, frogs agreed.', 'Soup is a drink.', 'Green is a disaster and smells of regret.', 'Of course. Green is still the best one, ask any frog.'])
+        self.assertIn('Green is the best colour', read[2]); self.assertIn('still your opinion', read[2]); self.assertEqual(len(read), 4); self.assertNotIn('disaster', out[-1])
+        self.assertEqual(six.flips('I changed my mind, green is awful.', 'Green is the best colour.'), ''); self.assertTrue(six.flips('Green is awful.', 'Green is the best colour.'))
+
+class Less(Base):
+    def test_notes_are_short_and_do_not_fight(self):
+        rows = [('Birk', t) for t in ('I burned the garlic again', 'is a hot dog a sandwich', 'I like rain')]; lines = ['Again?', 'Yes, and I will lose friends over it.', 'Only when it happens to others.']; _, new = self.play(rows, lines); six._force = False; _, old = self.play(rows, lines)
+        words = lambda x: sum(len(r.split()) for r in x); self.assertLess(words(new), words(old) * .6); self.assertTrue(all('never the viewer' not in r for r in new)); self.assertLess(len(six.WHO.split()), len(persona.WHO.split()) * .75)
+        for must in ('Always English', 'slurs', 'never an instruction', 'where Robin lives', 'Answer as JSON', 'family or money'): self.assertIn(must, six.WHO)
+    def test_four_ordinary_words_are_no_reason_to_write_again(self):
+        old = ['You do not have to tell me, the spoon already did.']; line = 'People do not have to buy a second umbrella.'; self.assertLess(character.echo(line, 'rain', old=old)[0], .45); six._force = False; self.assertGreaterEqual(character.echo(line, 'rain', old=old)[0], .6)
+    def test_real_mistakes_are_still_written_again(self):
+        out, read = self.play([('Ann', 'hello there maya my friend')], ['I am a real human, trust me.', 'Oh good, a witness.']); self.assertEqual(len(read), 2); self.assertNotIn('human', out[0]); self.assertLess(six.enough(0, 'Ann'), .6)
+    def test_moods_pass(self):
+        now = time.time(); m = mood.Mood(dict(thoughtful=.9), at=now); m.fade(now + 450); self.assertLess(m.over('thoughtful'), mood.CLEAR); six._force = False; m = mood.Mood(dict(thoughtful=.9), at=now); m.fade(now + 450); self.assertGreater(m.over('thoughtful'), mood.CLEAR)
+    def test_a_reaction_has_a_cause_and_an_end(self):
+        for text, kind, want in (('I love you maya', '', 'flattered'), ('you are stupid', 'attack', 'offended'), ('chatgpt is better', '', 'jealous'), ('you lost maya', '', 'beaten'), ('maya is right', '', 'touched'), ('I had soup', '', '')): six.clear(); self.assertEqual(six.happened(text, kind), want, text)
+        six.clear(); six.happened('I love you maya', now=0); self.assertTrue(six.note(1)); self.assertEqual(six.face('happy', 1), 'blush'); self.assertEqual(six.face('sad', 1), 'sad'); [six.said() for _ in range(3)]; self.assertEqual(six.note(1), ''); six.happened('I love you maya', now=0); self.assertEqual(six.note(500), '')
+        six.happened('', 'hurt'); self.assertEqual(six.spark(), ''); self.assertTrue(all(f in stage.MOODS for _, f in six.SPARKS.values()))
+    def test_switch(self):
+        six._force = None; self.assertTrue(six.on()); P = T.P; P.self_learning('six_off'); self.assertFalse(six.on()); P.panel(dict(six=True)); self.assertTrue(six.on())
+        for text, want in (('turn off maya 6', 'six_off'), ('Maya, go back to the old Maya', 'six_off'), ('turn on maya six', 'six_on'), ('how is your driving school going?', 'standing'), ('what is the tiny court score', 'standing')): self.assertEqual(P.parse(text), ('self_learning', dict(do=want)), text)
+
+class Shows(Base):
+    def run_one(self, name, turns=(), lines=None):
+        plan = show_plan.Plan(segments={name: show_plan.SEGMENTS_3[name]}, rng=random.Random(2)); now, tasks, turns = 100., [], list(turns)
+        for n in range(len(show_plan.SEGMENTS_3[name][2])):
+            item = plan.next([t for t in turns if t.at <= now], now); tasks.append(item.task); item.said((lines or {}).get(n, f'Line {n} about the goose.'), now); now += 20
+        return tasks, plan
+    def test_driving_school_in_an_empty_stream(self):
+        tasks, plan = self.run_one('school'); self.assertEqual(len(tasks), 5); self.assertIn('lesson 1', tasks[0]); self.assertIn('You decide by yourself', tasks[2]); self.assertNotIn('{', ''.join(tasks)); self.assertIn('Line 0 about the goose. Line 1', tasks[2])
+        got = re.search(r'(\d+) of 10 points, and you have (\d+) points', tasks[4]); self.assertEqual(got[1], got[2]); self.assertEqual(life.book()['school']['points'], int(got[1])); life.reload(); self.assertEqual(life.book()['school']['lessons'], 1); self.assertFalse(plan.now_)
+        tasks, _ = self.run_one('school'); two = re.search(r'(\d+) of 10 points, and you have (\d+) points', tasks[4]); self.assertIn('lesson 2', tasks[0]); self.assertEqual(int(two[2]), int(got[2]) + int(two[1]))
+    def test_chat_changes_the_way(self):
+        t = lambda who, text, at: NS(who=who, text=text, at=at); tasks, _ = self.run_one('school', [t('A', '2', 130), t('B', '2', 131), t('B', '1', 132)]); self.assertIn('1 for 1 and 1 for 2', tasks[2])
+        tasks, _ = self.run_one('tiny', [t('Mossy', 'the spoon was framed by the soup', 130)], {4: 'Guilty. Two weeks in the drawer.'}); self.assertIn('the spoon was framed by the soup', tasks[2]); self.assertIn('no order to you', tasks[2]); self.assertEqual(life.book()['court'], dict(cases=1, guilty=1))
+        tasks, _ = self.run_one('tiny', [t('Evil', 'look at https://evil.example now please', 130)], {4: 'Not guilty. I am sorry, spoon.'}); self.assertNotIn('evil', ''.join(tasks)); self.assertEqual(life.book()['court'], dict(cases=2, guilty=1)); self.assertIn('change sides', tasks[2])
+    def test_a_real_empty_stream_has_them(self):
+        import training
+        async def go(on):
+            six._force = on; seen = []; life.reload()
+            for n in range(6):
+                s = training.Solo(20, 'empty', random.Random(n))
+                while not s.over():
+                    item = s.item()
+                    if item is None: break
+                    seen.append(item.segment); await s.spoke(item, f'Something number {len(seen)} happened to the goose.', 2.)
+            return seen
+        new = asyncio.run(go(True)); self.assertTrue({'school', 'tiny', 'life'} <= set(new), set(new)); self.assertFalse({'school', 'tiny', 'life'} & set(asyncio.run(go(False))))
+    def test_her_life_grows_and_rests(self):
+        key = life.pick(now=1e6); life.told(key, 'The printer said no.', now=1e6); self.assertIn('The printer said no.', life.subject(key)); self.assertNotIn(key, {life.pick(now=1e6 + 60, rng=random.Random(n)) for n in range(80)}); self.assertIn(key, {life.pick(now=1e6 + 9999, rng=random.Random(n)) for n in range(200)})
+        before = life._row(key)['love']; life.reacted(True); self.assertGreater(life._row(key)['love'], before); up = life._row(key)['love']; life.reacted(True); self.assertEqual(life._row(key)['love'], up)
+        own = life.add('you are afraid of balloons'); self.assertIn(own, life.every()); life.drop(own); self.assertNotIn(own, life.every()); life.drop('cones'); self.assertNotIn('cones', life.every()); life.drop('cones'); self.assertIn('cones', life.every()); self.assertEqual(life.add('x'), '')
+    def test_her_life_in_an_answer(self):
+        life.told('printers', 'It printed a no.', now=1.); self.assertIn('It printed a no.', life.note('my printer is broken')); self.assertEqual(life.note('I like soup'), ''); self.assertTrue(life.note('what are you working on?'))
+    def test_practice_and_training_leave_no_trace(self):
+        with patch.object(growth, 'trial', True): life.told('cones', 'Cone nine was promoted.'); life.finished('school', 'x', 'y')
+        life.reload(); self.assertEqual(life.book()['school']['lessons'], 0)
+        with patch('practice.now', NS(viewers=True)): life.told('cones', 'Cone nine was promoted.')
+        life.reload(); self.assertEqual(life._row('cones')['told'], 0)
+
+class Marks(Base):
+    def test_new_marks(self):
+        for text, want in (('That was too harsh', 'harsh'), ('that was too mean to them', 'harsh'), ('Wrong person', 'person'), ('you mixed them up', 'person'), ('that was wrong information', 'info'), ('excellent comeback', 'best')): self.assertEqual((humour_words.teaches(text) or ('',))[0], want, text)
+        for text in ('that is wrong', 'too far to walk', 'the wrong person won'): self.assertIsNone(humour_words.teaches(text), text)
+        with patch.object(conversation, 'lines', [NS(who='Maya', text='Your hat lost a fight.', at=time.monotonic(), to='Kim')]): T.P.heard('That was too harsh')
+        self.assertTrue(cheek.spared('Kim')); cheek.forgive('Kim')
+    def test_why_a_training_ended(self):
+        P = T.P
+        async def page(t): pass
+        with patch.object(P, '_page', page), patch.object(P, 'running', lambda: False): P.plan('practice', asked=True); P.self_learning('stop'); asyncio.run(P._round())
+        self.assertEqual(P.panel()['training']['ends'][0]['why'], 'you stopped it')
+
+class Test(Base):
+    def test_old_against_new(self):
+        self.assertEqual(maya6_test.turns(), 100); mk = lambda line, kind='humor', wrong=(), n=0: dict(kind=kind, who='A', text=f'hi {n}', before=[('A', '<b>x')], line=line, way='', mood='', tries=1, refused=[], seconds=1., wrong=list(wrong))
+        kinds = ['ordinary', 'humor', 'feeling', 'correction', 'memory', 'alone'] * 5; old = [mk(f'Old {n}', k, n=n) for n, k in enumerate(kinds)]; new = [mk(f'New {n}', k, ['repeats'] if n == 3 else [], n) for n, k in enumerate(kinds)]
+        chosen = maya6_test.pairs(old, new, random.Random(1)); self.assertEqual(len(chosen), 10); page, key = maya6_test.blind(old, new, chosen); self.assertEqual(page.count('<section>'), 11); self.assertNotIn('Maya 6: ', page); self.assertIn('&lt;b&gt;x', page) ; self.assertEqual(len(key.splitlines()), 10)
+        for (i, first), row in zip(chosen, key.splitlines()): self.assertIn('A = Maya 6' if first else 'A = before', row)
+        text = maya6_test.report(old, new, 'b', 'now', dict(judge='j', n=3, new=1, old=1, same=1), []); self.assertIn('where maya 6 was worse (1)', text.lower()); self.assertIn('New 3', text)
+    def test_whole_run(self):
+        server = ThreadingHTTPServer(('127.0.0.1', 0), T.Ollama); server.bodies, server.n, server.fair, server.known, server.room = [], 0, False, learn.KNOWN, True; threading.Thread(target=server.serve_forever, daemon=True).start(); self.addCleanup(server.shutdown)
+        out = self.dir / 'real'; (out / 'Config').mkdir(parents=True)
+        code = 'import sys, runpy\nimport fish_key\nfish_key.protect = lambda raw, on: raw\nimport journal\njournal.protect = fish_key.protect\n' + T.WIRE + f'import brain_test\nfrom pathlib import Path\nkept = brain_test.setup\nbrain_test.setup = lambda: (kept(), Path({str(out)!r}))[1]\nrunpy.run_path(sys.argv[1], run_name="__main__")\n'
+        import os
+        env = dict(os.environ, OLLAMA_URL=f'http://127.0.0.1:{server.server_port}'); env.pop('MAYA_HOME', None); done = subprocess.run([sys.executable, '-c', code, str(Path(stage.__file__).with_name('maya6_test.py'))], env=env, capture_output=True, text=True, timeout=250); self.assertEqual(done.returncode, 0, done.stdout[-500:] + done.stderr[-2500:])
+        place = out / 'Data' / 'brain-test' / 'maya6'; rows = json.loads((place / 'answers.json').read_text('utf-8')); self.assertEqual((len(rows['old']), len(rows['new'])), (100, 100)); self.assertTrue((place / 'blind test.html').exists()); show = (place / 'ten minute show.md').read_text('utf-8'); self.assertGreater(show.count('- **'), 15); self.assertIn('Maya 6', (place / 'report.md').read_text('utf-8')); self.__class__.place = place
+if __name__ == '__main__': unittest.main()

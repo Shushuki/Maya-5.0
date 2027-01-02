@@ -33,7 +33,7 @@ def value(box,marks=()):
     seen = {}
     for who,s in box['signs']:
         seen[who] = min(seen.get(who,9),WORTH[s]) if s in BAD else max(seen.get(who,-9),WORTH[s])          # one person counts once
-    return sum(seen.values())+.3*box['back']+sum(3. if m in ('good','keep','best') else -3. for m in marks if m in ('good','keep','best','bad','dull','long','again','misread','roast'))
+    return sum(seen.values())+.3*box['back']+sum(3. if m in ('good','keep','best') else -3. for m in marks if m in ('good','keep','best','bad','dull','long','again','misread','roast','harsh','person','info'))
 
 def _same(a,b):
     a,b = re.findall(r"\w+",a.lower()),re.findall(r"\w+",b.lower())

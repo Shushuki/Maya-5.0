@@ -124,7 +124,14 @@ class Chat(unittest.TestCase):
     def test_guidance(self):
         told = isolated('python/director.py','told',self.env)
         self.assertIn('Return the same holiday',told(row('Godt nyttår')))
-        self.assertIn('first sentence',told(row('Går det bra?')))
+        from Brain import six
+        try:
+            six._force = False
+            self.assertIn('first sentence',told(row('Går det bra?')))
+            six._force = True                    # Maya 6 says it once, under the message
+            self.assertNotIn('first sentence',told(row('Går det bra?')))
+        finally:
+            six._force = None
         self.assertIn('Greet this person',told(row('hello Maya')))
 
     def test_joins_and_end(self):

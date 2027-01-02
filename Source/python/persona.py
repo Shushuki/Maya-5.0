@@ -168,7 +168,8 @@ LOOSE = {'own','machine','robin'}                # they may leave what is being 
 WAYS = {n:h for n,h,_ in TONES}
 def tone(text='',mood=None,used=(),rng=random):
     """(name, how) for the next answer to a viewer."""
-    weight = dict(plain=.75,play=1.5,odd=.7)          # before 1 January 2027, evening: plain 1.25, play 1. Robin found her too polite
+    from Brain import six
+    weight = dict(plain=1. if six.on() else .75,play=1.5,odd=.7)          # before 1 January 2027, evening: plain 1.25, play 1. Robin found her too polite
     if mood:
         weight['play'] += (mood['amusement']-.4)*1.5
         weight['odd'] += (mood['boredom']-.2)*.8

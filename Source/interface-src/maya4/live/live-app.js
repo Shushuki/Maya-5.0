@@ -138,7 +138,7 @@ export function boot(){
  /* ---- what she learned from her shows. It comes from plugins/maya_self_learning.py, and only this window gets it ---- */
  const learnBox=h('div',{style:{display:'contents'}});let learnAt=0;const learnOpen=new Set();let trainFocus='all',trainTime=60,learnData=null;
  function learnSend(change=null){if(!link.send('learning',change)&&change)toast('Connect to Maya first.')}
- setInterval(()=>{if(shown==='learning'&&link.online&&!document.hidden)learnSend()},15000);
+ setInterval(()=>{if(shown==='learning'&&link.online&&!document.hidden&&!(learnBox.contains(document.activeElement)&&document.activeElement.matches('input[type=text]')))learnSend()},15000);
  link.on('hello',()=>{if(shown==='learning')learnSend()});
  link.on('learning',d=>{
   if(!d||d.error){toast('Maya could not load or save this.');return}
@@ -147,7 +147,7 @@ export function boot(){
   const sw=(k,title,sub)=>row(title,sub,h('button.sw',{type:'button',role:'switch','aria-label':title,'aria-checked':String(d[k]),onclick:()=>learnSend({[k]:!d[k]})},h('i')))
   const num=(k,title,sub,step,unit)=>{const l=d.limits[k],out=h('output',l.value+unit),r=h('input',{type:'range',min:l.low,max:l.high,step,value:l.value,'aria-label':title,oninput:()=>{out.textContent=r.value+unit;r.style.setProperty('--p',100*(r.value-l.low)/(l.high-l.low)+'%')},onchange:()=>learnSend({[k]:+r.value})});r.style.setProperty('--p',100*(l.value-l.low)/(l.high-l.low)+'%');return row(title,sub,h('div.slide',r,out))}
   const more=(key,title,...kids)=>{const el=h('details',{open:learnOpen.has(key)},h('summary',title),...kids);el.addEventListener('toggle',()=>el.open?learnOpen.add(key):learnOpen.delete(key));return el}
-  const mark=(r,x)=>h('div.seg',[['good','Good'],['bad','Not funny'],['again','Never again']].map(([k,t])=>btn(t,{class:'small',on:()=>learnSend({mark:{show:r.id,n:x.n,kind:k}})})))
+  const mark=(r,x)=>h('div.seg',[['good','Good'],['bad','Not funny'],['harsh','Too harsh'],['person','Wrong person'],['info','Not true'],['again','Never again']].map(([k,t])=>btn(t,{class:'small',on:()=>learnSend({mark:{show:r.id,n:x.n,kind:k}})})))
   const line=(r,x,own)=>row(x.line,[x.about&&'To: '+x.about,x.why].filter(Boolean).join(' · '),own?mark(r,x):null)
   const report=(r,i)=>{const n=r.numbers,m=r.model,key=r.id
    const facts=[['Length',n.minutes+' min'],['Messages',n.messages],['Answered',n.answered],['People who wrote',n.people],['Her lines',n.lines],['Answer ready after',n.wait+' s (slow ones '+n.slow+' s)'],['Questions missed',n.missed+' of '+n.asked],['Repeated lines',n.repeats],['Lines that people liked',n.liked],['Lines with a complaint',n.complaints],['Jokes that came back',n.back],['More than a minute silent',n.silences],['Chat line broke',n.lost],['Other trouble',n.trouble]]
@@ -173,9 +173,12 @@ export function boot(){
     row('A subject for each day',t.plan.days.map((x,i)=>['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][i]+' '+x).join(' · '),h('button.sw',{type:'button',role:'switch','aria-label':'A subject for each day','aria-checked':String(t.plan.week),onclick:()=>learnSend({week:!t.plan.week})},h('i'))),
     t.week?more('tw','The last day and week',sums(t.day,'Last 24 hours'),sums(t.week,'Last 7 days')):null,
     t.skills.some(x=>x.seen)?more('ts','How good she is at what',h('p.sub','Points from the second brain, not from people.'),...t.skills.map(x=>row(x.name,x.seen?'Level '+x.level+' of 6 · '+x.seen+' lines':'not trained yet',h('div.meter',{title:x.score+' of 100'},h('i',{style:{width:(x.seen?x.score:0)+'%'}}))))):null,
+    t.ends.length?more('te','Why the last ones ended',...t.ends.map(r=>row(r.when+' · '+r.why,Math.round(r.minutes)+' min, '+r.scenes+' scenes'+(r.doing?' · '+r.doing:''),null))):null,
     t.past.length?more('tp','Trainings',...t.past.map(r=>row(r.when+' · '+r.about,[hours(Math.round(r.minutes)),r.talks?r.talks+' scenes':'',r.final?'final check '+r.final.won+' better, '+r.final.lost+' worse':'',r.exam?'exam against the first Maya: '+r.exam.won+' better, '+r.exam.lost+' worse, '+r.exam.same+' the same':'',r.applied?'kept: '+r.changes.join(', '):r.kind==='exam'?'':'nothing kept'].filter(Boolean).join(' · '),r.applied?h('b','version '+r.applied):null))):null)}
   clear(learnBox).append(
    trainCard(),
+   card('Maya 6',{sub:'Shorter orders for her brain, moods that pass, opinions that stay, and a life of her own.'},row('Use Maya 6','Off: the Maya from before, at once. Nothing is lost.',h('button.sw',{type:'button',role:'switch','aria-label':'Use Maya 6','aria-checked':String(d.six),onclick:()=>learnSend({six:!d.six})},h('i'))),row('Her shows',d.life.standing,null),
+    more('lf','Her own little life',h('p.sub','Invented, and she knows it. People who laugh make one come more often.'),...d.life.threads.map(t=>row(t.text,t.told?'Told '+t.told+' times. Last: '+t.far:'not told yet',btn(t.own?'Delete':'Not this one',{class:'small',aria:'Remove: '+t.text,on:()=>learnSend({life:{drop:t.key}})}))),...d.life.off.map(k=>row('Switched off: '+k,'',btn('Bring back',{class:'small',on:()=>learnSend({life:{drop:k}})}))),(()=>{const i=h('input.text',{type:'text',maxlength:160,placeholder:'For example: you are afraid of balloons','aria-label':'Something new for her life'});return row('Add something','Write it as you, for example: you are afraid of balloons',h('div.pick',i,btn('Add',{class:'small main',on:()=>{if(i.value.trim())learnSend({life:{add:i.value.trim()}})}})))})())),
    d.waiting?card('A change waits for you',{sub:d.waiting.proof.join(' · ')},...d.waiting.changes.map(t=>row(t,'',null)),row('','',h('div.seg',btn('Use it',{class:'small main',on:()=>learnSend({do:'yes'})}),btn('No',{class:'small',on:()=>learnSend({do:'no'})})))):'',
    card('Learning',{tag:'version '+d.version,sub:d.now||'She is not learning at the moment.'},
     sw('auto','Learn after each show','About five minutes after the end, when you do not need her'),sw('ask','Ask me first','A change waits here for your yes'),sw('use','Use what she learned','Off: at once as she was made. Nothing is lost.'),

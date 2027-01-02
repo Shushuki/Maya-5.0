@@ -95,6 +95,10 @@ def twice(event):
         show_report.event(event)
         import experience
         experience.came(event)
+        import humour_words
+        from Brain import life
+        if event.kind=='chat' and (sign := humour_words.sign(event.text)) in ('laugh','good','more','dull'):
+            brain._safe(lambda:life.reacted(sign!='dull'))
         if event.kind in ('raid','sub','gift','bits'):
             try:
                 import window
@@ -392,10 +396,11 @@ def told(event):
         return text+broke        # from the program itself, not from a viewer
     note = ' (their first message ever here)' if event.first else ' (this is Robin)' if event.owner else ''
     if event.kind=='chat' and str(getattr(event,'uid','')).startswith('tt:') and not character.hard(text):
-        note += ' ('+live_care.guidance(text)+' No stock welcome or computer jokes. Never invent a prior exchange.)'
+        from Brain import six
+        note += (' ('+live_care.guidance(text)+')' if live_care.intent(text) in ('hello','wish') else '') if six.on() else ' ('+live_care.guidance(text)+' No stock welcome or computer jokes. Never invent a prior exchange.)'
     elif event.first and not event.owner:
         note = ' (they came in later. Welcome them in a few words, then answer what they wrote)'
-    if not note and event.kind=='chat' and not character.hard(text) and not stage.bad(text):
+    if not note and event.kind=='chat' and not str(getattr(event,'uid','')).startswith('tt:') and not character.hard(text) and not stage.bad(text):
         note = brain._safe(lambda:studio.visitor(event),'')
     extra_after = ' '+event.known if getattr(event,'known','') else ''       # what she knows about this viewer on TikTok
     try:
@@ -502,7 +507,9 @@ async def _think(task,solo=False,about='',who='',others=(),go_on=None,plan=None,
     three = engine.three()
     import hearing
     unclear = [hearing.note()] if by=='Robin' and hearing.note() else []
-    rows = [dict(role='system',content=(persona if three else character).WHO.format(where=where)),*(persona if three else character).examples()]
+    from Brain import six
+    new = three and six.on()
+    rows = [dict(role='system',content=(six if new else persona if three else character).WHO.format(where=where)),*(persona if three else character).examples()]
     now_ = mood.now or mood.Mood()
     size = size or (persona.size('reply' if who else 'change',now_,about) if three else '')
     if three:
@@ -621,6 +628,8 @@ async def _think(task,solo=False,about='',who='',others=(),go_on=None,plan=None,
               or character.hard(about) or conversation.about_hard() or conversation.voting()))
     if public and event and event.kind=='chat' and who and by!='Robin' and not (event.look or event.found):
         kind = maya_dialogue.intent(about)
+        if new:
+            six.happened(about,kind)
         focus = maya_dialogue.focus(kind,list(conversation.lines),stage.name(who),about,time.monotonic(),
             lambda text:not character.hard(text) and not stage.bad(text),getattr(event,'id',''))
         evidence = about
@@ -652,6 +661,18 @@ async def _think(task,solo=False,about='',who='',others=(),go_on=None,plan=None,
     if posing:
         notes.append(hosting.POSER)
     since = time.monotonic()
+    before_ = ''
+    if new and not plan.sad and not warm and not character.hard(about) and kind not in ('repair','hurt','truth'):
+        from Brain import life
+        before_ = six.stance(about,conversation.turns,since) if about else ''
+        if before_:
+            notes.append(six.keep(before_))
+        elif who and by!='Robin' and (extra := life.note(about)):
+            notes.append(extra)
+        if who and (extra := six.note()):
+            notes.append(extra)
+    if new and public:
+        notes = six.slim(notes,kind)
     from Brain import personality
     if three and not plan.sad and not warm and (extra := personality.note()):
         notes.append(extra)
@@ -691,6 +712,8 @@ async def _think(task,solo=False,about='',who='',others=(),go_on=None,plan=None,
             way,how = cheek.ANSWERS[kind],''
         elif way in cheek.NAMES:
             how = cheek.how(way,how)
+        if new and who and not kind and six.fitting(way,about)!=way:
+            way,how = 'beat',cheek.how('beat',dict(cheek.WAYS)['beat'])
         size = 'reaction' if way=='deadpan' else usual
         sort = ('serious' if way in ('kind','gentle','recall') or plan.sad or character.hard(about) else 'fact' if kind=='truth' or who and truth.wants(about) or re.search(r'\d',about) and '?' in about else
             'story' if size=='story' else 'comedy' if way in cheek.NAMES or bit or kind=='joke' else 'banter' if way in ('tease','literal','offended','deal','robin','proud','expert','jealous','further','against') else 'talk')
@@ -701,20 +724,22 @@ async def _think(task,solo=False,about='',who='',others=(),go_on=None,plan=None,
             ask.append('This time: '+how)
         if three:
             import maya_grounding
-            ask.append(maya_grounding.RULE)
+            ask.append(six.RULE if new and public else maya_grounding.RULE)
             if practice.now and conversation.pair:
                 context = maya_grounding.context(conversation.owner_rows(), about+' '+task)
                 if context:
                     ask.append(context)
-            ask.append(persona.hint(size))
+            if not (new and who and focus and way not in ('deadpan','beat')):        # the length stands in what the message calls for
+                ask.append(persona.hint(size))
             if own:
                 ask.append(points.ask(own))
-            if who and about and not warm:           # the last thing that it reads weighs most
+            if who and about and not warm and not (new and public):           # the last thing that it reads weighs most
                 ask.append(f'Your line is the answer to these words of {stage.name(who)}, and one can hear that: {flow.quote(about[:200])}')
             if who=='Robin' and ranking.asked(about):
                 ask.append(ranking.note(about))
         if focus:
-            ask.append(maya_dialogue.VOICE+' '+(focus.replace(' Aim for 8 to 22 words. Stop after the answer or punchline.','') if way in ('deadpan','beat') else focus))
+            ask.append((('' if kind else six.VOICE) if who else six.ALONE) if new else maya_dialogue.VOICE)
+            ask.append((focus.replace(' Aim for 8 to 22 words. Stop after the answer or punchline.','') if way in ('deadpan','beat') else focus))
         line,face,gesture,*rest = await _once([*rows,dict(role='user',content=task+character.aside_note(*unclear,*ask))],about,go_on,**(dict(tokens=240) if size in ('thought','story') else {}),**(dict(own=own) if own and three else {}),sort=sort,**(dict(quick=True) if focus and who and size in ('reply','reaction','brief','short') else {}))
         after = rest[0] if rest else {}
         if not line:
@@ -786,6 +811,8 @@ async def _think(task,solo=False,about='',who='',others=(),go_on=None,plan=None,
             bad,why = .62 if not who and hosting.away() else .5,'again something with a computer, although nobody spoke of one. Take something from ordinary life instead'
         if three and who=='Robin' and ranking.asked(about) and line and bad<.79 and not ranking.good(line,about):
             bad,why = .79,'that was no real ranking. Give every place, and a reason for each place'
+        if new and not wrong and before_ and (turned := six.flips(line,before_)):
+            bad,why = max((bad,why),(.7,turned))
         if kind in ('joke','win') and len(line.split())>20 and bad<.5:
             bad,why = .5,'keep the punchline or celebration and cut the explanation'
         if focus and size in ('reply','brief') and len(line.split())>30 and bad<.5:
@@ -799,7 +826,7 @@ async def _think(task,solo=False,about='',who='',others=(),go_on=None,plan=None,
         worse = _weak(line,media) if three else 0          # only between two ideas that are equally good
         if best is None or bad<best[0] or three and bad==best[0] and worse<weak:
             best,weak = (bad,line,face,gesture,way,after),worse
-        if bad<(.3 if not three or not attempt else .56):      # Maya 3 talks on about a thing, so words come back. And nobody waits for a third try
+        if bad<(six.enough(attempt,who) if new else .3 if not three or not attempt else .56):      # Maya 3 talks on about a thing, so words come back. And nobody waits for a third try
             break                # she said something new
         if three and not who and hosting.away() and best[0]<.56 and time.monotonic()-since>ENOUGH:
             break                # a slow brain: a good enough idea now is better than a perfect one after a long silence
@@ -827,8 +854,10 @@ async def _think(task,solo=False,about='',who='',others=(),go_on=None,plan=None,
     if gesture=='shake' and not re.match(r'(?:no|nope|never|nah|not|absolutely not|i (?:won\'t|don\'t|can\'t|refuse))\b',line,re.I):
         gesture = ''             # otherwise she shakes her head at everything
     if three:
-        face = maya_dialogue.feel(line,now_.face(face),way,kind,bool(plan.sad or who and character.hard(about)))
+        face = maya_dialogue.feel(line,six.face(now_.face(face)) if new and way not in ('kind','gentle','warm','recall') else now_.face(face),way,kind,bool(plan.sad or who and character.hard(about)))
     line = character.english_only(line)
+    if new and line:
+        six.said()
     if line and grown:
         growth.helped(grown)
     if line and memories and who:
@@ -1082,8 +1111,9 @@ class Host:
         except Exception:
             pass
         if plan:
+            from Brain import life
             before,goals = show_plan.past(file) if file else ([],[])
-            left = {k:random.sample(new,len(new)) for k,v in dict(show_plan.BUILT_IN,bit=show_plan.BITS,**cheek.SUBJECTS).items() if (new := [s for s in v if s not in before])}
+            left = {k:random.sample(new,len(new)) for k,v in dict(show_plan.BUILT_IN,bit=show_plan.BITS,**cheek.SUBJECTS,**life.SUBJECTS).items() if (new := [s for s in v if s not in before])}
             games = stage.find('maya_games_and_highlights')
             def point(who):
                 if practice.now:                 # the points of practice are gone when it ends
@@ -1735,6 +1765,8 @@ def new_stream():
         pass
     chronicle.begin()
     mood.new()
+    from Brain import six
+    six.clear()
     for key in [k for k in _known if not isinstance(k,str)]:
         del _known[key]
     stream_memory.begin()

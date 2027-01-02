@@ -359,7 +359,9 @@ def echo(line,about='',known='',old=None,sounds=None,topic='',warm=False,again=F
             found(.7 if sad else .9,f'it is nearly the same as "{before}"')
         elif back<60 and _runs(words,4)&_runs(then,4)-_runs(plain(about),4):
             run = ' '.join(next(iter(_runs(words,4)&_runs(then,4))))
-            found(.6,f'you used the words "{run}" before')
+            from Brain import six
+            usual = six.on() and not {w for w in run.split() if len(w)>2 and w not in COMMON}        # "do not have to" belongs to nobody
+            found(.3 if usual else .6,f'you used the words "{run}" before')
         if back<40 and (same := {w for w in mine if w.isdigit()}&set(then)-theirs):
             found(.35,f'you used the number {min(same)} before')
         if back<12 and len(words)>2 and words[:2]==then[:2]:

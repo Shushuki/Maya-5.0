@@ -39,6 +39,10 @@ WAIT = dict(playful=.92,curious=.95,mischievous=.92,excited=.85,bored=.85,though
 FACES = dict(playful='happy',curious='thinking',competitive='smug',mischievous='smug',thoughtful='thinking',relaxed='happy',excited='happy',serious='thinking',bored='thinking',confident='smug')
 OLD = dict(energy='excited',amusement='playful',curiosity='curious',frustration='competitive',boredom='bored')       # the five values of 3.1
 
+FADES = dict(thoughtful=.25,bored=.35,competitive=.4,serious=.5,mischievous=.5,playful=.6,curious=.5)          # Maya 6: a mood colours a few minutes and not the evening. On 1 January she was thoughtful for eleven minutes
+def _half(k):
+    from Brain import six
+    return HALF[k]*(FADES.get(k,1.) if six.on() else 1.)
 def _limit(x):
     return min(1.,max(0.,x))
 
@@ -56,7 +60,7 @@ class Mood:
         past,self.at = max(0.,now-self.at),max(now,self.at)
         if past:
             for k,v in self.values.items():
-                self.values[k] = REST[k]+(v-REST[k])*math.pow(.5,past/HALF[k])
+                self.values[k] = REST[k]+(v-REST[k])*math.pow(.5,past/_half(k))
         return self.values
     def over(self,name):
         return self.values[name]-REST[name]
@@ -70,7 +74,10 @@ class Mood:
     def felt(self,what,now=None):
         """Something happened. An unknown word changes nothing."""
         self.fade(now)
+        from Brain import six
         for k,by in MOVES.get(what,{}).items():
+            if what=='quiet' and k=='thoughtful' and six.on():
+                continue             # silence made her a philosopher
             room = 1-self.values[k] if by>0 else self.values[k]          # the further out it is already, the less it moves
             self.values[k] = _limit(self.values[k]+by*min(1.,room*2))
         if what in MOVES:
@@ -106,7 +113,8 @@ class Mood:
     def strong(self):
         return self.name if self.strength else ''
     def tone(self):
-        return TONE.get(self.strong(),'')
+        from Brain import six
+        return 'You are a little thoughtful: take one odd thought seriously, but keep it about a thing that one can touch.' if self.strong()=='thoughtful' and six.on() else TONE.get(self.strong(),'')
     def face(self,face):
         return FACES.get(self.strong(),face or 'happy') if face in ('happy','smug','') else face
     def ways(self):

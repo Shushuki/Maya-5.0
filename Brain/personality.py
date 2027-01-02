@@ -22,7 +22,7 @@ LEANS = dict(insult=('roasting',),backhand=('roasting','sarcasm'),sorry=('roasti
     confess=('silliness','chaos'),innocent=('innocence','mischief'),scheme=('mischief','chaos'),absurd=('absurd','chaos'),deadpan=('comedy',),beat=('comedy',),drama=('drama',),stubborn=('stubborn','disagreement'),against=('disagreement',),literal=('absurd',),detail=('absurd',),
     expert=('confidence',),proud=('confidence',),deal=('competitive',),jealous=('drama',),machine=('awareness',),further=('absurd',),chat=('playfulness',),curious=('curiosity',),
     answer=('seriousness',),opinion=('confidence',),point=('affection',),honest=('affection','seriousness'),think=('seriousness',),own=('awareness',),
-    confession=('silliness','chaos'),roast=('roasting',),plot=('mischief','chaos'),announcement=('chaos','drama'),thought=('absurd','chaos'),bit=('comedy',))
+    confession=('silliness','chaos'),roast=('roasting',),plot=('mischief','chaos'),announcement=('chaos','drama'),thought=('absurd','chaos'),bit=('comedy',),school=('confidence','drama'),tiny=('drama','competitive'),life=('silliness','chaos'))
 
 _now = {}
 def _load():

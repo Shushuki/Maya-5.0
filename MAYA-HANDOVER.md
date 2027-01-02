@@ -135,3 +135,31 @@ Built on the learning above. `Source/python/training.py` has the pretend audienc
 Kinds of learning, so that nobody claims too much: practice, examples that are looked up, settings, reminders in the prompt and collected pairs are there. Training of the weights of a model is not.
 
 Tested with a stand-in for Ollama (45 tests in `Tests/test_learning.py`). NOT tested: real models, real time per round, whether qwen3:4b is installed, and whether people find her funnier. Points of the judge are an opinion of a program.
+
+## Maya 6 (2 January 2027)
+
+Branch `claude/maya-6`, made from `claude/maya-entertaining` e97606f. Not merged. Same brain (Gemma 4), same voice, same voice effects. Switch: Learning page, "Use Maya 6", or "Maya, turn off Maya 6". Off means the old orders, the old limits, the old moods and none of the new shows (`Brain/six.py`, `on()`).
+
+What the logs of 1 January showed (132 lines, the real Gemma 4):
+- 74 lines were written two or three times. One try is about 2.8 s. So a viewer waited 4.45 s in the middle and 6.1 s in the slow cases, alone 5.7 s and 9.1 s, and 10 of 87 thoughts ended in nothing. The voice came on top: 1.3 s in the middle, 2.2 s in slow cases.
+- Most refusals were small: a subject comes back (26), nearly the same (13), a run of the same ordinary words (12).
+- The brain read 230 to 340 words of notes with each message, and they fought: insult them, never tease them, apologise.
+- "That is not what I asked" was explained to her as the answer to her own question.
+- The mood "thoughtful" led for eleven minutes, and silence fed it.
+- The training that ended after 2 minutes was stopped by Robin. It was no crash. The page now says why each one ended.
+
+What changed:
+- `Brain/six.py`: one shorter description of her (645 words instead of 950), one note for an answer instead of four (`slim`), higher limits before a line is written again (.56 for people, .45 alone on the first try), `stance`/`keep`/`flips` (her opinion of this show stays), sparks: a reaction with a cause that lasts at most 100 seconds or 3 lines.
+- `Brain/life.py`: her own little life (8 subjects, Robin can add and remove), Driving School and Tiny Court. Five steps each, to the end, also when nobody writes. Points and cases are counted by the program in `Data/learning/life.json`. No words of viewers are kept there. A practice or a training writes nothing.
+- `Brain/mood.py`: moods fade faster. `character.py`: four ordinary words in a row are no reason to write again.
+- `maya_dialogue.py`: a correction points to the question that they asked, and says so when it was about something invented. `conversation.py`: no "end with a question" on top of that.
+- Marks: too harsh, wrong person, wrong information, excellent comeback, great personality. Too harsh also spares that person for the show.
+- The old court vote of `activities.py` rests while Maya 6 is on. One court is enough.
+
+Proof: `Test Maya 6.bat` (`Source/python/maya6_test.py`). 100 turns for the Maya before and the same 100 for Maya 6, with the brain that is on, then ten minutes without viewers. Results in `Data/brain-test/maya6`: report.md with every line and a list where the new one was worse, `blind test.html`, `blind key.txt`, `ten minute show.md`, answers.json. Both sides run without the learned layer, so only the two versions are compared.
+
+Tested with stand-ins: 22 tests in `Tests/test_maya6.py`, and the whole comparison against a pretend Ollama. NOT tested: everything above with the real Gemma 4, the real speed, the voice and the avatar. The goal of 1 to 3 s until the first sound is not proven. With 2.8 s for one try and 1.3 s for the voice it is most likely still about 4 s. The next step for that would be to speak the first sentence while the rest is written, and that touches the voice, so Robin decides.
+
+Known, and older than this: 4 errors in `test_live_show` and those of `test_chronicle`/`test_recollect` on the Linux test machine (no Windows there), the same before this work.
+
+Back to before: the switch. Or, with Maya closed, copy the files from `Backups/2027-01-02-before-maya6` over the new ones.

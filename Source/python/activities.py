@@ -218,6 +218,9 @@ class Activities:
         if not can:
             self.next_at = now+120
             return False
+        from Brain import six
+        if six.on() and len(can)>1:
+            can = [k for k in can if k!='court']         # the Tiny Court in Brain/life.py took over
         kind = self.rng.choices(can,[OFTEN[k] for k in can])[0]
         row = self.trivia[0] if kind=='trivia' else None
         self.now_ = Round(kind,row['q'] if row else self.question or today() if kind=='question' else self.bet if kind=='prediction' else self.pick if kind=='vote' and self.pick else left[kind][0],now,row)

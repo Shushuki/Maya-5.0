@@ -44,3 +44,9 @@ Say "Maya" first, or hold the talk key. Other words with the same meaning often 
 - "Maya, pause training." / "resume training" / "stop training"
 - "Maya, take the exam." (against how she was at the beginning)
 - "Maya, start a real time rehearsal for 5 minutes."
+
+## Maya 6
+
+- "Maya, turn off Maya 6." / "turn on Maya 6"
+- "Maya, how is your driving school going?" / "what is the tiny court score?"
+- About her last line, new: "That was too harsh." / "Wrong person." / "That was wrong information." / "Excellent comeback." / "Great personality."
