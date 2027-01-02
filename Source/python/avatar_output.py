@@ -13,6 +13,7 @@ from collections import deque
 from aiohttp import web
 from avatar_director import Director
 import avatar_import
+import avatar_lips
 import sections
 import signals
 
@@ -42,6 +43,7 @@ class Pose:
         self.mood = self.face = self.move = ''
         self.until = self.end = self.n = 0
         self.mute = self.emergency = False
+        self.lips = avatar_lips.Envelope()
         self.director = Director()
         self.levels = deque(maxlen=20)
 
@@ -59,12 +61,14 @@ class Pose:
                 self.mute = True
             self.mood = self.face = self.move = ''
             self.levels.clear()
+            self.lips.reset()
         elif kind == 'speech.start' and d.get('public') and self.emergency:
             self.emergency = False
         elif kind == 'mute':
             self.mute = self.emergency = False
         elif kind == 'speech.end':
             self.levels.clear()
+            self.lips.reset()
         elif kind == 'mood':
             self.mood = mood_face(name)
         elif kind == 'face' and name in FACES:
@@ -72,15 +76,21 @@ class Pose:
         elif kind == 'gesture' and name in MOVES:
             self.move, self.end = name, row['at']+min(5,float(d.get('seconds') or .8))
 
-    def frame(self, now, delay):
+    def frame(self, now, delay, settings=None):
+        playback=avatar_lips.speech_gate.now
         resting = self.mute or self.emergency
         speech = None if resting else signals.speech()
         if not speech or not speech['public']:
             self.levels.clear()
+            self.lips.reset()
         else:
-            self.levels.append((now,speech['line'],speech['level']))
+            self.levels.append((now,speech['line'],avatar_lips.level(speech,playback)))
         amount = next((v for t,line,v in reversed(self.levels)
-                       if t<=now-delay/1000 and line==speech['line']),0)
+                       if t<=now-delay/1000 and line==speech['line']),None)
+        if amount is not None:
+            amount=self.lips.sample(speech['line'],amount,now,settings or avatar_lips.defaults())
+        else:
+            amount=0
         cues=dict(face='',move='') if resting else self.director.frame(
             now,self.face if now<self.until else '',self.move if now<self.end else '')
         if not resting and not cues['face']:
@@ -135,6 +145,7 @@ class Output:
         self.status = 'VTube Studio is the default.'
         self.kind = 'png'
         self.obs_url = None
+        self.settings = avatar_lips.defaults()
         self.wizard = avatar_import.Wizard()
         self.preview = None
         self.tests = []
@@ -159,7 +170,7 @@ class Output:
                          dict(text='Return to VTube Studio',act='stop')]),
             dict(title='Open-LLM-VTuber',text='Run Setup Maya Avatar.cmd with Maya closed. Select the renderer above. Dual mode opens a portrait window and a separate landscape OBS browser source. Each draws its own model. To render once, open one portrait window and capture that same window in both apps. Crop or reposition it in OBS. Use a color key for window capture or Transparent for browser sources.',
                  facts=[['Twitch output',self.secondary.status]] if self.secondary else [],
-                 buttons=[dict(text='Check WebSDK files',act='check')]),self.wizard.card()]+([
+                 buttons=[dict(text='Check WebSDK files',act='check')]),self.wizard.card(),avatar_lips.card(self.settings)]+([
             dict(title='Private rig preview',rows=[dict(title='Test for two seconds',control=dict(
                 kind='choice',act='preview',value='',choices=[('','Select a test')]+self.tests))])]
             if self.tests else []))
@@ -187,6 +198,16 @@ class Output:
 
     async def act(self, name, value):
         async with self.lock:
+            if name.startswith('lip.'):
+                key=name[4:]
+                if key not in avatar_lips.CONTROLS or type(value) not in (int,float):
+                    return 'Invalid control.'
+                _,_,low,high,_=avatar_lips.CONTROLS[key]
+                if not low<=value<=high:
+                    return 'Outside calibration range.'
+                self.settings[key]=int(value)
+                sections.refresh()
+                return 'Calibration updated.'
             if name.startswith('rig.') or name=='preview':
                 import stage
                 from config import DATA
@@ -223,6 +244,7 @@ class Output:
                     if name=='both':
                         self.secondary = Output()
                         side = self.secondary
+                        side.settings=self.settings
                         side.kind,side.key,side.delay,side.size = self.kind,self.key,self.delay,'landscape'
                         await side.start(DATA/'avatar',obs=True)
                     url = await self.start(DATA/'avatar',obs=name=='obs',portrait=name=='both')
@@ -331,7 +353,7 @@ class Output:
             pose.mood = mood_face(mood)
             while not sock.closed:
                 start = time.monotonic()
-                frame=pose.frame(start,self.delay)
+                frame=pose.frame(start,self.delay,self.settings)
                 if self.preview:
                     import stage
                     test,end=self.preview

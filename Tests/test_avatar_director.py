@@ -18,3 +18,20 @@ class Reactions(unittest.TestCase):
         self.assertEqual(d.frame(4.1,'','')['face'],'sad')
         d.event('emergency',{},4.2)
         self.assertFalse(d.frame(4.3,'','')['move'])
+
+
+class Lips(unittest.TestCase):
+    def test_post_effects_and_interruption(self):
+        import avatar_lips as lips
+        from unittest.mock import patch
+        env=lips.Envelope()
+        settings=lips.defaults()
+        playback=([.2]*40+[0]*40,1000,0)
+        with patch.object(lips.speech_gate,'now',playback):
+            self.assertAlmostEqual(lips.level({'position':0},playback),.8)
+            self.assertEqual(lips.level({'position':.04},playback),0)
+        self.assertEqual(env.sample(1,.01,0,settings),0)
+        peak=env.sample(1,.8,.04,settings)
+        self.assertTrue(0<env.sample(1,0,.08,settings)<peak<.8)
+        env.reset()
+        self.assertEqual(env.value,0)
