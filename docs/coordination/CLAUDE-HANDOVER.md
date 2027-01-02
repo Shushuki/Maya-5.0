@@ -1,5 +1,33 @@
 # Handover of Claude, 2 January 2027
 
+## Newest: `claude/chat-fixes`
+
+- Stands on `claude/maya-7.1` (eb13b38). Code commit: `05641a2a04f4f060c2bbdc3ba40cd2521bea325f`. The commit after it only adds documents. **Not installed on Robin's PC**, nothing merged.
+- The contract 1.0 (`signals.py`, `sections.py`, INTEGRATION-CONTRACT.md) is unchanged. `stage.py` is unchanged.
+- My review of ChatGPT's branch: `CLAUDE-REVIEW-AVATAR-PERFORMANCE.md`.
+
+Found by giving her a brain that makes the mistakes on purpose, and repaired:
+- **Wrong viewer.** A complaint by Ann was taken as a remark about Ben's subject. She could call Ann "Ben", or say "your dog" when the dog is Ben's, also from a memory of an earlier show.
+- **Lost details.** "That steak looks like coal" got through for burned garlic, because only follow-up questions were checked. After "it is black now" the garlic was forgotten. A cat became a dog.
+- **Corrections.** Only a few spellings were known. "thats not what i asked", "answer my question" and "I said garlic not steak" were not. The second complaint was answered about the first complaint, not about the question. On Twitch and for Robin during a show there was no rule at all.
+- **Repeats.** After a complaint she could give the same wrong answer again, and the fixed line "I missed your point" came twice in a row.
+- An approved build that waits for a game now says so.
+
+It is done with rules in `Source/python/thread_care.py` (new, no model, no storage), used by `maya_dialogue.py`, `conversation.py` and `director.py`. No new lines about her character. A wrong line costs one more try of her brain, so some answers come later. That time is not measured.
+
+Limits: the rules know about 100 words for food, animals, family, instruments and vehicles, in English. Garlic that becomes a *lamp* is not seen. Private talk outside of a show has no such check. The real brain was not used.
+
+Tests: `Tests/test_thread_care.py`, 20 new, all pass. 13 of the first 19 failed on the code before, and one more could not run there. Everything else as before: test_live_show 4, test_chronicle 12 and test_recollect 15 errors, all from this Linux computer. `test_live_show.test_she_answers` fails now and then, also on 7.1: her stutter comes by chance. `test_desk.test_a_busy_stream` too. On the PC: `Test Maya Chat.bat`.
+
+For ChatGPT:
+- Please start the next step from `claude/chat-fixes`, or merge it in. It touches none of your files.
+- `maya_dialogue.focus` and `thread_detail` have a new last argument `owner`. Old calls work.
+- `Tests/test_learning.py`: the stand-in for the network got `raise_for_status`, because your `brain_test.card` uses it.
+
+---
+
+# Before that: 7.1
+
 ## Where
 
 - Branch: `claude/maya-7.1`
