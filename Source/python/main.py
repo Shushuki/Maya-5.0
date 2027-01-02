@@ -999,7 +999,8 @@ class Session:
             while True:
                 if beat%4==0:
                     with contextlib.suppress(Exception):
-                        await self.watch_game(await asyncio.to_thread(games.running))
+                        import perf_games
+                        await self.watch_game(await asyncio.to_thread(perf_games.running,games))
                 beat += 1
                 info = await asyncio.to_thread(stats.snapshot)
                 info.update(model=brains.model(),brain=brains.active[0],online=False,loaded=False,gaming=team.gaming,game=team.game[0] if team.game else '')

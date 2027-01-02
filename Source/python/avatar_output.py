@@ -6,6 +6,7 @@ from pathlib import Path
 import secrets
 import re
 import subprocess
+import sys
 import time
 import webbrowser
 from collections import deque
@@ -354,6 +355,9 @@ class Output:
             while not sock.closed:
                 start = time.monotonic()
                 frame=pose.frame(start,self.delay,self.settings)
+                perf=sys.modules.get('perf_center')
+                if perf and perf.policy.get('quality')=='Reduced':
+                    frame.update(gaze=0,move='')
                 if self.preview:
                     import stage
                     test,end=self.preview
@@ -367,6 +371,9 @@ class Output:
                         frame['blink']=(end-start)%1<.18
                     else:
                         frame['expression']=int(test)
+                if self.kind=='png':
+                    frame.pop('gaze',None)
+                    frame.pop('blink',None)
                 await asyncio.wait_for(sock.send_json(dict(frame,key=KEYS[self.key])),1)
                 if await sock.receive_str(timeout=2)!='drawn':
                     break
@@ -379,6 +386,8 @@ class Output:
                     self.status = 'Drawing · '+self.kind
                     sections.refresh()
                 fps = 20 if signals.resources.get('pressure') else {'gaming':24,'heavy':20}.get(signals.mode['name'],30)
+                if perf:
+                    fps=min(fps,perf.fps)
                 await asyncio.sleep(max(0,1/fps-(time.monotonic()-start)))
         except (TimeoutError,ConnectionError,TypeError,RuntimeError):
             pass

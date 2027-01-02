@@ -4,6 +4,8 @@ import json
 import time
 
 import brains
+import sys
+import perf_games
 from perf_history import History
 
 history=History()
@@ -49,6 +51,9 @@ def save_profiles(values):
 
 
 targets = read_profiles()
+titles = perf_games.Profiles(profile_file().with_name('game-titles.json'),brains.profiles())
+policy = {}
+fps = 30
 before = None
 revision = 0
 overridden = False
@@ -70,8 +75,8 @@ def tick(info):
     # A full model cache and a burst of inference are normal. Require sustained
     # RAM pressure or both dedicated saturation and significant shared use.
     shared = info.get('gpu_shared')
-    busy = ((info.get('ram') or 0) >= 93 or
-            (used is not None and total and used/total >= .96 and (shared or 0) >= 1))
+    busy = ((info.get('ram') or 0) >= int(policy.get('ram',93)) or
+            (used is not None and total and used/total >= .96 and (shared or 0) >= float(policy.get('shared',1))))
     hot, cool = (hot+1, 0) if busy else (0, cool+1)
     if hot >= 3:
         pressure = True
@@ -85,18 +90,24 @@ def tick(info):
 
 
 def apply():
-    global current, attempt, revision
-    gaming = team.gaming
+    global current, attempt, revision, policy, fps
+    gaming = team.gaming or titles.manual
     mode = ('gaming' if gaming else 'maximum') if selected == 'auto' else selected
     if mode != current:
         if mode != 'maximum' and current in ('','maximum') and before is None:
             revision = brains.manual_revision
         current, attempt = mode, None
-    fps = min(CAP[mode], 20 if pressure else 30)
+    policy = titles.policy(team.game) if mode!='maximum' else {}
+    resources=sys.modules.get('Brain.resources')
+    if resources:
+        resources.pause_background_vision=policy.get('vision')=='Pause background'
+    fps = min(CAP[mode],int(policy.get('fps',30)),20 if pressure else 30)
     reason = 'Sustained load' if pressure else MODES[selected]
+    if policy.get('work')=='Pause builds':
+        reason+=' · builds paused'
     if signals.mode['name'] != mode or signals.mode['why'] != reason:
         limits = dict(ideas=False, learning=False) if mode != 'maximum' else {}
-        if mode == 'heavy' or pressure:
+        if mode == 'heavy' or pressure or policy.get('work')=='Pause builds':
             limits['build'] = False
         signals.limit('performance', limits or None, mode, reason)
     schedule(mode)
@@ -106,7 +117,7 @@ def apply():
 def desired(mode):
     if mode == 'maximum':
         return (targets['maximum'] or before) if before else None
-    return targets[mode] or targets['gaming']
+    return policy.get('brain') or targets[mode] or targets['gaming']
 
 
 def schedule(mode):
@@ -174,7 +185,7 @@ def performance():
     return dict(sub='Session settings · Gemma and Lumi defaults stay unchanged', cards=[
         dict(title=MODES.get(current,'Waiting for telemetry'), text=notice,
              facts=[['Brain',brains.model()], ['Load','High' if pressure else 'Normal' if last is not None else 'Waiting'],
-                    ['Avatar cap',str(20 if pressure else CAP.get(current,30))+' FPS']],
+                    ['Avatar cap',str(fps)+' FPS']],
              rows=[dict(title='Mode',control=dict(kind='choice',act='mode',value=selected,
                         choices=list(MODES.items())))]),
         dict(title='Background work',facts=[[w,'Allowed' if signals.may(w) else 'Deferred']
@@ -194,18 +205,33 @@ async def gaming():
             dict(title=MODES[k],control=dict(kind='choice',act=k,value=v,choices=[('',defaults[k])]+choices))
             for k,v in targets.items()]),
         dict(title='Returning from a game', text='Maximum selects the return profile. Leave it blank to resume your previous brain. A manual brain choice during a game wins.',
-             buttons=[dict(text='Disable all changes',act='clear')])])
+             buttons=[dict(text='Disable all changes',act='clear')]),titles.card(team.game,choices)])
 
 
 async def act(key, value):
     global selected, attempt, notice, before, overridden
     async with saving:
+        if key.startswith('title.'):
+            known=['']
+            if key=='title.brain' and value:
+                names=await brains.installed() or []
+                known.extend(k for k,v in brains.profiles().items() if brains.has(v,names))
+            if not await asyncio.to_thread(titles.update,key[6:],value,team.game,known):
+                return 'Invalid game setting.'
+            apply()
+            sections.refresh()
+            return 'Game settings updated.'
         if key == 'mode' and isinstance(value,str) and value in MODES:
             selected = value
         else:
             values = targets.copy()
             if key == 'clear':
                 values = dict.fromkeys(CAP,'')
+                cleared={k:{**v,'brain':''} for k,v in titles.saved.items()}
+                if cleared:
+                    import perf_benchmark
+                    await asyncio.to_thread(perf_benchmark.save,titles.path,cleared)
+                    titles.saved=cleared
             elif key in targets and isinstance(value,str) and (not value or
                     (value!='uncensored' and brains.has(brains.profiles().get(value),await brains.installed() or []))):
                 values[key] = value
