@@ -208,3 +208,21 @@ Test: `Test Maya 6.1.bat`. 150 turns for each of the three (20 ordinary, 20 insu
 Tested with stand-ins only: 15 tests in `Tests/test_maya61.py`, 33 in `Tests/test_maya6.py`, the whole comparison and the private talk against a pretend Ollama. NOT tested: the real Gemma 4, whether anybody finds 6.1 funnier, speed, voice, the avatar report with a real VTube Studio. `test_desk` `test_a_busy_stream` fails now and then (also before Maya 6, one of four runs): it counts skipped messages against the clock.
 
 Back: the switch, or with Maya closed the files of `Backups/2027-01-02-before-maya61`.
+
+## Maya 6.2: Live Control Center (2 January 2027)
+
+Branch `claude/maya-6.2`, made from `claude/maya-6.1` ccd01bc, which was installed. Not merged. Her brain, voice, humour and voice effects are not changed. How to make the next update: `LIVE-UPDATE-GUIDE.md`.
+
+New: `live_update.py`, `live_patch.py`, `live_check.py`, `live_parts.py`, `keeper.py`, `plugins/live_control.py`, `interface-src/maya4/live/control.js`, `Source/setup/make_update.py`, `Tests/test_live_control.py`, `Test Live Control Center.bat`.
+Changed: `main.py` (the page packet `control`, the start of the two, the same talk after the window loads itself again), `stage.py` (faults are counted per part), `twitch_chat.py` and `tiktok_feed.py` (`again()`), `maya_vtuber.py` (one line of the face is a function of its own; "reload maya" no longer runs a whole file a second time), `Start Maya 5.0.bat` (starts `keeper.py`).
+
+Tested here:
+- 46 tests, 100 changes one after the other without more memory, threads or jobs.
+- Maya 6.0 loaded in a program and changed to 6.1 while it ran: 10 files, checked in about 1.5 s, switched in 0.07 s, the 15 tests of 6.1 passed afterwards, and the way back worked. That was on Linux, without her brain, voice and window.
+- Cost: about 4 MB of memory, 3 ms of work for a look every five seconds, no graphics card.
+
+NOT tested: with the real window, Ollama, Lumi Spark, VTube Studio, OBS, TikTok or Twitch on Robin's PC. Those parts were stand-ins. The thirty minutes test was not run. The button "Start Maya again" was tested with a pretend start only.
+
+Limits: see the guide. A loop that is running ends in its old way. `main.py` and five other files always need a start.
+
+Back: close Maya and copy the files of `Backups/2027-01-02-before-maya62`.

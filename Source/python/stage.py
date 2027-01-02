@@ -589,6 +589,11 @@ def problem(where,exc):
     activity.event('stage',f'{where} / {type(exc).__name__}{place}')
     import experience
     experience.happened(f'{where} / {type(exc).__name__}')
+    try:
+        import live_parts
+        live_parts.fault(where,exc)
+    except Exception:
+        pass                     # telling about a fault never makes a second one
 
 def _subtitled():
     """The picture of 5.0 in OBS shows the subtitles already."""

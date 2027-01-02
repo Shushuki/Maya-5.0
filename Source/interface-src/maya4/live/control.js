@@ -1,0 +1,73 @@
+// The Live Control Center: updates while Maya runs, her parts, and the way back. Everything in it comes from python/live_parts.py. What nobody measured stands here as a dash, never as a guess.
+import {h,clear,btn,row,card,toast,dialog,store} from '../ui/kit.js'
+const TABS=[['over','Overview'],['up','Live Updates'],['parts','Components'],['health','System Health'],['back','Recovery'],['hist','Update History'],['adv','Advanced']]
+const WORD={green:'Works',blue:'Loading',yellow:'Look at it',red:'Broken',off:'Off'}
+const STATE={found:['Update available','blue'],checking:['Checking','purple'],ready:['Ready','green'],waiting:['Waiting for a good moment','yellow'],busy:['Updating','purple'],next:['Needs a start of Maya','orange'],refused:['Not possible','red'],conflict:['You changed this file','red'],put:['Waits for the next start','orange'],done:['Applied','green'],back:['Taken back','yellow'],failed:['Failed','red']}
+const LEVEL={1:'Level 1, at once',2:'Level 2, between two sentences',3:'Level 3, swapped while she runs',4:'Level 4, one part begins again',6:'Level 6, needs a start of Maya'}
+const long=s=>{if(s==null)return'–';s=Math.round(s);return s<90?s+' s':s<5400?Math.round(s/60)+' min':Math.floor(s/3600)+' h '+Math.floor(s%3600/60)+' min'}
+const ago=t=>t?long(Date.now()/1000-t)+' ago':'never'
+const num=(v,u='',d=0)=>v==null?'–':Number(v).toFixed(d)+u
+const day=t=>new Date(t*1000).toLocaleString([], {day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false})
+export function control(link,nav){
+ const el=h('div.ctl'),tabs=h('div.seg.ctltabs',{role:'tablist','aria-label':'Live Control Center'}),body=h('div.ctlbody');let tab='over',d=null,open=new Set(),quick=0
+ const send=x=>{if(!link.send('control',x)&&x)toast('Connect to Maya first.')}
+ const light=(c,t)=>h('span.lamp',{class:c},h('i'),t)
+ const badge=()=>{const b=nav();if(!b)return;const n=(d?.updates||[]).filter(u=>['found','ready','next','conflict','refused'].includes(u.state)).length;b.dataset.n=n||'';b.classList.toggle('has',!!n)}
+ const facts=rows=>h('div.facts',rows.map(([a,b,c])=>h('div',h('small',a),h('b',b),c?h('small',c):null)))
+ const more=(k,t,...kids)=>{const e=h('details',{open:open.has(k)},h('summary',t),...kids);e.addEventListener('toggle',()=>e.open?open.add(k):open.delete(k));return e}
+ const sw=(k,t,s)=>row(t,s,h('button.sw',{type:'button',role:'switch','aria-label':t,'aria-checked':String(!!d.settings[k]),onclick:()=>send({[k]:!d.settings[k]})},h('i')))
+ const sure=(t,text,yes,go)=>dialog(t,h('p',text),[['Cancel','quiet'],[yes,'main',()=>{go()}]])
+ /* one update */
+ const update=u=>{const[s,c]=STATE[u.state]||[u.state,'blue'],busy=['checking','waiting','busy'].includes(u.state);return h('div.upd',
+  h('header',h('b',u.title),light(c,s)),
+  u.why?h('p',u.why):null,
+  h('div.facts',[['Files',u.count],['How',u.how||'Not checked yet'],['She goes on talking',u.level?u.speaks?'Yes':'No':'–'],['Twitch and TikTok stay',u.level?u.platforms?'Yes':'For some seconds not':'–'],['Way back','Yes']].map(([a,b])=>h('div',h('small',a),h('b',String(b))))),
+  u.reason?h('p.why',u.reason):null,u.care?h('p.why','It changes the health log or the journal, so it never happens by itself.'):null,
+  u.waits?.length?h('p.why','This is in the middle of something and takes the change when it begins anew: '+u.waits.join(', ')+'.'):null,u.notes?.length?h('p.why',u.notes.join(' ')):null,
+  more('f'+u.id,'What changed',h('ul.files',u.files.slice(0,60).map(f=>h('li',f))),h('p.why',[u.by&&'Made by '+u.by,u.source==='local'?'Changed in the program folder':u.source==='github'?'From GitHub':'From the folder Updates',u.commit&&'Commit '+u.commit,u.parts?.length&&'Parts: '+u.parts.join(', '),LEVEL[u.level]].filter(Boolean).join(' · '))),
+  h('div.acts',u.state==='ready'||u.state==='next'?btn(u.level===6?'Take it at the next start':u.level===4?'Apply, and begin that part again':'Apply',{class:'main',on:()=>send({apply:u.id})}):null,u.state==='next'&&u.source==='local'?null:null,!busy?btn('Check again',{class:'small',on:()=>send({check:u.id})}):null))}
+ const P={
+  over:()=>{const n=d.numbers,ok=d.parts.filter(p=>p.state==='green').length,bad=d.parts.filter(p=>['red','yellow'].includes(p.state)),find=id=>d.parts.find(p=>p.id===id)||{};return[
+   card('Maya '+d.version,{sub:'She has been running for '+long(n.up)+(n.show!=null?'. This show: '+long(n.show)+'.':'. No show is running.'),right:bad.some(p=>p.state==='red')?light('red','Something is broken'):bad.length?light('yellow',bad.length+' to look at'):light('green','All that is on works')},
+    h('div.acts',btn('Check for updates',{on:()=>send({do:d.settings.github?'github':'scan'})}),btn('Scan local changes',{on:()=>send({do:'scan'})}),btn('Apply safe updates',{class:'main',on:()=>send({do:'safe'})}),btn('Apply all that fit',{on:()=>sure('Apply all that fit?','One part may begin again, for example her face or this window. What needs a start of Maya waits for the next one. She never stops a stream.','Apply',()=>send({do:'all'}))}),btn('Health check',{on:()=>send({do:'health'})}),btn('See what waits',{on:()=>go('up')}),btn('Undo the last update',{on:()=>send({do:'undo'})}))),
+   d.updates.length||d.next.length?card('Updates',{},...d.updates.map(u=>row(u.title,u.how||u.reason||'',light((STATE[u.state]||[0,'blue'])[1],(STATE[u.state]||[u.state])[0]))),...d.next.map(u=>row(u.title,'Comes before Maya starts the next time',light('orange','Waits for a start')))):null,
+   bad.length?card('Look at this',{},...bad.map(p=>row(p.name,p.says,light(p.state,WORD[p.state])))):null,
+   card('Now',{},facts([['Mode',d.mode,d.live?'You are live':'Not live'],['Brain',d.brain],['Voice',d.voice],['Parts that work',ok+' of '+d.parts.filter(p=>p.state!=='off').length,d.parts.filter(p=>p.state==='off').length+' are off'],['Processor',num(n.cpu,' %')],['Memory of the PC',num(n.ram,' %')],['Graphics card',num(n.gpu,' %')],['Graphics memory',n.vram==null?'–':num(n.vram,' GB',1),n.vram_total?'of '+num(n.vram_total,' GB'):''],['First word written',num(n.first,' s',1),'the middle of the last answers to you'],['First sound',num(n.sound,' s',1),n.answers?'the middle of '+n.answers:'not measured yet'],['People who wait',num(n.queue)]])),
+   card('Connections',{},...['twitch','tiktok','obs','avatar','brain'].map(i=>{const p=find(i);return row(p.name,p.says,light(p.state,WORD[p.state]))})),
+   card('Last',{},row('Last update',d.last?d.last.title+', '+ago(d.last.at):'None yet',null),row('Last repair by herself',d.healed[0]?d.healed[0].part+': '+d.healed[0].text+' '+ago(d.healed[0].at):'None since she started',null),row('Version',(d.build?'Commit '+d.build:'No commit is known')+(d.branch?' · '+d.branch:''),null))]},
+  up:()=>[
+   card('How updates are taken',{sub:'Maya always checks an update first, keeps the old files, and takes it back when it makes faults.'},h('div.modes',{role:'radiogroup','aria-label':'How updates are taken'},d.modes.map(m=>h('button.mode',{type:'button',role:'radio','aria-checked':String(d.settings.mode===m.id),onclick:()=>send({mode:m.id})},h('b',m.name),h('small',m.text))))),
+   d.updates.length?card('Updates',{right:btn('Apply safe updates',{class:'main small',on:()=>send({do:'safe'})})},...d.updates.map(update)):card('Updates',{},h('p.sub','Nothing is waiting. New ones show up here by themselves.')),
+   d.bad.length?card('Not taken',{},...d.bad.map(b=>row(b.name,b.why,light('red','Refused')))):null,
+   d.next.length?card('At the next start',{sub:d.keeper?'Maya can start again by herself when you want that.':'Close Maya and open her again with "Start Maya 5.0.bat".'},...d.next.map(u=>row(u.title,'Is put in place before she starts',light('orange','Waits')))):null],
+  parts:()=>[card('Components',{sub:'Green means that it did its work or answers right now. Begin one again and everything else goes on.'},...d.parts.map(p=>h('div.part',h('header',h('div',h('b',p.name),h('small',p.text)),light(p.now?'purple':p.state,p.now?'Begins again':WORD[p.state])),h('p',p.says),
+    more('p'+p.id,'Details',facts([['Worked last',ago(p.good)],['Begun again',p.again+' times'],['Last fault',p.error||'None'],['Can begin again',p.can?'Yes':'No'],['What that interrupts',p.stops||'–']])),
+    h('div.acts',btn('Test',{class:'small',on:()=>send({test:p.id})}),p.can?btn('Begin again',{class:'small',disabled:p.now,on:()=>p.stops&&!p.stops.startsWith('Nothing')?sure('Begin '+p.name+' again?',p.stops,'Begin again',()=>send({again:p.id})):send({again:p.id})}):null))))],
+  health:()=>{const n=d.numbers;return[card('System health',{right:btn('Check now',{class:'small',on:()=>send({do:'health'})})},facts([['Maya runs for',long(n.up)],['Memory of Maya',num(n.mine,' GB',2),'most: '+num(n.mine_top,' GB',2)],['Memory of the PC',num(n.ram,' %')],['Processor',num(n.cpu,' %')],['Graphics card',num(n.gpu,' %')],['Graphics memory',num(n.vram,' GB',1),n.vram_top?'most: '+num(n.vram_top,' GB',1):''],['Heat of the card',num(n.temp,' °C')]])),
+   card('How fast she is',{sub:'Only your talks with her are measured here.'},facts([['First word written',num(n.first,' s',1)],['First sound',num(n.sound,' s',1)],['Longest silence of this show',long(n.silence)]])),
+   card('Work',{},facts([['People who wait',num(n.queue)],['Messages answered',num(n.answered)],['Messages left out',num(n.skipped),'when many write at once'],['Lost in TikTok',num(n.lost)],['Jobs in the background',num(n.tasks)],['Threads',num(n.threads)],['Faults on this page',num(n.faults)]])),
+   card('Report for Claude or ChatGPT',{sub:'Numbers, states and the kinds of faults. No messages, no names, no keys.'},h('div.acts',btn('Export diagnostic report',{class:'main',on:()=>send({do:'report'})})))]},
+  back:()=>[card('The way back',{sub:'Before each update the old files are kept. The last twelve are there.'},h('div.acts',btn('Restore last working version',{class:'main',on:()=>sure('Take the last update back?','The files and the running program go back to how they were before it. What she learned and remembers stays.','Take it back',()=>send({do:'undo'}))}))),
+   card('When something breaks',{sub:'Twitch, TikTok, OBS and VTube Studio connect again by themselves. For her brain program, Lumi Spark and the quick hearing she tries three times, with longer breaks, and then leaves it alone.'},sw('heal','Repair by herself','Never against your mute, your pause or the emergency stop'),sw('back','Take an update back when it makes faults','Three faults in its files within three minutes'),d.keeper?sw('reopen','Open her again after a crash','At most three times in ten minutes. Never after you closed her, and she never starts a stream'):row('Open her again after a crash','Only when she was started with the new "Start Maya 5.0.bat"',null)),
+   card('What she repaired',{},...(d.healed.length?d.healed.map(x=>row(x.part,x.text,h('small',day(x.at)))):[h('p.sub','Nothing since she started.')])),
+   card('Start Maya again',{sub:d.keeper?'Only needed for updates that say so. She does not start a stream by herself.':'She can not do that by herself this time. Close her and open "Start Maya 5.0.bat".'},d.keeper?h('div.acts',btn('Start again now',{on:()=>sure('Start Maya again now?',d.live?'You are live. She will be silent for about a minute.':'She is gone for about a minute.','Start again',()=>send({do:'restart'}))}),btn(d.again==='stream'?'Do not start again':'After the stream',{on:()=>send({do:'restart_later'})})):null)],
+  hist:()=>[card('Update history',{},...(d.history.length?d.history.map(r=>h('div.upd',h('header',h('b',r.title),light((STATE[r.state]||[0,'blue'])[1],(STATE[r.state]||[r.state])[0])),h('small',day(r.at)+' · '+r.count+(r.count===1?' file':' files')+(r.level?' · '+(LEVEL[r.level]||''):'')+(r.commit?' · '+r.commit:'')),r.text?h('p.why',r.text):null,more('h'+r.at,'Files',h('ul.files',r.files.map(f=>h('li',f)))),r.can?h('div.acts',btn('Take it back',{class:'small',on:()=>send({undo:r.point})})):null)):[h('p.sub','No update was taken yet.')]))],
+  adv:()=>[card('Switches',{},sw('detect','Look for updates','In the folder Updates, every five seconds'),sw('local','Look for changed files','When somebody changes a file right in the program folder'),sw('github','Look on GitHub','Every 20 minutes, only on the branch below'),sw('check','Check them by herself','Changes nothing'),sw('apply','Take safe ones by herself','Only when the check was good, and between two sentences'),sw('parts','One part may begin again','For example her face, for a second'),sw('defer','Not while I am live','For updates that interrupt a part'),sw('tell','Tell me in this window','Viewers never see or hear it')),
+   card('GitHub',{sub:d.settings.repo},row('Branch','Only this one is looked at. Nothing is pulled into the program folder.',h('div.pick',h('input.text',{type:'text',value:d.settings.branch,'aria-label':'Branch',maxLength:80,onchange:e=>send({branch:e.target.value.trim()})}),btn('Look now',{class:'small',on:()=>send({do:'github'})})))),
+   card('Folder for updates',{sub:'Claude, ChatGPT or you put a finished update here. LIVE-UPDATE-GUIDE.md says how.'},h('p.files',d.folder))]}
+ const go=t=>{tab=t;draw()}
+ const draw=()=>{for(const b of tabs.children)b.setAttribute('aria-selected',String(b.dataset.t===tab));const y=body.closest('.pagebox')?.scrollTop||0;clear(body).append(...(d?P[tab]().filter(Boolean):[card('',{},h('p.sub',link.online?'Maya is looking at herself.':'Maya is not connected.'))]));const box=body.closest('.pagebox');if(box)box.scrollTop=y}
+ for(const[t,n]of TABS)tabs.append(h('button',{type:'button',role:'tab','data-t':t,onclick:()=>go(t)},n))
+ el.append(tabs,body)
+ link.on('control',x=>{if(!x)return
+  if('how'in x){if(x.how==='style'){const l=document.querySelector('link[rel=stylesheet]');if(l){const n=l.cloneNode();n.href='style.css?'+Date.now();n.onload=()=>l.remove();l.after(n)}}
+   else if(x.how==='page'){toast('The window loads again. Maya goes on.');setTimeout(()=>location.reload(),900)}
+   else if(x.how==='go')store.set('page','control')
+   if(x.note)toast(x.note,{icon:x.how==='bad'?'warn':undefined,stay:7000,act:x.how==='new'?['Look',()=>{tab='up';store.set('page','control')}]:undefined});send(null);return}
+  if(x.error){toast('The Live Control Center could not do that.');return}
+  d=x;if(d.said)toast(d.said,{stay:6500});badge();const f=document.activeElement;if(el.isConnected&&!(el.contains(f)&&f.matches('input[type=text]')))draw()})
+ link.on('hello',()=>send(null)).on('online',on=>{if(!on&&el.isConnected){d=null;draw()}})
+ setInterval(()=>{if(link.online&&!document.hidden&&(el.isConnected||++quick%6===0))send(null)},5000)
+ draw()
+ return{el,open:()=>{send(null);draw()}}
+}

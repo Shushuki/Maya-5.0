@@ -117,8 +117,18 @@ def parse(line):
         return Event('raid',t.get('msg-param-displayName') or user,amount=number(t.get('msg-param-viewerCount')),id=t.get('id',''),**about)
     return None
 
+wire = None                      # the connection that is open now
+joined = 0.                      # when Twitch let her in, 0 while there is no line
+def again():
+    """Only the line is made anew. What was read already stays known, so no message is answered twice."""
+    if wire is None:
+        return False
+    wire.close()
+    return True
+
 async def read(channel,heard,stopped=lambda:False,log=lambda text:None):
     """Give every Event to heard(event), a function or a coroutine, until stopped() or until the task is cancelled."""
+    global wire,joined
     channel,wait = channel.strip().lstrip('#').lower(),2
     seen = OrderedDict()             # the same Twitch id must not be taken twice, also after a new connection
     down = False                     # Robin already heard that the chat stopped
@@ -129,6 +139,7 @@ async def read(channel,heard,stopped=lambda:False,log=lambda text:None):
             inn,out = await asyncio.wait_for(asyncio.open_connection(HOST,PORT,ssl=ssl.create_default_context()),20)
             out.write(f'CAP REQ :twitch.tv/tags twitch.tv/commands\r\nPASS SCHMOOPIIE\r\nNICK justinfan{random.randint(10000,99999)}\r\nJOIN #{channel}\r\n'.encode())
             await out.drain()
+            wire = out
             while not stopped():
                 raw = await asyncio.wait_for(inn.readline(),SILENT)
                 if not raw:
@@ -144,6 +155,7 @@ async def read(channel,heard,stopped=lambda:False,log=lambda text:None):
                     break
                 if ' 366 ' in line[:80]:
                     wait = 2
+                    joined = time.time()
                     log(f'Joined #{channel}')
                     if down:
                         import show_link
@@ -170,6 +182,8 @@ async def read(channel,heard,stopped=lambda:False,log=lambda text:None):
                 show_link.tell('The Twitch chat stopped. I keep trying. Viewers do not hear this.')
                 down = True
         finally:
+            joined = 0.
+            wire = None
             if out:
                 out.close()
         if not stopped():

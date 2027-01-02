@@ -57,3 +57,14 @@ Say "Maya" first, or hold the talk key. Other words with the same meaning often 
 - "Maya, turn off Maya 6.1." (back to 6.0) / "turn on Maya 6.1"
 - "Maya, avatar report." (what her body can do)
 - About her last line, new: "That was unexpected." / "That was too predictable." / "Missed opportunity." / "Good reaction."
+
+## Maya 6.2: updates and repairs
+
+Only your own voice and keyboard. During a show she only says "Done. Look at your window."
+
+- "Maya, open Live Control Center." / "check for updates" / "scan for local changes" / "what still needs updating?"
+- "Maya, apply safe updates." / "install compatible updates" / "install the remaining updates after the stream"
+- "Maya, undo the last update." / "restore your last working version"
+- "Maya, check your system health." / "how long have you been running?"
+- "Maya, restart your voice engine." / "restart your hearing" / "reload your brain" / "reconnect Twitch" / "reconnect TikTok" / "reconnect OBS" / "reconnect your avatar"
+- "Maya, reload your personality." / "reload your activities"

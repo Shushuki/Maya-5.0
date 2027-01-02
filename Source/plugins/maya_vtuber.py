@@ -220,9 +220,14 @@ class _Face:
         return 0.0 if self.blink <= now < self.blink + 0.13 else 1.0
 
 async def _animator_loop():
+    """Only goes round. Each line to VTube Studio is a call of its own, so a change of it counts from the next line on."""
+    while True:
+        await _animator_line()
+
+async def _animator_line():
     import websockets
     next_shift, idle_mood = 0.0, "happy"
-    while True:
+    for _ in (1,):
         try:
             if not await _wait_port(4.0):
                 await asyncio.sleep(2.5)
@@ -239,6 +244,8 @@ async def _animator_loop():
                     now = time.monotonic()
                     if now - looked > 30 and stage.mouth(now) is None:        # another model may have been loaded meanwhile
                         known, looked = await _vts_known(ws) or known, now
+                    if _VTS.pop("again", False):       # the Live Control Center wants a new line
+                        break
                     if _VTS.pop("asked", False):       # Robin wants the report. Her face stands still for a moment, and only then
                         await _vts_look(ws, known)
                     t = now - t0
@@ -859,21 +866,12 @@ async def maya_say_exact(line: str) -> str:
     await asyncio.to_thread(_speak_kokoro, raw_line, "laughing")
     return Aloud(f"Maya said: {clean_hud or raw_line}")
 
-@jarvis_tool("reload_voice_engine", "Hot-reload orpheus_engine.py, kokoro_voice.py, and maya_vtuber.py without restarting Maya.", schema(), "low")
+@jarvis_tool("reload_voice_engine", "Take changed program files while Maya runs.", schema(), "low")
 async def reload_voice_engine() -> str:
-    import importlib, importlib.util, sys
-    reloaded = []
-    for mod_short, fname in [("orpheus_engine", "orpheus_engine.py")]:
-        fpath = Path(__file__).with_name(fname)
-        if fpath.exists():
-            spec = importlib.util.spec_from_file_location(mod_short, str(fpath))
-            mod = importlib.util.module_from_spec(spec)
-            sys.modules[mod_short] = mod
-            sys.modules[f"jarvis_plugin_{mod_short}"] = mod
-            spec.loader.exec_module(mod)
-            reloaded.append(fname)
-
-    return f"Hot-reloaded {', '.join(reloaded)} in 0.1s ? no restart needed!"
+    """Once this ran whole files a second time, with their threads and loops. Now only what is different is changed, see live_update.py."""
+    import live_parts
+    text = await live_parts.every()
+    return "Done. Look at the Live Control Center." if stage.live() else text
 
 # Only a sentence that starts as a request. "Why did you roast me" is talk, and "the" is nobody's name.
 SHOUT = re.compile(r"(?:(?:hey|ok|okay|and|now|so|then|please|just|maya)[,\s]+)*"

@@ -116,6 +116,14 @@ class Feed:
         self.last_packet = None
         self.bad = 0.                    # TikFinity rests until then
         self.proc = None
+        self.anew = False                # somebody wants a new line, see again()
+    def again(self):
+        """Only the line to TikTok is made anew. The room, the combos and what was seen already stay, so nothing is said twice."""
+        self.anew,self.bad = True,0.
+        proc = self.proc
+        if proc and proc.poll() is None:
+            proc.terminate()
+            self.anew = False
     def say(self,state,source=None,note=''):
         new = state,self.source if source is None else source,note
         if new!=(self.state,self.source,self.note):
@@ -157,6 +165,9 @@ class Feed:
                     last = time.monotonic()
                     self.say('waiting','TikFinity','TikFinity is there. I wait for your live.')
                     while not self.ended():
+                        if self.anew:
+                            self.anew = False
+                            return True
                         if time.monotonic()-last>SILENT:
                             self.say('connecting','TikFinity','TikFinity went quiet, so I try the direct way.')
                             health.issue('TikFinity inactive')

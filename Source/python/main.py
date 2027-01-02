@@ -801,6 +801,10 @@ class Session:
                 activity.event('learning page',type(exc).__name__)
                 result = dict(error=True)
             await self.ws.send('learning',result)
+        elif kind=='control' and isinstance(self.ws,window.Wire):
+            work = asyncio.create_task(control_page(self,data))      # a check takes seconds, and Stop does not wait for it
+            _page_jobs.add(work)
+            work.add_done_callback(_page_jobs.discard)
         elif kind=='memoryPage' and isinstance(self.ws,window.Wire):
             import memory_page
             try:
@@ -1098,13 +1102,23 @@ async def for_phone():
             await quiet.announce(*tasks.later.pop(0))
     return quiet
 
+async def control_page(session,data):
+    """The Live Control Center. Only the window on this PC comes here."""
+    import live_parts
+    try:
+        result = await live_parts.panel(data)
+    except Exception as exc:
+        activity.event('live control',type(exc).__name__)
+        result = dict(error=True)
+    await session.ws.send('control',result)
 def leave(session):
     global kept
     kept = time.time(),session.memory,session.history,session.scroll
 
 def carry(session):
-    """Go on with the same conversation on the other device."""
-    if kept and time.time()-kept[0]<900 and (phone.runner or telegram_bot.on()):
+    """Go on with the same conversation on the other device, or in the window that loaded itself again."""
+    import live_update
+    if kept and (time.time()-kept[0]<900 and (phone.runner or telegram_bot.on()) or time.time()-live_update.page_at<30):
         session.memory,session.history,session.scroll = kept[1:]
 
 async def ring(app):
@@ -1208,12 +1222,21 @@ async def connect(request):
             desk.start('--no-hotkeys' not in sys.argv)
         except Exception as exc:               # without this page she is as before
             activity.event('desk','did not start / '+type(exc).__name__)
+        try:
+            import live_parts
+            import live_update
+            loop = asyncio.get_running_loop()
+            live_update.tell = lambda text,how,wire=wire:None if classic else loop.call_soon_threadsafe(lambda:asyncio.ensure_future(wire.send('control',dict(note=text,how=how))))
+            live_update.start()
+            live_parts.start()
+        except Exception as exc:
+            activity.event('live control','did not start / '+type(exc).__name__)
         if '--no-hotkeys' not in sys.argv:
             await asyncio.to_thread(session.voice.hotkeys)
         async for msg in ws:
             if msg.type==aiohttp.WSMsgType.TEXT:
                 packet = json.loads(msg.data)
-                if packet.get('kind') in ('careSeen','deskSet','studio','learning','question','push','modeSet','coverSet','micSet','guardSet','streamSet','memoryPage','outputSet','interrupt','decision','events','catalogSet','armoryGet','armorySet','armoryConnect','teamSet','mediaStop','autoSet','autoGaming','memoryGet','memoryDelete','memoryClear','memorySet','learnedDelete','reminderGet','reminderDelete','webcamClose','signsGet','signsSet','signsReset','visualizerClose','visualizerSave','streamFailed','taskStop','phoneGet','phonePair','phoneRemove','phoneSet','testVoice','resultReply','fishSet','journalGet','journalSet','journalClear'):
+                if packet.get('kind') in ('careSeen','deskSet','studio','learning','control','question','push','modeSet','coverSet','micSet','guardSet','streamSet','memoryPage','outputSet','interrupt','decision','events','catalogSet','armoryGet','armorySet','armoryConnect','teamSet','mediaStop','autoSet','autoGaming','memoryGet','memoryDelete','memoryClear','memorySet','learnedDelete','reminderGet','reminderDelete','webcamClose','signsGet','signsSet','signsReset','visualizerClose','visualizerSave','streamFailed','taskStop','phoneGet','phonePair','phoneRemove','phoneSet','testVoice','resultReply','fishSet','journalGet','journalSet','journalClear'):
                     await session.receive(packet['kind'],packet.get('data'))
     finally:
         await teach_mode.cancel()         # never watch without the page that shows it
@@ -1395,6 +1418,8 @@ def build():
         app['ring'].cancel()
         with contextlib.suppress(Exception):
             sys.modules['jarvis_plugin_maya_self_learning'].close()
+    import live_update
+    live_update.begin()
     app.on_startup.append(start)
     app.on_startup.append(window.start)
     app.on_cleanup.append(window.stop)
@@ -1439,6 +1464,8 @@ if __name__=='__main__':
     except Exception as exc:
         startup.broken(exc,'--no-ask' not in sys.argv)
         sys.exit(1)
+    import live_update
+    sys.exit(live_update.code())
 
 
 

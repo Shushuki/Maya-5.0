@@ -1,6 +1,7 @@
 # Private or made on this PC: never in git
 /Data/
 /Logs/
+/Updates/
 /.venv/
 /.venv-realtime/
 /Config/.env
