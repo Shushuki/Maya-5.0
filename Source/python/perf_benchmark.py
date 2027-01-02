@@ -43,6 +43,33 @@ def read(file):
         return {}
 
 
+class UnreadableResults(ValueError):
+    pass
+
+
+def trials(file):
+    # A missing history is a first run. A damaged history must never become one.
+    try:
+        results=json.loads(file.read_text('utf8'))
+        if not isinstance(results,dict):
+            raise ValueError()
+        for row in results.values():
+            for key in ('first','total','wrong','repetitions','load','unload','ram','vram','sentence','speed'):
+                if row[key] is None and key in ('sentence','speed','vram'):
+                    continue
+                if type(row[key]) not in (int,float) or not 0<=row[key]<1e12:
+                    raise ValueError()
+            if len(row['rows'])!=len(CASES) or not all(isinstance(r['answer'],str) and isinstance(r['case'],str) for r in row['rows']):
+                raise ValueError()
+            if not all(type(n) is int and n>=0 for n in row.get('votes',{}).values()):
+                raise ValueError()
+        return results
+    except FileNotFoundError:
+        return {}
+    except (OSError,ValueError,KeyError,TypeError,AttributeError) as exc:
+        raise UnreadableResults('Unreadable benchmark history. Preserve and check Data/brain-test/studio.json.') from exc
+
+
 def safe_url(url):
     u=urlsplit(url)
     return u.scheme=='http' and u.hostname in ('127.0.0.1','::1','localhost') and not (u.username or u.password or u.query or u.fragment or u.path.strip('/'))
@@ -98,6 +125,7 @@ async def run_one(client,url,name,context,guard):
             models=await resident()
             if len(models)!=1 or models[0]['name']!=name:
                 raise RuntimeError('Unexpected model residency')
+            guard()  # Broadcast software may have opened during /api/ps.
             memory.append((models[0].get('size_vram'),psutil.virtual_memory().used))
             messages=[dict(role='assistant' if i%2 else 'user',content=t) for i,t in enumerate(lines)]
             start=time.monotonic()
@@ -169,7 +197,7 @@ async def worker(folder,url,context,port,parent):
             raise RuntimeError('Maya still open')
         guard()
         file=folder/'studio.json'
-        results=read(file)
+        results=trials(file)
         async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=150)) as client:
             available=await candidates(client,url)
             names=read(folder/'queue.json')['names']
@@ -222,7 +250,10 @@ available=[]
 
 
 def cards():
-    results=read(folder()/'studio.json')
+    try:
+        results=trials(folder()/'studio.json')
+    except UnreadableResults as exc:
+        return [dict(title='Benchmark paused',text=str(exc))]
     rows=[dict(title=n,control=dict(kind='switch',act='pick.'+str(i),on=n in selected)) for i,n in enumerate(available[:60])]
     choices=[dict(text='Detect models',act='detect'),dict(text='Find My Best Brain',act='run',main=True,off=not selected,
              sure='Start an isolated console? Close Maya within five minutes. Existing results are reused.'),
@@ -245,6 +276,13 @@ def cards():
 
 
 async def act(key,value):
+    try:
+        return await _act(key,value)
+    except UnreadableResults as exc:
+        return str(exc)
+
+
+async def _act(key,value):
     import stage
     import config
     global available,process,pair
@@ -266,17 +304,22 @@ async def act(key,value):
         (selected.add if value else selected.discard)(available[int(key[5:])])
         return 'Selection updated.'
     if key=='run' and selected and safe_url(config.URL) and not stage.live() and not stage.busy() and not stage.asking:
-        remaining=selected-set(read(root/'studio.json'))
+        remaining=selected-set(trials(root/'studio.json'))
         if not remaining:
             return 'All selected models have saved results.'
         save(root/'queue.json',dict(names=sorted(remaining)))
         save(root/'status.json',dict(status='Queued. Close Maya to start.'))
         (root/'cancel').unlink(missing_ok=True)
-        process=subprocess.Popen([sys.executable,'-I',str(Path(__file__).resolve()),str(root),config.URL,
-            str(stage.CONTEXT),str(config.PORT),str(os.getpid())],creationflags=getattr(subprocess,'CREATE_NEW_CONSOLE',0))
+        try:
+            process=subprocess.Popen([sys.executable,'-I',str(Path(__file__).resolve()),str(root),config.URL,
+                str(stage.CONTEXT),str(config.PORT),str(os.getpid())],creationflags=getattr(subprocess,'CREATE_NEW_CONSOLE',0))
+        except OSError:
+            message='Benchmark launch failed. Check the Maya Python environment.'
+            save(root/'status.json',dict(status=message))
+            return message
         return 'Close Maya within five minutes. Watch the benchmark console.'
     file=root/'studio.json'
-    results=read(file)
+    results=trials(file)
     if key=='blind' and len(results)>=2 and type(value) is int and 4<=value<len(CASES):
         pair=random.sample(list(results),2),value
         return 'Choose the better answer.'

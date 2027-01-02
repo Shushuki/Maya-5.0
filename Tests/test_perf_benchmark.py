@@ -64,8 +64,10 @@ class Trial(unittest.IsolatedAsyncioTestCase):
                 with patch.object(b.subprocess,'Popen') as launch:
                     await b.act('run',None)
                     launch.assert_not_called()
-                rows=[dict(answer='sample') for _ in b.CASES]
-                b.save(root/'studio.json',dict(model_one=dict(rows=rows),model_two=dict(rows=rows)))
+                rows=[dict(answer='sample',case=title) for title,_,_ in b.CASES]
+                trial=dict(rows=rows,first=.1,total=1,wrong=0,repetitions=0,load=1,unload=.1,
+                           ram=8,vram=None,sentence=None,speed=None)
+                b.save(root/'studio.json',dict(model_one=trial,model_two=trial))
                 await b.act('blind',6)
                 self.assertNotIn('model_one',str(b.cards()))
                 await b.act('vote','A')

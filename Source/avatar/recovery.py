@@ -35,10 +35,12 @@ def check(root,index):
             raise ValueError('Version mismatch or local modification · '+name)
 
 
-def replace(src,dst,expected):
+def replace(src,dst,expected,*,remove=False):
     if digest(dst)!=expected:
         raise ValueError('File changed during operation')
-    if not src.exists():
+    if remove:
+        if src.exists():
+            raise ValueError('Unexpected source file')
         dst.unlink()
         return
     dst.parent.mkdir(exist_ok=True,parents=True)
@@ -73,12 +75,12 @@ def change(root,restore=False):
         done=[]
         try:
             for name,hashes in FILES.items():
-                replace(target/name,root/name,hashes[int(restore)])
+                replace(target/name,root/name,hashes[int(restore)],remove=hashes[int(not restore)] is None)
                 done.append(name)
             check(root,int(not restore))
         except BaseException:
             for name in reversed(done):
-                replace(origin/name,root/name,FILES[name][int(not restore)])
+                replace(origin/name,root/name,FILES[name][int(not restore)],remove=FILES[name][int(restore)] is None)
             raise
         if restore:
             backup.rename(backup.with_name('restored-'+secrets.token_hex(6)))

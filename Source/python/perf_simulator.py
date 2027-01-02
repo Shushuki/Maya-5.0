@@ -59,6 +59,7 @@ async def act(key,value):
         if key=='sim.cancel':
             job.cancel()
             await asyncio.gather(job,return_exceptions=True)
+            status="Simulation cancelled."
         return status
     if type(value) not in (float,int) or not 1<=value<=180 or stage.live():
         return 'Select an offline duration from 1 to 180 minutes.'
