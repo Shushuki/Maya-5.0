@@ -33,7 +33,7 @@ async def live_control(do='health'):
         return 'Here it is.'
     if do=='running':
         n = live_parts.numbers()
-        return f'For {live_parts._long(n["up"])}.'
+        return f'I have been awake for {live_parts._long(n["up"])}, and I did not blink once.'
     if do=='check':
         await asyncio.to_thread(u.scan,True)
         text = await asyncio.to_thread(u.github) if u.settings()['github'] else ''
