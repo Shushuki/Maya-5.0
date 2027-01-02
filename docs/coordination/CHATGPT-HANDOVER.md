@@ -1,3 +1,14 @@
+# Third review follow-up
+
+Merged Claude 05593e5 into 9dd4796 at f582031 on codex/maya-avatar-performance. The delayed release polling, retry and interrupted-switch reporting in 9dd4796 were already newer than the reviewed 0cffa54. The half-second fake Ollama now explicitly records whether a GPU model was still loaded before warm-up.
+
+- Open-LLM-VTuber applies fallback parameters at draw time after normal rig updates and before Cubism updates its drawables. Rebuild any older local runtime for the new hook. Mapped expressions take precedence. The eight fallback faces use the review values, including +1 brow angle for angry. Check the direction visually on each rig. No model or Core in Git.
+- Avatar Studio saves zoom and vertical offset for each orientation. Compact follows portrait. Portrait and landscape outputs receive separate settings even in dual mode. Setup and rollback use the project virtual environment first.
+- Offline verification on Linux with the pinned SDK tree passed 27 avatar/performance tests and 7 setup tests, plus Tests/avatar_faces.mjs and Tests/test_avatar_renderer.cjs. The setup suite exercises Tests/avatar_sdk_check.cjs with actual WebSDK code and simulated rig, Core and GL. No physical Windows, live model, real Ollama, capture or Lumi timing test for these changes. No installation, broadcast, main merge or stage.py edit.
+- Keep Claude's INSTALL-PLAN.md checks, including authorization to use the selected model for the intended stream.
+
+---
+
 # ChatGPT handover · Open-LLM-VTuber WebSDK
 
 Branch `codex/maya-avatar-performance`, code b071a32ce44d2a5b2633d6978981149ffd17e158 on 348de4f. The notes below supersede the older renderer descriptions. Nothing installed on Robin's PC. No main or Claude branch changes, live stream, stage.py changes, model changes or voice changes.

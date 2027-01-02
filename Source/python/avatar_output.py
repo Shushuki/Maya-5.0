@@ -121,6 +121,37 @@ def copy_link(url):
     subprocess.run([str(exe)],input=url.encode('ascii'),timeout=3,check=True)
 
 
+FRAMING = {f'{layout}_{field}':limits for layout in ('portrait','landscape')
+           for field,limits in [('zoom',(50,400,100)),('height',(-300,300,0))]}
+
+
+def framing_file():
+    from config import DATA
+    return DATA/'state'/'avatar-framing.json'
+
+
+def valid(key,value):
+    low,high,_ = FRAMING[key]
+    return type(value) in (int,float) and low <= value <= high
+
+
+def read_framing():
+    try:
+        data = json.loads(framing_file().read_text('utf8'))
+    except (OSError,ValueError):
+        data = {}
+    return {k:int(data[k]) if isinstance(data,dict) and valid(k,data.get(k)) else default
+            for k,(_,_,default) in FRAMING.items()}
+
+
+def save_framing(data):
+    path = framing_file()
+    path.parent.mkdir(parents=True,exist_ok=True)
+    temp = path.with_suffix('.tmp')
+    temp.write_text(json.dumps(data),'utf8')
+    temp.replace(path)
+
+
 class Output:
     def __init__(self):
         self.runner = self.socket = self.secondary = None
@@ -130,6 +161,8 @@ class Output:
         self.kind = 'png'
         self.obs_url = None
         self.frames = deque(maxlen=90)
+        self.framing = read_framing()
+        self.layout = 'portrait'
 
     def page(self):
         frames = list(self.frames)
@@ -148,6 +181,11 @@ class Output:
                          dict(text='TikTok + Twitch',act='both'),
                          dict(text='Copy private OBS URL',act='copy',off=not self.link()),
                          dict(text='Return to VTube Studio',act='stop')]),
+            dict(title='Framing',text='Saved on this PC. Compact uses portrait. Positive height moves Maya up.',
+                 rows=[dict(title=k.replace('_',' ').title(),control=dict(
+                     kind='slider',act=k,value=self.framing[k],low=low,high=high,step=1,unit='%'))
+                       for k,(low,high,_) in FRAMING.items()],
+                 buttons=[dict(text='Reset framing',act='reset_frame')]),
             dict(title='Open-LLM-VTuber',text='Run Setup Maya Avatar.cmd with Maya closed. Select the renderer above. Dual mode opens a portrait window and a separate landscape OBS browser source. Each draws its own model.',
                  facts=[['Twitch output',self.secondary.status]] if self.secondary else [],
                  buttons=[dict(text='Check WebSDK files',act='check')])])
@@ -177,6 +215,20 @@ class Output:
         async with self.lock:
             if name == 'check':
                 return await asyncio.to_thread(self.check_assets)
+            if name in FRAMING or name=='reset_frame':
+                if name=='reset_frame':
+                    updated={k:default for k,(_,_,default) in FRAMING.items()}
+                elif valid(name,value):
+                    updated={**self.framing,name:int(value)}
+                else:
+                    return 'Invalid framing value.'
+                try:
+                    await asyncio.to_thread(save_framing,updated)
+                except OSError:
+                    return 'Could not save framing. Previous settings retained.'
+                self.framing.update(updated)
+                sections.refresh()
+                return ''
             if name == 'stop':
                 await self.stop()
             elif name == 'copy' and self.link():
@@ -193,6 +245,7 @@ class Output:
                     if name=='both':
                         self.secondary = Output()
                         side = self.secondary
+                        side.framing = self.framing
                         side.kind,side.key,side.delay,side.size = self.kind,self.key,self.delay,'landscape'
                         await side.start(DATA/'avatar',obs=True)
                     url = await self.start(DATA/'avatar',obs=name=='obs',portrait=name=='both')
@@ -220,6 +273,7 @@ class Output:
             return self.status
 
     async def start(self, folder, obs=False, portrait=False):
+        self.layout = 'landscape' if self.size=='landscape' and not portrait else 'portrait'
         folder = folder.resolve()
         self.folder = folder/'openllm' if self.kind=='openllm' else folder
         required = ['closed.png','open.png'] if self.kind=='png' else [
@@ -294,7 +348,12 @@ class Output:
             pose.mood = mood_face(mood)
             while not sock.closed:
                 start = time.monotonic()
-                await asyncio.wait_for(sock.send_json(dict(pose.frame(start,self.delay),key=KEYS[self.key])),1)
+                frame = dict(pose.frame(start,self.delay),key=KEYS[self.key])
+                zoom = self.framing[self.layout+'_zoom']
+                height = self.framing[self.layout+'_height']
+                if zoom!=100 or height:
+                    frame.update(zoom=zoom/100,height=height/100)
+                await asyncio.wait_for(sock.send_json(frame),1)
                 if await sock.receive_str(timeout=2)!='drawn':
                     break
                 self.frames.append(time.monotonic())

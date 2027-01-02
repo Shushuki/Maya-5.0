@@ -78,6 +78,7 @@ class Extension(unittest.IsolatedAsyncioTestCase):
     async def server(self, fail=False):
         calls=[]
         self.models=['base']
+        self.loaded_before_warm=[]
         async def handle(req):
             if req.path=='/api/tags':
                 return web.json_response(dict(models=[dict(name='small',size=13000000000),dict(name='base')]))
@@ -91,6 +92,7 @@ class Extension(unittest.IsolatedAsyncioTestCase):
             elif fail and body['model']=='small':
                 return web.json_response({},status=500)
             else:
+                self.loaded_before_warm.append(list(self.models))
                 self.models.append(body['model'])
             return web.json_response(dict(done=True))
         app=web.Application()
@@ -329,6 +331,21 @@ class Extension(unittest.IsolatedAsyncioTestCase):
                     finally:
                         await out.stop()
 
+    async def test_framing_saved_separately(self):
+        a=self.avatar_output
+        out=a.Output()
+        await out.act('portrait_zoom',260)
+        await out.act('landscape_height',-95)
+        self.assertTrue(await out.act('portrait_zoom',9999))
+        self.assertTrue(await out.act('landscape_zoom',float('nan')))
+        other=a.Output()
+        self.assertEqual(other.framing,dict(portrait_zoom=260,portrait_height=0,
+                                            landscape_height=-95,landscape_zoom=100))
+        await other.act('reset_frame',None)
+        self.assertEqual(a.Output().framing['portrait_zoom'],100)
+        a.framing_file().write_text('{')
+        self.assertEqual(a.Output().framing['landscape_height'],0)
+
     async def test_openllm_dual(self):
         a=self.avatar_output
         out=a.Output()
@@ -341,6 +358,8 @@ class Extension(unittest.IsolatedAsyncioTestCase):
         await out.act('kind','openllm')
         with patch.object(a,'launch') as launch, patch.object(a,'OBS_PORT',0), patch.object(self.signals,'state',return_value=dict(n=0)):
             await out.act('both',None)
+            await out.act('portrait_zoom',260)
+            await out.act('landscape_height',-85)
             window=launch.call_args.args[0]
             self.assertIn('?openllm&portrait',window)
             base=window.split('?')[0]
@@ -355,11 +374,13 @@ class Extension(unittest.IsolatedAsyncioTestCase):
                 async with client.get(base+'revision.txt') as r:
                     self.assertEqual(r.status,404)
                 async with client.ws_connect(base+'pose',origin='http://'+out.host) as first:
-                    await first.receive_json()
+                    first_pose=await first.receive_json()
+                    self.assertEqual((first_pose['zoom'],first_pose['height']),(2.6,0))
                     await first.send_str('drawn')
                     await first.receive_json()
                     async with client.ws_connect(obs+'pose',origin='http://'+out.secondary.host) as second:
-                        await second.receive_json()
+                        second_pose=await second.receive_json()
+                        self.assertEqual((second_pose['zoom'],second_pose['height']),(1,-.85))
                         await second.send_str('drawn')
                         await second.receive_json()
                         self.assertEqual(len(a.DRAWING),2)
@@ -369,11 +390,12 @@ class Extension(unittest.IsolatedAsyncioTestCase):
                     await asyncio.sleep(.08)
                     self.assertEqual(self.signals.renderer,'vtube')
 
-    async def test_order_and_context(self):
+    async def test_half_second_unload_before_warm(self):
         calls=await self.server()
         await self.brains.for_game(True,'fast')
         self.assertEqual(self.models,['small'])
         self.assertEqual(self.brains.model(),'small')
+        self.assertEqual(self.loaded_before_warm,[[]])
         self.assertEqual([c['model'] for c in calls],['base','small'])
         self.assertEqual([c['options']['num_ctx'] for c in calls],[7321,7321])
 

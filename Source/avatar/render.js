@@ -8,7 +8,7 @@ function gesture(p,t) {
         y:p.move==='bounce' ? -0.04*Math.abs(wave) : p.move==='nod' ? wave*.018 : 0,
         x:p.move==='shake' ? wave*.035 : 0,
         roll:p.move==='tilt' ? -.14 : 0,
-        zoom:p.move==='zoom_in' ? 1.12 : p.move==='gasp' ? 1.06 : 1
+        zoom:(p.zoom??1)*(p.move==='zoom_in' ? 1.12 : p.move==='gasp' ? 1.06 : 1)
     };
 }
 async function png() {
@@ -27,7 +27,7 @@ async function png() {
         const ratio=Math.min(w/img.width,h/img.height)*g.zoom;
         ctx.clearRect(0,0,w,h);
         ctx.save();
-        ctx.translate(w*(.5+g.x),h*(.5+g.y));
+        ctx.translate(w*(.5+g.x),h*(.5+g.y-(p.height??0)/2));
         ctx.rotate(g.roll);
         ctx.scale(ratio,ratio);
         ctx.drawImage(img,-img.width/2,-img.height/2);
@@ -72,7 +72,7 @@ async function live() {
             if(Number.isInteger(exp)||typeof exp==='string') model.expression(exp);
             else model.internalModel.motionManager.expressionManager?.resetExpression();
         }
-        model.position.set(w*(.5+g.x),h*(.5+g.y));
+        model.position.set(w*(.5+g.x),h*(.5+g.y-(p.height??0)/2));
         model.rotation=g.roll;
         model.scale.set(ratio*g.zoom);
         model.update(Math.min(now-last,100));

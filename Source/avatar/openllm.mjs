@@ -1,3 +1,46 @@
+// Apply only to the current frame, after the rig's own blink, gaze and physics.
+// Multipliers are stored as deltas from 1 so neutral is zero for every channel.
+const faces={
+    happy:{MouthForm:1,EyeLSmile:.7,EyeRSmile:.7,BrowLY:.4,BrowRY:.4,BrowLForm:.6,BrowRForm:.6},
+    laughing:{MouthForm:1,EyeLSmile:1,EyeRSmile:1,EyeLOpen:-.85,EyeROpen:-.85,BrowLY:.7,BrowRY:.7},
+    smug:{MouthForm:.9,EyeLOpen:-.4,EyeROpen:-.4,BrowLY:.5,BrowRY:-.3},
+    shocked:{MouthForm:-.3,EyeLOpen:.3,EyeROpen:.3,BrowLY:1,BrowRY:1},
+    angry:{MouthForm:-1,BrowLY:-.8,BrowRY:-.8,BrowLForm:-1,BrowRForm:-1,BrowLAngle:1,BrowRAngle:1},
+    blush:{MouthForm:.7,EyeLSmile:.4,EyeRSmile:.4,EyeBallX:.5,EyeBallY:-.4},
+    thinking:{MouthForm:-.2,EyeBallX:-.5,EyeBallY:.6,BrowLY:.3,BrowRY:-.2},
+    sad:{MouthForm:-1,EyeLOpen:-.35,EyeROpen:-.35,BrowLAngle:1,BrowRAngle:1,EyeBallY:-.4}
+};
+
+export function faceMixer(rig) {
+    const channels=[];
+    for(let i=0;i<rig.getParameterCount();i++){
+        const id=rig.getParameterId(i).getString().s;
+        if(!id.startsWith('Param')) continue;
+        const key=id.slice(5);
+        if(Object.values(faces).some(face=>Object.hasOwn(face,key)))
+            channels.push({i,key,eye:key==='EyeLOpen'||key==='EyeROpen',start:0,end:0,value:0});
+    }
+    let last='',since=0;
+    return (name,now,rest)=>{
+        const target=Object.hasOwn(faces,name)?name:'';
+        if(rest || target!==last){
+            last=rest?'':target;
+            since=now;
+            for(const c of channels){
+                c.start=rest?0:c.value;
+                c.end=faces[last]?.[c.key]??0;
+            }
+        }
+        const t=Math.min(1,Math.max(0,(now-since)/250));
+        for(const c of channels){
+            c.value=c.start+(c.end-c.start)*t*t*(3-2*t);
+            if(c.value===0) continue;
+            if(c.eye) rig.multiplyParameterValueByIndex(c.i,1+c.value);
+            else rig.addParameterValueByIndex(c.i,c.value);
+        }
+    };
+}
+
 // Thin host for the locally built Open-LLM-VTuber WebSDK. Maya owns the frame clock.
 export async function openLLM(width,height) {
     const canvas=document.createElement('canvas');
@@ -29,6 +72,8 @@ export async function openLLM(width,height) {
     let previous='', turn=0, lift=0, zoom=1, last=performance.now(), checked=false;
     const setting=model._modelSetting;
     const names=Array.from({length:setting.getExpressionCount()},(_,i)=>setting.getExpressionName(i));
+    const mix=faceMixer(model.getModel());
+    let fallback='';
     const view=app.getView()._viewMatrix;
     LAppPal.updateTime();
     return p=>{
@@ -40,7 +85,9 @@ export async function openLLM(width,height) {
             const entry=config[p.face];
             const name=Number.isInteger(entry)?names[entry]:entry;
             model._expressionManager?.stopAllMotions();
-            if(p.face && names.includes(name)) model.setExpression(name);
+            const mapped=p.face && names.includes(name);
+            fallback=mapped?'':p.face;
+            if(mapped) model.setExpression(name);
             previous=p.face;
         }
         const wave=Math.sin(9*t);
@@ -52,8 +99,11 @@ export async function openLLM(width,height) {
         lift+=ease*(y-lift);
         zoom+=ease*((p.rest?1:p.move==='zoom_in'?1.15:p.move==='gasp'?1.07:1)-zoom);
         view.loadIdentity();
-        view.scale(zoom,zoom);
+        const scale=zoom*(p.zoom??1);
+        view.scale(scale,scale);
+        view.translate(0,p.height??0);
         manager.onDrag(turn,lift);
+        model.mayaFace=()=>mix(fallback,now,p.rest);
         model.mayaMouth=p.rest?0:p.mouth;
         LAppPal.updateTime();
         gl.viewport(0,0,width,height);

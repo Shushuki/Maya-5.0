@@ -12,5 +12,6 @@ global.document={getElementById:()=>({width:720,height:1280})};
     assert.equal(typeof LAppDelegate.getInstance,'function');
     assert.equal(typeof LoadStep.CompleteSetup,'number');
     assert.match(LAppModel.prototype.update.toString(),/mayaMouth/);
+    assert.match(LAppModel.prototype.update.toString(),/mayaFace/);
     console.log('Open-LLM-VTuber modules verified.');
 })().catch(e=>{console.error(e);process.exitCode=1;});

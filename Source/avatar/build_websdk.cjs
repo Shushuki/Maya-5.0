@@ -21,6 +21,7 @@ for(const file of files){
           for (let i=0;i<this._lipSyncIds.getSize();i++)
               this._model.setParameterValueById(this._lipSyncIds.at(i),this.mayaMouth || 0);
         `+code.slice(end);
+        code=code.replace('this._model.update();','this.mayaFace?.(); this._model.update();');
         code=code.replace('enum LoadStep {','export enum LoadStep {');
     }
     if(file==='src/lappdefine.ts'){
