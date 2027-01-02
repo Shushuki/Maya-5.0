@@ -1,3 +1,33 @@
+# Studio and performance review candidate · 2 January 2027
+
+Branch `codex/maya-avatar-performance`, code `38c2730a7d9995f822627006d515445c6fb7b0e6`. Started at 9dd4796. Merged the concurrent d1d3b72 including Claude’s third review, installation plan, runtime faces, independent framing and Windows launchers at 9f64d42. No installation on Robin’s PC, broadcast, main update, model download or voice changes. Keep the installation plan and confirm model authorization for the intended use. See Source/avatar/README.md for controls and rollback.
+
+## Implemented and verified locally
+
+- c92eb2a, 8899692, c18386d, d2f79c6 · transparent background and reconnect, local wizard, mapping, director and post-effects envelope. Rebuild older adapters to enable both mayaRig and mayaFace. Files are copied into staging. No proprietary assets shipped.
+- daaddcf, 8f2cff3, 55c1d92 · isolated worker, session metrics and per-game controls. Shared edits in brains.py read timing metadata only, main.py calls the process-name helper in the telemetry beat and Brain/resources.py defers background pictures only. Restart required. No changes to stage.py, speech_gate.py, signals.py, sections.py, the built interface, chat, personality or memory.
+- c535666, 48914f1 · isolated synthetic simulator and code recovery. The final manifest compares 18 application files with d1d3b72. Apply, verify and restore passed against a throwaway copy of those files. A later personal edit blocked restore as intended. Never apply this delta directly to 7.0.
+- Linux Python 3.12 with aiohttp and Node 24. Python 3.11 syntax checked for changed runtime files. 44 of 45 avatar and performance tests passed, one skipped for Chromium. The five private pages registered and rendered through the contract. Signals 11, brain_test 3 and mocked tiktok_show 53 passed on both the starting code and candidate with matching project dependencies. The TikTok suite emitted file-handle ResourceWarnings on both. No full repository-wide pass claimed.
+
+## Implemented with simulated verification
+
+- All 55 pinned SDK files verified and compiled. Setup, SDK host, custom mouth ID, expression precedence, fallback faces, zoom, rest, context loss and rollback passed with simulated Core, rig and GL. Both renderer mocks and Tests/avatar_faces.mjs passed. Test with MAYA_TEST_WEBSDK pointing at the pinned WebSDK directory.
+- Local fake Ollama covered context preservation, timing, filtering, one-model residency and delayed unload. Existing switch safeguards still pass. The Studio comparison uses seven synthetic prompts, four keyword checks and repeated phrases. Blind owner votes are the only subjective ratings. Recommendations are provisional. Keep Test Her Brain.bat for the broader scripted conversation checks.
+- A 60-second isolated rehearsal during development measured 1,555 acknowledged frames, a 50.59 ms p95 interval, one reconnection and two simulated switches with no reported failures. The simulation uses the actual Python signal, pose, local WebSocket and performance paths. The browser, audio, game, GPU pressure, chat events and Ollama loads are synthetic. Two short repeated cycles also passed. Longer presets remain unmeasured.
+
+## Awaiting Robin’s PC
+
+Windows dialogs, VTube Studio discovery, licensed Core and rig, visual expression and mapping checks, real Lumi Spark timing, Windows process names, AMD counters and game frame times, real local Ollama measurements, console cancellation, protected-window capture, Edge, OBS and LIVE Studio previews. No stream needed. Check a single window before comparing dual renderers.
+
+## Blocked or incomplete
+
+- The local Chromium launcher lacked its executable and the cloud browser could not reach the test server. No fresh browser or visual result. Shared window capture is the single-render option. Independent layouts still use two instances. Transparency and color key do not remove a painted background from model textures.
+- The rig wizard reads declared groups and DisplayInfo, skips unreferenced VTube Studio-only expressions and cannot infer every custom parameter. Lists are capped at 40 exports and 36 preview expressions. No MOC decryption or modification. Private calibration is session-only. No vowel classifier. Playback-to-mouth acknowledgement is distinct from acoustic latency.
+- The current game signal has no outcome. Win/loss cues support an explicit result when available. Claude can supply face and gesture events now. The microphone flag is a listening proxy. Minecraft Java needs manual selection. Other games can use the existing GAMES setting or a manual override.
+- Synthetic scores cannot establish character quality. The benchmark requires an empty local Ollama, an idle off-air launch and Maya closed. Keep other inference clients closed. Saved results are keyed by model name. The simulator does not exercise a real capture or a real show. The code-only recovery command is separate from the older PC migration.
+
+---
+
 # Third review follow-up
 
 Merged Claude 05593e5 into 9dd4796 at f582031 on codex/maya-avatar-performance. The delayed release polling, retry and interrupted-switch reporting in 9dd4796 were already newer than the reviewed 0cffa54. The half-second fake Ollama now explicitly records whether a GPU model was still loaded before warm-up.
