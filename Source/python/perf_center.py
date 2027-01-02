@@ -4,6 +4,9 @@ import json
 import time
 
 import brains
+from perf_history import History
+
+history=History()
 import sections
 import signals
 import team
@@ -62,6 +65,7 @@ def tick(info):
     if last is not None and now-last < 1:
         return
     last = now
+    history.add(info,now)
     used, total = info.get('vram'), info.get('vram_total')
     # A full model cache and a burst of inference are normal. Require sustained
     # RAM pressure or both dedicated saturation and significant shared use.
@@ -232,7 +236,16 @@ def hardware():
     return dict(sub='Existing Windows sensors · unavailable readings omitted',cards=[
         dict(title='Hardware',text='Waiting for fresh readings' if age is None or age>10 else 'Receiving samples',
              facts=[['Shared GPU memory',str(r['gpu_shared'])+' GiB' if r.get('gpu_shared') is not None else 'Unavailable'],
-                    ['GPU temperature',str(r['temp'])+' °C' if r.get('temp') is not None else 'Unavailable']],bars=bars)])
+                    ['GPU temperature',str(r['temp'])+' °C' if r.get('temp') is not None else 'Unavailable']],bars=bars),history.card()]+(
+        [dict(title='Sustained memory pressure',text='Background builds deferred until eight cooler samples. Chat stays on.')] if pressure else []))
+
+
+async def diagnostic(key,value):
+    if key=='diagnostics' and history.rows:
+        from config import DATA
+        await asyncio.to_thread(history.export,DATA/'diagnostics/session.json')
+        return 'Saved Data/diagnostics/session.json with numeric samples only.'
+    return 'Waiting for measurements.'
 
 
 def report():
@@ -260,6 +273,6 @@ async def benchmark():
 def register():
     sections.register('performance',performance,act)
     sections.register('gaming',gaming,act)
-    sections.register('hardware',hardware)
+    sections.register('hardware',hardware,diagnostic)
     import perf_benchmark
     sections.register('benchmark',benchmark,perf_benchmark.act)
