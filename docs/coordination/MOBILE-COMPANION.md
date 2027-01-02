@@ -8,7 +8,7 @@ Claude, 2 January 2027. Branch `claude/maya-mobile-companion`, from `claude/chat
 
 | Part | State |
 |---|---|
-| `companion.py`: server on 127.0.0.1:8768, pairing with a yes on the PC, list of phones, the call, never with a stream | Written. 34 tests here. On the real PC: real server, pairing, cookie, line, refusals, 30 checks good |
+| `companion.py`: server on 127.0.0.1:8768, pairing with a yes on the PC, list of phones, the call, never with a stream | Written. 33 tests here. On the real PC: real server, pairing, cookie, line, refusals, 30 checks good |
 | `companion_ears.py`: who interrupts her | Written. With the real Silero network: made-up stirring, water, sizzling, cutlery and chopping, 20 s each, in all five profiles: she got quieter 0 times. Made-up voice, also next to loud water: always noticed, first reading after 0.55 to 1.4 s |
 | Reading words | Whisper `small.en` as before, but it looks at 8 s and not at 30 s: **0.23 to 0.28 s instead of 1.1 to 1.7 s** on Robin's PC, words as good. 5 s was too short: it stutters. Other parts of Maya could use this too |
 | Phone app `interface/companion/` | Written. Tried in Chromium with a pretend microphone and camera against the real call code: pairing, talk, cooking noise while she speaks, Stop, lost line, a show ends the call, camera, switching it, turning the phone |
