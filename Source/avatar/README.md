@@ -1,6 +1,6 @@
 # Maya Avatar Output · experimental
 
-The private Avatar Studio page opens a separate local browser window on demand. It defaults to VTube Studio until the new page acknowledges drawing. The bridge sends only mouth level for public lines, a rest flag, background key and allowlisted face and gesture names. Audio stays with Maya. Treat the temporary URL as private. Close old windows after stopping the bridge. Restart the bridge with Return to VTube Studio, then Open output.
+The private Avatar Studio page opens a separate local browser window on demand. It defaults to VTube Studio until the new page acknowledges drawing. The bridge sends only mouth level for public lines, a rest flag, background key and allowlisted face and gesture names. Audio stays with Maya. Treat all output URLs as private. Close old windows after stopping the bridge. Restart the bridge with Return to VTube Studio, then Open output.
 
 ## Assets kept outside Git
 
@@ -19,3 +19,15 @@ Design references: [Open-LLM-VTuber model and emotion mapping](https://docs.llmv
 2. Use a simulated public show line with repeated syllables. Check a local recording and add mouth delay only if lips lead the sound. Private speech intentionally leaves the mouth closed. Check emergency stop and mute.
 3. Close the output while Maya speaks. Ensure speech continues and the VTube Studio path is selected again. This does not launch VTube Studio or guarantee that it is connected.
 4. Compare identical scenes with VTube Studio, no avatar, PNG and then Live2D. Record voice onset, VRAM, game frame times and dropped frames before selecting a default. Do not broadcast during this test.
+
+## Covered-window check on Windows
+
+With Maya closed and no live broadcast, run `py -3.11 Tests/avatar_window_check.py` from the project root in the Maya environment. It opens a synthetic blue/orange output. Keep it visible during the baseline, then cover it completely with your game when prompted. Watch it separately in a private LIVE Studio preview. Check both the printed rates and the captured color changes. A browser can acknowledge JavaScript draw calls even if the captured pixels freeze. Do not minimize the output.
+
+Edge launches with its own profile under Data/avatar-edge and requests reduced background throttling. Other default browsers may ignore window visibility differently. A stalled browser loses the renderer claim after two seconds. The Avatar Studio page also shows a rolling draw acknowledgement rate.
+
+## Reusable OBS source
+
+Choose either window capture or OBS browser output. Only one client drives the avatar. Select renderer and size first. Click Start OBS source and then Copy private OBS URL. Paste into a local OBS Browser Source at the selected dimensions. The address is loopback only on port 21326. Keep it private, including when sharing scene collections or clipboard history. It is stored indirectly via Data/state/avatar-obs.key. Stop the source and remove this key to rotate it. If the port is occupied, stop that source before retrying.
+
+Start the source again after restarting Maya. Refresh the browser source if OBS opened first or the connection dropped. The saved address redirects to the active canvas size. Check audio separately. The output sends no audio.

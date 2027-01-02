@@ -16,6 +16,8 @@ current = ''
 pressure = False
 hot = cool = 0
 last = None
+
+
 def profile_file():
     from config import DATA
     return DATA/'state'/'gaming-profiles.json'
@@ -60,9 +62,11 @@ def tick(info):
         return
     last = now
     used, total = info.get('vram'), info.get('vram_total')
-    busy = ((info.get('gpu') or 0) >= 96 or
-            (used is not None and total and used/total >= .93) or
-            (info.get('ram') or 0) >= 93)
+    # A full model cache and a burst of inference are normal. Require sustained
+    # RAM pressure or both dedicated saturation and significant shared use.
+    shared = info.get('gpu_shared')
+    busy = ((info.get('ram') or 0) >= 93 or
+            (used is not None and total and used/total >= .96 and (shared or 0) >= 1))
     hot, cool = (hot+1, 0) if busy else (0, cool+1)
     if hot >= 3:
         pressure = True
@@ -70,7 +74,7 @@ def tick(info):
         pressure = False
     signals.send('resources', cpu=info.get('cpu'), ram=info.get('ram'),
                  gpu=info.get('gpu'), vram_used=used, vram_total=total,
-                 temp=info.get('temp'), pressure=pressure)
+                 temp=info.get('temp'), gpu_shared=shared, pressure=pressure)
     apply()
     sections.refresh()
 
@@ -86,8 +90,10 @@ def apply():
     fps = min(CAP[mode], 20 if pressure else 30)
     reason = 'Sustained load' if pressure else MODES[selected]
     if signals.mode['name'] != mode or signals.mode['why'] != reason:
-        limits = dict(ideas=False, build=False, learning=False) if mode != 'maximum' else None
-        signals.limit('performance', limits, mode, reason)
+        limits = dict(ideas=False, learning=False) if mode != 'maximum' else {}
+        if mode == 'heavy' or pressure:
+            limits['build'] = False
+        signals.limit('performance', limits or None, mode, reason)
     schedule(mode)
     return fps
 
@@ -120,7 +126,10 @@ def schedule(mode):
     if stage.live():
         notice = 'Live show · keeping the current brain until the show ends.'
         return
-    if stage.asking or stage.busy() or (pressure and mode == 'maximum'):
+    if pressure and mode == 'maximum':
+        notice = 'Waiting for memory pressure to ease before restoring the brain.'
+        return
+    if stage.asking or stage.busy():
         notice = 'Waiting for an idle, off-air moment.'
         return
     attempt = mode,target
@@ -216,7 +225,8 @@ def hardware():
     age = time.monotonic()-last if last is not None else None
     return dict(sub='Existing Windows sensors · unavailable readings omitted',cards=[
         dict(title='Hardware',text='Waiting for fresh readings' if age is None or age>10 else 'Receiving samples',
-             facts=[['GPU temperature',str(r['temp'])+' °C' if r.get('temp') is not None else 'Unavailable']],bars=bars)])
+             facts=[['Shared GPU memory',str(r['gpu_shared'])+' GiB' if r.get('gpu_shared') is not None else 'Unavailable'],
+                    ['GPU temperature',str(r['temp'])+' °C' if r.get('temp') is not None else 'Unavailable']],bars=bars)])
 
 
 def report():

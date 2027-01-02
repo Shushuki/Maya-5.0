@@ -23,7 +23,7 @@ class Extension(unittest.IsolatedAsyncioTestCase):
                 env=lambda k,d='':'small' if k=='OLLAMA_FAST_MODEL' else d),
             activity=types.SimpleNamespace(event=lambda *args:None))
         self.enterContext(patch.dict(sys.modules,stubs))
-        self.enterContext(patch.object(sys,'path',[str(Path(__file__).resolve().parents[1]/'Source/python')]+sys.path))
+        self.enterContext(patch.object(sys,'path',[str(Path(__file__).resolve().parents[1]/'Source/python'),str(Path(__file__).resolve().parents[1])]+sys.path))
         for name in ['signals','sections','brains','avatar_output','perf_center']:
             sys.modules.pop(name,None)
             setattr(self,name,importlib.import_module(name))
@@ -42,7 +42,7 @@ class Extension(unittest.IsolatedAsyncioTestCase):
         p=self.perf_center
         with patch.object(p,'time',types.SimpleNamespace(monotonic=iter(range(20)).__next__)):
             for _ in range(3):
-                p.tick(dict(vram=15,vram_total=16))
+                p.tick(dict(ram=94))
             self.assertTrue(p.pressure)
             for _ in range(8):
                 p.tick(dict(gpu=10))
@@ -204,6 +204,89 @@ class Extension(unittest.IsolatedAsyncioTestCase):
         self.assertFalse(any(p.read_profiles().values()))
         p.profile_file().write_text('{')
         self.assertFalse(any(p.read_profiles().values()))
+
+    async def test_gaming_build_and_normal_gpu_load(self):
+        p=self.perf_center
+        p.team.gaming=True
+        with patch.object(p,'time',types.SimpleNamespace(monotonic=iter(range(60)).__next__)):
+            for _ in range(12):
+                p.tick(dict(gpu=100,vram=15.9,vram_total=16,gpu_shared=.2))
+            self.assertTrue(self.signals.may('build'))
+            self.assertFalse(self.signals.may('learning'))
+            self.assertFalse(p.pressure)
+            for _ in range(3):
+                p.tick(dict(vram=15.9,vram_total=16,gpu_shared=2))
+            self.assertFalse(self.signals.may('build'))
+            for _ in range(8):
+                p.tick(dict(gpu=100,vram=15.9,vram_total=16))
+            self.assertTrue(self.signals.may('build'))
+
+    async def test_mood_and_face_priority(self):
+        a=self.avatar_output
+        from Brain.mood import FACES
+        for mood,face in {**FACES,**a.LINE_FACES}.items():
+            self.assertEqual(a.mood_face(mood),face)
+        self.assertEqual(a.mood_face('unknown'),'')
+        pose=a.Pose()
+        pose.event(dict(n=1,name='mood',data=dict(name='thoughtful')))
+        pose.event(dict(n=2,name='face',at=1,data=dict(name='happy',seconds=1)))
+        self.assertEqual(pose.frame(1,0)['face'],'happy')
+        self.assertEqual(pose.frame(3,0)['face'],'thinking')
+
+    async def test_covered_window_launch(self):
+        a=self.avatar_output
+        with patch.dict(a.os.environ,{'ProgramFiles':'test'}), patch.object(Path,'is_file',return_value=True), patch.object(a.subprocess,'Popen') as start:
+            a.launch('http://127.0.0.1/')
+            args=start.call_args.args[0]
+            self.assertIn('--disable-backgrounding-occluded-windows',args)
+            self.assertTrue(any(arg.startswith('--user-data-dir=') for arg in args))
+
+    async def test_stalled_window_releases(self):
+        folder=self.data/'avatar'
+        folder.mkdir()
+        for item in ('closed.png','open.png'):
+            (folder/item).touch()
+        out=self.avatar_output.Output()
+        self.addAsyncCleanup(out.stop)
+        url=(await out.start(folder)).split('?')[0]
+        with patch.object(self.signals,'state',return_value=dict(n=0,mood=dict(name='amused'))):
+            async with aiohttp.ClientSession() as client:
+                async with client.ws_connect(url+'pose',origin='http://'+out.host) as ws:
+                    self.assertEqual((await ws.receive_json())['face'],'laughing')
+                    await ws.send_str('drawn')
+                    await ws.receive_json()
+                    self.assertEqual(self.signals.renderer,'maya avatar')
+                    await asyncio.wait_for(ws.receive(),4)
+                    self.assertEqual(self.signals.renderer,'vtube')
+
+    async def test_obs_restart(self):
+        folder=self.data/'avatar'
+        folder.mkdir()
+        for item in ('closed.png','open.png'):
+            (folder/item).touch()
+        import socket
+        with socket.socket() as sock:
+            sock.bind(('127.0.0.1',0))
+            port=sock.getsockname()[1]
+        with patch.object(self.avatar_output,'OBS_PORT',port):
+            async with aiohttp.ClientSession() as client:
+                for size in ['portrait','landscape']:
+                    out=self.avatar_output.Output()
+                    out.size=size
+                    try:
+                        url=await out.start(folder,obs=True)
+                        if size=='portrait':
+                            first=url
+                        self.assertEqual(first,url)
+                        self.assertNotIn(url,str(out.page()))
+                        self.assertNotIn(url.split('/')[-2],str(out.page()))
+                        async with client.get(url) as response:
+                            self.assertEqual(response.status,200)
+                            self.assertIn(size,str(response.url))
+                        async with client.get('http://'+out.host+'/bad/source') as response:
+                            self.assertEqual(response.status,404)
+                    finally:
+                        await out.stop()
 
     async def test_order_and_context(self):
         calls=await self.server()
