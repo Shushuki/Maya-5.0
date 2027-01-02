@@ -1,8 +1,42 @@
 # Maya 7.2 on Robin's PC: preparation, and review of the newer branches
 
-Claude, 2 January 2027, about 15:20. **7.2 is not installed yet.** Nothing merged into main, no stream.
+Claude, 2 January 2027, about 15:40. **7.2 is installed since 15:20, with Robin's permission.** Nothing merged into main, no stream. Results of the real PC: part 0. Parts 1 to 6 were written before the installation.
 
 Install candidate: `claude/maya-7.2`, `926f446bd84172eaee8d15cbf09a4e06395512e6`. It stays frozen. This document is on `claude/chat-fixes`.
+
+## 0. Results on the real PC (RX 7800 XT 16 GB, 32 GB, Windows 11)
+
+Installation: backup verified (29 program files, 57 memory and settings files). The 69 files were written to the PC by Claude, and not with the tool, then read back: all 69 have the checksum of 926f446. Undo with `9 Go back to Maya 7.0` was not tried on Windows.
+
+| What | Real result |
+|---|---|
+| Start | Starts, all pages open, no errors in the page. Live Control shows 926f446 |
+| Gemma 4 12B Q4_K_M, loading | 9.8 s, completely on the card |
+| Gemma, answer time (text, 61 messages) | middle 2.3 s, slowest 5.8 s. 60 of 61 answered |
+| Extra tries | Two calls for an answer are the normal way. 23 of 66 lines needed three or four |
+| Found by rules | 1 without an answer (cat fell off the couch), 1 "another food" (toast for garlic), 1 "not fit for a stream" (harmless). The same line twice: 0 |
+| Viewers mixed up | none found in the test. In the practice show also right |
+| Brain to llama3.1:8b and back to Gemma | 8.0 s and 10.5 s. Ollama let go after 1.7 and 1.1 s |
+| Lumi Spark | a sentence is ready after 0.6 to 1.6 s. Chuckle, laugh, gasp, cough, sarcasm, throat and stutter were chosen and made. How it sounds: Robin |
+| PC during a private practice show | graphics memory middle 14.3, most 14.4 of 16 GB. Gemma 8.7, Lumi 3.1, Windows 1.6. Memory 25.4 of 32 GB. Processor 7 %. 59 degrees at most |
+| Mute | silent, and stays so until he presses again |
+| Emergency stop | silent in the window after 0.3 and 0.7 s, show over, Maya still runs |
+| Gaming Mode | during a show the brain is kept. After the stop it waits for her minute of rest, then changes to the picked brain by itself. Back to Gemma after it. Robin's setting is empty again |
+| Hardware Monitor | same numbers as the separate measurement |
+| Memory | complete: no table has fewer rows, no setting is missing |
+| VTube Studio | **not tested yet.** It was not open, and Claude could not start it through Steam |
+| Conversation with Robin, sound, humour, continuity after a change of brain | **not tested yet.** Robin |
+| With a real game, OBS, TikTok or Twitch | **not tested** |
+
+### Found
+
+1. **Little room for games.** With Gemma and Lumi loaded, 1.6 GB of the graphics memory are left. A bigger game will not fit beside them. This is what the gaming brain is for. To be measured with a game.
+2. Live Control says "You are live" during a private practice. Only the words are wrong, but they can frighten Robin.
+3. Live Control still has the title "Maya 7.0", and Dashboard says "Normal voice" until the first show although Lumi Spark is chosen.
+4. Her answers sometimes contradict the line before: "Snow is better", and two messages later "Rain?". She comes back to toast and toasters very often. Work for 8.0.
+5. In practice she said the name "Pixelina practice" once. The ending of pretend viewers should not be spoken.
+6. Microsoft Edge was not found on the PC. The avatar window of 7.2 then opens the default browser, Firefox. Chrome is there and should be the second choice. Node.js is version 26.
+7. After a wish for a change of the brain, the page shows the new brain some seconds before it is loaded.
 
 ## 1. State of the PC
 
@@ -34,7 +68,7 @@ Tried on a copy here: normal way, no backup, Maya open in two ways, no YES, a br
 | Lumi Spark, laughs, coughs, humour, lips, VTube Studio, mute, emergency stop, the five pages | Robin, in private. A program can not hear or judge this |
 | Conversation goes on after a change of brain, Gaming Mode | Robin, in private |
 
-Results so far: none.
+Results: see part 0.
 
 ## 4. Review of `c4d8c6b` and `bec9d4c`
 
