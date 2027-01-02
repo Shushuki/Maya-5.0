@@ -150,7 +150,11 @@ def reading():
     if found['gpu'] is None:
         found['gpu'] = gpu_load()
     size = radeon.total if radeon and radeon.total else total()
-    now = used()
+    dedicated = counter(r'\GPU Adapter Memory(*)\Dedicated Usage')
+    adapter = max(dedicated,key=dedicated.get) if dedicated else None
+    now = dedicated.get(adapter)
+    shared = counter(r'\GPU Adapter Memory(*)\Shared Usage').get(adapter)
+    found['gpu_shared'] = round(shared/2**30,2) if shared is not None else None
     found['vram_total'] = round(size/2**30,1) if size else None
     found['vram'] = round(now/2**30,1) if now is not None else None
     found['card'] = radeon.name if radeon else ''

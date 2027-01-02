@@ -11,7 +11,7 @@ def own():
     """How much of the memory is Jarvis himself."""
     if not mine:
         return ''
-    return f"{number(sum(size for _,size in mine))} gigabytes of that {'are' if len(mine)>1 else 'is'} my own {'models, which stay loaded so I answer fast' if len(mine)>1 else 'model, which stays loaded so I answer fast'}. When a game starts, I give it back."
+    return f"{number(sum(size for _,size in mine))} gigabytes of that {'are' if len(mine)>1 else 'is'} my own {'models, which stay loaded so I answer fast' if len(mine)>1 else 'model, which stays loaded so I answer fast'}. Gaming profiles can change which model stays loaded."
 
 def snapshot():
     """Numbers for the meters on the page."""

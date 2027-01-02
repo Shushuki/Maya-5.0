@@ -103,33 +103,6 @@ async def think(payload,native):
     async for part in _think(payload,careful):
         yield part
 
-_swap = brains.swap
-async def swap(old,new):
-    """brains.swap, with the same number of layers as in a question, otherwise Ollama would load the model a second time.
-    When Gemma does not start, the standard brain goes on."""
-    count = layers(new)
-    if not count and new!=brains.profiles()['gemma']:
-        return await _swap(old,new)
-    try:
-        async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=180)) as client:
-            async def send(**data):
-                async with client.post(brains.URL+'/api/generate',json=data,allow_redirects=False) as r:
-                    await r.read()
-                    return r.status
-            await send(model=old,keep_alive=0)
-            if not (team.gaming or team.game) and brains.active[1]==new:
-                status = await send(model=new,keep_alive='30m',options=dict(num_ctx=12288,**(dict(num_gpu=count) if count else {})))
-                if status!=200 and not count:
-                    if brains.active[1]==new:
-                        await brains.fall_back('gemma does not start')
-                elif status!=200:
-                    refused(new,str(status))
-                    await send(model=new,keep_alive='30m',options=dict(num_ctx=12288))
-    except Exception as exc:
-        activity.event('brain','not loaded ahead / '+type(exc).__name__)
-    if brains.active[1]==new:
-        await brains.show()
-
 async def aloud(said):
     here = next((s for n in ('__main__','main') if (s := getattr(sys.modules.get(n),'present',None))),None)
     if here:
@@ -147,7 +120,7 @@ async def fall_back(why):
         task.add_done_callback(_saying.discard)
     return done
 
-brains.installed,brains.fit,brains.think,brains.swap,brains.fall_back = installed,fit,think,swap,fall_back
+brains.installed,brains.fit,brains.think,brains.fall_back = installed,fit,think,fall_back
 
 # ---- the list ----
 
@@ -192,35 +165,14 @@ async def switch_brain(model_name,save_as_default=False):
         return await brains.switch(said)             # it says what is wrong
     if not name:
         return await missing(said,names)
-    old = brains.active[1]
-    await brains.switch(key or name)
-    new = brains.active[1]
-    kept = ' '+save(new) if save_as_default else ''
-    if brains.tagged(old).lower()==brains.tagged(new).lower():
-        return f'{short(new)} is already the active brain.'+kept
-    text = f'Switched active brain to {short(new)}.'
-    if await unloaded(old):
-        text += f' {short(old)} is out of the graphics memory.'
-    else:
-        text += f' {short(old)} is still finishing something, and leaves the graphics memory after that.'
-    text += ' The new one loads when I need it, because a game is running.' if team.gaming or team.game else ' The new one is coming online, so my first answer takes a little longer.'
-    return text+kept
+    result = await brains.switch(key or name)
+    if save_as_default and isinstance(result,brains.Confirmed) and brains.has(name,[brains.model()]):
+        return result+' '+save(brains.model())
+    return result
 
 @jarvis_tool('reset_default_brain',f'Go back to the standard brain, {MODEL}, and put the other model out of the graphics memory.',schema(),'low')
 async def reset_default_brain():
     return await switch_brain('standard')
-
-async def unloaded(name,seconds=6):
-    """True when Ollama no longer has this model in memory. A model that is answering somebody stays until it is done."""
-    try:
-        async with asyncio.timeout(seconds),aiohttp.ClientSession() as client:
-            while True:
-                async with client.get(URL+'/api/ps',allow_redirects=False) as r:
-                    if not brains.has(name,[m['name'] for m in (await r.json())['models']]):
-                        return True
-                await asyncio.sleep(.3)
-    except (aiohttp.ClientError,asyncio.TimeoutError,KeyError,ValueError):
-        return False
 
 def save(name):
     """The default in .env. Every other line stays as it is, and nothing of the file is shown."""
