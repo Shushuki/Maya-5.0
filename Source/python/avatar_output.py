@@ -11,6 +11,7 @@ import webbrowser
 from collections import deque
 
 from aiohttp import web
+from avatar_director import Director
 import avatar_import
 import sections
 import signals
@@ -26,7 +27,7 @@ DRAWING = set()  # Only successfully acknowledged outputs hold a claim.
 
 
 
-LINE_FACES = dict(smile='happy',amused='laughing',sarcastic='smug',
+LINE_FACES = dict(embarrassed='blush',disappointed='sad',excited='happy',confused='thinking',smile='happy',amused='laughing',sarcastic='smug',
                   surprised='shocked',annoyed='angry',curious='thinking',empathetic='sad')
 
 
@@ -41,6 +42,7 @@ class Pose:
         self.mood = self.face = self.move = ''
         self.until = self.end = self.n = 0
         self.mute = self.emergency = False
+        self.director = Director()
         self.levels = deque(maxlen=20)
 
     def event(self, row):
@@ -49,6 +51,7 @@ class Pose:
         self.n = row['n']
         kind, d = row['name'], row['data']
         name = d.get('name','')
+        self.director.event(kind,d,row.get('at',time.monotonic()))
         if kind == 'emergency' or kind == 'mute' and d.get('on'):
             if kind == 'emergency':
                 self.emergency = True
@@ -78,9 +81,11 @@ class Pose:
             self.levels.append((now,speech['line'],speech['level']))
         amount = next((v for t,line,v in reversed(self.levels)
                        if t<=now-delay/1000 and line==speech['line']),0)
-        return dict(mouth=max(0,min(1,amount)),rest=resting,
-                    face='' if resting else self.face if now<self.until else self.mood,
-                    move=self.move if not resting and now<self.end else '')
+        cues=dict(face='',move='') if resting else self.director.frame(
+            now,self.face if now<self.until else '',self.move if now<self.end else '')
+        if not resting and not cues['face']:
+            cues['face']=self.mood
+        return dict(mouth=max(0,min(1,amount)),rest=resting,**cues)
 
 
 def launch(url):
@@ -317,9 +322,10 @@ class Output:
             await sock.prepare(request)
             pose, loop = Pose(), asyncio.get_running_loop()
             ear = signals.listen(lambda row:loop.call_soon_threadsafe(pose.event,row),
-                ('mute','emergency','face','gesture','mood','speech.start','speech.end'))
+                ('mute','emergency','face','gesture','mood','speech.start','speech.end','gift','viewer','microphone','game'))
             state = signals.state()
             pose.n = state['n']
+            pose.director.listening=bool((state.get('microphone') or {}).get('on'))
             pose.mute = bool((state.get('mute') or {}).get('on'))
             mood = (state.get('mood') or {}).get('name')
             pose.mood = mood_face(mood)

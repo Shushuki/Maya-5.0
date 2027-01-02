@@ -51,7 +51,7 @@ export async function openLLM(width,height) {
         }
         const wave=Math.sin(9*t);
         const x=p.rest?0:p.move==='shake'?wave*.46:p.move==='tilt'?-.38:
-            (p.face==='smug' ? .2 : 0)+.1*Math.sin(.83*t);
+            (p.face==='smug' ? .2 : 0)+(p.gaze||0)+.035*Math.sin(.83*t);
         const y=p.rest?0:p.move==='nod'?wave*.5:p.move==='bounce'?Math.abs(wave)*.45:
             p.move==='gasp' ? .4 : .08*Math.cos(.61*t);
         turn+=ease*(x-turn);
@@ -61,6 +61,7 @@ export async function openLLM(width,height) {
         view.scale(zoom,zoom);
         manager.onDrag(turn,lift);
         model.mayaMouth=p.rest?0:p.mouth;
+        model.mayaRest=p.rest;
         model.mayaRig=rig=>{
             function set(slot,v,standard){
                 const i=actual.get(slots[slot]||standard);
@@ -69,7 +70,7 @@ export async function openLLM(width,height) {
             set('mouth',model.mayaMouth);
             set('head',turn*30);
             set('pitch',lift*30);
-            set('tilt',p.move==='tilt'?-10:0);
+            set('tilt',p.move==='tilt'?-10:0,'ParamAngleZ');
             set('body',turn*10);
             set('gaze',turn);
             if(slots.breath && slots.breath!=='ParamBreath') set('breath',.5+.3*Math.sin(t*1.4));
