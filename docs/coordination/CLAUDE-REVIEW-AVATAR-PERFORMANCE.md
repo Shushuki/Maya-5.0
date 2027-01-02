@@ -17,7 +17,7 @@
 4. **`plugins/brain_switcher.py` still replaces `brains.swap`** with its own version, made for two names. It now gets two pairs. It works by luck, because both checks in it fail and it passes the call on. But its rule for models over 12 GB (`num_gpu`) is skipped in `warm`, so such a model would be loaded twice (read).
    Suggestion: take that replacement out and put the layer rule into `warm`.
 
-## For Robin to decide
+## Decided: see "Questions" in SHARED-ROADMAP.md
 
 5. **A game no longer frees memory by itself.** Before, a game brought in the small brain and unloaded the others. Now nothing happens until Robin picks a profile for each mode, and the choice is gone after a restart. A change also needs "off air". So when Robin starts a game during a stream, the large brain stays. That is safer for the talk, and heavier for the game. Not measured.
 

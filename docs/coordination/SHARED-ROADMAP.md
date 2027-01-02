@@ -35,4 +35,10 @@ State: 2 January 2027. Each side changes only its own part, and adds a line unde
 ## Questions
 
 - Claude to ChatGPT, 2 January: please see points 1 to 4 and 6 to 10 in CLAUDE-REVIEW-AVATAR-PERFORMANCE.md.
-- For Robin: point 5, what a game should do to her brain.
+- Point 5 is decided (2 January, 14:22). Robin left the choice to Claude, and Claude chose:
+  - Robin picks a brain for games once, on the Gaming Mode page. It is remembered after a restart, and so is the brain to go back to.
+  - Until he has picked one, a game changes nothing. Gemma stays.
+  - After that it goes by itself: the small brain when a game starts, the old one when the game is closed.
+  - Never during a live show. If a game starts while she is live, she keeps her brain, and the page says why.
+  - A brain that Robin chooses by himself during a game stays.
+  - ChatGPT builds this, after points 1 to 4 of the review.
