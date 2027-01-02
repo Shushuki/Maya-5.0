@@ -22,7 +22,6 @@ ABOUT = dict(fast='quick answers',heavy='harder thinking',uncensored='fewer refu
 active = 'standard',MODEL        # (profile or '', model)
 toolless = set()                 # models that Ollama refuses tools for. They choose through a fixed form instead.
 tell = None                      # shows the page which brain is on
-_job = None
 
 class Offline(RuntimeError):
     pass
@@ -140,53 +139,95 @@ async def switch(said):
         active = key,active[1]
         await show()
         return f'I am already using {spoken(name)}.'
-    old,active = active[1],(key,name)
-    global _before
-    _before = None                       # his own choice, so nothing is put back after a game
-    activity.event('brain','switched / '+(key or 'by name'))
-    await show('loading')
-    global _job
-    if _job and not _job.done():
-        _job.cancel()
-    _job = asyncio.create_task(swap(old,name))
-    return (f'My {key} brain is online, {spoken(name)}.' if key else f'{spoken(name)[:1].upper()+spoken(name)[1:]} is online.')+(' It loads when I need it, because a game is running.' if team.gaming or team.game else ' The first answer takes a few seconds longer.')
+    if _changing.locked():
+        return 'A brain change is already in progress.'
+    async with _changing:
+        import stage
+        old = active
+        def available():
+            return old==active and not stage.live() and not stage.asking
+        if not available() or not await release(old[1],available) or not available():
+            return 'I kept my current brain. Try again off air when Ollama is idle.'
+        activity.event('brain','switching / '+(key or 'by name'))
+        return await swap(old,(key,name))
 
-_before = None           # the brain from before the game, while the small one stands in
-async def for_game(on):
-    """Gaming mode: the small brain takes over, and afterwards the old one comes back. A brain that the user chose himself during the game
-    stays. Returns the name of the profile when something changed, else ''."""
-    global active,_before
-    if on:
-        want = env('GAMING_BRAIN','fast').strip().lower()
-        name = profiles().get(want)
-        if _before or not name or tagged(name)==tagged(active[1]) or not has(name,await installed() or []):
-            return ''                    # not on this PC: go on with the brain that is there
-        _before,active = active,(want,name)
-    else:
-        old,_before = _before,None
-        if not old:
-            return ''
-        active = old
-    activity.event('brain',('gaming / ' if on else 'after gaming / ')+(active[0] or 'by name'))
-    await show()
-    return active[0] or spoken(active[1])
+_changing = asyncio.Lock()
 
-async def swap(old,new):
-    """Two large models do not fit on the graphics card together: the old one goes out, the new one comes in."""
+async def for_game(on, profile=None, allowed=lambda:True):
+    """Only owner-selected profiles. Release the old model before routing future requests."""
+    import stage
+    new = profiles().get(profile)
+    if not new or profile=='uncensored' or _changing.locked():
+        return ''
+    async with _changing:
+        old = active
+        def safe():
+            return (allowed() and active==old and not stage.live() and not stage.asking
+                    and not stage.busy())
+        if tagged(new)==tagged(old[1]):
+            return 'Already using '+profile+'.'
+        if not safe() or not has(new,await installed() or []) or not safe():
+            return 'Profile unavailable or busy. Select again when idle.'
+        if not await release(old[1],safe) or not safe():
+            return 'Could not safely release the old model. Current profile retained.'
+        return await swap(old,(profile,new))
+
+async def release(old,allowed):
+    import stage
     try:
-        async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=180)) as client:
-            async def send(**data):
-                async with client.post(URL+'/api/generate',json=data,allow_redirects=False) as r:
-                    await r.read()
-                    return r.status
-            await send(model=old,keep_alive=0)
-            if not (team.gaming or team.game) and active[1]==new:
-                # The same size of memory as in a real question, otherwise Ollama would load it a second time.
-                await send(model=new,keep_alive='30m',options=dict(num_ctx=12288))
+        async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=8)) as client:
+            async def loaded():
+                async with client.get(URL+'/api/ps',allow_redirects=False) as r:
+                    if r.status!=200:
+                        raise ValueError()
+                    return [tagged(m['name']) for m in (await r.json())['models']]
+            names = await loaded()
+            if not names:
+                return True
+            if any(n!=tagged(old) for n in names) or not allowed():
+                return False
+            body = dict(model=old,keep_alive=0,options=dict(num_ctx=stage.CONTEXT))
+            async with client.post(URL+'/api/generate',json=body,allow_redirects=False) as r:
+                if r.status!=200:
+                    return False
+                await r.read()
+            return not await loaded()
     except Exception as exc:
-        activity.event('brain','not loaded ahead / '+type(exc).__name__)
-    if active[1]==new:
+        activity.event('brain','release failed / '+type(exc).__name__)
+        return False
+
+async def warm(new):
+    import stage
+    try:
+        async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=90)) as client:
+            body = dict(model=new,keep_alive='2m' if team.gaming else '30m',options=dict(num_ctx=stage.CONTEXT))
+            async with client.post(URL+'/api/generate',json=body,allow_redirects=False) as r:
+                return r.status==200 and (await r.json()).get('done') is True
+    except Exception as exc:
+        activity.event('brain','warm-up failed / '+type(exc).__name__)
+        return False
+
+async def swap(old,target):
+    """Called under _changing, after release has verified an empty model list."""
+    global active
+    import signals
+    import stage
+    key,new = target
+    active = target
+    signals.send('brain',model=new,profile=key,state='loading')
+    if await warm(new) and active==target:
         await show()
+        return 'Loaded '+(key or spoken(new))+'.'
+    if active==target:
+        def idle():
+            return active==target and not stage.live() and not stage.asking and not stage.busy()
+        if idle() and await release(new,idle) and idle():
+            active = old
+            await show('loading')
+            await show('online' if await warm(old[1]) else 'offline')
+            return 'Warm-up failed. Restored the previous profile.'
+        await show('offline')
+    return 'Warm-up unconfirmed. Check Ollama before going live.'
 
 async def which():
     names = await installed()
@@ -201,7 +242,8 @@ def fit(payload):
     """Put the active brain into a request that asks for the standard model. Pictures always go to the model for pictures."""
     if payload.get('model')!=MODEL or any('images' in m for m in payload.get('messages',[])):
         return payload
-    new = dict(payload,model=active[1])
+    import stage
+    new = dict(payload,model=active[1],options=dict(payload.get('options') or {},num_ctx=stage.CONTEXT))
     new.pop('think',None)
     if re.match(r'qwen3|gemma-?4',active[1].rsplit('/',1)[-1],re.I):      # Gemma thinks too when nobody forbids it, also when Ollama does not list that
         new['think'] = False

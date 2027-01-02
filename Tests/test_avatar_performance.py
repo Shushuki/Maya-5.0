@@ -1,0 +1,158 @@
+"""Offline only. No desktop, assets, model server or account required."""
+import asyncio
+import importlib
+from pathlib import Path
+import sys
+import tempfile
+import types
+import unittest
+from unittest.mock import patch
+
+import aiohttp
+from aiohttp import web
+
+
+class Extension(unittest.IsolatedAsyncioTestCase):
+    def setUp(self):
+        self.folder = tempfile.TemporaryDirectory()
+        self.addCleanup(self.folder.cleanup)
+        self.data = Path(self.folder.name)
+        self.stage = types.SimpleNamespace(live=lambda:False,busy=lambda:'',asking=0,CONTEXT=7321)
+        stubs = dict(stage=self.stage, team=types.SimpleNamespace(gaming=False,game=None),
+            config=types.SimpleNamespace(DATA=self.data,MODEL='base',VISION='image',URL='',
+                env=lambda k,d='':'small' if k=='OLLAMA_FAST_MODEL' else d),
+            activity=types.SimpleNamespace(event=lambda *args:None))
+        self.enterContext(patch.dict(sys.modules,stubs))
+        self.enterContext(patch.object(sys,'path',[str(Path(__file__).resolve().parents[1]/'Source/python')]+sys.path))
+        for name in ['signals','sections','brains','avatar_output','perf_center']:
+            sys.modules.pop(name,None)
+            setattr(self,name,importlib.import_module(name))
+
+    async def test_private_pages(self):
+        self.perf_center.register()
+        self.sections.register('avatar',self.avatar_output.output.page)
+        self.assertEqual(len(self.sections.menu()),5)
+        with patch.object(self.brains,'installed',return_value=[]):
+            for key in self.sections.PLACES:
+                page=await self.sections.page(key)
+                self.assertTrue(page['cards'])
+                self.assertNotIn('fault',page['cards'][0]['title'])
+
+    async def test_pressure_and_recovery(self):
+        p=self.perf_center
+        with patch.object(p,'time',types.SimpleNamespace(monotonic=iter(range(20)).__next__)):
+            for _ in range(3):
+                p.tick(dict(vram=15,vram_total=16))
+            self.assertTrue(p.pressure)
+            for _ in range(8):
+                p.tick(dict(gpu=10))
+            self.assertFalse(p.pressure)
+            self.assertIsNone(p.job)
+
+    async def test_limits(self):
+        p=self.perf_center
+        await p.act('mode','heavy')
+        self.assertFalse(self.signals.may('learning'))
+        self.assertFalse(self.signals.may('build'))
+        self.signals.limit('someone',dict(ideas=False))
+        await p.act('mode','maximum')
+        self.assertTrue(self.signals.may('build'))
+        self.assertFalse(self.signals.may('ideas'))
+        await p.act('mode','bad')
+        self.assertEqual(p.current,'maximum')
+
+    async def test_live_keeps_brain(self):
+        self.stage.live=lambda:True
+        self.perf_center.targets['maximum']='fast'
+        self.perf_center.apply()
+        self.assertIsNone(self.perf_center.job)
+        self.assertIn('busy',await self.brains.for_game(False,'fast'))
+        self.assertEqual(self.brains.model(),'base')
+
+    async def test_missing_keeps_brain(self):
+        with patch.object(self.brains,'installed',return_value=[]):
+            await self.brains.for_game(True,'fast')
+        self.assertEqual(self.brains.model(),'base')
+
+    async def server(self, fail=False):
+        calls=[]
+        self.models=['base']
+        async def handle(req):
+            if req.path=='/api/tags':
+                return web.json_response(dict(models=[dict(name='small')]))
+            if req.path=='/api/ps':
+                return web.json_response(dict(models=[dict(name=m) for m in self.models]))
+            body=await req.json()
+            calls.append(body)
+            if body['keep_alive']==0:
+                self.models.remove(body['model'])
+            elif fail and body['model']=='small':
+                return web.json_response({},status=500)
+            else:
+                self.models.append(body['model'])
+            return web.json_response(dict(done=True))
+        app=web.Application()
+        app.router.add_route('*','/{path:.*}',handle)
+        runner=web.AppRunner(app)
+        await runner.setup()
+        self.addAsyncCleanup(runner.cleanup)
+        await web.TCPSite(runner,'127.0.0.1',0).start()
+        self.brains.URL='http://127.0.0.1:'+str(runner.addresses[0][1])
+        return calls
+
+    async def test_order_and_context(self):
+        calls=await self.server()
+        await self.brains.for_game(True,'fast')
+        self.assertEqual(self.models,['small'])
+        self.assertEqual(self.brains.model(),'small')
+        self.assertEqual([c['model'] for c in calls],['base','small'])
+        self.assertEqual([c['options']['num_ctx'] for c in calls],[7321,7321])
+
+    async def test_foreign_model(self):
+        calls=await self.server()
+        self.models.append('other')
+        await self.brains.for_game(True,'fast')
+        self.assertFalse(calls)
+
+    async def test_failed_warm_restores(self):
+        await self.server(True)
+        await self.brains.for_game(True,'fast')
+        self.assertEqual(self.models,['base'])
+        self.assertEqual(self.brains.model(),'base')
+
+    async def test_mouth(self):
+        pose=self.avatar_output.Pose()
+        sample=dict(line=1,public=True,level=.7,text='private')
+        with patch.object(self.signals,'speech',lambda:sample):
+            self.assertEqual(pose.frame(1,100)['mouth'],0)
+            self.assertEqual(pose.frame(1.12,100)['mouth'],.7)
+            sample['public']=False
+            self.assertEqual(pose.frame(1.15,0)['mouth'],0)
+            sample['public']=True
+            pose.event(dict(n=2,name='emergency',data={}))
+            self.assertTrue(pose.frame(1.2,0)['rest'])
+            pose.event(dict(n=1,name='mute',data=dict(on=False)))
+            self.assertTrue(pose.frame(1.3,0)['rest'])
+
+    async def test_fallback_and_protocol(self):
+        for name in ('closed.png','open.png'):
+            (self.data/name).touch()
+        out=self.avatar_output.Output()
+        self.addAsyncCleanup(out.stop)
+        url=(await out.start(self.data)).split('?')[0]
+        with patch.object(self.signals,'state',return_value=dict(n=0)):
+            async with aiohttp.ClientSession() as client:
+                with self.assertRaises(aiohttp.WSServerHandshakeError):
+                    await client.ws_connect(url+'pose',origin='http://other')
+                async with client.ws_connect(url+'pose',origin='http://'+out.host) as ws:
+                    self.assertEqual(set(await ws.receive_json()),{'rest','move','mouth','face','key'})
+                    self.assertEqual(self.signals.renderer,'vtube')
+                    await ws.send_str('drawn')
+                    await ws.receive_json()
+                    self.assertEqual(self.signals.renderer,'maya avatar')
+                    await ws.send_str('invalid')
+                    await ws.receive()
+                self.assertEqual(self.signals.renderer,'vtube')
+
+if __name__=='__main__':
+    unittest.main()

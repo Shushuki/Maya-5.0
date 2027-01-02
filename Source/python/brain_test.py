@@ -86,7 +86,8 @@ async def card(url,name,unload=False):
     import aiohttp
     async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=60)) as client:
         if unload:
-            async with client.post(url.rstrip('/')+'/api/generate',json=dict(model=name,keep_alive=0)) as r:
+            async with client.post(url.rstrip('/')+'/api/generate',json=dict(model=name,keep_alive=0,options=dict(num_ctx=sys.modules['stage'].CONTEXT)),allow_redirects=False) as r:
+                r.raise_for_status()
                 return await r.read()
         async with client.get(url.rstrip('/')+'/api/ps') as r:
             row = next((m for m in (await r.json(content_type=None)).get('models') or [] if m['name']==name),{})
@@ -213,12 +214,14 @@ async def main(models=()):
     for name in names:
         print(name,end=' ',flush=True)
         try:
-            rows = await evening(name,url)
-            on,whole = await card(url,name)
-            await card(url,name,True)
+            try:
+                rows = await evening(name,url)
+                on,whole = await card(url,name)
+            finally:
+                await card(url,name,True)
         except Exception as exc:
-            print(' did not work:',type(exc).__name__)
-            continue
+            print(' stopped before the next brain:',type(exc).__name__)
+            break
         results[name],table[name] = rows,dict(numbers(rows),card=on,outside=round(max(0,whole-on),1))
         print(f" middle answer {table[name]['middle_seconds']} s, wrong or missing {table[name]['wrong']+table[name]['nothing']} of {table[name]['answers']}")
         (folder/'report.md').write_text(report(results,table,when),'utf-8')

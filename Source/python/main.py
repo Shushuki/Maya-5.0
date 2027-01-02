@@ -478,18 +478,13 @@ class Session:
             activity.event('gaming','game started')
             if self.auto_gaming and not team.gaming:
                 self.own_gaming = team.gaming = True
-                await brains.for_game(True)
-                await self.emit('log','Gaming mode on. Graphics memory is freed.')
-                if not self.task or self.task.done():
-                    with contextlib.suppress(Exception):
-                        await sys.modules['jarvis_plugin_gaming_mode'].unload()
+                await self.emit('log','Gaming mode on. The performance settings control the brain.')
         else:
             await self.emit('log','Game closed · '+old[0])
             activity.event('gaming','game closed')
             # Leave gaming mode alone if the user switched it on.
             if self.own_gaming:
                 team.gaming = False
-                await brains.for_game(False)
                 await self.emit('log','Gaming mode off.')
             self.own_gaming = False
 
@@ -1015,7 +1010,11 @@ class Session:
                         info.update(online=True,loaded=any(m['name']==brains.tagged(brains.model()) for m in models))
                 except Exception:
                     stats.mine.clear()
-                info.update(await asyncio.to_thread(stats.gpu.reading))
+                with contextlib.suppress(Exception):
+                    info.update(await asyncio.to_thread(stats.gpu.reading))
+                with contextlib.suppress(Exception):
+                    import perf_center
+                    perf_center.tick(info)
                 resources.feel(info,team.game)
                 desk.stats = info
                 await self.emit('stats',info)
