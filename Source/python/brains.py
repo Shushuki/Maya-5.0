@@ -120,7 +120,16 @@ def spoken(name):
 class Confirmed(str):
     """Only a completed selection can be saved as the startup model."""
 
+manual_revision = 0
+
 async def switch(said):
+    global manual_revision
+    result = await _select(said)
+    if isinstance(result,Confirmed):
+        manual_revision += 1
+    return result
+
+async def _select(said):
     global active
     key = SAID.get(re.sub(r'\s+',' ',said.lower()).strip(' .'),'')
     if key=='cloud':
@@ -159,7 +168,11 @@ _changing = asyncio.Lock()
 async def for_game(on, profile=None, allowed=lambda:True):
     """Only owner-selected profiles. Release the old model before routing future requests."""
     import stage
-    new = profiles().get(profile)
+    # A previously active brain may have been selected by its exact installed name.
+    if not on and isinstance(profile,tuple):
+        profile,new = profile
+    else:
+        new = profiles().get(profile)
     if not new or profile=='uncensored' or _changing.locked():
         return ''
     async with _changing:
@@ -168,7 +181,7 @@ async def for_game(on, profile=None, allowed=lambda:True):
             return (allowed() and active==old and not stage.live() and not stage.asking
                     and not stage.busy())
         if tagged(new)==tagged(old[1]):
-            return 'Already using '+profile+'.'
+            return Confirmed('Already using '+(profile or spoken(new))+'.')
         if not safe() or not has(new,await installed() or []) or not safe():
             return 'Profile unavailable or busy. Select again when idle.'
         if not await release(old[1],safe) or not safe():

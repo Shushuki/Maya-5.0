@@ -63,7 +63,8 @@ class Extension(unittest.IsolatedAsyncioTestCase):
 
     async def test_live_keeps_brain(self):
         self.stage.live=lambda:True
-        self.perf_center.targets['maximum']='fast'
+        self.perf_center.targets['gaming']='fast'
+        self.perf_center.team.gaming=True
         self.perf_center.apply()
         self.assertIsNone(self.perf_center.job)
         self.assertIn('busy',await self.brains.for_game(False,'fast'))
@@ -79,7 +80,7 @@ class Extension(unittest.IsolatedAsyncioTestCase):
         self.models=['base']
         async def handle(req):
             if req.path=='/api/tags':
-                return web.json_response(dict(models=[dict(name='small',size=13000000000)]))
+                return web.json_response(dict(models=[dict(name='small',size=13000000000),dict(name='base')]))
             if req.path=='/api/ps':
                 return web.json_response(dict(models=[dict(name=m,size_vram=0 if m=='memory' else 1000) for m in self.models]))
             body=await req.json()
@@ -152,6 +153,57 @@ class Extension(unittest.IsolatedAsyncioTestCase):
         self.assertIsInstance(result,self.brains.Confirmed)
         self.assertEqual(calls[-1]['options']['num_gpu'],plugin.fit(dict(model='base'))['options']['num_gpu'])
         self.assertEqual(calls[-1]['options']['num_ctx'],self.stage.CONTEXT)
+
+    async def test_profile_restart_and_live_wait(self):
+        calls=await self.server()
+        p=self.perf_center
+        await p.act('gaming','fast')
+        await p.act('maximum','standard')
+        self.assertEqual(p.read_profiles(),dict(gaming='fast',maximum='standard',heavy=''))
+        self.assertFalse(calls)
+        self.stage.live=lambda:True
+        p.team.gaming=True
+        p.apply()
+        self.assertIn('Live show',p.notice)
+        self.assertFalse(calls)
+        self.stage.live=lambda:False
+        p.apply()
+        await p.job
+        self.assertEqual(self.models,['small'])
+        p.team.gaming=False
+        self.stage.live=lambda:True
+        p.apply()
+        self.assertEqual(self.models,['small'])
+        self.stage.live=lambda:False
+        p.apply()
+        await p.job
+        self.assertEqual(self.models,['base'])
+
+    async def test_previous_and_manual(self):
+        await self.server()
+        p=self.perf_center
+        await p.act('gaming','fast')
+        for manual in [False,True]:
+            p.team.gaming=True
+            p.apply()
+            await p.job
+            self.assertEqual(self.models,['small'])
+            if manual:
+                await self.brains.switch('fast')
+            p.team.gaming=False
+            p.apply()
+            await p.job
+            self.assertEqual(self.models,['small' if manual else 'base'])
+
+    async def test_unconfigured_and_corrupt(self):
+        p=self.perf_center
+        p.team.gaming=True
+        p.apply()
+        self.assertIsNone(p.job)
+        p.save_profiles(dict(gaming='not-installed'))
+        self.assertFalse(any(p.read_profiles().values()))
+        p.profile_file().write_text('{')
+        self.assertFalse(any(p.read_profiles().values()))
 
     async def test_order_and_context(self):
         calls=await self.server()

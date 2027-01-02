@@ -16,8 +16,39 @@ current = ''
 pressure = False
 hot = cool = 0
 last = None
-targets = dict.fromkeys(CAP, '')
-notice = 'Model changes are off. Choose a tested profile for each mode to opt in.'
+def profile_file():
+    from config import DATA
+    return DATA/'state'/'gaming-profiles.json'
+
+
+def read_profiles():
+    result = dict.fromkeys(CAP,'')
+    try:
+        saved = json.loads(profile_file().read_text('utf-8'))
+        known = brains.profiles()
+        for key in result:
+            value = saved.get(key)
+            if isinstance(value,str) and value!='uncensored' and known.get(value):
+                result[key] = value
+    except (OSError,ValueError,AttributeError):
+        pass
+    return result
+
+
+def save_profiles(values):
+    path = profile_file()
+    path.parent.mkdir(parents=True,exist_ok=True)
+    temp = path.with_suffix('.tmp')
+    temp.write_text(json.dumps(values),'utf-8')
+    temp.replace(path)
+
+
+targets = read_profiles()
+before = None
+revision = 0
+overridden = False
+saving = asyncio.Lock()
+notice = 'Saved game profiles ready.' if any(targets.values()) else 'Choose a gaming profile to opt in.'
 attempt = None
 job = None
 
@@ -45,34 +76,75 @@ def tick(info):
 
 
 def apply():
-    global current, attempt, job, notice
+    global current, attempt, revision
     gaming = team.gaming
     mode = ('gaming' if gaming else 'maximum') if selected == 'auto' else selected
     if mode != current:
+        if mode != 'maximum' and current in ('','maximum') and before is None:
+            revision = brains.manual_revision
         current, attempt = mode, None
     fps = min(CAP[mode], 20 if pressure else 30)
     reason = 'Sustained load' if pressure else MODES[selected]
     if signals.mode['name'] != mode or signals.mode['why'] != reason:
         limits = dict(ideas=False, build=False, learning=False) if mode != 'maximum' else None
         signals.limit('performance', limits, mode, reason)
-    target = targets[mode]
-    if not target or attempt == (mode,target) or (job and not job.done()):
-        return fps
-    import stage
-    if stage.live() or stage.asking or stage.busy() or (pressure and mode == 'maximum'):
-        notice = 'Waiting for an idle, off-air moment.'
-        return fps
-    attempt = mode,target
-    job = asyncio.create_task(change(mode,target))
+    schedule(mode)
     return fps
 
 
-async def change(mode, target):
-    global notice
+def desired(mode):
+    if mode == 'maximum':
+        return (targets['maximum'] or before) if before else None
+    return targets[mode] or targets['gaming']
+
+
+def schedule(mode):
+    global attempt, job, notice, before, overridden
+    if job and not job.done():
+        return
+    if (before or mode != 'maximum') and revision != brains.manual_revision:
+        before, overridden = None, True
+    if overridden:
+        notice = 'Keeping your manual brain choice.'
+        if mode == 'maximum':
+            overridden = False
+        return
+    target = desired(mode)
+    if not target:
+        if mode == 'maximum' and notice.startswith('Live show'):
+            notice = 'Game ended. Current brain retained.'
+        return
+    if attempt == (mode,target):
+        return
+    import stage
+    if stage.live():
+        notice = 'Live show · keeping the current brain until the show ends.'
+        return
+    if stage.asking or stage.busy() or (pressure and mode == 'maximum'):
+        notice = 'Waiting for an idle, off-air moment.'
+        return
+    attempt = mode,target
+    job = asyncio.create_task(change(mode,target,brains.manual_revision))
+
+
+async def change(mode,target,started):
+    global notice, before, revision, attempt
+    def allowed():
+        return current == mode and desired(mode) == target and started == brains.manual_revision
     try:
-        if current == mode and targets[mode] == target:
-            notice = await brains.for_game(mode != 'maximum', target,
-                       lambda: current == mode and targets[mode] == target) or 'Current brain retained.'
+        if allowed():
+            old = brains.active
+            result = await brains.for_game(mode != 'maximum', target, allowed)
+            notice = result or 'Current brain retained.'
+            if isinstance(result,brains.Confirmed):
+                if mode == 'maximum':
+                    before = None
+                elif before is None:
+                    before, revision = old, started
+            else:
+                import stage
+                if stage.live() or stage.asking or stage.busy() or not allowed():
+                    attempt = None
     except Exception as exc:
         notice = 'Switch stopped · '+type(exc).__name__
     finally:
@@ -95,33 +167,44 @@ async def gaming():
         names = await asyncio.wait_for(brains.installed(),2) or []
     except TimeoutError:
         names = []
-    choices = [('', 'Keep current brain')] + [(k,k+' · '+v) for k,v in brains.profiles().items()
+    choices = [(k,k+' · '+v) for k,v in brains.profiles().items()
                if k!='uncensored' and brains.has(v,names)]
-    return dict(sub='Optional automatic profile changes for this session',cards=[
+    defaults = dict(maximum='Previous brain',gaming='Keep current brain',heavy='Use gaming choice')
+    return dict(sub='Saved on this PC · switches wait while live',cards=[
         dict(title='Switch only while idle and off air',text=notice,rows=[
-            dict(title=MODES[k],control=dict(kind='choice',act=k,value=v,choices=choices))
+            dict(title=MODES[k],control=dict(kind='choice',act=k,value=v,choices=[('',defaults[k])]+choices))
             for k,v in targets.items()]),
-        dict(title='Returning from a game', text='Choose a maximum profile to return to it. An empty selection keeps the active brain. Test larger models privately before using them.',
+        dict(title='Returning from a game', text='Maximum selects the return profile. Leave it blank to resume your previous brain. A manual brain choice during a game wins.',
              buttons=[dict(text='Disable all changes',act='clear')])])
 
 
 async def act(key, value):
-    global selected, attempt, notice
-    if key == 'clear':
-        targets.update(dict.fromkeys(CAP,''))
-        notice = 'Automatic changes disabled.'
-    elif key == 'mode' and isinstance(value,str) and value in MODES:
-        selected = value
-    elif key in targets and isinstance(value,str) and (not value or
-            (value!='uncensored' and brains.has(brains.profiles().get(value),await brains.installed() or []))):
-        targets[key] = value
-        notice = 'Profile selection updated.'
-    else:
-        return 'Invalid mode or unavailable profile.'
-    attempt = None
-    apply()
-    sections.refresh()
-    return 'Session settings updated.'
+    global selected, attempt, notice, before, overridden
+    async with saving:
+        if key == 'mode' and isinstance(value,str) and value in MODES:
+            selected = value
+        else:
+            values = targets.copy()
+            if key == 'clear':
+                values = dict.fromkeys(CAP,'')
+            elif key in targets and isinstance(value,str) and (not value or
+                    (value!='uncensored' and brains.has(brains.profiles().get(value),await brains.installed() or []))):
+                values[key] = value
+            else:
+                return 'Invalid mode or unavailable profile.'
+            try:
+                await asyncio.to_thread(save_profiles,values)
+            except OSError:
+                return 'Could not save game profiles. Previous settings retained.'
+            targets.update(values)
+            if key == 'clear':
+                before = None
+            overridden = False
+            notice = 'Automatic changes disabled.' if key=='clear' else 'Game profiles saved.'
+        attempt = None
+        apply()
+        sections.refresh()
+        return 'Mode updated.' if key=='mode' else notice
 
 
 def hardware():
