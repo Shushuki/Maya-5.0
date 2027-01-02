@@ -11,6 +11,7 @@ import webbrowser
 from collections import deque
 
 from aiohttp import web
+import avatar_import
 import sections
 import signals
 
@@ -129,6 +130,9 @@ class Output:
         self.status = 'VTube Studio is the default.'
         self.kind = 'png'
         self.obs_url = None
+        self.wizard = avatar_import.Wizard()
+        self.preview = None
+        self.tests = []
         self.frames = deque(maxlen=90)
 
     def page(self):
@@ -150,7 +154,10 @@ class Output:
                          dict(text='Return to VTube Studio',act='stop')]),
             dict(title='Open-LLM-VTuber',text='Run Setup Maya Avatar.cmd with Maya closed. Select the renderer above. Dual mode opens a portrait window and a separate landscape OBS browser source. Each draws its own model. To render once, open one portrait window and capture that same window in both apps. Crop or reposition it in OBS. Use a color key for window capture or Transparent for browser sources.',
                  facts=[['Twitch output',self.secondary.status]] if self.secondary else [],
-                 buttons=[dict(text='Check WebSDK files',act='check')])])
+                 buttons=[dict(text='Check WebSDK files',act='check')]),self.wizard.card()]+([
+            dict(title='Private rig preview',rows=[dict(title='Test for two seconds',control=dict(
+                kind='choice',act='preview',value='',choices=[('','Select a test')]+self.tests))])]
+            if self.tests else []))
 
     def link(self):
         return self.secondary.obs_url if self.secondary else self.obs_url
@@ -175,6 +182,24 @@ class Output:
 
     async def act(self, name, value):
         async with self.lock:
+            if name.startswith('rig.') or name=='preview':
+                import stage
+                from config import DATA
+                if stage.live():
+                    return 'Only available off air.'
+                if name=='preview':
+                    if value not in dict(self.tests) or self not in DRAWING:
+                        return 'Open a private Open-LLM window first.'
+                    self.preview=(value,time.monotonic()+2)
+                    return 'Previewing the installed copy.'
+                if self.runner:
+                    return 'Stop output before importing.'
+                try:
+                    result=await asyncio.to_thread(self.wizard.action,name,value,DATA/'avatar/openllm')
+                    sections.refresh()
+                    return result
+                except Exception:
+                    return 'Could not read this export or runtime. Check the files and try again.'
             if name == 'check':
                 return await asyncio.to_thread(self.check_assets)
             if name == 'stop':
@@ -230,6 +255,12 @@ class Output:
                         'sdk/src/lappdelegate.mjs','expressions.json','revision.txt']
         if not await asyncio.to_thread(lambda:all((self.folder/p).is_file() for p in required)):
             raise FileNotFoundError()
+        if self.kind=='openllm' and not obs and not portrait:
+            def tests():
+                refs=json.loads((self.folder/'model/model.model3.json').read_text('utf8'))['FileReferences']
+                return [('mouth','Mouth'),('blink','Blink'),('move','Head and body')]+[
+                    (str(i),e['Name']) for i,e in enumerate(refs.get('Expressions',[])[:36])]
+            self.tests=await asyncio.to_thread(tests)
         app = web.Application()
         key = await asyncio.to_thread(obs_key,folder) if obs else secrets.token_urlsafe(24)
         prefix = '/'+key+'/'
@@ -294,7 +325,21 @@ class Output:
             pose.mood = mood_face(mood)
             while not sock.closed:
                 start = time.monotonic()
-                await asyncio.wait_for(sock.send_json(dict(pose.frame(start,self.delay),key=KEYS[self.key])),1)
+                frame=pose.frame(start,self.delay)
+                if self.preview:
+                    import stage
+                    test,end=self.preview
+                    if start>=end or stage.live() or frame['rest'] or signals.speech():
+                        self.preview=None
+                    elif test=='mouth':
+                        frame['mouth']=abs((end-start)%1-.5)*2
+                    elif test=='move':
+                        frame['move']='shake'
+                    elif test=='blink':
+                        frame['blink']=(end-start)%1<.18
+                    else:
+                        frame['expression']=int(test)
+                await asyncio.wait_for(sock.send_json(dict(frame,key=KEYS[self.key])),1)
                 if await sock.receive_str(timeout=2)!='drawn':
                     break
                 self.frames.append(time.monotonic())
@@ -330,6 +375,8 @@ class Output:
         if self.secondary:
             await self.secondary.stop()
             self.secondary = None
+        self.tests=[]
+        self.preview=None
         self.obs_url = None
         self.release()
         if self.socket is not None:

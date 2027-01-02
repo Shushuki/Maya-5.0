@@ -29,6 +29,11 @@ export async function openLLM(width,height) {
     let previous='', turn=0, lift=0, zoom=1, last=performance.now(), checked=false;
     const setting=model._modelSetting;
     const names=Array.from({length:setting.getExpressionCount()},(_,i)=>setting.getExpressionName(i));
+    const core=model.getModel();
+    const actual=new Map();
+    for(let i=0;i<(core.getParameterCount?.()||0);i++)
+        actual.set(core.getParameterId(i).getString().s,i);
+    const slots=config._parameters||{};
     const view=app.getView()._viewMatrix;
     LAppPal.updateTime();
     return p=>{
@@ -36,12 +41,13 @@ export async function openLLM(width,height) {
         const now=performance.now(), t=now/1000;
         const ease=p.rest?1:1-Math.exp(-Math.min(120,now-last)/95);
         last=now;
-        if(previous!==p.face) {
-            const entry=config[p.face];
+        const face=Number.isInteger(p.expression)?p.expression:p.face;
+        if(previous!==face) {
+            const entry=Number.isInteger(face)?face:config[p.face];
             const name=Number.isInteger(entry)?names[entry]:entry;
             model._expressionManager?.stopAllMotions();
-            if(p.face && names.includes(name)) model.setExpression(name);
-            previous=p.face;
+            if(names.includes(name)) model.setExpression(name);
+            previous=face;
         }
         const wave=Math.sin(9*t);
         const x=p.rest?0:p.move==='shake'?wave*.46:p.move==='tilt'?-.38:
@@ -55,6 +61,23 @@ export async function openLLM(width,height) {
         view.scale(zoom,zoom);
         manager.onDrag(turn,lift);
         model.mayaMouth=p.rest?0:p.mouth;
+        model.mayaRig=rig=>{
+            function set(slot,v,standard){
+                const i=actual.get(slots[slot]||standard);
+                if(i!==undefined) rig.setParameterValueByIndex(i,v);
+            }
+            set('mouth',model.mayaMouth);
+            set('head',turn*30);
+            set('pitch',lift*30);
+            set('tilt',p.move==='tilt'?-10:0);
+            set('body',turn*10);
+            set('gaze',turn);
+            if(slots.breath && slots.breath!=='ParamBreath') set('breath',.5+.3*Math.sin(t*1.4));
+            if(p.blink){
+                set('left',0,'ParamEyeLOpen');
+                set('right',0,'ParamEyeROpen');
+            }
+        };
         LAppPal.updateTime();
         gl.viewport(0,0,width,height);
         gl.clearColor(0,0,0,0);

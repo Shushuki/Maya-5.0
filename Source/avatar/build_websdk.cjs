@@ -20,6 +20,7 @@ for(const file of files){
         code=code.slice(0,start)+`
           for (let i=0;i<this._lipSyncIds.getSize();i++)
               this._model.setParameterValueById(this._lipSyncIds.at(i),this.mayaMouth || 0);
+          this.mayaRig?.(this._model);
         `+code.slice(end);
         code=code.replace('enum LoadStep {','export enum LoadStep {');
     }
