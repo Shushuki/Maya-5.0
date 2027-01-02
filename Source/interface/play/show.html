@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Maya presentation</title><style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:transparent;color:#f4f3ff;font-family:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif}
+html.look{background:#050711}
+#frame{position:fixed;inset:4vh 4vw;display:none;flex-direction:column;border-radius:28px;overflow:hidden;background:#0c0f1f;border:2px solid rgba(173,140,255,.5);box-shadow:0 20px 70px rgba(0,0,0,.5)}
+#frame.on{display:flex}html.tall #frame{inset:12vh 4vw 34vh}
+header{display:flex;align-items:center;gap:16px;padding:14px 22px;background:#17132e;font-weight:650;font-size:clamp(18px,2.4vmin,34px)}header i{width:14px;height:14px;border-radius:50%;background:linear-gradient(135deg,#ad8cff,#63e8ff)}header small{margin-left:auto;font-weight:400;font-size:.62em;color:#bfc9e8;text-align:right}
+#in{flex:1;min-height:0;position:relative;display:grid;place-items:center}iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}#in>img{max-width:100%;max-height:100%;object-fit:contain}
+.text{padding:5vmin;max-width:1400px;text-align:center}.text h1{font-size:clamp(30px,6.4vmin,90px);line-height:1.1;margin:0 0 3vmin}.text p{font-size:clamp(20px,3.6vmin,50px);line-height:1.4;margin:0;color:#dcdff5}
+.vote{width:min(1200px,88%)}.vote h1{font-size:clamp(28px,5vmin,70px);text-align:center;margin:0 0 4vmin}.o{position:relative;margin:2vmin 0;padding:2.4vmin 3vmin;border-radius:18px;background:#1d2040;overflow:hidden;font-size:clamp(20px,3.2vmin,44px);display:flex;gap:2vmin}.o b{position:relative;color:#ad8cff}.o span,.o em{position:relative}.o em{margin-left:auto;font-style:normal;color:#bfc9e8}.o i{position:absolute;inset:0;width:0;background:rgba(134,93,255,.4);transition:width .5s}
+</style></head><body><div id="frame"><header><i></i><span id="t"></span><small id="c"></small></header><div id="in"></div></div><script>
+'use strict';
+const q=new URLSearchParams(location.search),shape=q.get('shape')==='tall'?'tall':q.get('shape')==='look'?'look':'wide',base=location.pathname.replace(/\/$/,''),$=i=>document.getElementById(i),el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+document.documentElement.classList.add(shape);if(innerHeight>innerWidth)document.documentElement.classList.add('tall');
+let n=-2,m=-1,i=-1,box=null,beat=0,sent=0;
+const told=d=>{if(Date.now()-sent<250)return;sent=Date.now();fetch(base+'/told',{method:'POST',headers:{'X-Maya':'1'},body:JSON.stringify({...d,n})}).catch(()=>0)};
+addEventListener('message',e=>{if(!box||e.source!==box.contentWindow||!e.data)return;if(e.data.maya==='beat')beat=Date.now();if(e.data.maya==='score'&&shape!=='look')told({who:e.data.d?.who,points:e.data.d?.points})});
+const empty=()=>{$('in').replaceChildren();box=null;$('frame').classList.remove('on')};
+/* a page that hangs is taken away: it has a process of its own, so this page still runs */
+setInterval(()=>{if(box&&beat&&Date.now()-beat>6000)empty()},1000);
+const vote=d=>{const w=el('div',null,'vote');w.append(el('h1',d.question));d.options.forEach((o,k)=>{const r=el('div',null,'o'),f=el('i');f.style.width=(d.of?100*o.votes/d.of:0)+'%';r.append(f,el('b','!vote '+'abcd'[k]),el('span',o.text),el('em',o.votes));w.append(r)});return w};
+const draw=(d,fresh)=>{if(!d.on)return empty();$('t').textContent=d.title;$('c').textContent=d.data?.credit||(d.data?.chat?'Chat can play: !left !right !jump !guess !vote':d.kind==='vote'?'Write !vote and the letter':'Made by Maya');
+ if(d.kind==='vote')$('in').replaceChildren(vote(d.data));
+ else if(fresh){$('in').replaceChildren();box=null;if(d.kind==='page'){box=document.createElement('iframe');box.setAttribute('sandbox','allow-scripts');box.referrerPolicy='no-referrer';beat=0;box.src=d.file;$('in').append(box)}else if(d.kind==='picture'){const g=new Image;g.alt='';g.src=d.file;$('in').append(g)}else if(d.kind==='card'){const w=el('div',null,'text');w.append(el('h1',d.title),el('p',d.data.text));$('in').append(w)}}
+ $('frame').classList.add('on')};
+(async()=>{for(;;){try{const r=await fetch(`${base}/now?n=${n}&m=${m}&i=${i}&shape=${shape}`,{cache:'no-store'});if(!r.ok)throw 0;const d=await r.json(),fresh=d.n!==n;if(fresh||d.m!==m)draw(d,fresh);n=d.n;m=d.m;i=d.i;if(box)for(const[name,command,text]of d.chat)box.contentWindow.postMessage({maya:'chat',name,command,text},'*')}catch{empty();n=-2;m=i=-1;await new Promise(r=>setTimeout(r,2500))}}})();
+</script></body></html>

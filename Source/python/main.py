@@ -805,6 +805,10 @@ class Session:
             work = asyncio.create_task(control_page(self,data))      # a check takes seconds, and Stop does not wait for it
             _page_jobs.add(work)
             work.add_done_callback(_page_jobs.discard)
+        elif kind=='playground' and isinstance(self.ws,window.Wire):
+            work = asyncio.create_task(play_page(self,data))
+            _page_jobs.add(work)
+            work.add_done_callback(_page_jobs.discard)
         elif kind=='memoryPage' and isinstance(self.ws,window.Wire):
             import memory_page
             try:
@@ -1111,6 +1115,15 @@ async def control_page(session,data):
         activity.event('live control',type(exc).__name__)
         result = dict(error=True)
     await session.ws.send('control',result)
+async def play_page(session,data):
+    """The playground, the Request Center and Discord. Only the window on this PC comes here, and only here Robin says yes to a wish."""
+    import playground
+    try:
+        result = await playground.panel(data)
+    except Exception as exc:
+        activity.event('playground',type(exc).__name__)
+        result = dict(said='That did not work.')
+    await session.ws.send('played',result)
 def leave(session):
     global kept
     kept = time.time(),session.memory,session.history,session.scroll
@@ -1231,12 +1244,18 @@ async def connect(request):
             live_parts.start()
         except Exception as exc:
             activity.event('live control','did not start / '+type(exc).__name__)
+        try:
+            import playground
+            loop = asyncio.get_running_loop()
+            playground.start(None if classic else lambda kind,data,wire=wire:loop.call_soon_threadsafe(lambda:asyncio.ensure_future(wire.send(kind,data))),ORIGIN)
+        except Exception as exc:
+            activity.event('playground','did not start / '+type(exc).__name__)
         if '--no-hotkeys' not in sys.argv:
             await asyncio.to_thread(session.voice.hotkeys)
         async for msg in ws:
             if msg.type==aiohttp.WSMsgType.TEXT:
                 packet = json.loads(msg.data)
-                if packet.get('kind') in ('careSeen','deskSet','studio','learning','control','question','push','modeSet','coverSet','micSet','guardSet','streamSet','memoryPage','outputSet','interrupt','decision','events','catalogSet','armoryGet','armorySet','armoryConnect','teamSet','mediaStop','autoSet','autoGaming','memoryGet','memoryDelete','memoryClear','memorySet','learnedDelete','reminderGet','reminderDelete','webcamClose','signsGet','signsSet','signsReset','visualizerClose','visualizerSave','streamFailed','taskStop','phoneGet','phonePair','phoneRemove','phoneSet','testVoice','resultReply','fishSet','journalGet','journalSet','journalClear'):
+                if packet.get('kind') in ('careSeen','deskSet','studio','learning','control','playground','question','push','modeSet','coverSet','micSet','guardSet','streamSet','memoryPage','outputSet','interrupt','decision','events','catalogSet','armoryGet','armorySet','armoryConnect','teamSet','mediaStop','autoSet','autoGaming','memoryGet','memoryDelete','memoryClear','memorySet','learnedDelete','reminderGet','reminderDelete','webcamClose','signsGet','signsSet','signsReset','visualizerClose','visualizerSave','streamFailed','taskStop','phoneGet','phonePair','phoneRemove','phoneSet','testVoice','resultReply','fishSet','journalGet','journalSet','journalClear'):
                     await session.receive(packet['kind'],packet.get('data'))
     finally:
         await teach_mode.cancel()         # never watch without the page that shows it
@@ -1272,6 +1291,7 @@ def look_before():
 async def classic(request):
     raise web.HTTPFound('/classic/')
 
+BOXES = ' '.join(f'http://localhost:{n}' for n in range(21320,21326))+' '+' '.join(f'http://127.0.0.1:{n}' for n in range(21320,21326))       # what Maya built, see play_server.py
 async def asset(request):
     if request.host!=ORIGIN[7:]:
         raise web.HTTPForbidden()
@@ -1282,7 +1302,7 @@ async def asset(request):
         if not request.path.startswith('/classic/') or name not in ('index.html','style.css','hud.js','vendor/hls.min.js','vendor/mpegts.js') or not (INTERFACE/'hud'/name).is_file():
             raise web.HTTPNotFound()
     headers = {
-        'Content-Security-Policy':"default-src 'self'; connect-src 'self' "+ORIGIN.replace('http:','ws:')+"; frame-ancestors 'none'; object-src 'none'; img-src 'self' data:; media-src 'self' blob:",
+        'Content-Security-Policy':"default-src 'self'; connect-src 'self' "+ORIGIN.replace('http:','ws:')+"; frame-ancestors 'none'; object-src 'none'; img-src 'self' data: "+BOXES+"; frame-src "+BOXES+"; media-src 'self' blob:",
         'X-Content-Type-Options':'nosniff',
         'Cache-Control':'no-store'}
     if new:
@@ -1385,6 +1405,13 @@ async def cleanup(app):
     if active is not None:
         await active.close()
     await sys.modules['jarvis_plugin_web_search'].shutdown()
+    with contextlib.suppress(Exception):
+        import play_discord
+        import play_maker
+        import play_server
+        play_maker.stop('Maya closes')
+        await play_discord.disconnect()
+        await asyncio.to_thread(play_server.close)
 
 def build():
     discover()

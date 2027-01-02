@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cone Panic</title>
+<meta name="description" content="Maya lost her traffic cones. Catch them, and avoid the pigeons. Arrow keys, mouse, or !left and !right in chat.">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#12142b;color:#fff;font-family:system-ui,sans-serif;overflow:hidden;user-select:none}
+#top{position:fixed;inset:0 0 auto;display:flex;justify-content:space-between;padding:14px 22px;font-size:22px;font-weight:700}canvas{display:block;width:100vw;height:100vh}
+#panel{position:fixed;inset:0;display:grid;place-items:center;background:rgba(10,11,28,.78);text-align:center;padding:20px}#panel div{max-width:560px}h1{font-size:clamp(36px,8vw,76px);margin:0 0 8px;color:#ff9d4d}p{font-size:19px;line-height:1.5;color:#d9dcf4}
+button{font:700 22px system-ui;padding:15px 34px;border:0;border-radius:99px;background:#ad8cff;color:#15102e;cursor:pointer}button:hover{background:#c4abff}
+</style></head><body>
+<canvas id="c"></canvas><div id="top"><span id="s">0 cones</span><span id="l">🧡🧡🧡</span></div>
+<div id="panel"><div><h1 id="h">Cone Panic</h1><p id="p">Catch the cones. Avoid the pigeons, they have a lawyer.<br>Arrow keys or mouse. Chat: !left and !right</p><button id="b">Start</button></div></div>
+<script>
+const c=document.getElementById('c'),g=c.getContext('2d'),$=i=>document.getElementById(i);let W,H,x,to,things,points,lives,on=false,t0,next,who={},last;
+const size=()=>{W=c.width=innerWidth;H=c.height=innerHeight};addEventListener('resize',size);size();x=to=W/2;
+const END=['The pigeons filed a complaint.','That was almost professional.','The cones will remember this.','Maya says she would have caught all of them. Maya was not asked.'];
+function start(){points=0;lives=3;things=[];who={};t0=last=performance.now();next=0;on=true;$('panel').style.display='none';show();requestAnimationFrame(step)}
+function show(){$('s').textContent=points+(points===1?' cone':' cones');$('l').textContent='🧡'.repeat(Math.max(0,lives))}
+function end(){on=false;$('h').textContent=points+' cones';$('p').textContent=END[points%END.length];$('b').textContent='Play again';$('panel').style.display='grid';if(window.Maya){Maya.score('Robin',points);const best=Object.entries(who).sort((a,b)=>b[1]-a[1])[0];if(best)Maya.score(best[0],points)}}
+function step(now){if(!on)return;const d=Math.min(.05,(now-last)/1000),age=(now-t0)/1000;last=now;x+=(to-x)*Math.min(1,d*11);
+ if(now>next){things.push({x:40+Math.random()*(W-80),y:-40,v:170+age*7+Math.random()*90,bad:Math.random()<Math.min(.42,.16+age/160),r:Math.random()*6});next=now+Math.max(280,900-age*12)}
+ g.fillStyle='#12142b';g.fillRect(0,0,W,H);g.fillStyle='#23264a';g.fillRect(0,H-46,W,46);g.fillStyle='#ffe27a';for(let i=(-age*90)%120;i<W;i+=120)g.fillRect(i,H-26,60,6);
+ things=things.filter(o=>{o.y+=o.v*d;if(o.y>H-96&&o.y<H-30&&Math.abs(o.x-x)<62){if(o.bad)lives--;else points++;show();return false}if(o.y>H+30){if(!o.bad&&points>0&&Math.random()<.25){points--;show()}return false}return true});
+ for(const o of things)o.bad?pigeon(o.x,o.y):cone(o.x,o.y);car(x,H-62);if(lives<=0)return end();requestAnimationFrame(step)}
+function cone(a,b){g.fillStyle='#ff7a2f';g.beginPath();g.moveTo(a,b-26);g.lineTo(a+18,b+18);g.lineTo(a-18,b+18);g.fill();g.fillStyle='#fff';g.fillRect(a-10,b-2,20,8);g.fillStyle='#d95f1b';g.fillRect(a-24,b+18,48,7)}
+function pigeon(a,b){g.fillStyle='#8d97b8';g.beginPath();g.ellipse(a,b,24,16,0,0,7);g.fill();g.beginPath();g.arc(a+20,b-14,11,0,7);g.fill();g.fillStyle='#ffb84d';g.fillRect(a+29,b-14,10,5);g.fillStyle='#111';g.fillRect(a+20,b-18,5,5)}
+function car(a,b){g.fillStyle='#ad8cff';g.fillRect(a-52,b-12,104,30);g.fillStyle='#cdb8ff';g.fillRect(a-30,b-34,58,24);g.fillStyle='#171a35';for(const k of[-32,32]){g.beginPath();g.arc(a+k,b+20,12,0,7);g.fill()}}
+const go=k=>{to=Math.max(60,Math.min(W-60,to+k*W*.13))};
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='a')go(-1);if(e.key==='ArrowRight'||e.key==='d')go(1);if((e.key==='Enter')&&!on)start()});
+addEventListener('pointermove',e=>{if(on)to=e.clientX});$('b').onclick=start;
+if(window.Maya)Maya.onChat(({name,command})=>{if(command==='jump'&&!on)start();if(command==='left'||command==='right'){go(command==='left'?-1:1);who[name]=(who[name]||0)+1}});
+</script></body></html>

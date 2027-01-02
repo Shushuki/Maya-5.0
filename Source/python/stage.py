@@ -199,6 +199,7 @@ def called():
     sess = session()
     return bool(sess and not sess.free() and not _forgotten(sess,time.monotonic()))
 
+asking = 0                       # how many answers she waits for now. What she builds in the background gives way, see play_maker.py
 style = contextvars.ContextVar('style',default={})      # more settings for one answer, from Brain/personality.py: how freely the brain may choose its words
 async def ask(messages,form=None,temperature=.9,tokens=120,seconds=25,go_on=lambda:not called(),deep=False):
     """One call to the local brain, without tools. It gives way at once when the user says something to her. deep: think first, which is slower."""
@@ -214,6 +215,8 @@ async def ask(messages,form=None,temperature=.9,tokens=120,seconds=25,go_on=lamb
                 if r.status!=200:
                     raise RuntimeError('Ollama: '+str(data.get('error',r.status))[:200])
                 return (data.get('message') or {}).get('content') or ''
+    global asking
+    asking += 1
     job = asyncio.ensure_future(post())
     try:
         while not job.done():
@@ -231,6 +234,7 @@ async def ask(messages,form=None,temperature=.9,tokens=120,seconds=25,go_on=lamb
             rescue.came()
         return said
     finally:
+        asking -= 1
         live_care.sign()
         job.cancel()             # Ollama stops too when nobody listens any more
 

@@ -25,6 +25,9 @@ async def stop():
     speech_gate.stop()
     import experience
     experience.because('emergency')
+    with contextlib.suppress(Exception):
+        import playground
+        playground.stop_all()                # what she builds, shows or writes on Discord
     sess,small = stage.session(),stage.find('small_talk')
     if sess:
         sess.voice.interrupt_speech()

@@ -254,6 +254,42 @@ async def _again_window():
     live_update.tell('','page')
     return True,'The window loads again.'
 
+def _play(name):
+    return __import__('sys').modules.get(name)
+def _maker():
+    m = _play('play_maker')
+    if not m:
+        return OFF,'Not used yet.'
+    if m.busy():
+        return GREEN,f'{m.job.phase}.'
+    return (YELLOW,f'The last one did not work: {m.job.why}') if m.job and m.job.why and m.job.phase=='It did not work' else (GREEN,'Ready. Nothing is being built.')
+async def _again_maker():
+    m = _play('play_maker')
+    return (True,'The building is stopped.') if m and m.stop('Begun again.') else (False,'Nothing is being built.')
+def _boxes():
+    s = _play('play_server')
+    if not s or not s.server:
+        return (RED,'The closed box did not open. Previews do not work.') if s and _play('playground') and _play('playground')._job else (OFF,'Not open yet.')
+    seen = s.seen()
+    return GREEN,(f'On the stream: {s.now["title"]}.' if s.now['on'] else 'Nothing is shown.')+(' OBS or LIVE Studio is looking.' if {'wide','tall'}&set(seen) else ' Nobody looks at the presentation now.')
+async def _again_boxes():
+    s = _play('play_server')
+    if not s:
+        return False,'It is not open yet.'
+    await asyncio.to_thread(s.close)
+    return (True,'The closed box is open again, and the presentation is empty.') if s.open_() else (False,'It could not be opened.')
+def _finder():
+    f = _play('play_find')
+    return (OFF,'Not used yet.') if not f else (GREEN,f'Looking up: {f.working}.' if f.working else f'{len(f.finds)} finds are kept.')
+def _dc():
+    d = _play('play_discord')
+    if not d or d.state['now']=='off':
+        return OFF,'Not connected.'
+    return {'on':(GREEN,f'Connected as {d.state["name"]}.'),'connecting':(YELLOW,'Connecting. '+d.state['why'])}.get(d.state['now'],(RED,d.state['why']))
+async def _again_dc():
+    d = _play('play_discord')
+    return (True,'The line to Discord is made anew. Nothing is answered twice.') if d and d.again() else (False,'Discord is not connected.')
+
 # id, name, what it is, how it is, begin again, what that interrupts
 PARTS = (
     ('brain','Brain','Ollama and the model that thinks',_brain,_again_brain,'She does not think for some seconds. Chat is still read.'),
@@ -269,6 +305,10 @@ PARTS = (
     ('avatar','Avatar','VTube Studio',_avatar,_again_avatar,'Her face rests for a second.'),
     ('learning','Learning and training','Practice without viewers',_learning,_again_learning,'Stops the training that runs. What was ready is kept.'),
     ('window','Window','What you see now',_window,_again_window,'The window is gone for about two seconds. She goes on.'),
+    ('maker','Building','Websites, games and quizzes that she makes',_maker,_again_maker,'Stops what is being built. What is kept stays.'),
+    ('boxes','Closed box and presentation','Previews, and the picture for OBS and TikTok',_boxes,_again_boxes,'The presentation is empty afterwards.'),
+    ('finder','Discovery','Wikipedia and free pictures',_finder,None,''),
+    ('discord','Discord','Her own bot account',_dc,_again_dc,'Some seconds without Discord.'),
     ('plugins','Plugins','Tools and small helpers',_plugins,None,''),
     ('updates','Live updates','This page',_updates,None,''))
 BY = {p[0]:p for p in PARTS}

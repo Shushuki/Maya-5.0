@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sock Court</title>
+<meta name="description" content="Twelve socks, six pairs, one of them is guilty. A memory game: click, or !guess and a number in chat.">
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:linear-gradient(#1c1640,#3a2470);color:#fff;font-family:system-ui,sans-serif}body{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:18px}
+h1{margin:0;font-size:clamp(28px,5vw,52px);color:#ffd45e}p{margin:0;font-size:18px;color:#ddd6ff;text-align:center;min-height:27px}
+#g{display:grid;grid-template-columns:repeat(4,minmax(70px,150px));gap:12px}@media(max-width:520px){#g{grid-template-columns:repeat(3,1fr);width:100%}}
+.k{aspect-ratio:1;border:0;border-radius:20px;background:#5b3fb0;color:#fff;font:800 26px system-ui;cursor:pointer;transition:transform .2s,background .2s}.k:hover{transform:translateY(-4px)}.k.o{background:#fff}.k.d{background:#39d6a3;cursor:default}.k svg{width:70%;height:70%}
+#b{font:700 20px system-ui;border:0;border-radius:99px;padding:13px 30px;background:#ffd45e;color:#2a1b52;cursor:pointer}
+</style></head><body><h1>Sock Court</h1><p id="p">Press start. Find the pairs before the judge falls asleep.</p><div id="g"></div><button id="b">Start</button>
+<script>
+const C=['#ff6b85','#63b8ff','#ffd45e','#39d6a3','#ad8cff','#ff9d4d'],N=['the striped liar','the blue witness','the yellow coward','the green accomplice','the purple mastermind','the orange cousin'],g=document.getElementById('g'),p=document.getElementById('p'),b=document.getElementById('b');
+let cards=[],open=[],turns=0,left=0,lock=true,who={};
+const sock=c=>`<svg viewBox="0 0 100 100"><path d="M38 8h28v46l18 16c9 8 6 22-8 22-7 0-11-2-16-7L38 64z" fill="${c}"/><path d="M38 8h28v12H38z" fill="#241a4d" opacity=".55"/></svg>`;
+function start(){cards=[...C.keys(),...C.keys()].map(k=>({k,r:Math.random()})).sort((a,b)=>a.r-b.r);open=[];turns=0;left=6;lock=false;who={};b.textContent='New trial';p.textContent='The court is open.';g.replaceChildren(...cards.map((c,i)=>{const e=document.createElement('button');e.className='k';e.textContent=i+1;e.onclick=()=>turn(i,'Robin');c.e=e;return e}))}
+function turn(i,name){const c=cards[i];if(lock||!c||c.done||open.includes(i))return;c.e.classList.add('o');c.e.innerHTML=sock(C[c.k]);open.push(i);if(open.length<2)return;turns++;lock=true;const[a,z]=open.map(n=>cards[n]);
+ if(a.k===z.k){a.done=z.done=true;for(const x of[a,z]){x.e.classList.add('d')}left--;who[name]=(who[name]||0)+1;p.textContent=`${name} exposed ${N[a.k]}.`;open=[];lock=false;if(!left)end()}
+ else{p.textContent='Objection. These two have never met.';setTimeout(()=>{for(const x of[a,z]){x.e.classList.remove('o');x.e.textContent=cards.indexOf(x)+1}open=[];lock=false},950)}}
+function end(){const v=Math.max(10,130-turns*7);p.textContent=`Case closed in ${turns} turns. ${turns<10?'Maya calls it luck.':turns<15?'The judge is satisfied.':'The judge is asleep.'}`;b.textContent='Play again';if(window.Maya)for(const[n,k]of Object.entries(who))Maya.score(n,v+k*10)}
+b.onclick=start;if(window.Maya)Maya.onChat(({name,command,text})=>{if(command==='jump'&&!left)start();const n=parseInt(text);if((command==='guess'||command==='vote')&&n>0)turn(n-1,name)});start();
+</script></body></html>

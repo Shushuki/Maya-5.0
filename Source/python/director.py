@@ -153,6 +153,18 @@ class Lineup:
     def add(self,event):
         """Put it in the line. False when it is not for her."""
         import desk
+        if event.kind=='chat':
+            import playground
+            if brain._safe(lambda:playground.played(event)):
+                return True
+            wish = brain._safe(lambda:playground.wished(event))
+            if wish is True:
+                brain._safe(lambda:desk.got(event,False))
+                return False
+            if wish:
+                self.rows.append(wish)       # she reacts to the idea. Only Robin decides, see play_requests.py
+                events.tell('viewer',public=True)
+                return True
         taken = self._add(event)
         brain._safe(lambda:desk.got(event,taken))
         return taken

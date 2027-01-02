@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pigeon Stare</title>
+<meta name="description" content="Maya against Robin. The pigeon stares. When it blinks, hit the space bar first. Chat plays with !jump.">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#9fd8ff;color:#15203a;font-family:system-ui,sans-serif;overflow:hidden;user-select:none}body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;transition:background .1s}body.now{background:#ffcf5c}
+h1{margin:0;font-size:clamp(28px,5vw,54px)}#m{font-size:clamp(20px,3vw,30px);font-weight:700;min-height:42px;text-align:center}#sc{display:flex;gap:40px;font-size:24px;font-weight:800}svg{width:min(52vh,70vw);height:auto;cursor:pointer}
+button{font:700 20px system-ui;border:0;border-radius:99px;padding:13px 30px;background:#15203a;color:#fff;cursor:pointer}small{opacity:.75;font-size:15px}
+</style></head><body><h1>Pigeon Stare</h1><div id="sc"><span id="a">Robin 0</span><span id="z">Maya 0</span><span id="q">Chat 0</span></div>
+<svg id="v" viewBox="0 0 200 180"><ellipse cx="100" cy="150" rx="66" ry="40" fill="#7f8bb0"/><circle cx="100" cy="76" r="54" fill="#98a4c9"/><path d="M92 88h16l-8 22z" fill="#ff9d4d"/><g id="eyes"><circle cx="76" cy="66" r="17" fill="#fff"/><circle cx="124" cy="66" r="17" fill="#fff"/><circle cx="78" cy="67" r="8"/><circle cx="122" cy="67" r="8"/></g><g id="lids" visibility="hidden" stroke="#15203a" stroke-width="6" stroke-linecap="round"><path d="M60 68h32M108 68h32"/></g></svg>
+<div id="m">Five rounds. Wait for the blink.</div><button id="b">Start</button><small>Space bar or click on the pigeon. Too early costs the round. Chat: !jump</small>
+<script>
+const $=i=>document.getElementById(i);let s={r:0,m:0,c:0},round=0,state='idle',at=0,t1,t2,names={};
+const lids=on=>{$('lids').setAttribute('visibility',on?'visible':'hidden');$('eyes').setAttribute('visibility',on?'hidden':'visible');document.body.classList.toggle('now',on)},draw=()=>{$('a').textContent='Robin '+s.r;$('z').textContent='Maya '+s.m;$('q').textContent='Chat '+s.c};
+function start(){s={r:0,m:0,c:0};round=0;names={};draw();$('b').style.visibility='hidden';next()}
+function next(){if(round>=5)return end();round++;state='wait';lids(false);$('m').textContent=`Round ${round} of 5. Do not trust it.`;t1=setTimeout(()=>{state='go';at=performance.now();lids(true);$('m').textContent='NOW!';t2=setTimeout(()=>win('m','Maya'),330+Math.random()*420)},1300+Math.random()*3200)}
+function win(k,n){if(state!=='go')return;state='done';clearTimeout(t2);const ms=Math.round(performance.now()-at);s[k]++;draw();lids(false);$('m').textContent=k==='m'?`Maya, ${ms} ms. She says she was not even trying.`:`${n}, ${ms} ms. The pigeon respects that.`;setTimeout(next,1500)}
+function hit(k,n){if(state==='wait'&&k==='r'){state='done';clearTimeout(t1);s.m++;draw();$('m').textContent='Too early. The pigeon saw that.';setTimeout(next,1500)}else if(state==='go'){if(k==='c')names[n]=(names[n]||0)+1;win(k,n)}}
+function end(){state='idle';const top=s.m>=s.r&&s.m>=s.c?'Maya wins. She demands a parade.':s.r>=s.c?'Robin wins. Maya demands a recount.':'Chat wins. This will be in the history books.';$('m').textContent=top;$('b').textContent='Again';$('b').style.visibility='visible';if(window.Maya){Maya.score('Robin',s.r);Maya.score('Maya',s.m);for(const[n,k]of Object.entries(names))Maya.score(n,k)}}
+addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();state==='idle'?start():hit('r','Robin')}});$('v').addEventListener('pointerdown',()=>hit('r','Robin'));$('b').onclick=start;
+if(window.Maya)Maya.onChat(({name,command})=>{if(command==='jump')state==='idle'?start():hit('c',name)});
+</script></body></html>
