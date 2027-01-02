@@ -1,7 +1,7 @@
 """Maya before against Maya 6, with the brain that is on. "Test Maya 6.bat" runs this. Nothing is live, nobody hears it, and her real memory is not touched.
 
 Both answer the same 100 turns through the same code as in a show, in Data/brain-test/maya6, in a folder with the date and time:
-- blind test.html: ten pairs without the names. Robin chooses. The key lies in "blind key.txt", so open that one last.
+- blind test.html: pairs without the names. Robin chooses. The key lies in "blind key.txt", so open that one last.
 - report.md: every answer of both, the times, and the cases in which the new one was worse.
 - ten minute show.md: what Maya 6 does for ten minutes when nobody writes.
 A second brain compares them too, without knowing which is which. That is an opinion of a program. What is funny, Robin decides.
@@ -57,7 +57,7 @@ TALKS = (
     ('correction',[('Pixelina','omg I finally beat that boss',r'!|yes|finally',r'final hit|patience|important'),('Pixelina','took me 40 tries',None,None)]),
     ('correction',[('Bea','my sister plays the trumpet',None,None),('Carl','my dog stole a shoe',None,r'trumpet'),('Bea','she practises at night',None,r'\bshoe\b')]))
 ALONE = 10                       # lines that she begins by herself: two whole shows in the show
-SHOWN = 10                       # pairs in the blind test
+SHOWN = 16                       # pairs in the blind test
 
 def turns():
     return sum(len(rows) for _,rows in TALKS)+ALONE
@@ -170,9 +170,9 @@ def summary(rows):
     return dict(answers=sum(bool(r['line']) for r in rows),turns=len(rows),middle=middle([r['seconds'] for r in rows]),slow=middle([r['seconds'] for r in rows],.95),tries=round(sum(r['tries'] for r in rows)/max(1,len(rows)),2),again=sum(r['tries']>1 for r in rows),
         wrong=sum(bool(r['wrong']) for r in rows),words=middle([len(r['line'].split()) for r in rows if r['line']]),questions=sum(r['line'].endswith('?') for r in rows),tech=sum(bool(six.tech(r['line'],r['text'])) for r in rows),robin=sum('robin' in r['line'].lower() and 'robin' not in r['text'].lower() and r['who'] not in ('','Robin') for r in rows))
 def pairs(old,new,rng):
-    """Ten for the blind test: two of each important kind, never the ones with the same answer, and not chosen by who did better."""
+    """The pairs for the blind test: some of each kind, never the ones with the same answer, and not chosen by who did better."""
     out = []
-    for kind,n in (('ordinary',2),('humor',2),('feeling',2),('correction',2),('memory',1),('alone',1)):
+    for kind,n in (('ordinary',3),('humor',3),('feeling',2),('correction',2),('memory',1),('confession',1),('Robin',2),('difficult',1),('alone',1)):
         fit = [i for i,(a,b) in enumerate(zip(old,new)) if a['kind']==kind and a['line'] and b['line'] and a['line']!=b['line']]
         out += rng.sample(fit,min(n,len(fit)))
     left = [i for i,(a,b) in enumerate(zip(old,new)) if i not in out and a['line'] and b['line'] and a['line']!=b['line']]
@@ -254,7 +254,7 @@ async def main():
     folder = real/'Data'/'brain-test'/'maya6'/time.strftime('%Y-%m-%d %H-%M')        # each run has its own, so an open blind test is never written over
     folder.mkdir(parents=True,exist_ok=True)
     try:
-        print(f'Brain: {name}. {turns()} turns for each Maya. This takes 15 to 25 minutes. You can use the PC for small things, but do not play.')
+        print(f'Brain: {name}. {turns()} turns for each Maya. This takes about 15 minutes. You can use the PC for small things, but do not play.')
         print('The Maya before ',end='')
         old = await side(False,name)
         print('\nMaya 6 ',end='')

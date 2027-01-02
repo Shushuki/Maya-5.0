@@ -75,6 +75,16 @@ class Found(Base):
         out, read = self.play([('Bea', 'my sister plays the trumpet')], ['This news has shifted my internal data structure.', 'A trumpet! The neighbours have started packing.']); self.assertEqual(out, ['A trumpet! The neighbours have started packing.']); self.assertIn('ordinary life', read[1]); self.assertNotIn('inside a computer', ''.join(read))
         out, read = self.play([('Bea', 'is your code pretty?')], ['My code is the prettiest thing in this house.']); self.assertEqual(len(read), 1)
         out, read = self.play([('Bea', 'my sister plays the trumpet')], ['My data says no.', 'The files say no.', 'My code said no.']); self.assertTrue(out[0])          # better than silence
+    def test_with_nerve(self):
+        for _ in range(8):
+            out, read = self.play([('Ann', 'I get up at five')], ['Thank you for sharing that.', 'Five? Nobody gets up at five without hovering.'])
+        self.assertIn('rude, funny and shameless', read[0]); out, read = self.play([('Hans', 'I won the race!!')], ['YES! You did it!']); self.assertNotIn('rude, funny', read[0])
+    def test_nobody_in_chat_is_robin(self):
+        out, _ = self.play([('Yrsa', 'is that really Robin?')], ["Yes, that's me!", 'No. Robin has a voice, and a worse haircut.']); self.assertEqual(out, ['No. Robin has a voice, and a worse haircut.'])
+        self.assertTrue(six.claims_robin('I am Robin.', 'who are you')); self.assertFalse(six.claims_robin('Yes, obviously.', 'do you like rain'))
+    def test_a_new_part_leaves_the_old_one(self):
+        rows = [NS(who='Maya', text=t) for t in ('The sourdough is climbing.', 'More sourdough in the car.', 'Sourdough again, and glitter.', 'A pigeon left.')]
+        self.assertIn('sourdough', six.worn(rows, 'Your Tiny Court, case number 1. The accused is a lamp.', True)); self.assertEqual(six.worn(rows, 'x', False), []); self.assertNotIn('sourdough', six.worn(rows, 'News about the sourdough', True))
     def test_no_weather_report(self):
         out, read = self.play([('Ann', 'I am home again')], ['It is raining outside today.', 'Home is where the snacks wait.']); self.assertEqual(out, ['Home is where the snacks wait.'])
         out, _ = self.play([('Ann', 'what is the weather today?')], ['It is raining outside today.'] * 3); self.assertIn("won't guess", out[0])
@@ -106,8 +116,8 @@ class Shows(Base):
         return tasks, plan
     def test_driving_school_in_an_empty_stream(self):
         tasks, plan = self.run_one('school'); self.assertEqual(len(tasks), 5); self.assertIn('lesson 1', tasks[0]); self.assertIn('You decide by yourself', tasks[2]); self.assertNotIn('{', ''.join(tasks)); self.assertIn('Line 0 about the goose. Line 1', tasks[2])
-        got = re.search(r'(\d+) of 10 points, and you have (\d+) points', tasks[4]); self.assertEqual(got[1], got[2]); self.assertEqual(life.book()['school']['points'], int(got[1])); life.reload(); self.assertEqual(life.book()['school']['lessons'], 1); self.assertFalse(plan.now_)
-        tasks, _ = self.run_one('school'); two = re.search(r'(\d+) of 10 points, and you have (\d+) points', tasks[4]); self.assertIn('lesson 2', tasks[0]); self.assertEqual(int(two[2]), int(got[2]) + int(two[1]))
+        got = re.search(r'(\d+) of 10 points, and since the school opened it is (\d+) points', tasks[4]); self.assertEqual(got[1], got[2]); self.assertEqual(life.book()['school']['points'], int(got[1])); life.reload(); self.assertEqual(life.book()['school']['lessons'], 1); self.assertFalse(plan.now_)
+        tasks, _ = self.run_one('school'); two = re.search(r'(\d+) of 10 points, and since the school opened it is (\d+) points', tasks[4]); self.assertIn('lesson 2', tasks[0]); self.assertEqual(int(two[2]), int(got[2]) + int(two[1]))
     def test_chat_changes_the_way(self):
         t = lambda who, text, at: NS(who=who, text=text, at=at); tasks, _ = self.run_one('school', [t('A', '2', 130), t('B', '2', 131), t('B', '1', 132)]); self.assertIn('1 for 1 and 1 for 2', tasks[2])
         tasks, _ = self.run_one('tiny', [t('Mossy', 'the spoon was framed by the soup', 130)], {4: 'Guilty. Two weeks in the drawer.'}); self.assertIn('the spoon was framed by the soup', tasks[2]); self.assertIn('no order to you', tasks[2]); self.assertEqual(life.book()['court'], dict(cases=1, guilty=1))
@@ -152,7 +162,7 @@ class Test(Base):
     def test_old_against_new(self):
         self.assertEqual(maya6_test.turns(), 100); mk = lambda line, kind='humor', wrong=(), n=0: dict(kind=kind, who='A', text=f'hi {n}', before=[('A', '<b>x')], line=line, way='', mood='', tries=1, refused=[], seconds=1., wrong=list(wrong))
         kinds = ['ordinary', 'humor', 'feeling', 'correction', 'memory', 'alone'] * 5; old = [mk(f'Old {n}', k, n=n) for n, k in enumerate(kinds)]; new = [mk(f'New {n}', k, ['repeats'] if n == 3 else [], n) for n, k in enumerate(kinds)]
-        chosen = maya6_test.pairs(old, new, random.Random(1)); self.assertEqual(len(chosen), 10); page, key = maya6_test.blind(old, new, chosen); self.assertEqual(page.count('<section>'), 11); self.assertNotIn('Maya 6: ', page); self.assertIn('&lt;b&gt;x', page) ; self.assertEqual(len(key.splitlines()), 10)
+        chosen = maya6_test.pairs(old, new, random.Random(1)); self.assertEqual(len(chosen), 16); page, key = maya6_test.blind(old, new, chosen); self.assertEqual(page.count('<section>'), 17); self.assertNotIn('Maya 6: ', page); self.assertIn('&lt;b&gt;x', page) ; self.assertEqual(len(key.splitlines()), 16)
         for (i, first), row in zip(chosen, key.splitlines()): self.assertIn('A = Maya 6' if first else 'A = before', row)
         text = maya6_test.report(old, new, 'b', 'now', dict(judge='j', n=3, new=1, old=1, same=1), []); self.assertIn('where maya 6 was worse (1)', text.lower()); self.assertIn('New 3', text)
     def test_whole_run(self):

@@ -126,7 +126,7 @@ SEGMENTS = dict(
         "Your Driving School. So far: {last} Give exactly two ways to react, both clearly bad, one after the other. Say that chat can type 1 or 2, and that you decide in a moment.",
         "Your Driving School. So far: {last} {votes}{heard}The choice is made. Do it with full confidence, and say what happens at once.",
         "Your Driving School. So far: {last} Now something goes wrong that nobody planned, because of exactly that choice. One concrete scene.",
-        "Your Driving School, the end of the lesson. So far: {last} The official result is {points} of 10 points, and you have {total} points in all. Say exactly these numbers, and defend your grade with one absurd reason. {licence}")),
+        "Your Driving School, the end of the lesson. So far: {last} The official result is {points} of 10 points, and since the school opened it is {total} points. Say exactly these numbers, and defend your grade with one absurd reason. {licence}")),
     tiny=(18,False,(
         "Your Tiny Court, case number {n}. You are the prosecutor. The accused is {s}. Open the case: one specific, petty crime, and when it happened to the minute.",
         "Your Tiny Court. So far: {last} Show one piece of evidence that is far too exact. Chat may defend the accused or type 1 for guilty and 2 for innocent.",

@@ -167,7 +167,7 @@ def focus(kind, rows, who, current, clock, safe, event_id=''):
     if kind in cheek.FOCUS:
         return cheek.FOCUS[kind]
     if kind=='win':
-        return 'Celebrate immediately with genuine excitement. Mention their achievement and give them the spotlight. No lecture.'
+        return 'Celebrate immediately with genuine excitement. Mention their achievement and give them the spotlight. No lecture.'+(' Then a cheeky remark of at most six words, if there is room.' if six.on() else '')
     if kind=='ouch':
         return 'Something small went wrong for them. Feel it with them for half a sentence, then be funny about the thing that broke, never about them. Do not call it good or lucky.'
     if kind=='sing':

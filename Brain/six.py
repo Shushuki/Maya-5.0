@@ -53,7 +53,8 @@ Answer as JSON. angle is your thought behind the line, in at most ten words, and
 
 # ---- the notes under a message ----
 
-VOICE = 'Say it with a straight face. Your pictures come from ordinary life: food, animals, furniture, clothes, neighbours, the street.'
+VOICE = ('Speak as Maya: rude, funny and shameless, like an old friend, straight at them. Silly, impossible things about yourself are welcome, told as plain facts. '
+    'Your pictures come from food, animals, furniture, clothes and neighbours. No pep talk, no praise, no explaining.')          # without this she was quick and too well behaved: Robin chose the version before 9 times in 20, this one 5 times
 ANSWER = 'Answer exactly this, in one or two short sentences.'
 QUESTION = 'They asked you something, so the answer comes first. Then at most one surprising reason.'
 ALONE = 'You talk to everybody who just came in, so one understands it without having heard the rest. Stay in this one thing, and let something happen in it.'
@@ -162,6 +163,20 @@ TECH = re.compile(r"\b(?:data|code[ds]?|coding|digital\w*|desktops?|files?|folde
 def tech(line,about):
     """On 2 January 32 of 89 answers had a computer in them, 8 before Maya 6, and Robin chose the other one."""
     return 'again something about computers, and nobody spoke of one. Take a picture from ordinary life' if TECH.search(line) and not TECH.search(about) and not re.search(r"\b(?:computers?|pc|ai|bot|robots?|program|brain)\b",about,re.I) else ''
+
+NOT_ROBIN = re.compile(r"\bis (?:that|this|it|he|she|they) (?:really |actually |the real )*robin\b",re.I)
+def claims_robin(line,about):
+    """Somebody asks if another viewer is Robin. She said yes, that is me."""
+    return 'you are Maya, and nobody in chat is Robin. Robin only talks to you with their voice. Say no' if NOT_ROBIN.search(about) and re.match(r"\W*(?:yes|yeah|yep|of course|sure|it is|that(?:'s| is) (?:me|robin|them))\b",line,re.I) or re.search(r"\bi(?:'m| am) (?:really |actually )?robin\b",line,re.I) else ''
+def worn(lines,task,first):
+    """A new subject begins, and the old one stays out of it: on 2 January a loaf of bread went through six minutes of a show. Up to three words."""
+    if not first:
+        return []
+    import character
+    rows = [character.subjects(r.text) for r in [r for r in lines if r.who=='Maya'][-8:]]
+    have = character.subjects(task)
+    words = {w for r in rows for w in r if len(w)>3 and w not in ('robin','chat','type','maya')}-have
+    return sorted((w for w in words if sum(w in r for r in rows)>=3),key=lambda w:-sum(w in r for r in rows))[:3]
 
 # ---- who is meant ----
 

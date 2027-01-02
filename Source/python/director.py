@@ -691,6 +691,9 @@ async def _think(task,solo=False,about='',who='',others=(),go_on=None,plan=None,
         experience.wish(event,True)
     elif public and event and event.kind=='chat' and not cheek.spared(who) and experience.gentle(event):
         cheek.spare(who)         # they asked for that in an earlier show
+    old_ = six.worn(list(conversation.lines),task,'{last}' not in task and 'So far:' not in task and 'You said:' not in task and 'You announced:' not in task and 'You confessed' not in task) if new and not who and hosting.away() and cheek.alone(task) else []
+    if old_:
+        notes.append('Something new begins. Not a word about: '+', '.join(old_)+'.')
     usual,faults,tried = size,[],0
     for attempt in range(TRIES):
         tried += 1
@@ -744,7 +747,7 @@ async def _think(task,solo=False,about='',who='',others=(),go_on=None,plan=None,
             if who=='Robin' and ranking.asked(about):
                 ask.append(ranking.note(about))
         if focus:
-            ask.append((('' if kind else six.VOICE) if who else six.ALONE) if new else maya_dialogue.VOICE)
+            ask.append((('' if kind in ('hurt','repair','truth','win') else six.VOICE) if who else six.ALONE) if new else maya_dialogue.VOICE)
             ask.append((focus.replace(' Aim for 8 to 22 words. Stop after the answer or punchline.','') if way in ('deadpan','beat') else focus))
         line,face,gesture,*rest = await _once([*rows,dict(role='user',content=task+character.aside_note(*unclear,*ask))],about,go_on,**(dict(tokens=240) if size in ('thought','story') else {}),**(dict(own=own) if own and three else {}),sort=sort,**(dict(quick=True) if focus and who and size in ('reply','reaction','brief','short') else {}))
         after = rest[0] if rest else {}
@@ -820,6 +823,12 @@ async def _think(task,solo=False,about='',who='',others=(),go_on=None,plan=None,
                 bad,why = max((bad,why),pace.habit(line,[*(r.text for r in conversation.lines if r.who=='Maya'),*([now] if now else [])],conversation.remarks,pair,about if who else task))
         if three and bad<.5 and way not in cheek.NAMES and not cheek.alone(task) and truth.geared(line,about if who else task,[r.text for r in conversation.lines if r.who=='Maya'][-8:]+([now] if now else [])):
             bad,why = .62 if not who and hosting.away() else .5,'again something with a computer, although nobody spoke of one. Take something from ordinary life instead'
+        if new and who and not (bool(warm) or plan.warm or plan.sad or plan.recall or way in ('honest','kind','gentle') or kind in ('hurt','repair','win')) and bad<.57 and character.soft(line):
+            bad,why = .57,'it was too nice for you. Say it with nerve'
+        if new and who and (found_ := six.claims_robin(line,about)):
+            bad,why = 1.5,found_
+        if new and old_ and bad<.7 and (left_ := next((w for w in old_ if re.search(rf'\b{re.escape(w)}',line,re.I)),'')):
+            bad,why = .7,f'the part with "{left_}" is over. Not a word about it'
         if new and not plan.recall and bad<.57 and (found_ := six.tech(line,about+' '+(task if not who else ''))):
             bad,why = .57 if who else .5,found_
         if three and who=='Robin' and ranking.asked(about) and line and bad<.79 and not ranking.good(line,about):

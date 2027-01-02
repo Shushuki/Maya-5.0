@@ -176,3 +176,9 @@ Repaired after it, tested with stand-ins only, not yet with the real brain:
 - A sentence about weather in a sketch became "I haven't looked up the weather".
 - `maya6_test.py` gives each run its own folder.
 - Computer talk: 32 of 89 answers of Maya 6 spoke of data, code, files or the PC without a reason, 8 of 90 before. The higher limit for writing again had let it through. Now her directions say ordinary things, such a line gets one more try, and the "inside a computer" way is only used when somebody speaks of computers. The report counts both this and how often she brings up Robin.
+
+### Second test with the real brain (2 January 2027, 09:44)
+
+Middle time 3.73 s before, 1.97 s Maya 6 (slowest 5 percent 6.25 and 5.72). No answer: 1 and 0. Computer talk 12 and 1, Robin brought up 10 and 5. Driving School ran to its end. Second brain: before 24, Maya 6 17, no clear answer 58. Blind test, Robin chose: before 5, Maya 6 2, the same 3. Both tests together: before 9, Maya 6 5, the same 6. So the version before is still the one he rather hears.
+
+Why, from the lines he chose: Maya 6 was friendly and plain where the other was rude and impossible. The note "rude, funny and shameless, impossible confessions" had been cut down to "straight face", lines that are too nice passed the higher limit, and plain answers came more often. All three are back. Also repaired: "is that really Robin?" got a yes, one subject (a loaf of bread) stayed for six minutes across four parts of the empty show, and the total of the school was read wrongly. Tested with stand-ins only. The blind test has 16 pairs from now on, because ten are few.
