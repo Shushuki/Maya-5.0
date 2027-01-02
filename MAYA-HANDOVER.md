@@ -182,3 +182,29 @@ Repaired after it, tested with stand-ins only, not yet with the real brain:
 Middle time 3.73 s before, 1.97 s Maya 6 (slowest 5 percent 6.25 and 5.72). No answer: 1 and 0. Computer talk 12 and 1, Robin brought up 10 and 5. Driving School ran to its end. Second brain: before 24, Maya 6 17, no clear answer 58. Blind test, Robin chose: before 5, Maya 6 2, the same 3. Both tests together: before 9, Maya 6 5, the same 6. So the version before is still the one he rather hears.
 
 Why, from the lines he chose: Maya 6 was friendly and plain where the other was rude and impossible. The note "rude, funny and shameless, impossible confessions" had been cut down to "straight face", lines that are too nice passed the higher limit, and plain answers came more often. All three are back. Also repaired: "is that really Robin?" got a yes, one subject (a loaf of bread) stayed for six minutes across four parts of the empty show, and the total of the school was read wrongly. Tested with stand-ins only. The blind test has 16 pairs from now on, because ten are few.
+
+## Maya 6.1 (2 January 2027, 10:25)
+
+Branch `claude/maya-6.1`, made from `claude/maya-6` f60d66e. Not merged. Same brain, voice and voice effects. Switch: Learning page "Maya 6.1", or "Maya, turn off Maya 6.1". Off is 6.0. "Turn off Maya 6" is the Maya from before both (`Brain/six.py`: `one()`, `on()`).
+
+What was left after two tests with the real brain: Robin chose the one from before 9 times, 6.0 5 times, the same 6 times. 6.0 had become fast and well behaved. f60d66e gave her the nerve back. And there was a second cause: every answer stood alone. When somebody went on about the same thing, the direction was "build on the detail, give your own take", so a joke never grew.
+
+New, all in `Brain/play.py`, without one more question to the model:
+- Playing along: `depth()` counts how often she and this person went back and forth, `move()` gives the step: take it as true and make it bigger, a consequence, it turns around, the end. It takes the place of the old direction and is no addition. Three times in four. Never when it is sad, a correction, a question of facts, a win or a hurt person.
+- Two short talks as examples (`TALKS`, written for her), and four old examples went out, so the prompt is as long as before. She may not say them (`copied`).
+- A contradiction on purpose passes (`meant`), a forgotten opinion is still caught.
+- `Together`: a commercial, a job interview, a product, a holiday, a house rule. Robin says "let's make a commercial". Five steps, each sentence of Robin is one, a viewer may throw something in. "Enough" ends it, something sad ends it, four minutes of silence end it. She may propose one by herself when the two of you are alone. On a show only.
+- Her own plans have six parts from the idea to the end, and then a long rest (`ARC`).
+- Words for feedback: unexpected, predictable, repetitive, missed opportunity, good reaction. They use the marks that were there.
+- `avatar_report` in `maya_vtuber.py`: what this model and VTube Studio can do, also in `Data/state/avatar.json`, when Robin asks for it. It reads only. A suspicious moment tilts her head.
+
+Looked at and not built:
+- Speaking while the rest is still being written. Every check (a lie, an insult that goes too far, the same joke again, private things) looks at the whole line, so a first sentence could be out before the line is refused. The voice already begins with the first sentence while it makes the others (`lumi_voice.pieces`). The gain would be about half a second. Robin decides.
+- More sliders, a score for each message, more rules: nothing of that.
+- The Twitch recordings of the specification could not be watched here, and nothing is claimed about them.
+
+Test: `Test Maya 6.1.bat`. 150 turns for each of the three (20 ordinary, 20 insults, 15 confessions, 15 Robin, 15 feelings, 15 playing along, 10 contradictions, 10 memory, 10 crowd, 10 difficult, 10 alone), in a changing order, 24 blind pairs (12 against each), and `demo.md` with five private shows, 15 minutes alone among them. The second brain as a judge was taken out: in both tests it had no clear answer in six of ten pairs. `Talk To Maya 6.1.bat`: Robin writes, she answers, silent and without a trace. With voice and avatar: practice mode inside Maya, as before.
+
+Tested with stand-ins only: 15 tests in `Tests/test_maya61.py`, 33 in `Tests/test_maya6.py`, the whole comparison and the private talk against a pretend Ollama. NOT tested: the real Gemma 4, whether anybody finds 6.1 funnier, speed, voice, the avatar report with a real VTube Studio. `test_desk` `test_a_busy_stream` fails now and then (also before Maya 6, one of four runs): it counts skipped messages against the clock.
+
+Back: the switch, or with Maya closed the files of `Backups/2027-01-02-before-maya61`.

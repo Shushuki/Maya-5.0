@@ -162,6 +162,42 @@ async def _vts_known(ws) -> set:
     except (ValueError, TypeError, AttributeError, asyncio.TimeoutError):
         return set()
 
+WANTS = {"head": ("FaceAngleX", "FaceAngleY", "FaceAngleZ"), "eyes": ("EyeOpenLeft", "EyeOpenRight", "EyeLeftX", "EyeLeftY"), "mouth": ("MouthOpen", "MouthSmile"), "brows": ("Brows",), "angry face": ("FaceAngry",), "body": ("FacePositionY", "FacePositionZ")}
+async def _vts_look(ws, known: set):
+    """What this avatar can show, kept in Data/state/avatar.json for the report. It only reads, and it presses nothing."""
+    out = dict(model=_VTS["model"], at=time.time(), inputs=sorted(known)[:200])
+    for key, kind, part in (("keys", "HotkeysInCurrentModelRequest", "availableHotkeys"), ("expressions", "ExpressionStateRequest", "expressions"), ("parts", "Live2DParameterListRequest", "parameters")):
+        try:
+            rows = (await _vts_ask(ws, kind)).get("data", {}).get(part) or []
+            out[key] = [str(r.get("name") or r.get("file") or "")[:60] for r in rows if isinstance(r, dict)][:200]
+        except (ValueError, TypeError, AttributeError, asyncio.TimeoutError):
+            out[key] = []
+    _VTS["look"] = out
+    try:
+        (places.STATE/'avatar.json').write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    except OSError:
+        pass
+def avatar_words() -> str:
+    """The report in words."""
+    look = _VTS.get("look")
+    if not look or not _VTS["connected"]:
+        return "I am not connected to VTube Studio, so I can not check my body."
+    known = set(look["inputs"])
+    can = [n for n, ids in WANTS.items() if known.issuperset(ids)]
+    lacks = [n for n in WANTS if n not in can]
+    blush = [p for p in (*look["parts"], *look["expressions"], *look["keys"]) if re.search(r"blush|cheek|tere|shy", p, re.I)]
+    return (f"My model is {look['model'] or 'unknown'}. I can move my " + ", ".join(can or ["nothing"]) + "." + (" VTube Studio has no input for " + ", ".join(lacks) + "." if lacks else "")
+        + (f" The model has something for blushing, {blush[0]}." if blush else " I found nothing for blushing, so I show it with my head and eyes.") + f" It has {len(look['expressions'])} expressions and {len(look['keys'])} hotkeys. I do not press those by myself.")
+@jarvis_tool('avatar_report', 'What the avatar in VTube Studio can show and what it lacks.', schema(()), 'low')
+async def avatar_report() -> str:
+    if _VTS["connected"]:
+        _VTS.update(look=None, asked=True)
+        for _ in range(70):
+            if _VTS.get("look"):
+                break
+            await asyncio.sleep(0.2)
+    return avatar_words()
+
 def _fitting(pvals: list, known: set) -> list:
     """Only what this VTube Studio knows. One unknown name, and it throws away all of them."""
     values = {p["id"]: p["value"] for p in pvals}
@@ -203,6 +239,8 @@ async def _animator_loop():
                     now = time.monotonic()
                     if now - looked > 30 and stage.mouth(now) is None:        # another model may have been loaded meanwhile
                         known, looked = await _vts_known(ws) or known, now
+                    if _VTS.pop("asked", False):       # Robin wants the report. Her face stands still for a moment, and only then
+                        await _vts_look(ws, known)
                     t = now - t0
                     level = stage.mouth(now)          # her real voice at this moment, or None when it is silent
                     speaking = level is not None or _other_voice()
@@ -883,6 +921,8 @@ def parse(text: str):
             globals()[found[0]] = getattr(home, found[0])       # agent.py looks for the command in this file
             return found
     want = stage.command(c)
+    if re.fullmatch(r"(?:give me (?:an|the) |check (?:your|the) )?avatar(?: report| check)?|what can your avatar do", want.strip(' .!?')) and want.strip() != 'avatar':
+        return "avatar_report", {}
     if found := _show_command(want, c):
         return found
     if any(k in want for k in ("pause maya", "mute maya", "hush maya", "pause chat", "shut up maya")):

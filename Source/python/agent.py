@@ -901,6 +901,11 @@ async def _answer(question, history, emit, speak, approve, local_speaker=None, m
         # On a show it is talk, unless it is built like a request. A word that also stands in a saved memory sent it to the tools before, and the answer was never spoken.
         turn.private = False
         _is_direct_banter = True
+    if _theirs and stage.live() and engine.three() and not _has_taught_match and not banter.wants_facts(plain):
+        from Brain import play,six
+        if six.one() and (play.now.on() or play.now.wants(plain,conversation.last_line())):
+            turn.private = False     # "let's make a commercial" on a show is a game of the two of them, and no job for the tools
+            _is_direct_banter = True
     if _theirs and engine.three() and not _has_taught_match and truth.wants(plain) and not quick.EXACT.search(plain) and not facts.BEST.search(plain) and not intent.video(plain):
         turn.private = False         # three real benefits of something: she knows that herself, and gives all three
         _is_direct_banter = True

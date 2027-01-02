@@ -50,3 +50,10 @@ Say "Maya" first, or hold the talk key. Other words with the same meaning often 
 - "Maya, turn off Maya 6." / "turn on Maya 6"
 - "Maya, how is your driving school going?" / "what is the tiny court score?"
 - About her last line, new: "That was too harsh." / "Wrong person." / "That was wrong information." / "Excellent comeback." / "Great personality."
+
+## Maya 6.1
+
+- On a show: "Maya, let's make a commercial." / "let's do a job interview" / "let's invent something" / "let's plan a holiday" / "let's make a new rule". Then just talk. "Enough" stops it.
+- "Maya, turn off Maya 6.1." (back to 6.0) / "turn on Maya 6.1"
+- "Maya, avatar report." (what her body can do)
+- About her last line, new: "That was unexpected." / "That was too predictable." / "Missed opportunity." / "Good reaction."

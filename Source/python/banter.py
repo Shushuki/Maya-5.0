@@ -703,6 +703,13 @@ async def reply(text,history=(),notes=(),plan=None):
         if size and not SAID_IT.search(text) and not (live and practice.now and truth.story_on()):
             if line := await _full(text,history,*size,live):
                 return character.english_only(line)
+    if plan and engine.three() and kind(text) not in ('quiet','last'):       # what the two of them make together goes on, also when it sounds like a wish
+        from Brain import play,six
+        if six.one() and (play.now.on() or play.now.wants(text,conversation.last_line())):
+            import director
+            if line := (await director.to_robin(text,plan))['line']:
+                SAID.append(line)
+                return character.english_only(line)
     wish = '?' not in text and bool(WISH.match(text) or WANTS.search(text)) and not QUIET.fullmatch(text.strip(' .?!'))
     if ban(text) or wish and len(text)<120:
         WISHES.append((now,text))

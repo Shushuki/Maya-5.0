@@ -557,6 +557,9 @@ def panel(change=None):
         elif key=='six' and type(value) is bool:
             activity.save('maya_six',value)
             said = 'Maya 6 is on.' if value else 'She is the Maya from before again. The next show uses it, and nothing is lost.'
+        elif key=='six_one' and type(value) is bool:
+            activity.save('maya_six_one',value)
+            said = 'Maya 6.1 is on.' if value else 'Maya 6.0 is back. Nothing is lost.'
         elif key=='life' and isinstance(value,dict) and set(value)=={'add'}:
             said = 'It is a part of her life now.' if life.add(value['add']) else 'That did not work. Use 2 to 30 words, and at most ten of your own.'
         elif key=='life' and isinstance(value,dict) and set(value)=={'drop'} and isinstance(value['drop'],str):
@@ -597,7 +600,7 @@ def panel(change=None):
     return dict(said=said,auto=auto(),record=experience.recording(),use=growth.on(),ask=asks_first(),limits={k:dict(value=setting(k),low=v[0],high=v[1]) for k,v in LIMITS.items()},now=now_doing(),busy=bool(_job),version=growth.state()['version'],
         state=dict(ways=growth.state()['ways'],traits=growth.state()['traits'],notes=growth.state()['notes'],examples=len(growth.state()['examples']),banned=len(growth.state()['banned'])),waiting=dict(changes=wait['changes'],proof=wait['proof']) if wait else None,
         history=[dict(version=h['version'],when=time.strftime('%d.%m. %H:%M',time.localtime(h['at'])) if h['at'] else '',why=h['why'],proof=h['proof']) for h in growth.history()[:12]],
-        reports=[dict(r,when=time.strftime('%d.%m.%Y %H:%M',time.localtime(r['at'])),title=NAMES_OF.get(r['name'],r['name'])) for r in rows[:6]],faults=review.FAULTS,size=round(_size(),1),training=_training_page(),six=six.on(),life=dict(threads=[dict(key=k,text=v,told=life.book()['threads'].get(k,{}).get('told',0),far=life.book()['threads'].get(k,{}).get('far',''),own=k in life.book()['own']) for k,v in life.every().items()],off=[k for k in life.book()['off'] if k in life.THREADS],standing=life.standing()))
+        reports=[dict(r,when=time.strftime('%d.%m.%Y %H:%M',time.localtime(r['at'])),title=NAMES_OF.get(r['name'],r['name'])) for r in rows[:6]],faults=review.FAULTS,size=round(_size(),1),training=_training_page(),six=six.on(),six_one=six.one(),life=dict(threads=[dict(key=k,text=v,told=life.book()['threads'].get(k,{}).get('told',0),far=life.book()['threads'].get(k,{}).get('far',''),own=k in life.book()['own']) for k,v in life.every().items()],off=[k for k in life.book()['off'] if k in life.THREADS],standing=life.standing()))
 
 def _training_page():
     """Everything about training for the window."""
@@ -813,10 +816,15 @@ def close():
 
 # ---- the words ----
 
-@jarvis_tool('self_learning','Maya learns from her own shows, practises alone without sound, or tells what came out.',schema(('do',),do=choice('six_on','six_off','standing','practice','days','nights','nights_off','exam','pause','resume','review','stop','on','off','restore','forget','learned','how','best','wrong','improve','progress'),minutes=dict(type='integer',minimum=0,maximum=480),focus=choice(*training.FOCUS),days=dict(type='integer',minimum=0,maximum=14),real=choice('yes','no')),'low')
+@jarvis_tool('self_learning','Maya learns from her own shows, practises alone without sound, or tells what came out.',schema(('do',),do=choice('six_on','six_off','one_on','one_off','standing','practice','days','nights','nights_off','exam','pause','resume','review','stop','on','off','restore','forget','learned','how','best','wrong','improve','progress'),minutes=dict(type='integer',minimum=0,maximum=480),focus=choice(*training.FOCUS),days=dict(type='integer',minimum=0,maximum=14),real=choice('yes','no')),'low')
 def self_learning(do='learned',minutes=0,focus='all',days=0,real='no'):
     if do=='practice':
         return begin('practice',int(minutes or 0),focus=focus,real=real=='yes',solo=int(minutes or 15) if real=='yes' else 0)
+    if do in ('one_on','one_off'):
+        activity.save('maya_six_one',do=='one_on')
+        if do=='one_on':
+            activity.save('maya_six',True)
+        return 'Maya 6.1 is on. Say something silly, I dare you.' if do=='one_on' else 'Maya 6.0 is back. She is fine. I was better.'
     if do in ('six_on','six_off'):
         activity.save('maya_six',do=='six_on')
         return 'Maya 6 is on. I feel taller already.' if do=='six_on' else 'Fine. I am the Maya from before. Say turn on Maya 6 when you miss me.'
@@ -883,6 +891,8 @@ SAYS = (('pause',re.compile(r"(?:pause|hold|interrupt) (?:the |your )?(?:trainin
     ('review',re.compile(r"(?:review|analy[sz]e|go over|look at|learn from|study) (?:the |your |our |today'?s? |yesterday'?s? |this |my )*(?:last |latest )?(?:live ?stream|stream|show|live)(?: (?:again|now|today|from today))?",re.I)),
     ('restore',re.compile(r"(?:restore|bring back|go back to|load) (?:your |the )(?:previous|last|old|earlier) (?:personality|version|self)|(?:undo|roll back|take back) (?:what you learned|your (?:learning|last change)|the last (?:lesson|change))",re.I)),
     ('forget',re.compile(r"forget (?:that|this|the last) (?:interaction|conversation|exchange|talk with (?:them|him|her))",re.I)),
+    ('one_on',re.compile(r"(?:turn on|switch to|go back to|use) maya (?:6\.1|six point one|six one)(?: again)?",re.I)),
+    ('one_off',re.compile(r"(?:turn off|switch off|leave) maya (?:6\.1|six point one|six one)|(?:go|switch) back to maya (?:6|six|6\.0|six point (?:zero|oh))|use maya (?:6\.0|six point (?:zero|oh))",re.I)),
     ('six_on',re.compile(r"(?:turn on|switch to|go back to|use) maya (?:6|six)(?: again)?",re.I)),
     ('six_off',re.compile(r"(?:turn off|switch off|leave) maya (?:6|six)|(?:go|switch) back to (?:the )?(?:old|previous) maya|(?:go|switch) back to maya (?:5|five)",re.I)),
     ('standing',re.compile(r"(?:what(?:'s| is) )?(?:your |the )?(?:driving school|tiny court|court|driving) (?:score|points|record|standing)s?|how (?:is|'?s) (?:your|the) (?:driving school|tiny court)(?: going)?",re.I)),

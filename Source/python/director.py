@@ -511,7 +511,9 @@ async def _think(task,solo=False,about='',who='',others=(),go_on=None,plan=None,
     unclear = [hearing.note()] if by=='Robin' and hearing.note() else []
     from Brain import six
     new = three and six.on()
-    rows = [dict(role='system',content=(six if new else persona if three else character).WHO.format(where=where)),*(persona if three else character).examples()]
+    from Brain import play
+    newest = new and six.one()
+    rows = [dict(role='system',content=(six.who() if new else persona.WHO if three else character.WHO).format(where=where)),*(play if newest else persona if three else character).examples()]
     now_ = mood.now or mood.Mood()
     size = size or (persona.size('reply' if who else 'change',now_,about) if three else '')
     if three:
@@ -673,6 +675,8 @@ async def _think(task,solo=False,about='',who='',others=(),go_on=None,plan=None,
             notes.append(extra)
         if who and (extra := six.note()):
             notes.append(extra)
+        if newest and who and by!='Robin' and (extra := play.now.viewer(about,character.hard)):
+            notes.append(extra)
         if who and by!='Robin' and (extra := six.someone(about,stage.name(who),conversation.lines)):
             notes.append(extra)
         elif who and by!='Robin' and six.no_robin(about,who,conversation.lines):
@@ -694,6 +698,8 @@ async def _think(task,solo=False,about='',who='',others=(),go_on=None,plan=None,
     old_ = six.worn(list(conversation.lines),task,'{last}' not in task and 'So far:' not in task and 'You said:' not in task and 'You announced:' not in task and 'You confessed' not in task) if new and not who and hosting.away() and cheek.alone(task) else []
     if old_:
         notes.append('Something new begins. Not a word about: '+', '.join(old_)+'.')
+    playing = play.depth(stage.name(who),conversation.lines) if newest and who and conversational and not character.hard(about) and not truth.wants(about) and kind not in play.LOCK else 0
+    playing,turned_ = playing if random.random()<.75 else 0,False          # a quarter of the time she simply answers
     usual,faults,tried = size,[],0
     for attempt in range(TRIES):
         tried += 1
@@ -705,7 +711,11 @@ async def _think(task,solo=False,about='',who='',others=(),go_on=None,plan=None,
             if not (new and (way in ('robin','drag') and six.no_robin(about,who,conversation.lines) or way=='machine' and who and not six.TECH.search(about)) or way=='machine' and three and who and not truth.GEAR.search(about) and random.random()<.75 or way in ('ask','curious') and not plan.free or way in LOOSE and plan.belongs or way in CREEPY and shy or way in (*cheek.HARSH,'tease','deadpan') and cheek.spared(who)):
                 break
             way,how = turn(about)
-        if conversational and not plan.how and who and way not in ('kind','warm') and (plan.answers or plan.belongs) and not (way in cheek.NAMES and random.random()<.6):
+        if playing and not plan.how and way not in ('kind','gentle','warm'):
+            way,(step_,how) = 'play',play.move(playing)
+            how = play.how(way,how,about)
+            turned_ = step_=='turn'
+        elif conversational and not plan.how and who and way not in ('kind','warm') and (plan.answers or plan.belongs) and not (way in cheek.NAMES and random.random()<.6):
             way,how = 'answer','Build on the specific detail they just added. Give your own take without restating their message.'
         if three and not warm and who and character.hard(about) and way!='kind':       # said in other words than the old list knows
             way,how = character.KIND
@@ -715,7 +725,7 @@ async def _think(task,solo=False,about='',who='',others=(),go_on=None,plan=None,
             way,how = 'kind' if plan.sad else 'recall',plan.how
         elif plan.how and way not in ('kind','warm'):
             way,how = '',plan.how
-        if kind and way not in ('kind','warm','recall') and not (kind in ('pick','choice','follow','why') and way in cheek.NAMES):
+        if kind and way not in ('kind','warm','recall','play') and not (kind in ('pick','choice','follow','why') and way in cheek.NAMES):
             way,how = 'answer',''
         if kind in cheek.ANSWERS and way not in ('kind','warm','recall'):
             way,how = cheek.ANSWERS[kind],''
@@ -773,7 +783,7 @@ async def _think(task,solo=False,about='',who='',others=(),go_on=None,plan=None,
             if not line:
                 continue
         plan.task = task
-        plan.fiction = new and (way=='confess' or not who and cheek.alone(task))
+        plan.fiction = new and (way in ('confess','play') or plan.how.startswith('You and Robin are making') or not who and cheek.alone(task))
         line,wrong = plan.fix(line)
         if focus and line and not wrong:
             wrong = maya_dialogue.problem(line,kind) or ('' if who or bit or 'made-up story' in task else maya_dialogue.lived(line))
@@ -817,6 +827,8 @@ async def _think(task,solo=False,about='',who='',others=(),go_on=None,plan=None,
                 bad,why = max((bad,why),(.6 if who else .9,f'you talked about "{stuck}" far too often tonight. Leave it out completely, and take something else'))
             if tic := persona.tic(line,[r.text for r in conversation.lines if r.who=='Maya'][-30:]):
                 bad,why = max((bad,why),(.6,f'you ended with "{tic}" too often tonight. Never again. Stop one sentence earlier, or end in another way'))
+            if newest and play.copied(line):
+                bad,why = .9,'that is one of the example lines'
             if persona.copied(line,liked):
                 bad,why = .9,'you said that before. Make a new one'
             if way not in ('kind','recall','warm'):
@@ -833,7 +845,7 @@ async def _think(task,solo=False,about='',who='',others=(),go_on=None,plan=None,
             bad,why = .57 if who else .5,found_
         if three and who=='Robin' and ranking.asked(about) and line and bad<.79 and not ranking.good(line,about):
             bad,why = .79,'that was no real ranking. Give every place, and a reason for each place'
-        if new and not wrong and before_ and (turned := six.flips(line,before_)):
+        if new and not wrong and before_ and not (newest and (turned_ or play.meant(line))) and (turned := six.flips(line,before_)):
             bad,why = max((bad,why),(.7,turned))
         if kind in ('joke','win') and len(line.split())>20 and bad<.5:
             bad,why = .5,'keep the punchline or celebration and cut the explanation'
@@ -877,6 +889,8 @@ async def _think(task,solo=False,about='',who='',others=(),go_on=None,plan=None,
         gesture = ''             # otherwise she shakes her head at everything
     if three:
         face = maya_dialogue.feel(line,six.face(now_.face(face)) if new and way not in ('kind','gentle','warm','recall') else now_.face(face),way,kind,bool(plan.sad or who and character.hard(about)))
+    if newest and not gesture and six.spark()=='suspicious':
+        gesture = 'tilt'
     line = character.english_only(line)
     if new and line:
         six.said()
@@ -926,7 +940,15 @@ async def to_robin(text,plan):
         story.now.cut()
         story.now.paused = story.now.paused or bool(conversation.CHANGE.search(text))
         story.now.room = 9. if '?' in text or len(text.split())>6 else 3.5
-    out = await think(told(event),False,text,'Robin',plan=plan,by='Robin',event=event,go_on=stage.ASKED)
+    from Brain import play,six
+    shared = play.now.robin(text,conversation.last_line(),character.hard) if six.one() and not (plan.sad or plan.recall) else ''
+    if shared:
+        plan.how = shared
+        plan.notes = [n for n in plan.notes if not n.startswith('Said on the stream')]          # the same words stand in it already
+    last_ = bool(shared and play.now.kind and play.now.step+1>=len(play.KINDS[play.now.kind][2]))
+    out = await think(told(event),False,text,'Robin',plan=plan,by='Robin',event=event,go_on=stage.ASKED,**(dict(size='thought') if last_ else {}))
+    if shared:
+        play.now.said(out['line'])
     if host:
         host.robins = text,out
     return out
@@ -1484,7 +1506,8 @@ class Host:
         if solo_live:
             card = await asyncio.to_thread(character.deal,'tiktok solo',live_care.PREMISES)
         else:
-            card = await asyncio.to_thread(character.deal,*(('robin',character.ROBIN) if conversation.pair else ('idle',character.ALONE) if hosting.away() and not self.wrote_lately() else ('idle',character.IDLE)))
+            from Brain import play,six
+            card = await asyncio.to_thread(character.deal,*(('robin',(*character.ROBIN,*(play.INVITES if six.one() else ()))) if conversation.pair else ('idle',character.ALONE) if hosting.away() and not self.wrote_lately() else ('idle',character.IDLE)))
         bridge = natural.enabled() and not conversation.pair and topic and not conversation.about_hard() and not (hosting.last and time.monotonic()-hosting.last[1]<60)
         task_ = flow.change(card,told=told_ if bridge else '',pair=conversation.pair)
         if solo_live:
@@ -1787,8 +1810,9 @@ def new_stream():
         pass
     chronicle.begin()
     mood.new()
-    from Brain import six
+    from Brain import play,six
     six.clear()
+    play.now.end()
     for key in [k for k in _known if not isinstance(k,str)]:
         del _known[key]
     stream_memory.begin()

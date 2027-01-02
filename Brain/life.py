@@ -67,11 +67,16 @@ def _row(key):
 def pick(now=None,rng=random):
     """The next one that has rested, or ''. What people liked comes more often."""
     now = time.time() if now is None else now
-    ready = [k for k in every() if now-_row(k)['last']>REST]
+    from Brain import play,six
+    ready = [k for k in every() if now-_row(k)['last']>REST*(play.rests(_row(k)['told']) if six.one() else 1)]
     return rng.choices(ready,[2.**_row(k)['love']/(1+.15*_row(k)['told']) for k in ready])[0] if ready else ''
 def subject(key):
     far = _row(key)['far']
     return every().get(key,'')+(f'. Last time you told this about it: {json.dumps(far,ensure_ascii=False)} Now something new happened with it' if far else '')
+def arc(key):
+    """Maya 6.1: a plan begins, gets into trouble and ends. Which part of that it is now."""
+    from Brain import play,six
+    return '. '+play.arc(_row(key)['told']) if six.one() and key in THREADS else ''
 def told(key,line,now=None):
     row = _row(key)
     row.update(told=row['told']+1,last=time.time() if now is None else now,far=' '.join(line.split())[:200])

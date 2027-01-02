@@ -159,17 +159,19 @@ class Marks(Base):
         self.assertEqual(P.panel()['training']['ends'][0]['why'], 'you stopped it')
 
 class Test(Base):
-    def test_old_against_new(self):
-        self.assertEqual(maya6_test.turns(), 100); mk = lambda line, kind='humor', wrong=(), n=0: dict(kind=kind, who='A', text=f'hi {n}', before=[('A', '<b>x')], line=line, way='', mood='', tries=1, refused=[], seconds=1., wrong=list(wrong))
-        kinds = ['ordinary', 'humor', 'feeling', 'correction', 'memory', 'alone'] * 5; old = [mk(f'Old {n}', k, n=n) for n, k in enumerate(kinds)]; new = [mk(f'New {n}', k, ['repeats'] if n == 3 else [], n) for n, k in enumerate(kinds)]
-        chosen = maya6_test.pairs(old, new, random.Random(1)); self.assertEqual(len(chosen), 16); page, key = maya6_test.blind(old, new, chosen); self.assertEqual(page.count('<section>'), 17); self.assertNotIn('Maya 6: ', page); self.assertIn('&lt;b&gt;x', page) ; self.assertEqual(len(key.splitlines()), 16)
-        for (i, first), row in zip(chosen, key.splitlines()): self.assertIn('A = Maya 6' if first else 'A = before', row)
-        text = maya6_test.report(old, new, 'b', 'now', dict(judge='j', n=3, new=1, old=1, same=1), []); self.assertIn('where maya 6 was worse (1)', text.lower()); self.assertIn('New 3', text)
+    def test_sheets(self):
+        t = maya6_test; self.assertEqual(t.turns(), 150); parts = t.blocks(); self.assertEqual(sorted(i for c, _, _ in parts for i in c), list(range(len(t.TALKS)))); self.assertEqual({o[0] for _, _, o in parts}, set(t.SIDES)); self.assertEqual(sum(a for _, a, _ in parts), 1)
+        mk = lambda s, k, kind, wrong=(): dict(kind=kind, who='' if kind == 'alone' else 'A', text=f'hi {k[1]}', before=[('A', '<b>x')], line=f'Line {s} {k[0]} {k[1]}', way='', mood='', tries=1, refused=[], seconds=1., wrong=list(wrong))
+        keys = [((i, n), kind) for i, (kind, rows) in enumerate(t.TALKS) for n in range(len(rows))] + [(('alone', n), 'alone') for n in range(10)]; sides = {s: {k: mk(s, k, kind, ['repeats'] if s == 'new' and k == (3, 1) else []) for k, kind in keys} for s in t.SIDES}
+        chosen = t.pairs(sides, random.Random(1)); self.assertEqual(len(chosen), 24); self.assertEqual(sum(o == 'before' for _, o, _ in chosen), 12); self.assertEqual(len({k for k, _, _ in chosen}), 24)
+        page, key = t.blind(sides, chosen); self.assertEqual(page.count('<section>'), 25); self.assertNotIn('Maya 6', page); self.assertIn('&lt;b&gt;x', page)
+        for (k, o, first), row in zip(chosen, key.splitlines()): self.assertIn('A = Maya 6.1' if first else 'B = Maya 6.1', row); self.assertIn(t.NAMES[o], row)
+        text = t.report(sides, 'b', 'now'); self.assertIn('was not ('+'1)', text); self.assertIn('Line new 3 1', text); self.assertIn('only Robin can judge', text)
     def test_whole_run(self):
         server = ThreadingHTTPServer(('127.0.0.1', 0), T.Ollama); server.bodies, server.n, server.fair, server.known, server.room = [], 0, False, learn.KNOWN, True; threading.Thread(target=server.serve_forever, daemon=True).start(); self.addCleanup(server.shutdown)
         out = self.dir / 'real'; (out / 'Config').mkdir(parents=True)
         code = 'import sys, runpy\nimport fish_key\nfish_key.protect = lambda raw, on: raw\nimport journal\njournal.protect = fish_key.protect\n' + T.WIRE + f'import brain_test\nfrom pathlib import Path\nkept = brain_test.setup\nbrain_test.setup = lambda: (kept(), Path({str(out)!r}))[1]\nrunpy.run_path(sys.argv[1], run_name="__main__")\n'
         import os
         env = dict(os.environ, OLLAMA_URL=f'http://127.0.0.1:{server.server_port}'); env.pop('MAYA_HOME', None); done = subprocess.run([sys.executable, '-c', code, str(Path(stage.__file__).with_name('maya6_test.py'))], env=env, capture_output=True, text=True, timeout=250); self.assertEqual(done.returncode, 0, done.stdout[-500:] + done.stderr[-2500:])
-        place = next((out / 'Data' / 'brain-test' / 'maya6').iterdir()); rows = json.loads((place / 'answers.json').read_text('utf-8')); self.assertEqual((len(rows['old']), len(rows['new'])), (100, 100)); self.assertTrue((place / 'blind test.html').exists()); show = (place / 'ten minute show.md').read_text('utf-8'); self.assertGreater(show.count('- **'), 15); self.assertIn('Maya 6', (place / 'report.md').read_text('utf-8')); self.__class__.place = place
+        place = next((out / 'Data' / 'brain-test' / 'maya6').iterdir()); rows = json.loads((place / 'answers.json').read_text('utf-8')); self.assertEqual([len(rows[s]) for s in maya6_test.SIDES], [150] * 3); self.assertTrue((place / 'blind test.html').exists()); show = (place / 'demo.md').read_text('utf-8'); self.assertGreater(show.count('- **'), 25); self.assertEqual(show.count('## '), 5); self.assertIn('hamster', show[show.index('what did I miss'):]); self.__class__.place = place
 if __name__ == '__main__': unittest.main()
