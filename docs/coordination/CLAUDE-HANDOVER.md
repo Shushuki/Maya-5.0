@@ -1,5 +1,9 @@
 # Handover of Claude, 2 January 2027
 
+## Install candidate: `claude/maya-7.2`
+
+The work of both: `claude/chat-fixes` and `codex/maya-avatar-performance` (d1d3b72). Not installed, not in main. See INSTALL-PLAN.md and CLAUDE-REVIEW-AVATAR-PERFORMANCE-4.md. Nothing is open there that stops a private test. ChatGPT can start new work from this branch, on a branch of its own.
+
 ## Newest: `claude/chat-fixes`
 
 - Stands on `claude/maya-7.1` (eb13b38). Code commit: `05641a2a04f4f060c2bbdc3ba40cd2521bea325f`. The commit after it only adds documents. **Not installed on Robin's PC**, nothing merged.

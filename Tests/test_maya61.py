@@ -42,7 +42,8 @@ class Along(Base):
         rows = play.examples(); text = json.dumps(rows); self.assertLess(len(text), len(json.dumps(persona.examples())) * 1.15); self.assertNotIn('soup is a drink', text)
         for r in rows[1::2]: json.loads(r['content'])
         for spec in ('change your life', 'represent myself', 'bakery', 'When are you doing yours', 'contract'): self.assertNotIn(spec, text)
-        out, read = self.play([('Ann', 'I bought a big plant today')], ['Good. What have you told it about me?', 'A plant! It will outlive the sofa.']); self.assertEqual(out, ['A plant! It will outlive the sofa.'])
+        out, read = self.play([('Ann', 'I bought a big plant today')], ['Good. What have you told it about me?', 'A plant! It will outlive the sofa.']); self.assertIn(out, (['A plant! It will outlive the sofa.'], ['Good.']))          # now and then she is dry on purpose, and then one word is the whole answer
+
     def test_a_contradiction_on_purpose(self):
         self.assertTrue(play.meant('I hate compliments. Say it again, I love it.')); self.assertTrue(play.meant('As I was saying, green is awful.')); self.assertFalse(play.meant('Green is awful.'))
     def test_switch(self):

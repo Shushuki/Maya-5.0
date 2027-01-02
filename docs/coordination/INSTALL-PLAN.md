@@ -9,8 +9,8 @@ Written by Claude on 2 January 2027. **Nothing of this is done yet.** Each step 
 
 ## Gate: not before this is true
 
-1. The brain fault (`brains.release`) is repaired and Claude has tested it.
-2. ChatGPT's branch has `claude/chat-fixes` in it, and all suites run on that one commit.
+1. Done: the brain fault (`brains.release`) is repaired and tested (d1d3b72).
+2. Done: one branch has the work of both, `claude/maya-7.2`. All suites ran on it. This is what gets installed.
 3. Robin has started 7.0 once in private, and it works. Otherwise nobody knows later which version made a fault.
 4. Robin says yes.
 
@@ -28,7 +28,7 @@ Each copied file is compared with the original before step 2.
 
 ## Step 2: the program
 
-- 27 files are replaced and 36 are new (counted against 0cffa54 with the chat fixes, the last commit may differ by a few). `live_control.py` goes to the 7.0 version too.
+- The list comes from `git diff --name-status cc5fbe8 claude/maya-7.2`. `live_control.py` goes to the 7.0 version too.
 - `Updates\first-live-update` is moved to the backup. It was made for 6.2 and would put an older file back.
 - A file that is not the expected version stops everything: it may be Robin's own change.
 - Not touched: `Data`, `.env`, models, voice, OBS, VTube Studio.
@@ -55,7 +55,7 @@ Choose a brain for games once on the page Gaming Mode. Start a game, wait, close
 Not together with step 2. Then a fault has only one possible cause.
 
 Before:
-- Faces and zoom from `CLAUDE-REVIEW-AVATAR-PERFORMANCE-3.md` are built.
+- Faces and zoom: done.
 - A model that Robin may use for streams with gifts.
 - The official Cubism SDK for Web from live2d.com. Robin reads and accepts the terms himself.
 
