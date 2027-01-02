@@ -22,6 +22,7 @@ import character
 import engine
 import mood
 import stage
+import thread_care
 
 KEEP = 60                        # lines
 SHOWN = 6                        # lines that she reads again before she answers
@@ -189,6 +190,8 @@ def _is_answer(who,text,at):
     q = question
     if not q or not 0<=at-q['at']<WAIT or who in q['by'] or q['to'] not in (who.lower(),'chat') or q['to']=='chat' and len(q['by'])>=5:
         return ''
+    if thread_care.complains(text):
+        return ''                # a complaint about her last answer
     if text.startswith('!') or character.ASKS.match(text.strip()) and text.strip().endswith('?'):
         return ''                # a question of their own
     return q['text']
@@ -392,10 +395,16 @@ def follows(text):
     mine = words_of(text)
     return bool(mine&topic.words) or bool(ON.match(text.strip())) and len(mine)<4 or not mine
 
+def theirs(who,text):
+    """May this person's message go on about the present subject? Everybody may join in. But who talks with her about something else does not mean the subject of somebody else, and a complaint is never about that."""
+    if not topic or who in ('Robin','chat','') or topic.who in (who,'chat','','Robin') or words_of(text)&topic.words:
+        return True
+    return not thread_care.corrects(text) and not any(r.who=='Maya' and r.to==who and time.monotonic()-r.at<150 for r in lines)
+
 def _follow(to,about,line,asked,now):
     """Keep the subject, or change it. One that nobody finished may come back once."""
     global topic,unfinished
-    if topic and (not about or follows(about) or any(r.answers and r.text==about for r in lines[-12:])):
+    if topic and (not about or follows(about) and theirs(to,about) or any(r.answers and r.text==about for r in lines[-12:])):
         topic.turns += 1
         topic.words |= words_of(about)|words_of(line)
         topic.line,topic.at,topic.asked = line,now,asked
@@ -553,7 +562,8 @@ class Plan:
                     self.notes.append(own)
             if self.answers:
                 self.notes.append(f'You asked: {json.dumps(self.answers,ensure_ascii=False)} This message is the answer. React to exactly that answer.')
-            elif who and topic and len(words_of(text))<2 and follows(text) and now-topic.at<RECENT:
+            goes = bool(topic and who and follows(text) and theirs(who,text))       # on about the present subject
+            if not self.answers and goes and len(words_of(text))<2 and now-topic.at<RECENT:
                 self.notes.append(f'You are talking about {topic.told()} and you said {json.dumps(topic.line[:200],ensure_ascii=False)} This message goes on about that.')
             shown = [r for r in lines if r is not row and now-r.at<RECENT and r not in self.about and r.text not in skip and not any(r.text in s for s in skip) and (r.who in ('Maya',who) or not character.hard(r.text)) and not (row and r.at>row.at and r.who not in ('Maya','Robin',who))][-SHOWN:]
             if shown:
@@ -561,12 +571,12 @@ class Plan:
                     f'{"You" if r.who=="Maya" else r.who}{" to "+r.to if r.who=="Maya" and r.to not in ("chat","") else ""}: {_quote(r)}' for r in shown))
             if who=='Robin' and pair and (same := circling()):
                 self.notes.append(f'You two went around in circles about {" and ".join(same)} for a while. Answer in one short sentence, then leave it behind and bring up something else that you really want to talk about.')
-            self.known = ' '.join([r.text for r in self.about]+[self.answers,topic.line+' '+topic.about if topic and who and follows(text) else ''])
-            stays = topic and who and follows(text)
+            self.known = ' '.join([r.text for r in self.about]+[self.answers,topic.line+' '+topic.about if goes else ''])
+            stays = goes
             self.topic = ' '.join([r.text for r in self.about]+[self.answers]+([topic.first,topic.about] if stays else []))       # the words of others
             # how: the way to answer when this belongs to something that was said. Then a random joke would miss the point
             asked = text.endswith('?') or bool(character.ASKS.match(text))
-            there = bool(topic and who and follows(text) and now-topic.at<RECENT)
+            there = bool(goes and now-topic.at<RECENT)
             self.belongs = bool(self.about or self.answers or there)
             self.how = ''
             self.warm = False    # may she be nice this time?
@@ -603,7 +613,7 @@ class Plan:
             self.free = free or may_ask()
             import maya_dialogue
             from Brain import six
-            if six.on() and maya_dialogue.CORRECTION.search(text):
+            if six.on() and thread_care.corrects(text):
                 self.free = True                 # she may ask which part they meant, and nothing pushes her to
             elif self.answers:
                 self.free = self.free and random.random()<ASK_BACK
