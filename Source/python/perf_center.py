@@ -6,6 +6,7 @@ import time
 import brains
 import sys
 import perf_games
+import perf_simulator
 from perf_history import History
 
 history=History()
@@ -189,7 +190,7 @@ def performance():
              rows=[dict(title='Mode',control=dict(kind='choice',act='mode',value=selected,
                         choices=list(MODES.items())))]),
         dict(title='Background work',facts=[[w,'Allowed' if signals.may(w) else 'Deferred']
-                                            for w in signals.WORK])])
+                                            for w in signals.WORK]),perf_simulator.card()])
 
 
 async def gaming():
@@ -210,6 +211,8 @@ async def gaming():
 
 async def act(key, value):
     global selected, attempt, notice, before, overridden
+    if key.startswith('sim.'):
+        return await perf_simulator.act(key,value)
     async with saving:
         if key.startswith('title.'):
             known=['']
