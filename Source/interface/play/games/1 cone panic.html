@@ -13,7 +13,7 @@ button{font:700 22px system-ui;padding:15px 34px;border:0;border-radius:99px;bac
 const c=document.getElementById('c'),g=c.getContext('2d'),$=i=>document.getElementById(i);let W,H,x,to,things,points,lives,on=false,t0,next,who={},last;
 const size=()=>{W=c.width=innerWidth;H=c.height=innerHeight};addEventListener('resize',size);size();x=to=W/2;
 const END=['The pigeons filed a complaint.','That was almost professional.','The cones will remember this.','Maya says she would have caught all of them. Maya was not asked.'];
-function start(){points=0;lives=3;things=[];who={};t0=last=performance.now();next=0;on=true;$('panel').style.display='none';show();requestAnimationFrame(step)}
+function start(){points=0;lives=3;things=[];who={};size();x=to=W/2;t0=last=performance.now();next=0;on=true;$('panel').style.display='none';show();requestAnimationFrame(step)}
 function show(){$('s').textContent=points+(points===1?' cone':' cones');$('l').textContent='🧡'.repeat(Math.max(0,lives))}
 function end(){on=false;$('h').textContent=points+' cones';$('p').textContent=END[points%END.length];$('b').textContent='Play again';$('panel').style.display='grid';if(window.Maya){Maya.score('Robin',points);const best=Object.entries(who).sort((a,b)=>b[1]-a[1])[0];if(best)Maya.score(best[0],points)}}
 function step(now){if(!on)return;const d=Math.min(.05,(now-last)/1000),age=(now-t0)/1000;last=now;x+=(to-x)*Math.min(1,d*11);

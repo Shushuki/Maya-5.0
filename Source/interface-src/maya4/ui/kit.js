@@ -5,7 +5,7 @@ export function h(tag,p,...kids){
  if(p&&(typeof p!=='object'||p instanceof Node||Array.isArray(p))){kids.unshift(p);p=null}
  for(const k in p||{}){const v=p[k];if(k.startsWith('aria-')&&v!=null){e.setAttribute(k,String(v));continue}if(v==null||v===false)continue;if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else if(k==='class')e.className+=' '+v;else if(k==='style')for(const s in v)s.startsWith('--')?e.style.setProperty(s,v[s]):e.style[s]=v[s];else if(k in e&&!k.includes('-')&&k!=='list'&&k!=='role')e[k]=v;else e.setAttribute(k,v===true?'':v)}
  for(const c of kids.flat(9))if(c!=null&&c!==false)e.append(c);return e}
-export const $=(s,r=document)=>r.querySelector(s),clear=e=>{e.replaceChildren();return e}
+export const $=(s,r=document)=>r.querySelector(s),clear=e=>{e.replaceChildren();return e},fill=(e,...kids)=>{e.replaceChildren(...kids.flat(9).filter(k=>k!=null&&k!==false));return e}
 /* one line style for all icons, 24 by 24 */
 const I={pulse:'M3 12h4l3-7 4 14 3-7h4',home:'M4 11 12 4l8 7M6 10v9h12v-9M10 19v-5h4v5',studio:'M12 12m-2 0a2 2 0 1 0 4 0 2 2 0 1 0-4 0M8 16a5.6 5.6 0 0 1 0-8M16 8a5.6 5.6 0 0 1 0 8M5.2 18.8a9.6 9.6 0 0 1 0-13.6M18.8 5.2a9.6 9.6 0 0 1 0 13.6',person:'M12 4c.8 4.5 3.500 7.200 8 8-4.500.8-7.200 3.500-8 8-.8-4.500-3.500-7.200-8-8 4.500-.8 7.200-3.500 8-8',
 memory:'M5 6h.01M12 4.500h.01M18.500 9h.01M8 13.500h.01M15 15h.01M11 20h.01M5 6l7-1.500L18.500 9 15 15 8 13.500 5 6M8 13.500l3 6.500 4-5',vision:'M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6',tools:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM17 14v6M14 17h6',settings:'M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1M15 5v4M9 10v4M17 15v4',

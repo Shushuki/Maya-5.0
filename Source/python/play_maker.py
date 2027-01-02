@@ -327,6 +327,7 @@ def _go(j):
     global job
     if busy():
         raise RuntimeError('She is building something already. One thing at a time.')
+    rights.need('previews')              # without the closed box nothing can be tried
     job = j
     j.task = asyncio.get_running_loop().create_task(_run(j))
     tell()
@@ -348,6 +349,7 @@ def wished(secret):
     g = wishes.grants.get(secret) if isinstance(secret,str) else None
     if g:
         rights.need(_right(g['kind']))
+        rights.need('previews')
     r = wishes.take(secret)
     if r['kind']=='change':
         c = store.card(r['about'])

@@ -226,3 +226,15 @@ NOT tested: with the real window, Ollama, Lumi Spark, VTube Studio, OBS, TikTok 
 Limits: see the guide. A loop that is running ends in its old way. `main.py` and five other files always need a start.
 
 Back: close Maya and copy the files of `Backups/2027-01-02-before-maya62`.
+
+## Maya 7.0: Playground, Request Center, Discord, new window (2 January 2027)
+
+Branch `claude/maya-7`, made from `claude/maya-6.2`. Not merged. It holds the two orders "6.3 Creative Playground" and "7.0 Command Center" in one. How it works and the rules that must stay: `MAYA-7.md`. Brain, voice, voice effects, learning and personality are not changed.
+
+Changed files outside of the new ones: `main.py` (page packet `playground`, CSP for the closed box, popups allowed in her own browser profile), `stage.py` (`asking`), `director.py` (`Lineup.add` asks the playground first), `emergency.py`, `viewers.py` (forget), `live_parts.py` (four new parts), `live_update.py` (version, branch), the window.
+
+Tested: 60 tests in `Tests/test_playground.py`, 8 with the real window and a real browser in `Tests/test_maya7_interface.py` (four sizes, a wish from chat to the stream, a game played by chat, a page that hangs, a window of its own, the old menu). A page that hangs stopped her window for 0.11 s at most.
+Stand-ins: Gemma 4, Wikipedia, Wikimedia, Discord, Twitch, TikTok, OBS.
+NOT tested: how good the websites of Gemma 4 are and how long one takes, the real Wikipedia answer, the real Discord, OBS with the presentation link, LIVE Studio, windows on three monitors (`play_windows.py` needs Windows), Qwen2.5-Coder.
+
+Back: the files of `Backups/2027-01-02-before-maya7`, or Settings, "The Maya 7 menu" off for the old menu only.

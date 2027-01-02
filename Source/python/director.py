@@ -158,8 +158,9 @@ class Lineup:
             if brain._safe(lambda:playground.played(event)):
                 return True
             wish = brain._safe(lambda:playground.wished(event))
+            if wish:
+                brain._safe(lambda:(desk.got(event,False),desk.trail[-1].update(why='a wish. It waits in the Request Center')))
             if wish is True:
-                brain._safe(lambda:desk.got(event,False))
                 return False
             if wish:
                 self.rows.append(wish)       # she reacts to the idea. Only Robin decides, see play_requests.py

@@ -16,7 +16,7 @@ const told=d=>{if(Date.now()-sent<250)return;sent=Date.now();fetch(base+'/told',
 addEventListener('message',e=>{if(!box||e.source!==box.contentWindow||!e.data)return;if(e.data.maya==='beat')beat=Date.now();if(e.data.maya==='score'&&shape!=='look')told({who:e.data.d?.who,points:e.data.d?.points})});
 const empty=()=>{$('in').replaceChildren();box=null;$('frame').classList.remove('on')};
 /* a page that hangs is taken away: it has a process of its own, so this page still runs */
-setInterval(()=>{if(box&&beat&&Date.now()-beat>6000)empty()},1000);
+setInterval(()=>{if(box&&beat&&Date.now()-beat>6000){empty();if(shape!=='look'){sent=0;told({hung:true})}}},1000);
 const vote=d=>{const w=el('div',null,'vote');w.append(el('h1',d.question));d.options.forEach((o,k)=>{const r=el('div',null,'o'),f=el('i');f.style.width=(d.of?100*o.votes/d.of:0)+'%';r.append(f,el('b','!vote '+'abcd'[k]),el('span',o.text),el('em',o.votes));w.append(r)});return w};
 const draw=(d,fresh)=>{if(!d.on)return empty();$('t').textContent=d.title;$('c').textContent=d.data?.credit||(d.data?.chat?'Chat can play: !left !right !jump !guess !vote':d.kind==='vote'?'Write !vote and the letter':'Made by Maya');
  if(d.kind==='vote')$('in').replaceChildren(vote(d.data));

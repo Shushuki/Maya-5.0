@@ -24,7 +24,7 @@ import stage
 GAMES = Path(__file__).resolve().parent.parent/'interface'/'play'/'games'
 CHAT = ('left','right','up','down','jump','vote','guess','challenge')
 tell = None                      # shows something in Robin's window
-watching = ''                    # which page of it is open: play, wishes, discord, or nothing
+watching = set()                 # which pages of it are open, here or in windows of their own: play, wishes, discord
 _loop = None
 _jobs = set()
 _own = -1e9                      # when she began something by herself
@@ -174,6 +174,11 @@ def _vote():
 def score(got):
     """A game on the stream tells points. They come from a page in the closed box, so they are only numbers on a board."""
     if not isinstance(got,dict) or server.now['kind']!='page':
+        return
+    if got.get('hung') is True:
+        title = server.now['title']
+        if _loop and not _loop.is_closed():
+            _loop.call_soon_threadsafe(lambda:(hide(),note(f'"{title}" hung, so it is off the stream.','bad','play:show')))
         return
     id = server.now['creation']
     who,points = re.sub(r'[^\w ]','',str(got.get('who') or ''))[:24].strip(),got.get('points')
@@ -567,8 +572,8 @@ def push():
         global _due
         _due = None
         try:
-            tell('wishes',dict(wishes.page(),rights=rights.all_()) if watching=='wishes' else dict(pending=sum(r['state']=='pending' for r in wishes.rows)))
-            if watching in ('play','discord'):
+            tell('wishes',dict(wishes.page(),rights=rights.all_()) if 'wishes' in watching else dict(pending=sum(r['state']=='pending' for r in wishes.rows)))
+            if watching&{'play','discord'}:
                 tell('play',page())
             tell('doing',doing())
         except Exception as exc:
@@ -581,11 +586,14 @@ def push():
 def doing():
     """One line for the status bar and the dashboard."""
     j = maker.job if maker.busy() else None
-    return dict(text=f'{"Changing" if j.old else "Building"} "{j.title or j.order[:40]}": {j.phase}' if j else 'Looking up: '+find.working if find.working else _doing,building=bool(j),shown=server.now['title'] if server.now['on'] else '',seen=server.seen(),pending=sum(r['state']=='pending' for r in wishes.rows),discord=discord.state['now'],notes=notes[-12:][::-1])
+    return dict(text=f'{"Changing" if j.old else "Building"} "{j.title or j.order[:40]}": {j.phase}' if j else 'Looking up: '+find.working if find.working else _doing,building=bool(j),shown=server.now['title'] if server.now['on'] else '',seen=server.seen(),pending=sum(r['state']=='pending' for r in wishes.rows),discord=discord.state['now'],notes=notes[-20:][::-1],brain=stage.model()[0],layouts=_layouts())
 def _small(c):
     now = c['versions'][-1] if c['versions'] else None
     return dict({k:c.get(k) for k in ('id','kind','title','about','origin','asked','made','changed','star','now','says','meme','fine','credit','link','scores','practice')},versions=[dict(v) for v in c['versions']][::-1],sha=now and now['sha'],ok=now and now['ok'],page=store.FILE[c['kind']].endswith('html'),
-        url=server.preview(c['id'],c['now']) if now else '',small=server.small(c['id'],c['now']) if now and store.picture(c['id'],c['now']) else '',shown=server.now['creation']==c['id'] and server.now['on'],newer=server.now['creation']==c['id'] and server.now['on'] and server.now['version']!=c['now'])
+        url=server.preview(c['id'],c['now']) if now and (rights.all_()['previews']!='off' or not store.FILE[c['kind']].endswith('html')) else '',small=server.small(c['id'],c['now']) if now and store.picture(c['id'],c['now']) else '',shown=server.now['creation']==c['id'] and server.now['on'],newer=server.now['creation']==c['id'] and server.now['on'] and server.now['version']!=c['now'])
+def _layouts():
+    import play_windows
+    return play_windows.page()
 _models = None
 def page():
     import gpu
@@ -614,8 +622,8 @@ async def _panel(data):
     text = data.get('text') if isinstance(data.get('text'),str) else ''
     n = data.get('version') if type(data.get('version')) is int else 0
     if do=='watch':
-        watching = data.get('page') if data.get('page') in ('play','wishes','discord') else ''
-        if watching=='play' and _models is None:
+        watching = {p for p in data.get('pages') or () if p in ('play','wishes','discord')}
+        if 'play' in watching and _models is None:
             import brains
             _models = await brains.installed()
         return ''
@@ -782,6 +790,9 @@ async def _panel(data):
         return '' if good else 'That is not possible.'
     if do=='emergency':
         return stop_all()
+    if do=='windows':
+        import play_windows
+        return await asyncio.to_thread(play_windows.act,data) or ''
     # Discord
     if do=='discord':
         name,value = data.get('name'),data.get('value')

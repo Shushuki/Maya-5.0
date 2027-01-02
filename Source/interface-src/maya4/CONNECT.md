@@ -40,3 +40,5 @@ Studio, Personality, Memory, Vision and Tools exist only in the preview with sam
 
 ## Tests
 `tools/test_live.py` (stand-in program, silent, hidden) and `tools/flash.py` (at most 2 flashes a second in any spot, also with a wildly jumping voice level).
+
+Maya 7: the window sends `playground` ({do, ...}, see playground.panel). It gets `played` {said}, `play` (the playground), `wishes` (the Request Center), `doing` (the line at the top), `note`, `source`, `pictures` and `blank`.

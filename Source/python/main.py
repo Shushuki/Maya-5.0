@@ -1468,7 +1468,7 @@ if __name__=='__main__':
         print(f'Maya {places.VERSION} is already running. I opened her page. Close this window, the other one keeps working.')
         with contextlib.suppress(Exception):
             if '--no-open' not in sys.argv:
-                subprocess.Popen(['cmd', '/c', 'start', '', 'chrome.exe', f'--app={ORIGIN}', f'--user-data-dir={places.DATA/"window"}', '--window-position=-1920,0', '--start-fullscreen'])
+                subprocess.Popen(['cmd', '/c', 'start', '', 'chrome.exe', f'--app={ORIGIN}', f'--user-data-dir={places.DATA/"window"}', '--disable-popup-blocking', '--window-position=-1920,0', '--start-fullscreen'])
         sys.exit(0)
     import startup
     if not startup.check(URL,'--no-ask' not in sys.argv):
@@ -1480,7 +1480,7 @@ if __name__=='__main__':
         sys.exit(1)
     async def launch(app):
         if '--no-open' not in sys.argv:
-            asyncio.get_running_loop().call_later(.8, lambda: subprocess.Popen(['cmd', '/c', 'start', '', 'chrome.exe', f'--app={ORIGIN}', f'--user-data-dir={places.DATA/"window"}', '--window-position=-1920,0', '--start-fullscreen']))
+            asyncio.get_running_loop().call_later(.8, lambda: subprocess.Popen(['cmd', '/c', 'start', '', 'chrome.exe', f'--app={ORIGIN}', f'--user-data-dir={places.DATA/"window"}', '--disable-popup-blocking', '--window-position=-1920,0', '--start-fullscreen']))
     async def warm_whisper(app):
         import hearing
         asyncio.get_running_loop().run_in_executor(None, hearing.load)

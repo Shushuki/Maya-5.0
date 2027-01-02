@@ -3,7 +3,7 @@ The parts were copied from Interface-Preview on 30 December 2026. This copy belo
 import re
 from pathlib import Path
 S = Path(__file__).resolve().parent; O = S.parents[1]/'interface'/'maya4'; O.mkdir(exist_ok=True)
-ORDER = ['aura/gl.js','aura/aura.js','ui/kit.js','pages/rules.js','pages/host.js','pages/voice.js','pages/highlights.js','pages/performance.js','pages/desk.js','live/live-link.js','live/care.js','live/control.js','live/live-app.js']
+ORDER = ['aura/gl.js','aura/aura.js','ui/kit.js','pages/rules.js','pages/host.js','pages/voice.js','pages/highlights.js','pages/performance.js','pages/desk.js','pages/hub.js','pages/requests.js','pages/playground.js','pages/discord.js','pages/center.js','live/live-link.js','live/care.js','live/control.js','live/live-app.js']
 IMP = re.compile(r"^import \{([^}]+)\} from '(?:\.{1,2}/)+(?:\w+/)*([\w-]+\.js)'\s*$",re.M)
 def build():
     texts = {p.split('/')[-1]:(S/p).read_text('utf-8') for p in ORDER}; wanted = {n:set() for n in texts}
@@ -18,7 +18,7 @@ def build():
     js = '\n'.join(out)+"\nM['live-app.js'].boot();\n"
     js = 'if(document.body){\n'+(S/'live/cards.js').read_text('utf-8')+'\n}\n'+js            # the card for followers and goals, used in the picture for OBS only
     js = js.replace("const KEY='maya4-preview'","const KEY='maya4'"); assert "KEY='maya4'" in js
-    return {'app.js':js,'style.css':(S/'ui/style.css').read_text('utf-8')+'\n'+(S/'live/live.css').read_text('utf-8')+'\n'+(S/'live/cards.css').read_text('utf-8')+'\n'+(S/'pages/pages.css').read_text('utf-8'),
+    return {'app.js':js,'style.css':(S/'ui/style.css').read_text('utf-8')+'\n'+(S/'live/live.css').read_text('utf-8')+'\n'+(S/'live/cards.css').read_text('utf-8')+'\n'+(S/'pages/pages.css').read_text('utf-8')+'\n'+(S/'pages/seven.css').read_text('utf-8'),
         'index.html':'<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Maya 5.0</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"></head>\n<body><div id="app"></div><script src="app.js" defer></script></body></html>\n'}
 if __name__=='__main__':
     for name,text in build().items(): (O/name).write_text(text,'utf-8',newline='\n'); print(name,len(text))

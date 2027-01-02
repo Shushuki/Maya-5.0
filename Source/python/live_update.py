@@ -27,7 +27,7 @@ from pathlib import Path
 import live_patch
 import places
 
-VERSION = '6.2'
+VERSION = '7.0'
 ROOT = places.BASE.parent                        # the program. places.ROOT is where her memory is
 HOME = places.DATA/'live'
 INBOX = ROOT/'Updates'
@@ -46,7 +46,7 @@ MODES = dict(
     idle=('By itself when it is quiet','Only when no show runs and nobody talks with her.',dict(detect=True,local=False,check=True,apply=True,parts=True)),
     stream=('Live stream','Like safe, but nothing that interrupts a part while you are live.',dict(detect=True,local=False,check=True,apply=True,parts=False)),
     dev=('Development','Also takes files that are changed right in the program folder.',dict(detect=True,local=True,check=True,apply=True,parts=True)))
-USUAL = dict(mode='manual',detect=True,local=True,github=False,check=True,apply=False,parts=False,defer=True,back=True,heal=True,tell=True,reopen=False,repo='Shushuki/Maya-5.0',branch='claude/maya-6.2')
+USUAL = dict(mode='manual',detect=True,local=True,github=False,check=True,apply=False,parts=False,defer=True,back=True,heal=True,tell=True,reopen=False,repo='Shushuki/Maya-5.0',branch='claude/maya-7')
 
 def rel_ok(rel):
     return bool(MAY.fullmatch(rel)) and '..' not in rel and not rel.startswith(('/','\\'))

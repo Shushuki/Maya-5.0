@@ -68,3 +68,14 @@ Only your own voice and keyboard. During a show she only says "Done. Look at you
 - "Maya, check your system health." / "how long have you been running?"
 - "Maya, restart your voice engine." / "restart your hearing" / "reload your brain" / "reconnect Twitch" / "reconnect TikTok" / "reconnect OBS" / "reconnect your avatar"
 - "Maya, reload your personality." / "reload your activities"
+
+## Maya 7: making things
+
+Only your own voice and keyboard.
+
+- "Maya, open Playground." / "show me the requests" / "open Discord settings" / "show me what you're coding"
+- "Maya, make a website about invisible furniture." / "make a game about pigeons" / "make a meme about Robin parking" / "start a creative activity"
+- "Maya, find something funny." / "surprise me" / "research strange inventions"
+- "Maya, fix the website." / "change the website: make it pink" / "pause the building" / "stop everything you're creating"
+- With a yes in the window: "approve the website request" / "reject the game request" / "show your latest creation"
+- "Maya, hide the presentation." / "connect Discord" / "disconnect Discord"

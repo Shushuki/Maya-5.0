@@ -10,7 +10,6 @@ ALL = dict(            # name: (title, text, what can be chosen, the first value
     websites=('Create websites','Own ideas, and wishes that you allowed',('off','ask','auto'),'ask'),
     games=('Create games','Small games and quizzes for the browser',('off','ask','auto'),'ask'),
     previews=('Run previews','In a closed box without internet and files',('off','ask'),'ask'),
-    save=('Save creations','Kept on this PC',('off','ask','auto'),'auto'),
     search=('Look on the internet','Wikipedia and Wikimedia Commons, without an account',('off','ask','auto'),'ask'),
     images=('Find pictures','Only pictures with a free licence',('off','ask','auto'),'ask'),
     memes=('Create memes','Own drawings with her own text',('off','ask','auto'),'ask'),
