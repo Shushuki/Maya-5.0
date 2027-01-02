@@ -166,8 +166,9 @@ def middle(rows,part=.5):
     rows = sorted(rows)
     return rows[min(len(rows)-1,int(len(rows)*part))] if rows else 0
 def summary(rows):
+    from Brain import six
     return dict(answers=sum(bool(r['line']) for r in rows),turns=len(rows),middle=middle([r['seconds'] for r in rows]),slow=middle([r['seconds'] for r in rows],.95),tries=round(sum(r['tries'] for r in rows)/max(1,len(rows)),2),again=sum(r['tries']>1 for r in rows),
-        wrong=sum(bool(r['wrong']) for r in rows),words=middle([len(r['line'].split()) for r in rows if r['line']]),questions=sum(r['line'].endswith('?') for r in rows))
+        wrong=sum(bool(r['wrong']) for r in rows),words=middle([len(r['line'].split()) for r in rows if r['line']]),questions=sum(r['line'].endswith('?') for r in rows),tech=sum(bool(six.tech(r['line'],r['text'])) for r in rows),robin=sum('robin' in r['line'].lower() and 'robin' not in r['text'].lower() and r['who'] not in ('','Robin') for r in rows))
 def pairs(old,new,rng):
     """Ten for the blind test: two of each important kind, never the ones with the same answer, and not chosen by who did better."""
     out = []
@@ -198,7 +199,7 @@ def report(old,new,name,when,judged,show):
     a,b = summary(old),summary(new)
     row = lambda text,k,unit='':f'| {text} | {a[k]}{unit} | {b[k]}{unit} |'
     out = [f'# Maya before against Maya 6, {when}','',f'Brain: {name}. {a["turns"]} turns each, with the real brain.','','| | before | Maya 6 |','|---|---|---|',row('Answers','answers'),row('Middle time until the line is written','middle',' s'),row('Slow ones (95 of 100 are faster)','slow',' s'),row('Tries for one line','tries'),row('Lines that were written again','again'),
-        row('Lines in which a program sees something wrong','wrong'),row('Words in the middle','words'),row('Ends with a question','questions'),'','The time of the voice comes on top, about 1.3 s on 1 January.','']
+        row('Lines in which a program sees something wrong','wrong'),row('Words in the middle','words'),row('Ends with a question','questions'),row('Speaks of computers although nobody did','tech'),row('Brings up Robin to a viewer','robin'),'','The time of the voice comes on top, about 1.3 s on 1 January.','']
     if judged:
         out += [f'The second brain ({judged["judge"]}) compared {judged["n"]} pairs without knowing which is which: Maya 6 better {judged["new"]}, before better {judged["old"]}, no clear answer {judged["same"]}. That is an opinion of a program.','']
     by = {}

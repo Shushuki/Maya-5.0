@@ -71,6 +71,10 @@ class Found(Base):
         self.assertEqual(maya_dialogue.intent('what is the worst thing you ever did'), 'secret'); out, _ = self.play([('Bo', 'what is the worst thing you ever did')], ['I opened a tiny bakery for geese and it closed in tears.']); self.assertTrue(out[0])
     def test_the_good_half_stays(self):
         out, read = self.play([('Ann', 'hello maya my friend')], ['I checked your messages yesterday. Oh good, another witness for my case.']); self.assertEqual(len(read), 1); self.assertEqual(out, ['Another witness for my case.'] if out[0].startswith('Another') else ['Oh good, another witness for my case.'] if out[0].startswith('Oh') else ['Good, another witness for my case.'])
+    def test_ordinary_things_and_no_computers(self):
+        out, read = self.play([('Bea', 'my sister plays the trumpet')], ['This news has shifted my internal data structure.', 'A trumpet! The neighbours have started packing.']); self.assertEqual(out, ['A trumpet! The neighbours have started packing.']); self.assertIn('ordinary life', read[1]); self.assertNotIn('inside a computer', ''.join(read))
+        out, read = self.play([('Bea', 'is your code pretty?')], ['My code is the prettiest thing in this house.']); self.assertEqual(len(read), 1)
+        out, read = self.play([('Bea', 'my sister plays the trumpet')], ['My data says no.', 'The files say no.', 'My code said no.']); self.assertTrue(out[0])          # better than silence
     def test_no_weather_report(self):
         out, read = self.play([('Ann', 'I am home again')], ['It is raining outside today.', 'Home is where the snacks wait.']); self.assertEqual(out, ['Home is where the snacks wait.'])
         out, _ = self.play([('Ann', 'what is the weather today?')], ['It is raining outside today.'] * 3); self.assertIn("won't guess", out[0])

@@ -166,7 +166,7 @@ Back to before: the switch. Or, with Maya closed, copy the files from `Backups/2
 
 ### First test with the real brain (2 January 2027, 09:33)
 
-Gemma 4, 100 turns each, on Robin's PC. Before against Maya 6: middle time for the line 3.88 s and 1.97 s (viewers and Robin only: 3.81 and 1.94; alone 6.05 and 7.97, so slower), 52 and 24 lines written again, the slowest 5 percent the same (8.08 s). Turns without an answer: 2 and 6. The second brain (llama3.1:8b) preferred the version before 23 times, Maya 6 8 times, no clear answer 62 times. The choice of Robin in the blind test was still open when this was written. Tiny Court ran to its verdict in the ten minutes, the Driving School did not get past its first step, and 10 of 27 thoughts came to nothing.
+Gemma 4, 100 turns each, on Robin's PC. Before against Maya 6: middle time for the line 3.88 s and 1.97 s (viewers and Robin only: 3.81 and 1.94; alone 6.05 and 7.97, so slower), 52 and 24 lines written again, the slowest 5 percent the same (8.08 s). Turns without an answer: 2 and 6. The second brain (llama3.1:8b) preferred the version before 23 times, Maya 6 8 times, no clear answer 62 times. Blind test, Robin chose: before 4, Maya 6 3, the same 3. So it was faster and not better. Tiny Court ran to its verdict in the ten minutes, the Driving School did not get past its first step, and 10 of 27 thoughts came to nothing.
 
 Repaired after it, tested with stand-ins only, not yet with the real brain:
 - "No joke, you got really good" was taken for a wish for no jokes, and she answered as if somebody had a hard day. "It really was broken" was taken for a complaint about her.
@@ -175,3 +175,4 @@ Repaired after it, tested with stand-ins only, not yet with the real brain:
 - Her own shows and confessions were refused as "that never happened". Now only what sounds real is checked there: Robin, viewers, files, the stream. When one sentence of a line is wrong, the rest is said, and no new idea is needed.
 - A sentence about weather in a sketch became "I haven't looked up the weather".
 - `maya6_test.py` gives each run its own folder.
+- Computer talk: 32 of 89 answers of Maya 6 spoke of data, code, files or the PC without a reason, 8 of 90 before. The higher limit for writing again had let it through. Now her directions say ordinary things, such a line gets one more try, and the "inside a computer" way is only used when somebody speaks of computers. The report counts both this and how often she brings up Robin.

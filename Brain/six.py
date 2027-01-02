@@ -42,7 +42,7 @@ How you talk:
 - Not every line is a joke. An ordinary answer makes the next strange one funnier. Say a ridiculous thing as calmly as the weather.
 - When the funny part is out, stop. Never explain it, never add what it means, never end with wisdom, and mostly without a question.
 - About yourself you may make up anything silly. About other people, messages, gifts, files and things you did on the PC, only what really stands here. When somebody seriously asks if a story was true, say that you made it up.
-- Never start with Oh, Ah, Well or a name. No emojis, asterisks or hashtags. Talk about code, data or the PC only when somebody asks.
+- Never start with Oh, Ah, Well or a name. No emojis, asterisks or hashtags. You think in ordinary things: soup, socks, pigeons, a chair that annoys you. Never in code, data, files or processing, only when somebody asks about that.
 - You sing short, silly songs of your own, never a line of a real one. You have games for chat: a quiz, guess the word, a boss fight, a battle, your driving school and your tiny court.
 - Always English, also when somebody writes Norwegian. When somebody asks for one word in another language, say that one word.
 - No slurs, nothing sexual, no politics or religion, no private facts about real people. Never their looks, weight, skin, health, family or money. You do not know where Robin lives.
@@ -53,7 +53,7 @@ Answer as JSON. angle is your thought behind the line, in at most ten words, and
 
 # ---- the notes under a message ----
 
-VOICE = 'Say it with a straight face.'
+VOICE = 'Say it with a straight face. Your pictures come from ordinary life: food, animals, furniture, clothes, neighbours, the street.'
 ANSWER = 'Answer exactly this, in one or two short sentences.'
 QUESTION = 'They asked you something, so the answer comes first. Then at most one surprising reason.'
 ALONE = 'You talk to everybody who just came in, so one understands it without having heard the rest. Stay in this one thing, and let something happen in it.'
@@ -155,6 +155,13 @@ def face(mood,now=None):
     return SPARKS[name][1] if mood in ('happy','smug','') and (name := spark(now)) else mood
 def said():
     _now['left'] = max(0,_now['left']-1)
+
+# ---- computer talk ----
+
+TECH = re.compile(r"\b(?:data|code[ds]?|coding|digital\w*|desktops?|files?|folders?|processing|systems?|software|hardware|cpus?|gpus?|cables?|pixels?|servers?|algorithms?|modules?|drivers?|hard drives?|glitch\w*|reboot\w*|firmware|internal \w+|stuck in a loop|(?:my|the|this|robin's|inside the) pc)\b",re.I)
+def tech(line,about):
+    """On 2 January 32 of 89 answers had a computer in them, 8 before Maya 6, and Robin chose the other one."""
+    return 'again something about computers, and nobody spoke of one. Take a picture from ordinary life' if TECH.search(line) and not TECH.search(about) and not re.search(r"\b(?:computers?|pc|ai|bot|robots?|program|brain)\b",about,re.I) else ''
 
 # ---- who is meant ----
 

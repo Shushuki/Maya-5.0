@@ -699,7 +699,7 @@ async def _think(task,solo=False,about='',who='',others=(),go_on=None,plan=None,
         turn = (lambda text:_tone(text,who)) if three and not character.hard(about) and not plan.sad else character.move
         way,how = ('warm',warm) if warm else turn(about) if who else ('','')
         for _ in range(60):      # another one, when this does not fit here
-            if not (new and way in ('robin','drag') and six.no_robin(about,who,conversation.lines) or way=='machine' and three and who and not truth.GEAR.search(about) and random.random()<.75 or way in ('ask','curious') and not plan.free or way in LOOSE and plan.belongs or way in CREEPY and shy or way in (*cheek.HARSH,'tease','deadpan') and cheek.spared(who)):
+            if not (new and (way in ('robin','drag') and six.no_robin(about,who,conversation.lines) or way=='machine' and who and not six.TECH.search(about)) or way=='machine' and three and who and not truth.GEAR.search(about) and random.random()<.75 or way in ('ask','curious') and not plan.free or way in LOOSE and plan.belongs or way in CREEPY and shy or way in (*cheek.HARSH,'tease','deadpan') and cheek.spared(who)):
                 break
             way,how = turn(about)
         if conversational and not plan.how and who and way not in ('kind','warm') and (plan.answers or plan.belongs) and not (way in cheek.NAMES and random.random()<.6):
@@ -820,6 +820,8 @@ async def _think(task,solo=False,about='',who='',others=(),go_on=None,plan=None,
                 bad,why = max((bad,why),pace.habit(line,[*(r.text for r in conversation.lines if r.who=='Maya'),*([now] if now else [])],conversation.remarks,pair,about if who else task))
         if three and bad<.5 and way not in cheek.NAMES and not cheek.alone(task) and truth.geared(line,about if who else task,[r.text for r in conversation.lines if r.who=='Maya'][-8:]+([now] if now else [])):
             bad,why = .62 if not who and hosting.away() else .5,'again something with a computer, although nobody spoke of one. Take something from ordinary life instead'
+        if new and not plan.recall and bad<.57 and (found_ := six.tech(line,about+' '+(task if not who else ''))):
+            bad,why = .57 if who else .5,found_
         if three and who=='Robin' and ranking.asked(about) and line and bad<.79 and not ranking.good(line,about):
             bad,why = .79,'that was no real ranking. Give every place, and a reason for each place'
         if new and not wrong and before_ and (turned := six.flips(line,before_)):
