@@ -16,7 +16,7 @@ import signals
 
 ROOT = Path(__file__).resolve().parents[1]/'avatar'
 SIZES = {'portrait':[720,1280], 'landscape':[1280,720], 'compact':[540,960]}
-KEYS = {'green':'#00ff00','blue':'#0000ff','magenta':'#ff00ff','night':'#101325'}
+KEYS = {'transparent':'transparent','green':'#00ff00','blue':'#0000ff','magenta':'#ff00ff','night':'#101325'}
 FACES = ('happy','laughing','smug','shocked','angry','blush','thinking','sad')
 MOVES = ('nod','shake','bounce','tilt','gasp','zoom_in')
 OWNER = 'maya avatar'
@@ -148,7 +148,7 @@ class Output:
                          dict(text='TikTok + Twitch',act='both'),
                          dict(text='Copy private OBS URL',act='copy',off=not self.link()),
                          dict(text='Return to VTube Studio',act='stop')]),
-            dict(title='Open-LLM-VTuber',text='Run Setup Maya Avatar.cmd with Maya closed. Select the renderer above. Dual mode opens a portrait window and a separate landscape OBS browser source. Each draws its own model.',
+            dict(title='Open-LLM-VTuber',text='Run Setup Maya Avatar.cmd with Maya closed. Select the renderer above. Dual mode opens a portrait window and a separate landscape OBS browser source. Each draws its own model. To render once, open one portrait window and capture that same window in both apps. Crop or reposition it in OBS. Use a color key for window capture or Transparent for browser sources.',
                  facts=[['Twitch output',self.secondary.status]] if self.secondary else [],
                  buttons=[dict(text='Check WebSDK files',act='check')])])
 
@@ -323,7 +323,7 @@ class Output:
             signals.face(False,'Output stopped')
             signals.claim()
         self.frames.clear()
-        self.status = 'VTube Studio selected. Refresh OBS or reopen the window to reconnect.'
+        self.status = 'Output disconnected. Reconnecting.' if self.runner else 'VTube Studio selected.'
         sections.refresh()
 
     async def stop(self):

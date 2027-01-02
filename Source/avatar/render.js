@@ -92,23 +92,35 @@ async function run() {
     draw(quiet);
     const url=new URL('pose',location.href);
     url.protocol='ws:';
-    const ws=new WebSocket(url);
-    let timer;
-    function rest() {
-        clearTimeout(timer);
-        ws.close();
-        draw(quiet);
+    let retry=500;
+    function connect() {
+        const ws=new WebSocket(url);
+        let timer;
+        function rest() {
+            clearTimeout(timer);
+            ws.close();
+            draw(quiet);
+        }
+        ws.onclose=event=>{
+            clearTimeout(timer);
+            try { draw(quiet); } catch { location.reload(); return; }
+            if(event && event.code!==1001 && retry<=8000){
+                setTimeout(connect,retry);
+                retry*=2;
+            }
+        };
+        ws.onmessage=e=>{
+            clearTimeout(timer);
+            try {
+                const pose=JSON.parse(e.data);
+                document.body.style.background=pose.key;
+                draw(pose);
+                ws.send('drawn');
+                retry=500;
+                timer=setTimeout(rest,1500);
+            } catch {ws.close();}
+        };
     }
-    ws.onclose=()=>{clearTimeout(timer);draw(quiet);};
-    ws.onmessage=e=>{
-        clearTimeout(timer);
-        try {
-            const pose=JSON.parse(e.data);
-            document.body.style.background=pose.key;
-            draw(pose);
-            ws.send('drawn');
-            timer=setTimeout(rest,1500);
-        } catch {rest();}
-    };
+    connect();
 }
 run().catch(()=>{document.title='Maya Avatar Output · Check assets';});
