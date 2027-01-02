@@ -37,3 +37,12 @@ class Import(unittest.TestCase):
             self.assertEqual(path.read_bytes(),original)
             wizard.setup.rollback(live)
             self.assertFalse((live/'model').exists())
+
+    def test_large_rig_can_select_last_id(self):
+        w=wizard.Wizard()
+        w.info=dict(params=[str(i) for i in range(98)],missing=[],mapping={})
+        for _ in range(2):
+            w.action('rig.next',None,None)
+        self.assertIn(('97','97'),w.card()['rows'][0]['control']['choices'])
+        w.action('rig.map.mouth','97',None)
+        self.assertEqual(w.info['mapping']['mouth'],'97')

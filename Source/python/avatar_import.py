@@ -71,7 +71,7 @@ def inspect_model(path):
 
 
 def install(path,live,mapping):
-    if live.is_symlink() or live.resolve().is_relative_to(path.parent.resolve()) or path.resolve().is_relative_to(live.resolve()):
+    if path.resolve().is_relative_to(live.parent.resolve()/'openllm-previous') or live.is_symlink() or live.resolve().is_relative_to(path.parent.resolve()) or path.resolve().is_relative_to(live.resolve()):
         raise ValueError('Choose a separate source folder')
     if not (live/'revision.txt').is_file() or (live/'revision.txt').read_text('ascii')!=setup.LOCK['commit']:
         return 'Run Setup Maya Avatar.cmd first with an authorized Cubism Core.'
@@ -102,6 +102,7 @@ class Wizard:
     def __init__(self):
         self.paths=[]
         self.index=None
+        self.page=0
         self.info={}
 
     def card(self):
@@ -112,10 +113,15 @@ class Wizard:
             rows.append(dict(title='Export',control=dict(kind='choice',act='rig.select',value=str(self.index),
                 choices=[[str(i),p.name] for i,p in enumerate(self.paths)])))
         if info and not info['missing']:
+            ids=info['params']
+            if len(ids)>38:
+                buttons.extend([dict(text='Previous parameters',act='rig.prev',off=self.page==0),
+                    dict(text='Next parameters',act='rig.next',off=(self.page+1)*38>=len(ids))])
             for key,label in SLOTS.items():
-                ids=info['params']
-                options=[i for i in ids if key.lower() in i.lower() or label.lower() in i.lower()]
-                choices=list(dict.fromkeys(options+ids))[:39]
+                choices=ids[self.page*38:(self.page+1)*38]
+                current=info['mapping'].get(key)
+                if current and current not in choices:
+                    choices=[current]+choices
                 rows.append(dict(title=label,control=dict(kind='choice',act='rig.map.'+key,
                     value=info['mapping'].get(key,''),choices=[('','Unavailable / SDK default')]+[(i,i) for i in choices])))
             buttons.append(dict(text='Import authorized copy',act='rig.import',value='authorized',
@@ -144,10 +150,15 @@ class Wizard:
             name,value='rig.select','0'
         if name=='rig.select' and str(value) in map(str,range(len(self.paths))):
             self.index=int(value)
+            self.page=0
             self.info={}
             self.info=inspect_model(self.paths[self.index])
             return 'Review missing files and parameter suggestions.'
         if self.info:
+            if name in ('rig.next','rig.prev'):
+                last=max(0,(len(self.info['params'])-1)//38)
+                self.page=max(0,min(last,self.page+(1 if name=='rig.next' else -1)))
+                return f'Parameter page {self.page+1} of {last+1}.'
             key=name.removeprefix('rig.map.')
             if key in SLOTS and value in self.info['params']+['']:
                 if value:

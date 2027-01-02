@@ -51,3 +51,24 @@ class Trial(unittest.IsolatedAsyncioTestCase):
             with self.assertRaises(RuntimeError):
                 await b.run_one(client,url,'fixture',9876,lambda:None)
             self.assertEqual(len(contexts),9)
+
+    async def test_guards_and_blind_vote(self):
+        import types
+        import tempfile
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)/'brain-test'
+            config=types.SimpleNamespace(DATA=Path(tmp),URL='http://127.0.0.1:9')
+            stage=types.SimpleNamespace(live=lambda:True)
+            with patch.dict(sys.modules,dict(config=config,stage=stage)),patch.object(b,'selected',{'model_one'}),patch.object(b,'pair',None):
+                with patch.object(b.subprocess,'Popen') as launch:
+                    await b.act('run',None)
+                    launch.assert_not_called()
+                rows=[dict(answer='sample') for _ in b.CASES]
+                b.save(root/'studio.json',dict(model_one=dict(rows=rows),model_two=dict(rows=rows)))
+                await b.act('blind',6)
+                self.assertNotIn('model_one',str(b.cards()))
+                await b.act('vote','A')
+                data=b.read(root/'studio.json')
+                self.assertEqual(sum(v.get('votes',{}).get('Humor',0) for v in data.values()),1)
+        self.assertFalse(b.safe_url('https://example.com'))

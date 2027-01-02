@@ -156,7 +156,7 @@ async def worker(folder,url,context,port,parent):
     with socket.socket() as lock:
         for _ in range(300):
             if (folder/'cancel').exists():
-                return
+                raise RuntimeError('Cancelled')
             if psutil.pid_exists(parent):
                 await asyncio.sleep(1)
                 continue
@@ -235,8 +235,8 @@ def cards():
         text='Local synthetic prompts only. Empty Ollama first. Close Maya and broadcast apps after launch. Watch the console for progress or press Ctrl+C to cancel. Re-select unfinished models to resume.')]
     if pair:
         names,i=pair
-        out.append(dict(title=CASES[i][0],text='\n\n'.join(letter+' · '+results[n]['rows'][i]['answer'][:900] for letter,n in zip('AB',names)),
-            buttons=[dict(text=v,act='vote',value=v) for v in ('A','B','Skip')]))
+        out=[dict(title=CASES[i][0],text='\n\n'.join(letter+' · '+results[n]['rows'][i]['answer'][:900] for letter,n in zip('AB',names)),
+            buttons=[dict(text=v,act='vote',value=v) for v in ('A','B','Skip')])]
     elif results:
         out.append(dict(title='Provisional picks',facts=list(recommendations(results)),
             text='Small synthetic suite. Uses keyword misses, repetition, latency, measured VRAM and your votes. No automatic changes.'))
@@ -265,8 +265,11 @@ async def act(key,value):
     if key.startswith('pick.') and key[5:] in map(str,range(len(available))) and type(value) is bool:
         (selected.add if value else selected.discard)(available[int(key[5:])])
         return 'Selection updated.'
-    if key=='run' and selected and not stage.live() and not stage.busy() and not stage.asking:
-        save(root/'queue.json',dict(names=sorted(selected)))
+    if key=='run' and selected and safe_url(config.URL) and not stage.live() and not stage.busy() and not stage.asking:
+        remaining=selected-set(read(root/'studio.json'))
+        if not remaining:
+            return 'All selected models have saved results.'
+        save(root/'queue.json',dict(names=sorted(remaining)))
         save(root/'status.json',dict(status='Queued. Close Maya to start.'))
         (root/'cancel').unlink(missing_ok=True)
         process=subprocess.Popen([sys.executable,'-I',str(Path(__file__).resolve()),str(root),config.URL,

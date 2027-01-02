@@ -51,4 +51,5 @@ class Envelope:
         else:
             self.value+=(target-self.value)*(-math.expm1(-1000*max(0,now-self.last)/ms))
         self.last,self.line=now,line
+        self.value=min(self.value,settings['maximum']/100)
         return 0 if self.value<.005 else self.value

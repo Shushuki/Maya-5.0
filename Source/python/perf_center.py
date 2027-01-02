@@ -3,17 +3,18 @@ import asyncio
 import json
 import time
 
-import brains
 import sys
+
+import brains
 import perf_games
 import perf_simulator
 from perf_history import History
 
-history=History()
 import sections
 import signals
 import team
 
+history=History()
 MODES = {'auto':'Follow game detection', 'maximum':'Maximum intelligence',
          'gaming':'Gaming', 'heavy':'Heavy gaming'}
 CAP = {'maximum':30, 'gaming':24, 'heavy':20}
