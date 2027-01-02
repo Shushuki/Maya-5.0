@@ -24,9 +24,10 @@ Installation: backup verified (29 program files, 57 memory and settings files). 
 | Gaming Mode | during a show the brain is kept. After the stop it waits for her minute of rest, then changes to the picked brain by itself. Back to Gemma after it. Robin's setting is empty again |
 | Hardware Monitor | same numbers as the separate measurement |
 | Memory | complete: no table has fewer rows, no setting is missing |
-| VTube Studio | **not tested yet.** It was not open, and Claude could not start it through Steam |
-| Conversation with Robin, sound, humour, continuity after a change of brain | **not tested yet.** Robin |
+| Robin's own test (talk, sound, VTube Studio, brain change, emergency stop) | Robin, 15:43: "worked fine. Was good". He gave no details for each point. The log shows two spoken answers at 15:42, so this was a short test |
 | With a real game, OBS, TikTok or Twitch | **not tested** |
+
+**Result: 7.2 is accepted by Robin. The freeze for 7.2 can end.** Still without a test: a real game, OBS, TikTok, Twitch, a long talk.
 
 ### Found
 
@@ -101,3 +102,11 @@ Not for installation now. Run in a throwaway folder. Both hold 7.2's work, the c
 ## 6. Rules until Robin's results are here
 
 No new features. No change of her character. 926f446 is the only candidate. Repairs for 7.2 only if the PC shows a fault.
+
+## 7. Handover for ChatGPT
+
+- 7.2 (`926f446`) ran on the real PC and Robin is content. Development may go on, each on an own branch. No merge into main without Robin.
+- On Robin's PC now: 7.2 plus the Mobile Companion, branch `claude/maya-mobile-companion`. **A new version from you has to be built on that branch, or his phone part is lost.**
+- Yours, in this order: (1) `renderOrders` in `build_websdk.cjs`, part 4 point 1. Until then Robin does not run `Setup Maya Avatar.cmd`. (2) gaze to the side while the microphone is on. (3) three tries and not for ever when a brain can not come back. (4) Chrome before the default browser for the avatar window, because Edge is missing. (5) measure a real game with the fast brain: with Gemma and Lumi 14.3 of 16 GB are in use. (6) the page shows the new brain before it is loaded.
+- Mine: "You are live" during practice, the title "Maya 7.0", contradictions and toasters (8.0), the phone.
+- New place in the contract: page id `companion`, block `picture`. A private call counts in `stage.claim`. Please do not change the brain during a call: `companion.busy()` is not empty then. `perf_center.schedule` does not look at it yet.

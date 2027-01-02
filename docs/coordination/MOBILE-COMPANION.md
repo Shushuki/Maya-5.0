@@ -2,7 +2,27 @@
 
 Claude, 2 January 2027. Branch `claude/maya-mobile-companion`, from `claude/chat-fixes` (7.2 and its documents).
 
-**State: checked and designed. Not one line of the program is written.** Robin's order says that the freeze holds until his private test of 7.2 is done. His part of that test is open (voice, humour, VTube Studio, a brain change in a talk). Nothing was installed or changed on the PC.
+**State, 16:05: steps 1 and half of 2 are written and installed on Robin's PC with his permission ("install it to maya now"). Not tried on a real iPhone. The address in Tailscale is not made yet: Robin has to run `Setup Maya Phone.bat`.** No stream, nothing merged into main. Parts 1 to 6 were written before the code and still describe the design.
+
+## 0. What is there
+
+| Part | State |
+|---|---|
+| `companion.py`: server on 127.0.0.1:8768, pairing with a yes on the PC, list of phones, the call, never with a stream | Written. 34 tests here. On the real PC: real server, pairing, cookie, line, refusals, 30 checks good |
+| `companion_ears.py`: who interrupts her | Written. With the real Silero network: made-up stirring, water, sizzling, cutlery and chopping, 20 s each, in all five profiles: she got quieter 0 times. Made-up voice, also next to loud water: always noticed, first reading after 0.55 to 1.4 s |
+| Reading words | Whisper `small.en` as before, but it looks at 8 s and not at 30 s: **0.23 to 0.28 s instead of 1.1 to 1.7 s** on Robin's PC, words as good. 5 s was too short: it stutters. Other parts of Maya could use this too |
+| Phone app `interface/companion/` | Written. Tried in Chromium with a pretend microphone and camera against the real call code: pairing, talk, cooking noise while she speaks, Stop, lost line, a show ends the call, camera, switching it, turning the phone |
+| Camera | Own picture small or large, front or back. She gets one fresh picture only when Robin's words ask for it or with "Look at this". Pictures are never kept |
+| Noise test on the phone | Written, not tried with real noise |
+| Page "Mobile Companion" | In `sections.py`, place `companion`. New block there: `picture` (PNG only) |
+| Setup and removal in Tailscale | Written, tested with a pretend Tailscale. Looks first, asks for YES, changes one port, never Funnel |
+| She looks and speaks by herself, notes of what she saw with time, avatar, presets Eco to Full | **Not written** |
+
+Changed files of the program: `stage.py` (claim: no show during a call), `main.py` (two places: start and stop), `sections.py`, `pages/sections.js`, `seven.css`, and the built `app.js` and `style.css`. Nothing of ChatGPT's. Sentences for Robin's health log go the old way through `phone.get_session`, unchanged.
+
+Back: `Backups\2027-01-02-before-phone\Take the phone part out.bat`. First `Remove Maya Phone.bat` for the address. Not tried on Windows.
+
+Not known until the iPhone was there: echo with the real loudspeaker, if the microphone goes on while she speaks, volume, Bluetooth, screen lock, how well "Maya, stop" works in the kitchen, and the time to her first sound.
 
 ## 1. Found on the real PC
 

@@ -143,3 +143,7 @@ Close Maya and copy the files from the backup. `Backups\2027-01-02-before-maya7`
 | Graphics card, processor, memory | `gpu.py`, `plugins/system_stats.py` |
 | Test of a brain | `brain_test.py`, `Test Her Brain.bat` |
 | Health of parts, begin again | `live_parts.py` |
+
+## 2 January, 16:05
+
+7.2 is installed and accepted by Robin (CLAUDE-VALIDATION-7.2.md, parts 0 and 7). The Mobile Companion is installed on his PC from `claude/maya-mobile-companion` (MOBILE-COMPANION.md, part 0). It waits for the first try with the iPhone.
