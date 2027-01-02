@@ -12,7 +12,7 @@ Install candidate: `claude/maya-7.2`, `926f446bd84172eaee8d15cbf09a4e06395512e6`
 
 ## 2. Backup, install, undo
 
-In `Maya\\Backups\\2027-01-02-before-maya72` there is a small tool. Putting it there changed nothing of Maya.
+In `Maya\Backups\2027-01-02-before-maya72` there is a small tool. Putting it there changed nothing of Maya.
 
 - It runs on the PC only. Memories and passwords are copied inside the PC and never come to us.
 - The backup has the files that will be replaced, all of `Data` except browser cache, films and work folders, and `Config`. Every copy is compared, and the memory files are opened once for a check.
@@ -60,7 +60,7 @@ Not for installation now. Run in a throwaway folder. Both hold 7.2's work, the c
 ## 5. Avatar setup: what is ready and what is not
 
 - Ready: building, import, faces, zoom, way back. Robin does not have to understand or compile anything.
-- Waits for: the repair of point 1, a successful private test of 7.2, and a model that fits his use. The author of his present model allows streams without profit. Robin has not earned anything so far, and wants to ask the author.
+- Waits for: the repair of point 1, a successful private test of 7.2, and a model that fits his use. The author of his present model allows streams without profit. Robin has not earned anything so far. I suggested that he asks the author.
 - Then Robin has to do by himself: read and accept the terms of Live2D, and choose two files in a window.
 - Comparison with VTube Studio (speed, lips, faces, picture, stability) comes after that, on another day. `6 Measure the PC` shows the use of the card for each program, so it can measure both.
 
