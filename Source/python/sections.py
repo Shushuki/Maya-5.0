@@ -5,8 +5,9 @@ page() says what stands on the page, in the building blocks of Maya's own design
 """
 import asyncio
 import inspect
+import re
 
-PLACES = dict(avatar=('Avatar Studio','person'),performance=('Performance Center','sliders'),gaming=('Gaming Mode','game'),benchmark=('Brain Benchmark','flask'),hardware=('Hardware Monitor','monitor'))
+PLACES = dict(avatar=('Avatar Studio','person'),performance=('Performance Center','sliders'),gaming=('Gaming Mode','game'),benchmark=('Brain Benchmark','flask'),hardware=('Hardware Monitor','monitor'),companion=('Mobile Companion','chat'))
 rows = {}                        # {id: dict}
 changed = None                   # tells the window, see playground.py
 
@@ -60,7 +61,8 @@ def clean(got):
         if isinstance(c,dict):
             cards.append(dict(title=word(c.get('title'),80),sub=word(c.get('sub'),300),lamp=control(dict(c['lamp'],kind='lamp')) if isinstance(c.get('lamp'),dict) else None,text=word(c.get('text'),2000),
                 facts=[[word(a,60),word(b,80)] for a,b in list(c.get('facts') or ())[:40]],rows=[dict(title=word(r.get('title'),90),text=word(r.get('text'),300),control=control(r.get('control'))) for r in list(c.get('rows') or ())[:60] if isinstance(r,dict)],
-                bars=[dict(name=word(b.get('name'),60),value=number(b.get('value')),of=number(b.get('of')) or 100,text=word(b.get('text'),40)) for b in list(c.get('bars') or ())[:20] if isinstance(b,dict)],buttons=[button(b) for b in list(c.get('buttons') or ())[:12] if isinstance(b,dict)],log=[word(l,300) for l in list(c.get('log') or ())[-60:]]))
+                bars=[dict(name=word(b.get('name'),60),value=number(b.get('value')),of=number(b.get('of')) or 100,text=word(b.get('text'),40)) for b in list(c.get('bars') or ())[:20] if isinstance(b,dict)],buttons=[button(b) for b in list(c.get('buttons') or ())[:12] if isinstance(b,dict)],log=[word(l,300) for l in list(c.get('log') or ())[-60:]],
+                picture=c['picture'] if isinstance(c.get('picture'),str) and len(c['picture'])<200000 and re.fullmatch(r'data:image/png;base64,[A-Za-z0-9+/=]+',c['picture']) else ''))
     return dict(sub=word((got or {}).get('sub'),300),cards=cards)
 async def _call(fn,*a):
     got = fn(*a) if inspect.iscoroutinefunction(fn) else await asyncio.to_thread(fn,*a)

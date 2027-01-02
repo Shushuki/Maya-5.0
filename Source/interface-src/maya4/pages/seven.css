@@ -39,3 +39,5 @@ input.text,.pick select,textarea.order{font:inherit;color:inherit;background:rgb
 @media(max-width:1440px){.seven .modeb span{display:none}.seven .modeb{padding:0 10px}}@media(max-width:1340px){.chip2{padding:0 9px;font-size:12.5px}.chip2.long{max-width:120px}}
 @media(min-width:2200px){.pg{max-width:1440px}}
 .navmore{display:flex;flex-direction:column;gap:inherit;align-self:stretch}.navmore:empty{display:none}
+
+img.code{display:block;width:210px;max-width:60vw;image-rendering:pixelated;border-radius:14px;margin:12px 0}

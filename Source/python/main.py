@@ -1401,6 +1401,9 @@ async def cleanup(app):
     await webcam_vision.close_camera()
     await godseye.close_eye()
     await phone.close_door()
+    with contextlib.suppress(Exception):
+        import companion
+        await companion.close_door()
     await telegram_bot.stop()
     await tasks.stop('Maya closes')
     if active is not None:
@@ -1439,6 +1442,9 @@ def build():
         telegram_bot.recent = lambda:next((text for who,text in reversed((present or quiet or Nobody).scroll) if who=='jarvis' and text.strip()),'')
         if activity.preferences().get('plugin:send_telegram_alert',True):
             telegram_bot.start()
+        with contextlib.suppress(Exception):       # the line for the private call, only when Robin switched it on
+            import companion
+            await companion.begin()
         if activity.preferences().get('phone',False):
             trouble = await phone.open_door()
             print('Phone:',trouble or 'https://'+phone.place)

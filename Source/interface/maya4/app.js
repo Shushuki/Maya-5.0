@@ -1225,7 +1225,7 @@ return{NAV7,SUB,dashboard,lab,statusbar,windows}})();
 M['sections.js']=(()=>{
 // Pages of parts that somebody else builds (Avatar Studio, Performance Center, Gaming Mode, Brain Benchmark, Hardware Monitor). python/sections.py says which of them are there. What is not there is not in the menu.
 const {h,btn,row,card,dialog,page,fill}=M['kit.js'];
-const OWN={},NAME={avatar:'Avatar Studio',performance:'Performance Center',gaming:'Gaming Mode',benchmark:'Brain Benchmark',hardware:'Hardware Monitor'}
+const OWN={},NAME={avatar:'Avatar Studio',performance:'Performance Center',gaming:'Gaming Mode',benchmark:'Brain Benchmark',hardware:'Hardware Monitor',companion:'Mobile Companion'}
 /** A page with a drawing of its own: section('avatar', hub => ({el, open, left, data})). Files for that go into pages/ext/ */
 const section=(id,make)=>{OWN[id]=make}
 const lamp=(c,t)=>h('span.lamp',{class:c},h('i'),t)
@@ -1235,7 +1235,7 @@ function plain(hub,id){
   if(c.kind==='choice')return h('div.pick',h('select',{'aria-label':name,onchange:e=>act(c.act,e.target.value)},c.choices.map(([k,t])=>{const o=h('option',{value:k},t);if(k===c.value)o.selected=true;return o})))
   const out=h('output',c.value+c.unit),r=h('input',{type:'range',min:c.low,max:c.high,step:c.step,'aria-label':name});r.value=c.value;const p=()=>r.style.setProperty('--p',100*(r.value-c.low)/(c.high-c.low||1)+'%');p();r.oninput=()=>{out.textContent=r.value+c.unit;p()};r.onchange=()=>act(c.act,+r.value);return h('div.slide',r,out)}
  const draw=d=>{const f=el.ownerDocument.activeElement;if(el.contains(f)&&f.matches('input,select'))return
-  fill(el,d.sub?h('p.sub',d.sub):null,d.cards.map(c=>card(c.title,{sub:c.sub,right:c.lamp?lamp(c.lamp.color,c.lamp.text):null},c.text?h('p',c.text):null,c.facts.length?h('div.facts',c.facts.map(([a,b])=>h('div',h('small',a),h('b',b||'–')))):null,
+  fill(el,d.sub?h('p.sub',d.sub):null,d.cards.map(c=>card(c.title,{sub:c.sub,right:c.lamp?lamp(c.lamp.color,c.lamp.text):null},c.text?h('p',c.text):null,c.picture?h('img.code',{src:c.picture,alt:'Square for the camera of the phone'}):null,c.facts.length?h('div.facts',c.facts.map(([a,b])=>h('div',h('small',a),h('b',b||'–')))):null,
    ...c.bars.map(b=>row(b.name,b.text,h('div.meter',h('i',{style:{width:(b.value==null?0:Math.max(0,Math.min(100,100*b.value/b.of)))+'%'}})))),...c.rows.map(r=>row(r.title,r.text,ctl(r.control,r.title))),c.buttons.length?h('div.acts',c.buttons.map(button)):null,c.log.length?h('pre.recap',c.log.join('\n')):null)))}
  return{el,open:()=>hub.send({do:'section',id}),left:()=>hub.send({do:'section',id:''}),data:draw}
 }

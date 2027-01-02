@@ -109,6 +109,8 @@ def claim(name):
         if _show.ending:
             return f'{words[0].upper()+words[1:]} is still ending. Try again in a moment.'
         return f'I can only do one show at a time, and {words} is running. Say: end your show. Then ask me again.'
+    if (private_call := sys.modules.get('companion')) and (why := private_call.busy()):
+        return why               # nothing of a private call may get on a stream, see companion.py
     _show = _Show(name)
     hush(0)
     small = find('small_talk')
