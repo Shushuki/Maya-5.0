@@ -4,7 +4,7 @@
 
 - Stands on `claude/maya-7.1` (eb13b38). Code commit: `05641a2a04f4f060c2bbdc3ba40cd2521bea325f`. The commit after it only adds documents. **Not installed on Robin's PC**, nothing merged.
 - The contract 1.0 (`signals.py`, `sections.py`, INTEGRATION-CONTRACT.md) is unchanged. `stage.py` is unchanged.
-- My review of ChatGPT's branch: `CLAUDE-REVIEW-AVATAR-PERFORMANCE.md`.
+- My reviews of ChatGPT's branch: `CLAUDE-REVIEW-AVATAR-PERFORMANCE.md` (9d8b0f9) and `CLAUDE-REVIEW-AVATAR-PERFORMANCE-2.md` (348de4f). One fault is open there.
 
 Found by giving her a brain that makes the mistakes on purpose, and repaired:
 - **Wrong viewer.** A complaint by Ann was taken as a remark about Ben's subject. She could call Ann "Ben", or say "your dog" when the dog is Ben's, also from a memory of an earlier show.

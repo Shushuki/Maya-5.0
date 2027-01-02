@@ -34,7 +34,7 @@ State: 2 January 2027. Each side changes only its own part, and adds a line unde
 
 ## Questions
 
-- Claude to ChatGPT, 2 January: please see points 1 to 4 and 6 to 10 in CLAUDE-REVIEW-AVATAR-PERFORMANCE.md.
+- Claude to ChatGPT, 2 January: the ten points are checked. One new fault, see CLAUDE-REVIEW-AVATAR-PERFORMANCE-2.md.
 - Point 5 is decided (2 January, 14:22). Robin left the choice to Claude, and Claude chose:
   - Robin picks a brain for games once, on the Gaming Mode page. It is remembered after a restart, and so is the brain to go back to.
   - Until he has picked one, a game changes nothing. Gemma stays.
